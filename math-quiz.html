@@ -1,0 +1,855 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Math Class Quiz</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ABeeZee&family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap">
+<style>
+/* COLOUR pencil end: yellow pencil-body header, metal ferrule band, eraser-pink page
+   VOICE everyday learning, bright classroom for kids through teens
+   IDEA a real classroom: chalkboard in a wooden frame, answers on lined notebook paper, a gradebook on the side
+   PICTURE the framed chalkboard holding the question (with drawn apples for little ones), chalk tally marks for all 25
+   TYPE Atkinson Hyperlegible Next for headings + ABeeZee for questions (distinct letters for young readers)
+   LAYOUT laptop: board + answers left, calculator and score keeper right; phone: sticky score bar, board, answers, calculator, score keeper */
+:root{color-scheme:light dark;--bg:light-dark(#f8c4cd,#24161a);--ink:light-dark(#2a1a1f,#f6e9ec);--muted:light-dark(#5c4249,#c9aeb5);--wall:light-dark(#ffd23f,#3a3214);--wallink:light-dark(#2a2205,#fbe9a0);--paper:light-dark(#ffffff,#1f2723);--rule:light-dark(#dbe8f6,#2b3640);--margin:light-dark(#f2a3a3,#7a3b3b);--line:light-dark(#e6aab6,#4a3036);--soft:light-dark(#fdebef,#2c1d22);--red:light-dark(#c9322a,#ff8277);--green:light-dark(#1d834a,#62d394);--blue:light-dark(#1f5fbf,#86b6ff);--board:#2b5a42;--board2:#224a36;--chalk:#f3f5ee;--wood:#a8692f;--wood2:#7b4a1f}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "ABeeZee",Verdana,serif;overflow-x:clip;margin:0}
+h1,h2,h3,.hd{font-family:"Atkinson Hyperlegible Next","ABeeZee",Verdana,serif}
+button,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--wall);color:var(--wallink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:18px;background-image:repeating-linear-gradient(90deg,transparent 0 33%,rgba(0,0,0,.05) 33% 33.3%,transparent 33.3% 66.6%,rgba(255,255,255,.12) 66.6% 67%)}
+.ferrule{height:30px;background:linear-gradient(#e9ecef,#b8bec4 18%,#eef1f3 30%,#9aa1a8 45%,#e3e6e9 58%,#a3aab1 75%,#d9dde1 88%,#8d949b);box-shadow:0 3px 4px rgba(0,0,0,.18)}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
+.sub{margin:4px 0 0;font-size:16px}
+.who{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.who label{font-weight:700;font-family:"Atkinson Hyperlegible Next",Verdana,serif}
+.who select{min-height:44px;border-radius:8px;border:2px solid color-mix(in srgb,var(--wallink) 35%,transparent);background:#fffbe8;color:#2a2205;padding:0 10px;font-size:16px;max-width:220px}
+.tabs{display:flex;gap:6px}
+.tab{min-height:44px;padding:0 14px;border-radius:8px;border:2px solid color-mix(in srgb,var(--wallink) 35%,transparent);background:transparent;font-weight:700;font-family:"Atkinson Hyperlegible Next",Verdana,serif}
+.tab[aria-pressed=true]{background:var(--wallink);color:var(--wall)}
+.grades{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.gr{min-width:44px;height:44px;padding:0 8px;border-radius:8px;border:2px solid color-mix(in srgb,var(--wallink) 35%,transparent);background:color-mix(in srgb,#fff 55%,transparent);font-family:"Atkinson Hyperlegible Next",Verdana,serif;font-weight:700;font-size:17px;color:#2a2205;position:relative}
+.gr[aria-pressed=true]{background:var(--board);color:var(--chalk);border-color:var(--board)}
+.gr .st{position:absolute;top:-7px;right:-5px;font-size:11px;background:#fff;color:#b07800;border-radius:9px;padding:0 4px;border:1px solid #e3c25a;line-height:15px}
+main{padding-block:24px 48px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.bar{display:none}
+.frame{background:linear-gradient(160deg,var(--wood),var(--wood2));padding:12px 12px 0;border-radius:10px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.board{background:radial-gradient(ellipse at 30% 20%,#33684d,var(--board) 55%,var(--board2));color:var(--chalk);border-radius:4px;padding:18px clamp(16px,3vw,32px) 22px;min-height:300px;display:flex;flex-direction:column;box-shadow:inset 0 0 0 2px rgba(0,0,0,.18)}
+.bhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;font-size:15px;opacity:.95}
+.bhead b{font-weight:normal;border-bottom:2px solid rgba(243,245,238,.45)}
+.chip{display:inline-block;border:1px solid rgba(243,245,238,.5);border-radius:12px;padding:0 9px;font-size:13px;margin-left:6px}
+.say{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:18px;border:2px solid rgba(243,245,238,.55);background:rgba(0,0,0,.12);color:var(--chalk);font-size:14px}
+.say.lg{min-height:44px;font-size:16px;background:rgba(255,255,255,.14)}
+.q{flex:1;display:flex;flex-direction:column;justify-content:center;font-size:clamp(24px,3.6vw,38px);line-height:1.3;padding:20px 0 12px;text-shadow:0 0 1px rgba(255,255,255,.4);overflow-wrap:anywhere}
+.pic{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:12px}
+.pic .op{font-size:40px;padding:0 8px}
+.pic .gone{position:relative;opacity:.55}
+.pic .gone::after{content:"";position:absolute;left:4px;right:4px;top:50%;height:4px;background:var(--chalk);transform:rotate(-35deg);border-radius:2px}
+.fb{min-height:28px;font-size:18px}
+.fb.ok{color:#a6f0c0}.fb.no{color:#ffc2bb}
+.ex{display:block;color:var(--chalk);font-size:16px;margin-top:4px;opacity:.95}
+.tray{height:18px;margin:0 -12px;background:linear-gradient(var(--wood2),#5e3814);border-radius:0 0 10px 10px;position:relative}
+.tray i{position:absolute;top:3px;height:7px;border-radius:3px;background:#f4f1e6}
+.tally{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
+.tally span{width:9px;height:22px;border-radius:3px;background:rgba(243,245,238,.18)}
+.tally .ok{background:#8fe3ad}.tally .no{background:#ff9d92}.tally .cur{background:var(--chalk);outline:2px solid rgba(255,255,255,.35)}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.ans{display:flex;align-items:center;gap:14px;text-align:left;min-height:68px;padding:12px 14px 12px 12px;border:2px solid var(--line);border-radius:10px;font-size:20px;background-color:var(--paper);background-image:linear-gradient(90deg,transparent 54px,var(--margin) 54px,var(--margin) 56px,transparent 56px),repeating-linear-gradient(transparent 0 23px,var(--rule) 23px 24px);transition:transform .12s,border-color .12s;overflow-wrap:anywhere}
+.ans:hover:not(:disabled){border-color:var(--blue);transform:translateY(-2px)}
+.ans:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ans .l{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 16px "Atkinson Hyperlegible Next",Verdana,serif;background:var(--soft);border:2px solid var(--line)}
+.ans:disabled{cursor:default}
+.ans.right{border-color:var(--green);background-color:color-mix(in srgb,var(--green) 12%,var(--paper))}
+.ans.right .l{background:var(--green);border-color:var(--green);color:#fff}
+.ans.wrong{border-color:var(--red);background-color:color-mix(in srgb,var(--red) 10%,var(--paper))}
+.ans.wrong .l{background:var(--red);border-color:var(--red);color:#fff}
+.ans.dim{opacity:.55}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.btn{min-height:46px;padding:0 20px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:700 17px "Atkinson Hyperlegible Next",Verdana,serif}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.sm{min-height:38px;font-size:15px;padding:0 14px}
+.btn:disabled{opacity:.35;cursor:default}
+.hint{font-size:14px;color:var(--muted)}
+aside{display:grid;gap:18px}
+.card{border:2px solid var(--line);border-radius:12px;background:var(--paper);padding:16px}
+.card h2{font-size:20px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.big div{background:var(--soft);border-radius:8px;padding:8px 4px}
+.big b{display:block;font:800 28px/1.1 "Atkinson Hyperlegible Next",Verdana,serif;font-variant-numeric:tabular-nums}
+.big small{font-size:13px;color:var(--muted)}
+.meter{height:10px;background:var(--soft);border-radius:5px;margin:12px 0 4px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--green);border-radius:5px;transition:width .3s}
+.tline{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.sw{display:inline-flex;align-items:center;gap:8px;cursor:pointer;min-height:36px}
+.sw input{width:20px;height:20px;accent-color:var(--board)}
+.clock{font:700 20px "Atkinson Hyperlegible Next",Verdana,serif;font-variant-numeric:tabular-nums}
+.book{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.book td{padding:5px 4px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.book tr{cursor:pointer}
+.book tr.on td{background:var(--soft);font-weight:bold}
+.stars{color:#d49a00;letter-spacing:1px;white-space:nowrap}
+.book td:last-child{text-align:right;white-space:nowrap}
+.conf{margin-top:10px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.conf button{min-height:36px;padding:0 12px;border-radius:8px;border:2px solid var(--line);background:transparent}
+.conf .danger{border-color:var(--red);color:var(--red)}
+.calc{background:linear-gradient(#3a4148,#262b30);border-radius:16px;padding:14px;color:#eef1f4;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.calc h2{font-size:15px;margin:0 0 8px;color:#c7ced6;display:flex;justify-content:space-between;font-weight:700}
+.scr{background:#c9d8b8;color:#1d2a16;border-radius:8px;padding:8px 10px;box-shadow:inset 0 2px 4px rgba(0,0,0,.3)}
+.scr .hist{font-size:12px;min-height:16px;opacity:.7;overflow-wrap:anywhere}
+#cin{width:100%;border:0;background:transparent;font:18px "ABeeZee",Verdana,serif;color:inherit;padding:2px 0;outline:none}
+#cout{text-align:right;font:700 24px "Atkinson Hyperlegible Next",Verdana,serif;min-height:30px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.keys{display:grid;gap:6px;margin-top:10px}
+.sci{grid-template-columns:repeat(6,minmax(0,1fr))}
+.num{grid-template-columns:repeat(4,minmax(0,1fr))}
+.k{height:40px;border-radius:8px;border:0;background:#4b545d;color:#fff;font-size:15px;box-shadow:0 2px 0 #1a1e22}
+.k:active{transform:translateY(2px);box-shadow:none}
+.k.n{background:#e9ecef;color:#1b1f23;font-size:18px}
+.k.op{background:#f0a531;color:#1b1f23;font-size:18px}
+.k.fx{background:#5d6873}
+.k.on{background:#f0a531;color:#1b1f23}
+.k.eq{grid-column:1/-1;background:#2f9a5e;font-size:18px}
+.k.clr{background:#c9433a}
+.calcoff{font-size:14px;color:var(--muted)}
+.rep{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:16px 0}
+.rep .letter{font:800 clamp(64px,10vw,96px)/1 "Atkinson Hyperlegible Next",Verdana,serif;border:4px solid var(--chalk);border-radius:50%;width:1.6em;height:1.6em;display:grid;place-items:center;transform:rotate(-6deg)}
+.rep .bs{font-size:34px;color:#ffd75e;letter-spacing:4px}
+.rep .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
+.rep .btn{background:var(--chalk);color:#1b231f;border-color:var(--chalk)}
+.rep .btn.ghost{background:transparent;color:var(--chalk);border-color:rgba(243,245,238,.6)}
+.rep .note{font-size:15px;opacity:.9}
+#classView{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.gb{background:var(--paper);border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.gb h2{margin:0;padding:16px 16px 4px;font-size:24px}
+.gb .hint{padding:0 16px 12px;margin:0}
+.scroll{overflow-x:auto}
+.sb{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.sb th,.sb td{padding:8px 6px;border-top:1px solid var(--line);text-align:center;white-space:nowrap}
+.sb th{background:var(--soft);font-family:"Atkinson Hyperlegible Next",Verdana,serif;font-size:13px}
+.sb td.nm,.sb th.nm{text-align:left;position:sticky;left:0;background:var(--paper);white-space:normal;min-width:110px}
+.sb th.nm{background:var(--soft)}
+.sb .hi{color:var(--green);font-weight:bold}
+.sb .rk{font:800 16px "Atkinson Hyperlegible Next",Verdana,serif;color:var(--muted)}
+.empty{padding:24px 16px;color:var(--muted)}
+.recent{list-style:none;margin:0;padding:0 16px 16px;font-size:14px}
+.recent li{padding:6px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tools{display:grid;gap:18px}
+.tools label{display:block}
+.tools textarea{width:100%;min-height:180px;border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:8px 10px;font-size:16px;resize:vertical}
+.msg{font-size:14px;color:var(--green);min-height:20px;margin-top:6px}
+.msg.err{color:var(--red)}
+@media(max-width:900px){.grid,#classView{grid-template-columns:minmax(0,1fr)}aside{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bar{display:flex;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--board);color:var(--chalk);border-radius:10px;padding:8px 14px;margin-bottom:12px;font-size:15px;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}}
+@media(max-width:640px){.grades{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.gr{min-width:0;padding:0}aside{grid-template-columns:minmax(0,1fr)}.answers{grid-template-columns:minmax(0,1fr)}.ans{min-height:58px;font-size:18px}.board{min-height:240px}.pic svg{width:36px;height:40px}}
+@media(prefers-reduced-motion:reduce){.ans,.meter i{transition:none}}
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Math Class Quiz</h1>
+        <p class="sub">25 multiple-choice questions for every grade, kindergarten to 12th. New questions every round.</p>
+      </div>
+      <div class="who">
+        <span id="whoBox" hidden><label for="player">Student</label> <select id="player"></select></span>
+        <span class="tabs" id="tabs" hidden><button class="tab" data-view="quiz">Quiz</button><button class="tab" data-view="class">Class scoreboard</button></span>
+      </div>
+    </div>
+    <div class="grades" id="grades" role="group" aria-label="Choose a grade"></div>
+  </div>
+</header>
+<div class="ferrule" aria-hidden="true"></div>
+
+<main class="band">
+  <div class="wrap grid" id="quizView">
+    <section>
+      <div class="bar" id="bar" aria-hidden="true"></div>
+      <div class="frame">
+        <div class="board" id="board" aria-live="polite"></div>
+        <div class="tray"><i style="left:12%;width:46px"></i><i style="left:20%;width:30px;background:#ffd2e0"></i><i style="left:70%;width:56px;background:#3d3d3d;height:10px;top:2px"></i></div>
+      </div>
+      <div id="answers" class="answers"></div>
+      <div class="row">
+        <span class="hint">Tip: press 1–4 to answer and Enter for the next question.</span>
+        <span style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn ghost" id="restart">New round</button>
+          <button class="btn" id="next" disabled>Next question</button>
+        </span>
+      </div>
+    </section>
+
+    <aside>
+      <div class="calc" id="calc" hidden>
+        <h2><span>Scientific calculator</span><span id="mode">DEG</span></h2>
+        <div class="scr">
+          <div class="hist" id="hist"></div>
+          <input id="cin" inputmode="none" autocomplete="off" spellcheck="false" aria-label="Calculator expression" placeholder="0">
+          <div id="cout"></div>
+        </div>
+        <div class="keys sci" id="sci"></div>
+        <div class="keys num" id="num"></div>
+      </div>
+      <div class="card calcoff" id="calcOff" hidden>Your teacher has turned the calculator off for now.</div>
+
+      <div class="card">
+        <h2><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M11 7c-3-2-9-2-9 5 0 6 4 11 6 11 1 0 2-1 3-1s2 1 3 1c2 0 6-5 6-11 0-7-6-7-9-5z" fill="#d6372c"/><path d="M11 7c0-3 1-5 3-6" stroke="#6b3d16" stroke-width="2" fill="none"/><path d="M12 4c2-2 5-2 6 0-2 1-4 1-6 0z" fill="#3d9a4f"/></svg>Score keeper</h2>
+        <div class="big">
+          <div><b id="sc">0</b><small>correct</small></div>
+          <div><b id="sw">0</b><small>missed</small></div>
+          <div><b id="ss">0</b><small>streak</small></div>
+        </div>
+        <div class="meter"><i id="sm" style="width:0"></i></div>
+        <div class="hint" id="sp"></div>
+        <div class="tline"><label class="sw"><input type="checkbox" id="timerOn"> Timer</label><span class="clock" id="tm"></span></div>
+        <table class="book"><tbody id="book"></tbody></table>
+        <div class="hint" id="tot" style="margin-top:8px"></div>
+        <div class="conf" id="conf"><button id="clear">Clear my scores</button></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="wrap" id="classView" hidden>
+    <section class="gb">
+      <h2>Class scoreboard</h2>
+      <p class="hint" id="cbHint">Best score for each student in each grade, ranked by stars earned.</p>
+      <div class="scroll" id="cbTable"></div>
+      <h3 style="padding:8px 16px 0;margin:0;font-size:18px" id="recentH">Recent rounds</h3>
+      <ul class="recent" id="recent"></ul>
+    </section>
+    <div class="tools" id="tools" hidden>
+      <div class="card">
+        <h2>Settings</h2>
+        <label class="sw"><input type="checkbox" id="setCalc"> Calculator for grades 6–12</label>
+        <label class="sw"><input type="checkbox" id="setBoard"> Students can see the class scoreboard</label>
+        <div class="msg" id="setMsg"></div>
+      </div>
+      <div class="card">
+        <h2>Student names</h2>
+        <label for="roster" class="hint">One name per line. Students pick their name at the top before a round.</label>
+        <textarea id="roster" spellcheck="false"></textarea>
+        <div class="row" style="margin-top:8px"><button class="btn sm" id="saveRoster">Save names</button></div>
+        <div class="msg" id="rosterMsg"></div>
+      </div>
+      <div class="card">
+        <h2>Results</h2>
+        <p class="hint" style="margin:0 0 8px">Remove every saved round from the scoreboard. Names stay.</p>
+        <div class="conf" id="wipe"><button id="wipeBtn">Delete all results</button></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+{
+/* ---------- helpers ---------- */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const nz=(a,b)=>{let v;do{v=R(a,b)}while(!v);return v};
+const fl=Math.floor;
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a};
+const lcm=(a,b)=>a*b/gcd(a,b);
+const N=x=>{const a=Math.abs(x);const s=Number.isInteger(a)?a.toLocaleString('en-US'):String(+a.toFixed(4));return (x<0&&+s.replace(/,/g,'')!==0?'−':'')+s};
+const fx=v=>{const neg=v<0;const [i,d]=String(+Math.abs(v).toFixed(5)).split('.');return (neg?'−':'')+Number(i).toLocaleString('en-US')+(d?'.'+d:'')};
+const fr=(n,d)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d)||1;n/=g;d/=g;return d===1?N(n):`${n<0?'−':''}${Math.abs(n)}/${d}`};
+const SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻','x':'ˣ'};
+const sup=n=>String(n).split('').map(c=>SUP[c]||c).join('');
+const subs=n=>String(n).split('').map(c=>'₀₁₂₃₄₅₆₇₈₉'[+c]).join('');
+const sg=v=>v<0?`− ${-v}`:`+ ${v}`;
+const p=v=>v<0?`(${N(v)})`:N(v);
+const cnt=(a,b)=>{const o=[];for(let i=a;i<=b;i++)o.push(i);return o.join(', ')};
+const poly=(...t)=>{let s='';t.forEach(([c,e])=>{if(!c)return;const a=Math.abs(c);const v=(a===1&&e>0?'':a)+(e===0?'':e===1?'x':'x'+sup(e));s+=s?(c<0?' − ':' + ')+v:(c<0?'−':'')+v});return s||'0'};
+const lin=(a,b)=>poly([a,1],[b,0]);
+const fact=n=>{let r=1;for(let k=2;k<=n;k++)r*=k;return r};
+const comb=(n,k)=>fact(n)/(fact(k)*fact(n-k));
+const mm=s=>`${fl(s/60)}:${String(s%60).padStart(2,'0')}`;
+function mk(q,a,ws,ex,o={}){
+  a=String(a);const w=[];
+  for(const x of ws){const s=String(x);if(s&&s!==a&&!w.includes(s)&&!/NaN|undefined|Infinity/.test(s))w.push(s)}
+  if(w.length<3&&/^−?[\d,]+(\.\d+)?$/.test(a)){const v=+a.replace(/,/g,'').replace('−','-'),dec=(a.split('.')[1]||'').length,st=10**-dec;let k=1;
+    while(w.length<3&&k<30){const c=dec?fx(+(v+(k%2?1:-1)*Math.ceil(k/2)*st).toFixed(dec)):N(v+(k%2?1:-1)*Math.ceil(k/2));if(c!==a&&!w.includes(c))w.push(c);k++}}
+  return {q,a,w:w.slice(0,3),ex,...o};
+}
+
+/* ---------- question generators: new numbers every round ---------- */
+const GEN={
+K:[
+()=>{const n=R(2,10);return mk('How many apples?',n,[n-1,n+1,n+2],`Touch and count each apple: ${cnt(1,n)}. There are ${n}.`,{pic:{t:'count',n}})},
+()=>{const a=R(1,5),b=R(1,4),s=a+b;return mk(`${a} + ${b} = ?`,s,[s-1,s+1,s+2],`Start at ${a} and count up ${b}: ${cnt(a+1,s)}. So ${a} + ${b} = ${s}.`,{pic:{t:'add',a,b}})},
+()=>{const a=R(3,9),b=R(1,a-1),d=a-b;return mk(`${a} − ${b} = ?`,d,[d+1,d-1,a+b],`Start with ${a} apples and take away ${b}. ${d} are left.`,{pic:{t:'sub',a,b}})},
+()=>{const n=R(1,19);return mk(`What number comes after ${n}?`,n+1,[n-1,n,n+2],`When we count, ${n} is followed by ${n+1}.`)},
+()=>{const s=new Set();while(s.size<4)s.add(R(0,20));const a=[...s],m=Math.max(...a);return mk(`Which number is the biggest: ${a.join(', ')}?`,m,a.filter(x=>x!==m),`When we count, ${m} comes last of these, so it is the biggest.`)}],
+1:[
+()=>{const a=R(5,9),b=R(11-a,9),s=a+b,t=10-a;return mk(`${a} + ${b} = ?`,s,[s-1,s+1,s-10],`Make a ten: ${a} + ${t} = 10. That leaves ${b-t} more from the ${b}. 10 + ${b-t} = ${s}.`)},
+()=>{const a=R(11,18),b=R(3,9),d=a-b;return mk(`${a} − ${b} = ?`,d,[d+1,d-1,d+10],`Think addition: ${b} + ? = ${a}. Since ${b} + ${d} = ${a}, ${a} − ${b} = ${d}.`)},
+()=>{let n;do{n=R(21,98)}while(n%10===fl(n/10)||n%10===0);const t=fl(n/10),o=n%10;return Math.random()<.5?mk(`How many tens are in ${n}?`,t,[o,n,t+1],`${n} is ${t} tens and ${o} ones.`):mk(`How many ones are in ${n}?`,o,[t,n,o+1],`${n} is ${t} tens and ${o} ones.`)},
+()=>{const n=R(11,89);return Math.random()<.5?mk(`What is 10 more than ${n}?`,n+10,[n+1,n-10,n+11],`Add 1 to the tens digit: ${n} → ${n+10}.`):mk(`What is 10 less than ${n}?`,n-10,[n-1,n+10,n-11],`Take 1 from the tens digit: ${n} → ${n-10}.`)},
+()=>{const s=R(10,18),a=R(Math.max(1,s-9),9),b=s-a;return mk(`${a} + __ = ${s}`,b,[b+1,b-1,s+a],`${s} − ${a} = ${b}, so ${a} + ${b} = ${s}.`)}],
+2:[
+()=>{let a,b;do{a=R(15,69);b=R(15,29)}while(a%10+b%10<10);const s=a+b;return mk(`${a} + ${b} = ?`,s,[s-10,s+10,s+1],`Ones: ${a%10} + ${b%10} = ${a%10+b%10}. Write ${s%10} and carry 1 ten. Tens: ${fl(a/10)} + ${fl(b/10)} + 1 = ${fl(s/10)}. Answer: ${s}.`)},
+()=>{let a,b;do{a=R(41,95);b=R(12,39)}while(a%10>=b%10||fl(a/10)<=fl(b/10));const d=a-b,ao=a%10,bo=b%10,wrong=(fl(a/10)-fl(b/10))*10+(bo-ao);return mk(`${a} − ${b} = ?`,d,[wrong,d+10,d-1],`You can't take ${bo} from ${ao}, so regroup 1 ten: ${ao+10} − ${bo} = ${ao+10-bo} ones, and ${fl(a/10)-1} − ${fl(b/10)} = ${fl(a/10)-1-fl(b/10)} tens. Answer: ${d}.`)},
+()=>{let q,dm,n,pn,t;do{q=R(0,3);dm=R(0,4);n=R(0,3);pn=R(0,4);t=25*q+10*dm+5*n+pn}while(t<20||t>99||q+dm+n+pn<3);
+  const parts=[[q,'quarter',25],[dm,'dime',10],[n,'nickel',5],[pn,'penny',1]].filter(x=>x[0]);const nm=(c,w)=>c===1?w:w==='penny'?'pennies':w+'s';
+  return mk(`How many cents is ${parts.map(([c,w])=>`${c} ${nm(c,w)}`).join(', ')}?`,t+'¢',[(t+5)+'¢',(t-10)+'¢',(q+dm+n+pn)+'¢',(t+10)+'¢'],`${parts.map(([c,,v])=>`${c} × ${v}¢`).join(' + ')} = ${t}¢.`)},
+()=>{const e=R(5,48)*2,o=new Set();while(o.size<3)o.add(R(5,49)*2+1);return mk('Which number is even?',e,[...o],`Even numbers end in 0, 2, 4, 6 or 8. ${e} ends in ${e%10}.`)},
+()=>{let n,ds;do{n=R(102,987);ds=String(n).split('')}while(new Set(ds).size<3||ds.includes('0'));const pos=R(0,1),d=+ds[pos],val=d*(pos?10:100);return mk(`What is the value of the ${d} in ${n}?`,val,[d,pos?d*100:d*10,d*1000],`The ${d} is in the ${pos?'tens':'hundreds'} place, so it is worth ${val}.`)}],
+3:[
+()=>{const a=R(2,9),b=R(2,9),pr=a*b;return mk(`${a} × ${b} = ?`,pr,[pr+a,pr-b,a+b,pr+1],`${a} × ${b} means ${a} groups of ${b}. Skip count by ${b}: ${Array.from({length:a},(_,i)=>(i+1)*b).join(', ')}.`)},
+()=>{const b=R(2,9),q=R(2,9),n=b*q;return mk(`${n} ÷ ${b} = ?`,q,[q+1,q-1,n-b],`Think: ${b} × ? = ${n}. Since ${b} × ${q} = ${n}, the answer is ${q}.`)},
+()=>{let n;do{n=R(101,989)}while(n%10===5||n%10===0);if(Math.random()<.5){const r=Math.round(n/10)*10;return mk(`Round ${n} to the nearest ten.`,r,[r===fl(n/10)*10?r+10:r-10,Math.round(n/100)*100,n,r+50],`The ones digit is ${n%10}. ${n%10>=5?'5 or more rounds up':'Less than 5 rounds down'}, so ${n} → ${r}.`)}
+  const r=Math.round(n/100)*100,t=fl(n/10)%10;return mk(`Round ${n} to the nearest hundred.`,r,[r===fl(n/100)*100?r+100:r-100,Math.round(n/10)*10,fl(n/100)*100+50,r+10],`The tens digit is ${t}. ${t>=5?'5 or more rounds up':'Less than 5 rounds down'}, so ${n} → ${r}.`)},
+()=>{const l=R(3,12),w=R(2,9);return mk(`A rectangle is ${l} cm long and ${w} cm wide. What is its area?`,`${l*w} sq cm`,[`${2*(l+w)} sq cm`,`${l+w} sq cm`,`${l*w+l} sq cm`,`${l*w-w} sq cm`,`${l*w+w} sq cm`,`${2*l*w} sq cm`],`Area = length × width = ${l} × ${w} = ${l*w} square centimeters.`)},
+()=>{const l=R(3,15),w=R(2,10),P=2*(l+w);return mk(`A rectangle is ${l} m long and ${w} m wide. What is its perimeter?`,`${P} m`,[`${l*w} m`,`${l+w} m`,`${P+2} m`,`${2*l+w} m`],`Perimeter adds all 4 sides: ${l} + ${w} + ${l} + ${w} = ${P} meters.`)}],
+4:[
+()=>{const a=R(12,49),b=R(11,29),pr=a*b,bt=fl(b/10),bo=b%10;return mk(`${a} × ${b} = ?`,N(pr),[N(a*bo+a*bt),N(pr+10),N(pr-a),N(pr+100)],`Break apart ${b}: ${a} × ${bt*10} = ${N(a*bt*10)} and ${a} × ${bo} = ${N(a*bo)}. Add them: ${N(pr)}.`)},
+()=>{const d=R(3,9);let q;do{q=R(21,99)}while(d*q<100);const n=d*q;return mk(`${n} ÷ ${d} = ?`,q,[q+1,q-1,q+10],`${n} ÷ ${d} = ${q}. Check by multiplying: ${d} × ${q} = ${n}.`)},
+()=>{const den=pick([5,6,8,10,12]),a=R(1,den-2),b=R(1,den-1-a);return mk(`${a}/${den} + ${b}/${den} = ?`,`${a+b}/${den}`,[`${a+b}/${2*den}`,`${a*b}/${den}`,`${a+b+1}/${den}`,`${a}/${den}`],`Same denominator: add the tops (${a} + ${b} = ${a+b}) and keep the bottom. Answer: ${a+b}/${den}.`)},
+()=>{const n=pick([24,30,36,40,42,48,54,56,60,72,84,90]),f=pick([3,4,5,6,7,8,9].filter(x=>n%x===0)),nf=shuffle([3,4,5,6,7,8,9,11].filter(x=>n%x)).slice(0,3);return mk(`Which number is a factor of ${n}?`,f,nf,`${n} ÷ ${f} = ${n/f} with nothing left over, so ${f} is a factor of ${n}.`)},
+()=>{let x;do{x=R(3,15)*5}while(x===45);return mk(`Two angles make a right angle. One is ${x}°. What is the other?`,`${90-x}°`,[`${180-x}°`,`${x}°`,`${100-x}°`,`${80-x}°`],`A right angle is 90°. 90° − ${x}° = ${90-x}°.`)}],
+5:[
+()=>{const a=R(11,99)/10,b=R(101,999)/100,s=(a+b).toFixed(2);return mk(`${a.toFixed(1)} + ${b.toFixed(2)} = ?`,s,[(a/10+b).toFixed(2),(a+b+0.1).toFixed(2),(a+b-1).toFixed(2),(a+b+1).toFixed(2)],`Line up the decimal points: ${a.toFixed(2)} + ${b.toFixed(2)} = ${s}.`)},
+()=>{const xi=R(101,9999),pw=pick([10,100,1000]),z=String(pw).length-1,x=xi/100,res=+(xi*pw/100).toFixed(2);return mk(`${fx(x)} × ${N(pw)} = ?`,fx(res),[fx(+(res/10).toFixed(5)),fx(+(res*10).toFixed(5)),fx(+(x/pw).toFixed(5))],`Multiplying by ${N(pw)} moves the decimal point ${z} place${z>1?'s':''} to the right: ${fx(res)}.`)},
+()=>{const [b,d]=pick([[2,3],[2,5],[3,4],[2,6],[4,6],[3,5],[4,5]]),a=R(1,b-1),c=R(1,d-1),L=lcm(b,d),num=a*L/b+c*L/d,ans=fr(num,L);return mk(`${a}/${b} + ${c}/${d} = ?`,ans,[`${a+c}/${b+d}`,`${a+c}/${b*d}`,fr(num+1,L),fr(num,L+1)],`Use a common denominator of ${L}: ${a}/${b} = ${a*L/b}/${L} and ${c}/${d} = ${c*L/d}/${L}. Add: ${num}/${L}${ans!==`${num}/${L}`?` = ${ans}`:''}.`)},
+()=>{const l=R(2,9),w=R(2,9),h=R(2,9),v=l*w*h;return mk(`A box is ${l} by ${w} by ${h} units. What is its volume?`,`${v} cubic units`,[`${l+w+h} cubic units`,`${l*w} cubic units`,`${2*(l*w+l*h+w*h)} cubic units`,`${v+l} cubic units`],`Volume = length × width × height = ${l} × ${w} × ${h} = ${v} cubic units.`)},
+()=>{const a=R(2,12),b=R(2,9),c=R(2,9);return mk(`${a} + ${b} × ${c} = ?`,a+b*c,[(a+b)*c,a*b+c,a+b+c],`Multiply before adding: ${b} × ${c} = ${b*c}, then ${a} + ${b*c} = ${a+b*c}.`)}],
+6:[
+()=>{const pc=pick([5,10,15,20,25,30,40,50,75]),n=R(2,20)*20,r=pc*n/100;return mk(`What is ${pc}% of ${n}?`,N(r),[N(r*10),N(n-r),N(r+pc),N(r/2)],`${pc}% means ${pc}/100. ${pc}/100 × ${n} = ${N(r)}.`)},
+()=>{const x=R(3,40),a=R(2,30),b=x+a;return mk(`Solve: x + ${a} = ${b}`,`x = ${x}`,[`x = ${b+a}`,`x = ${x+1}`,`x = ${a}`,`x = ${x-1}`],`Subtract ${a} from both sides: x = ${b} − ${a} = ${x}.`)},
+()=>{const a=R(3,12),x=R(2,15),b=a*x;return mk(`Solve: ${a}x = ${b}`,`x = ${x}`,[`x = ${b-a}`,`x = ${b*a}`,`x = ${x+1}`,`x = ${x+2}`],`Divide both sides by ${a}: x = ${b} ÷ ${a} = ${x}.`)},
+()=>{const g=R(2,12);let m,n;do{m=R(2,7);n=R(2,7)}while(m===n||gcd(m,n)!==1);const a=g*m,b=g*n;return mk(`What is the GCF of ${a} and ${b}?`,g,[g*m*n,g%2?g*2:g/2,m*n,g+1],`${a} = ${g} × ${m} and ${b} = ${g} × ${n}. ${m} and ${n} share no factors, so the greatest common factor is ${g}.`)},
+()=>{const a=-R(2,20),b=R(2,25),s=a+b;return mk(`${N(a)} + ${b} = ?`,N(s),[N(-s),N(-a+b),N(a-b)],`Start at ${N(a)} on the number line and move ${b} to the right. You land on ${N(s)}.`)},
+()=>{const n=R(3,9),u=R(4,40)*0.25,t=u*n,$=v=>'$'+v.toFixed(2);return mk(`${n} notebooks cost ${$(t)}. What does one cost?`,$(u),[$(u+0.5),$(t*n),$(u*2),$(t/2)],`Unit price = total ÷ number = ${$(t)} ÷ ${n} = ${$(u)}.`)}],
+7:[
+()=>{const a=R(2,12)*pick([1,-1]),b=-R(2,12),pr=a*b;return mk(`${N(a)} × (${N(b)}) = ?`,N(pr),[N(-pr),N(a+b),N(pr+a)],`${a<0?'Negative × negative is positive':'Positive × negative is negative'}: ${Math.abs(a)} × ${Math.abs(b)} = ${Math.abs(pr)}, so the answer is ${N(pr)}.`)},
+()=>{const a=R(2,9),x=nz(-6,12),b=nz(-15,15),c=a*x+b,cb=c-b;return mk(`Solve: ${a}x ${sg(b)} = ${N(c)}`,`x = ${N(x)}`,[`x = ${N(cb)}`,`x = ${N(-x)}`,`x = ${N(x+1)}`,`x = ${N(+((c+b)/a).toFixed(2))}`,`x = ${N(x-1)}`,`x = ${N(x+2)}`],`${b<0?`Add ${-b} to`:`Subtract ${b} from`} both sides: ${a}x = ${N(cb)}. Divide by ${a}: x = ${N(x)}.`)},
+()=>{const price=R(2,20)*10,pc=pick([10,20,25,30,40,50]),off=price*pc/100,sale=price-off,$=v=>'$'+(Number.isInteger(v)?v:v.toFixed(2));return mk(`A ${$(price)} jacket is ${pc}% off. What is the sale price?`,$(sale),[$(off),$(price-pc),$(price+off),$(sale+10),$(sale+5)],`Discount = ${pc}% × ${$(price)} = ${$(off)}. Sale price = ${$(price)} − ${$(off)} = ${$(sale)}.`)},
+()=>{const r=R(2,12),area=+(3.14*r*r).toFixed(2),circ=+(6.28*r).toFixed(2);return Math.random()<.5?mk(`Area of a circle with radius ${r}? (use π ≈ 3.14)`,fx(area),[fx(circ),fx(+(3.14*r).toFixed(2)),fx(+(12.56*r*r).toFixed(2))],`A = πr² = 3.14 × ${r}² = 3.14 × ${r*r} = ${fx(area)}.`):mk(`Circumference of a circle with radius ${r}? (use π ≈ 3.14)`,fx(circ),[fx(area),fx(+(3.14*r).toFixed(2)),fx(+(12.56*r).toFixed(2))],`C = 2πr = 2 × 3.14 × ${r} = ${fx(circ)}.`)},
+()=>{const r=R(2,8),b=R(2,8),g=R(1,6),t=r+b+g;return mk(`A bag has ${r} red, ${b} blue and ${g} green marbles. What is P(red)?`,fr(r,t),[fr(r,b+g),fr(1,t),fr(b,t),fr(r,t+1)],`P(red) = red ÷ total = ${r}/${t}${fr(r,t)!==`${r}/${t}`?` = ${fr(r,t)}`:''}.`)}],
+8:[
+()=>{let x1,x2,y1,y2;do{x1=R(-5,5);x2=R(-5,6);y1=R(-6,6);y2=R(-6,8)}while(x1===x2||y1===y2);const dy=y2-y1,dx=x2-x1;return mk(`Slope of the line through (${N(x1)}, ${N(y1)}) and (${N(x2)}, ${N(y2)})?`,fr(dy,dx),[fr(dx,dy),fr(-dy,dx),fr(dy+1,dx),N(dy)],`m = (y₂ − y₁)/(x₂ − x₁) = (${N(y2)} − ${p(y1)})/(${N(x2)} − ${p(x1)}) = ${N(dy)}/${N(dx)}${fr(dy,dx)!==`${N(dy)}/${N(dx)}`?` = ${fr(dy,dx)}`:''}.`)},
+()=>{const [a,b,c]=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25],[6,8,10]]),k=R(1,3),A=a*k,B=b*k,C=c*k;return Math.random()<.5?mk(`A right triangle has legs ${A} and ${B}. How long is the hypotenuse?`,C,[A+B,A*A+B*B,C+1],`c² = ${A}² + ${B}² = ${A*A} + ${B*B} = ${C*C}, so c = √${C*C} = ${C}.`):mk(`A right triangle has hypotenuse ${C} and one leg ${A}. How long is the other leg?`,B,[C-A,C*C-A*A,B+1],`b² = ${C}² − ${A}² = ${C*C} − ${A*A} = ${B*B}, so b = √${B*B} = ${B}.`)},
+()=>{const m=R(2,9),n=R(2,9);if(Math.random()<.5)return mk(`Simplify: x${sup(m)} · x${sup(n)}`,`x${sup(m+n)}`,[`x${sup(m*n)}`,`2x${sup(m+n)}`,`x${sup(m+n+1)}`,`x${sup(m+n-1)}`],`Multiplying powers with the same base: add the exponents, ${m} + ${n} = ${m+n}.`);
+  const big=Math.max(m,n)+R(1,4),sm=Math.min(m,n);return mk(`Simplify: x${sup(big)} ÷ x${sup(sm)}`,`x${sup(big-sm)}`,[`x${sup(big+sm)}`,`x${sup(big*sm)}`,`${big-sm}x`],`Dividing powers with the same base: subtract the exponents, ${big} − ${sm} = ${big-sm}.`)},
+()=>{let d;do{d=R(11,99)/10}while(Number.isInteger(d));if(Math.random()<.5){const k=R(3,7),v=Math.round(d*10**k);return mk(`Write ${d} × 10${sup(k)} in standard form.`,N(v),[N(v/10),N(v*10),N(v/100)],`Move the decimal point ${k} places to the right: ${N(v)}.`)}
+  const k=R(2,5),vs=(d/10**k).toFixed(k+1);return mk(`Write ${vs} in scientific notation.`,`${d} × 10${sup(-k)}`,[`${d} × 10${sup(k)}`,`${d} × 10${sup(-k+1)}`,`${d} × 10${sup(-k-1)}`],`Move the decimal point ${k} places to the right to get ${d}. Moving right for a small number gives a negative exponent: 10${sup(-k)}.`)},
+()=>{let a,c;do{a=R(2,9);c=R(1,8)}while(a===c);const x=nz(-8,8),b=R(-10,10),d=a*x+b-c*x;return mk(`Solve: ${lin(a,b)} = ${lin(c,d)}`,`x = ${N(x)}`,[`x = ${N(-x)}`,`x = ${N(x+1)}`,`x = ${fr(d-b,a+c)}`,`x = ${N(x-2)}`],`Get x on one side: ${a}x − ${c===1?'':c}x = ${N(d)} − ${p(b)}, so ${a-c}x = ${N(d-b)}. Divide: x = ${N(x)}.`)}],
+9:[
+()=>{let a,b;do{a=nz(-9,9);b=nz(-9,9)}while(a+b===0||a===b);return mk(`Multiply: (x ${sg(a)})(x ${sg(b)})`,poly([1,2],[a+b,1],[a*b,0]),[poly([1,2],[a*b,0]),poly([1,2],[a*b,1],[a+b,0]),poly([1,2],[a+b,1],[a+b,0]),poly([1,2],[a-b,1],[a*b,0])],`FOIL: x·x = x², outer + inner = ${N(a)}x ${sg(b)}x = ${N(a+b)}x, last = ${p(a)}·${p(b)} = ${N(a*b)}.`)},
+()=>{let a,b;do{a=nz(-9,9);b=nz(-9,9)}while(a+b===0||a===b||a===-b);return mk(`Factor: ${poly([1,2],[a+b,1],[a*b,0])}`,`(x ${sg(a)})(x ${sg(b)})`,[`(x ${sg(-a)})(x ${sg(-b)})`,`(x ${sg(-a)})(x ${sg(b)})`,`(x ${sg(a)})(x ${sg(-b)})`],`Find two numbers that multiply to ${N(a*b)} and add to ${N(a+b)}: ${N(a)} and ${N(b)}.`)},
+()=>{let a,b;do{a=nz(-9,9);b=nz(-9,9)}while(a+b===0||a===b);const r=[-a,-b].sort((u,v)=>u-v);return mk(`Solve: ${poly([1,2],[a+b,1],[a*b,0])} = 0`,`x = ${N(r[0])} or x = ${N(r[1])}`,[`x = ${N(-r[1])} or x = ${N(-r[0])}`,`x = ${N(r[0])} or x = ${N(-r[1])}`,`x = ${N(-r[0])} or x = ${N(r[1])}`,`x = ${N(a*b)} only`],`Factor: (x ${sg(a)})(x ${sg(b)}) = 0. Set each factor to 0: x = ${N(-a)} or x = ${N(-b)}.`)},
+()=>{const a=R(2,5),b=nz(-6,6),c=R(-9,9),k=-R(1,4),v=a*k*k+b*k+c;return mk(`If f(x) = ${poly([a,2],[b,1],[c,0])}, what is f(${N(k)})?`,N(v),[N(-a*k*k+b*k+c),N(a*k*k-b*k+c),N(v+a)],`f(${N(k)}) = ${a}(${N(k)})² ${sg(b)}(${N(k)})${c?' '+sg(c):''} = ${a*k*k} ${sg(b*k)}${c?' '+sg(c):''} = ${N(v)}.`)},
+()=>{const a1=R(-5,12),d=nz(-4,7),n=R(8,20),an=a1+(n-1)*d;return mk(`${N(a1)}, ${N(a1+d)}, ${N(a1+2*d)}, … What is term ${n}?`,N(an),[N(a1+n*d),N(n*d),N(an+1)],`aₙ = a₁ + (n − 1)d = ${N(a1)} + ${n-1} × ${p(d)} = ${N(an)}.`)}],
+10:[
+()=>{const n=R(5,12),nm={5:'pentagon',6:'hexagon',7:'heptagon',8:'octagon',9:'nonagon',10:'decagon',11:'11-sided polygon',12:'dodecagon'}[n],s=(n-2)*180;return mk(`Sum of the interior angles of ${n===8||n===11?'an':'a'} ${nm}?`,`${N(s)}°`,[`${N(n*180)}°`,`${N((n-1)*180)}°`,`${fx(+(s/n).toFixed(2))}°`,'360°'],`Sum = (n − 2) × 180° = (${n} − 2) × 180° = ${N(s)}°.`)},
+()=>{const [a,b,c]=pick([[3,4,5],[6,8,10],[5,12,13],[8,6,10],[12,5,13]]),x1=R(-5,5),y1=R(-5,5),x2=x1+pick([1,-1])*a,y2=y1+pick([1,-1])*b;return mk(`Distance between (${N(x1)}, ${N(y1)}) and (${N(x2)}, ${N(y2)})?`,c,[a+b,a*a+b*b,c+2],`d = √(Δx² + Δy²) = √(${a}² + ${b}²) = √${c*c} = ${c}.`)},
+()=>{const x1=R(-8,8),y1=R(-8,8),x2=x1+2*nz(-5,5),y2=y1+2*nz(-5,5),mx=(x1+x2)/2,my=(y1+y2)/2,pt=(u,v)=>`(${N(u)}, ${N(v)})`;return mk(`Midpoint of ${pt(x1,y1)} and ${pt(x2,y2)}?`,pt(mx,my),[pt((x2-x1)/2,(y2-y1)/2),pt(x1+x2,y1+y2),pt(my,mx),pt(mx+1,my),pt(mx,my+1),pt(mx-1,my-1)],`Average the coordinates: x = (${N(x1)} + ${p(x2)})/2 = ${N(mx)}, y = (${N(y1)} + ${p(y2)})/2 = ${N(my)}.`)},
+()=>{const th=R(20,70),h=R(5,20),r=th*Math.PI/180,s=h*Math.sin(r),c=h*Math.cos(r),t=h*Math.tan(r),f=x=>x.toFixed(2),k=R(0,2);
+  if(k===0)return mk(`Right triangle: angle θ = ${th}°, hypotenuse = ${h}. Find the side opposite θ (2 decimals).`,f(s),[f(c),f(t),f(h/Math.sin(r))],`opposite = hypotenuse × sin θ = ${h} × sin ${th}° ≈ ${f(s)}. (Calculator in DEG mode.)`);
+  if(k===1)return mk(`Right triangle: angle θ = ${th}°, hypotenuse = ${h}. Find the side adjacent to θ (2 decimals).`,f(c),[f(s),f(t),f(h/Math.cos(r))],`adjacent = hypotenuse × cos θ = ${h} × cos ${th}° ≈ ${f(c)}. (Calculator in DEG mode.)`);
+  return mk(`Right triangle: angle θ = ${th}°, adjacent side = ${h}. Find the side opposite θ (2 decimals).`,f(t),[f(s),f(c),f(h/Math.tan(r))],`opposite = adjacent × tan θ = ${h} × tan ${th}° ≈ ${f(t)}. (Calculator in DEG mode.)`)},
+()=>{const r=R(2,15);return Math.random()<.5?mk(`Area of a circle with radius ${r}?`,`${r*r}π`,[`${2*r}π`,`${r}π`,`${4*r*r}π`,`${r*r+r}π`],`A = πr² = π × ${r}² = ${r*r}π.`):mk(`Circumference of a circle with diameter ${2*r}?`,`${2*r}π`,[`${r*r}π`,`${r}π`,`${4*r}π`,`${4*r*r}π`],`C = πd = π × ${2*r} = ${2*r}π.`)}],
+11:[
+()=>{const b=pick([2,3,5,10]),k=R(2,b===2?7:b===10?5:4),v=b**k,lg=b===10?'log':`log${subs(b)}`;return mk(`${lg} ${N(v)} = ?`,k,[N(v/b),k+1,b*k,k-1],`${b}${sup(k)} = ${N(v)}, so ${lg} ${N(v)} = ${k}.`)},
+()=>{const b=pick([2,3,4,5]),k=R(2,5),v=b**k;return mk(`Solve: ${b}ˣ = ${N(v)}`,`x = ${k}`,[`x = ${N(v/b)}`,`x = ${k+1}`,`x = ${b*k}`,`x = ${k-1}`],`Write ${N(v)} as a power of ${b}: ${b}${sup(k)} = ${N(v)}, so x = ${k}.`)},
+()=>{const a=R(-6,8),b=nz(-7,7),c=R(-6,8),d=nz(-7,7);const cx=(re,im)=>{const ai=Math.abs(im),iv=(ai===1?'':ai)+'i';if(!im)return N(re);if(!re)return (im<0?'−':'')+iv;return `${N(re)} ${im<0?'−':'+'} ${iv}`};
+  if(Math.random()<.5)return mk(`(${cx(a,b)}) + (${cx(c,d)}) = ?`,cx(a+c,b+d),[cx(a+c,b-d),cx(a-c,b+d),cx(a*c,b*d),N(a+b+c+d)],`Add real parts (${N(a)} + ${p(c)} = ${N(a+c)}) and imaginary parts (${N(b)} + ${p(d)} = ${N(b+d)}).`,{topic:'Algebra 2'});
+  const re=a*c-b*d,im=a*d+b*c;return mk(`(${cx(a,b)})(${cx(c,d)}) = ?`,cx(re,im),[cx(a*c+b*d,im),cx(re,-im),cx(a*c,b*d),cx(re+1,im)],`FOIL, then use i² = −1. Real: ${p(a)}·${p(c)} − ${p(b)}·${p(d)} = ${N(re)}. Imaginary: ${p(a)}·${p(d)} + ${p(b)}·${p(c)} = ${N(im)}.`)},
+()=>{const a1=R(1,10),d=R(2,6),n=R(8,15),an=a1+(n-1)*d,S=n*(a1+an)/2;return mk(`Sum of ${a1} + ${a1+d} + ${a1+2*d} + … + ${an} (${n} terms)?`,N(S),[N(n*an),N(S-an),N(n*(a1+an))],`S = n(a₁ + aₙ)/2 = ${n}(${a1} + ${an})/2 = ${N(S)}.`)},
+()=>{const mu=R(50,85),sd=R(4,12),z=pick([-2,-1.5,-1,0.5,1,1.5,2,2.5]),x=mu+z*sd;return mk(`Scores have mean ${mu} and standard deviation ${sd}. What is the z-score of ${fx(x)}?`,N(z),[N(-z),fx(x-mu),N(z*2)],`z = (x − mean) ÷ SD = (${fx(x)} − ${mu}) ÷ ${sd} = ${N(z)}.`,{topic:'Statistics'})}],
+12:[
+()=>{const a=R(2,9),n=R(2,7),t=(c,e)=>e===0?`${c}`:`${c===1?'':c}x${e===1?'':sup(e)}`;return mk(`Derivative of ${t(a,n)}?`,t(a*n,n-1),[t(a,n-1),t(a*n,n),`${t(a,n+1)}/${n+1}`],`Power rule: multiply by the exponent and lower it by 1: ${a} × ${n} = ${a*n}, giving ${t(a*n,n-1)}.`,{topic:'Calculus'})},
+()=>{const a=nz(-4,5),b=R(-8,8),c=R(-9,9),k=R(-3,4),fp=2*a*k+b,fv=a*k*k+b*k+c;return mk(`f(x) = ${poly([a,2],[b,1],[c,0])}. What is f′(${N(k)})?`,N(fp),[N(fv),N(a*k+b),N(2*a*k),N(fp+2)],`f′(x) = ${poly([2*a,1],[b,0])}, so f′(${N(k)}) = ${N(2*a)}(${N(k)})${b?' '+sg(b):''} = ${N(fp)}.`,{topic:'Calculus'})},
+()=>{const a=R(1,9);let b=R(1,6);if(a*b*b%2)b=2*R(1,3);const r=a*b*b/2;return mk(`∫ from 0 to ${b} of ${a===1?'':a}x dx = ?`,N(r),[N(a*b*b),N(a*b),N(r+a)],`An antiderivative of ${a===1?'':a}x is ${a===1?'':a}x²/2. Plug in ${b}: ${a===1?'':a+'·'}${b*b}/2 = ${N(r)}. At 0 it is 0, so the answer is ${N(r)}.`,{topic:'Calculus'})},
+()=>{const L=[30,45,60,90,120,135,150,180,210,225,240,270,300,315,330],deg=pick(L),rad=x=>{const g=gcd(x,180),n=x/g,d=180/g;return `${n===1?'':n}π${d===1?'':'/'+d}`},oth=shuffle(L.filter(x=>x!==deg)).slice(0,3);
+  return Math.random()<.5?mk(`Convert ${deg}° to radians.`,rad(deg),oth.map(rad),`Multiply by π/180: ${deg} × π/180 = ${rad(deg)}.`,{topic:'Precalculus'}):mk(`Convert ${rad(deg)} radians to degrees.`,`${deg}°`,oth.map(x=>x+'°'),`Multiply by 180/π: ${rad(deg)} × 180/π = ${deg}°.`,{topic:'Precalculus'})},
+()=>{const a=R(1,9),b=R(1,9),c=R(-9,9),d=R(-9,9);if(Math.random()<.6)return mk(`lim as x→∞ of (${poly([a,2],[c,0])}) / (${poly([b,2],[d,0])})?`,fr(a,b),[fr(b,a),'0','∞',fr(a+1,b)],`Top and bottom are both degree 2, so the limit is the ratio of leading coefficients: ${a}/${b}${fr(a,b)!==`${a}/${b}`?` = ${fr(a,b)}`:''}.`,{topic:'Calculus'});
+  return mk(`lim as x→∞ of (${poly([a,1],[c,0])}) / (${poly([b,2],[d,0])})?`,'0',[fr(a,b),'∞','does not exist'],`The bottom (degree 2) grows faster than the top (degree 1), so the fraction shrinks to 0.`,{topic:'Calculus'})},
+()=>{const n=R(5,10),k=R(2,4),C=comb(n,k),P=C*fact(k);return mk(`How many ways can you choose ${k} students from ${n}? (order doesn't matter)`,N(C),[N(P),N(n*k),N(C+n)],`ₙCₖ = ${n}!/(${k}!·${n-k}!). Count ordered picks (${N(P)}) and divide by ${k}! = ${fact(k)}: ${N(C)}.`,{topic:'Statistics'})}]
+};
+
+/* ---------- question bank: concept questions with worked explanations ---------- */
+const BANK={
+K:`Which shape is round?~Circle~Square~Triangle~Rectangle~A circle is round. It has no corners and no straight sides.
+How many sides does a triangle have?~3~4~5~0~A triangle has 3 sides and 3 corners.
+How many corners does a square have?~4~3~5~6~A square has 4 equal sides and 4 corners.
+How many fingers are on one hand?~5~4~10~6~Count them: a thumb and 4 fingers make 5.
+Count by tens: 10, 20, 30, __~40~31~50~35~Counting by tens adds 10 each time: 30 + 10 = 40.
+Which one is the number ten?~10~1~100~20~Ten is written with a 1 and a 0: 10.
+You have 3 crayons and get 1 more. How many now?~4~3~2~5~3 and 1 more is 4.
+6 − 6 = ?~0~6~12~1~Take away all 6 and nothing is left: 0.
+5 + 0 = ?~5~0~6~50~Adding zero changes nothing, so 5 + 0 = 5.
+What comes next? 1, 2, 3, 4, __~5~6~3~7~Count up by one: after 4 comes 5.
+Which is more: 7 or 4?~7~4~They are the same~Neither~7 comes after 4 when we count, so 7 is more.
+Count on: 17, 18, 19, __~20~21~10~30~After 19 comes 20.
+What number comes before 8?~7~9~6~5~Count: 6, 7, 8. The number just before 8 is 7.
+Which shape has 4 equal sides?~Square~Circle~Triangle~Oval~All 4 sides of a square are the same length.`,
+1:`Which is greater: 61 or 59?~61~59~They are equal~Can't tell~Compare the tens first: 6 tens is more than 5 tens.
+50 + 20 = ?~70~52~30~72~5 tens + 2 tens = 7 tens = 70.
+80 − 30 = ?~50~110~40~60~8 tens − 3 tens = 5 tens = 50.
+Count by fives: 5, 10, 15, __~20~16~25~30~Add 5 each time: 15 + 5 = 20.
+The short hand is on 3 and the long hand is on 12. What time is it?~3:00~12:03~12:00~3:30~The short hand shows the hour (3). The long hand on 12 means o'clock.
+How many sides does a rectangle have?~4~3~5~6~A rectangle has 4 sides and 4 square corners.
+Which number has 7 tens and 2 ones?~72~27~9~702~7 tens is 70, plus 2 ones makes 72.
+Tom has 12 marbles. He gives 5 away. How many are left?~7~17~8~6~Giving away means subtract: 12 − 5 = 7.
+A pizza is cut into 2 equal parts. How many parts is one half?~1~2~3~4~One half means 1 of 2 equal parts.
+100 comes right after which number?~99~101~90~10~Count: 98, 99, 100.
+11 + 11 = ?~22~21~12~23~1 ten + 1 ten = 2 tens and 1 one + 1 one = 2 ones: 22.
+3 + 4 + 2 = ?~9~8~10~7~3 + 4 = 7, then 7 + 2 = 9.
+__ − 3 = 9~12~6~11~13~Think: 9 + 3 = 12, so 12 − 3 = 9.`,
+2:`3 + 3 + 3 + 3 = ?~12~9~15~10~Four 3s: 3, 6, 9, 12.
+Which number is 3 hundreds, 0 tens, 7 ones?~307~370~37~3007~Hundreds 3, tens 0, ones 7 makes 307.
+How many cents is a quarter worth?~25¢~10¢~5¢~50¢~A quarter is worth 25 cents.
+How many centimeters are in 1 meter?~100~10~1,000~12~1 meter = 100 centimeters.
+Count by hundreds: 200, 300, 400, __~500~401~410~600~Add 100 each time: 400 + 100 = 500.
+A clock shows 7:30. What time is it 1 hour later?~8:30~7:31~8:00~6:30~Add 1 to the hour and keep the minutes: 8:30.
+Which shape has 6 sides?~Hexagon~Pentagon~Octagon~Square~Hexa means 6. A pentagon has 5 sides and an octagon has 8.
+Which is true?~529 < 592~529 > 592~529 = 592~592 < 529~Same hundreds (5). Compare tens: 2 tens < 9 tens, so 529 < 592.
+Sam had 52 stickers and got 19 more. How many does he have now?~71~61~33~72~Got more means add: 52 + 19 = 71.
+A rectangle has 3 rows of 4 squares. How many squares in all?~12~7~10~16~3 rows of 4: 4 + 4 + 4 = 12.
+How many sides do 2 triangles have in all?~6~3~5~8~Each triangle has 3 sides: 3 + 3 = 6.
+1 dollar is how many cents?~100¢~10¢~50¢~1,000¢~One dollar equals 100 cents.
+What is 100 more than 645?~745~655~646~545~Add 1 to the hundreds digit: 6 becomes 7, so 745.`,
+3:`Which fraction means one half?~1/2~2/1~1/3~2/2~One half is 1 part out of 2 equal parts: 1/2.
+Which fraction is largest?~3/4~1/4~2/4~1/2~1/2 is the same as 2/4. Of all these fourths, 3/4 is the most.
+9 × 0 = ?~0~9~1~90~Anything times 0 is 0.
+7 × 1 = ?~7~1~8~0~Anything times 1 stays the same.
+4 × 25 = ?~100~29~125~90~Four quarters make a dollar: 25 + 25 + 25 + 25 = 100.
+532 + 289 = ?~821~811~721~822~Ones: 2 + 9 = 11, carry 1. Tens: 3 + 8 + 1 = 12, carry 1. Hundreds: 5 + 2 + 1 = 8. Answer 821.
+700 − 256 = ?~444~556~454~544~Count up: 256 + 44 = 300, then + 400 = 700. 44 + 400 = 444.
+24 cookies are shared equally by 6 friends. How many does each get?~4~18~30~6~Sharing equally means divide: 24 ÷ 6 = 4.
+5 bags have 8 apples each. How many apples in all?~40~13~45~35~Equal groups means multiply: 5 × 8 = 40.
+Which fraction is equal to 2/4?~1/2~2/8~4/2~1/4~2 out of 4 parts is half of the whole, so 2/4 = 1/2.
+How many minutes are in 1 hour?~60~100~30~24~1 hour = 60 minutes.
+A movie starts at 2:15 and lasts 45 minutes. When does it end?~3:00~2:60~3:15~2:45~15 + 45 = 60 minutes, which is 1 hour. 2:15 + 1 hour of minutes = 3:00.
+Which is the same as 4 × 3?~3 + 3 + 3 + 3~4 + 3~4 + 4 + 4 + 4~43~4 × 3 means 4 groups of 3: 3 + 3 + 3 + 3.
+How many grams are in 1 kilogram?~1,000~100~10~10,000~Kilo means 1,000: 1 kg = 1,000 g.`,
+4:`125 × 8 = ?~1,000~1,008~900~825~100 × 8 = 800 and 25 × 8 = 200. 800 + 200 = 1,000.
+Which number is prime?~13~15~21~9~13 has only two factors: 1 and 13. 15 = 3 × 5, 21 = 3 × 7, 9 = 3 × 3.
+Which fraction equals 0.7?~7/10~7/100~1/7~70/10~0.7 is seven tenths: 7/10.
+Write 0.45 as a fraction.~45/100~45/10~4/5~45/1,000~0.45 is forty-five hundredths: 45/100.
+Which is greater: 0.6 or 0.58?~0.6~0.58~They are equal~Can't tell~0.6 = 0.60, and 60 hundredths is more than 58 hundredths.
+Round 48,762 to the nearest thousand.~49,000~48,000~48,800~50,000~The hundreds digit is 7 (5 or more), so round up to 49,000.
+How many degrees is a straight angle?~180°~90°~360°~100°~A straight angle makes a straight line: 180°.
+3 × 2/5 = ?~6/5~6/15~3/10~5/6~Multiply only the top: 3 × 2 = 6, so 6/5.
+1,000 × 6 = ?~6,000~600~60,000~1,006~6 thousands = 6,000.
+4,503 − 1,786 = ?~2,717~2,817~3,283~2,727~Regroup carefully. Check: 2,717 + 1,786 = 4,503.
+How many inches are in 3 feet?~36~30~12~33~1 foot = 12 inches, so 3 × 12 = 36.
+The rule is "add 7": 4, 11, 18, 25, __~32~31~33~28~25 + 7 = 32.
+Which fraction equals 1/3?~2/6~1/6~3/1~2/3~Multiply the top and bottom by 2: 1/3 = 2/6.
+28 students sit in groups of 4. How many groups?~7~6~8~24~28 ÷ 4 = 7.`,
+5:`0.6 × 0.4 = ?~0.24~2.4~0.024~0.1~6 × 4 = 24. There are two decimal places in all, so 0.24.
+4.8 ÷ 0.6 = ?~8~0.8~80~4.2~Multiply both by 10: 48 ÷ 6 = 8.
+2/3 × 3/5 = ?~2/5~5/8~9/10~6/8~Multiply across: 6/15, which simplifies to 2/5.
+1/4 ÷ 2 = ?~1/8~1/2~2/4~8~Half of a fourth is an eighth: 1/4 × 1/2 = 1/8.
+10³ = ?~1,000~30~100~10,000~10 × 10 × 10 = 1,000.
+(8 + 2) × 5 = ?~50~18~40~30~Parentheses first: 8 + 2 = 10. Then 10 × 5 = 50.
+Round 3.476 to the nearest tenth.~3.5~3.4~3.48~4~The hundredths digit is 7, so round the tenths up: 3.5.
+Which number is largest?~0.9~0.89~0.099~0.809~Compare the tenths: 9 tenths beats 8, 0 and 8 tenths.
+What is the x-coordinate of the point (3, 5)?~3~5~8~15~In (x, y), x comes first: 3.
+Write 2 1/2 as an improper fraction.~5/2~3/2~7/2~2/5~2 wholes = 4/2. Add 1/2 to get 5/2.
+Write 7/4 as a mixed number.~1 3/4~1 1/4~1 4/3~3 1/4~7 ÷ 4 = 1 remainder 3, so 1 3/4.
+How many milliliters are in 3 liters?~3,000~300~30~30,000~1 L = 1,000 mL, so 3 L = 3,000 mL.
+A recipe uses 3/4 cup of flour per batch. How much for 4 batches?~3 cups~3/16 cup~4 3/4 cups~12 cups~4 × 3/4 = 12/4 = 3 cups.
+Which means "add 6 and 2, then multiply by 3"?~(6 + 2) × 3~6 + 2 × 3~6 × 2 + 3~3 + 6 × 2~Parentheses make the adding happen first.
+Which decimal equals 3/5?~0.6~0.35~3.5~0.53~3/5 = 6/10 = 0.6.`,
+6:`Simplify the ratio 12 boys to 18 girls.~2:3~3:2~1:2~4:5~Divide both by 6: 12:18 = 2:3.
+Write 3/8 as a decimal.~0.375~3.8~0.83~0.035~3 ÷ 8 = 0.375.
+Evaluate 2³ × 3²~72~36~54~30~2³ = 8 and 3² = 9. 8 × 9 = 72.
+What is the LCM of 6 and 8?~24~48~14~2~Multiples of 8: 8, 16, 24. 24 is the first one 6 also divides.
+|−9| = ?~9~−9~0~1/9~Absolute value is distance from 0, so it is never negative: 9.
+Area of a triangle with base 10 and height 6?~30~60~16~32~A = ½ × base × height = ½ × 10 × 6 = 30.
+A car travels 240 miles in 4 hours. What is its speed?~60 mph~960 mph~236 mph~40 mph~Speed = distance ÷ time = 240 ÷ 4 = 60 mph.
+2/3 ÷ 4/9 = ?~3/2~8/27~2/3~4/3~Multiply by the reciprocal: 2/3 × 9/4 = 18/12 = 3/2.
+What is the mean of 4, 8, 6, 10, 7?~7~6~8~35~The sum is 35. Divide by 5 values: 7.
+What is the median of 3, 9, 4, 7, 12?~7~4~9~7.5~In order: 3, 4, 7, 9, 12. The middle value is 7.
+Which expression equals 3(x + 4)?~3x + 12~3x + 4~x + 12~7x~Distribute: 3·x + 3·4 = 3x + 12.
+Volume of a cube with 5 cm sides?~125 cm³~25 cm³~15 cm³~150 cm³~V = 5 × 5 × 5 = 125 cm³.
+Which value is a solution of x > 5?~6~5~0~−6~Only 6 is greater than 5. 5 is not greater than itself.
+Write 1.25 as a fraction.~5/4~1/25~4/5~12/5~1.25 = 125/100 = 5/4.
+Which number is least?~−7~−2~0~3~On a number line, −7 is farthest to the left.
+Surface area of a cube with 3-unit sides?~54~27~9~36~6 faces × (3 × 3) = 6 × 9 = 54.`,
+7:`−36 ÷ (−9) = ?~4~−4~−27~324~Negative ÷ negative is positive: 36 ÷ 9 = 4.
+Solve: x/4 + 2 = 9~x = 28~x = 44~x = 7/4~x = 11~Subtract 2: x/4 = 7. Multiply by 4: x = 28.
+What is 8% sales tax on $25?~$2.00~$0.20~$8.00~$27.00~0.08 × 25 = 2.00.
+Simplify: 5x + 3 − 2x + 7~3x + 10~7x + 10~3x + 4~13x~Combine like terms: 5x − 2x = 3x and 3 + 7 = 10.
+Solve: 2x + 3 < 11~x < 4~x > 4~x < 7~x < 5.5~Subtract 3: 2x < 8. Divide by 2: x < 4.
+Solve the proportion 3/5 = x/40~x = 24~x = 8~x = 38~x = 15~40 ÷ 5 = 8, so x = 3 × 8 = 24.
+On a map 1 inch = 25 miles. How far is 3.5 inches?~87.5 miles~75 miles~28.5 miles~92.5 miles~3.5 × 25 = 87.5 miles.
+What is the supplement of a 65° angle?~115°~25°~295°~35°~Supplementary angles add to 180°: 180 − 65 = 115.
+What is the complement of a 65° angle?~25°~115°~35°~295°~Complementary angles add to 90°: 90 − 65 = 25.
+A price goes from $40 to $50. What is the percent change?~25% increase~20% increase~10% increase~25% decrease~The change is 10. 10 ÷ 40 = 0.25 = a 25% increase.
+Two coins are flipped. What is P(both heads)?~1/4~1/2~1/3~3/4~The outcomes are HH, HT, TH, TT. Only 1 of the 4 is both heads.
+Expand: −2(3x − 4)~−6x + 8~−6x − 8~6x − 8~−6x + 4~−2 · 3x = −6x and −2 · (−4) = +8.
+(−2)³ = ?~−8~8~−6~6~(−2)(−2)(−2) = 4 · (−2) = −8.
+Simple interest on $500 at 4% per year for 3 years?~$60~$20~$560~$600~I = P × r × t = 500 × 0.04 × 3 = 60.
+Area of a trapezoid with bases 6 and 10 and height 4?~32~64~40~20~A = ½(6 + 10) × 4 = 8 × 4 = 32.
+Write −3/4 as a decimal.~−0.75~−0.34~−1.33~0.75~3 ÷ 4 = 0.75. Keep the negative sign.`,
+8:`√144 = ?~12~72~14~11~12 × 12 = 144.
+∛64 = ?~4~8~16~21.33~4 × 4 × 4 = 64.
+5⁰ = ?~1~0~5~undefined~Any nonzero number to the 0 power is 1.
+3⁻² = ?~1/9~−9~−6~9~A negative exponent means the reciprocal: 1/3² = 1/9.
+Volume of a cylinder with r = 3 and h = 10?~90π~30π~60π~9π~V = πr²h = π × 9 × 10 = 90π.
+Volume of a cone with r = 3 and h = 10?~30π~90π~10π~60π~V = ⅓πr²h = ⅓ × 90π = 30π.
+Volume of a sphere with r = 3?~36π~27π~12π~108π~V = 4/3 πr³ = 4/3 × 27π = 36π.
+Which number is irrational?~√7~√49~0.25~3/8~7 is not a perfect square, so √7 never ends or repeats. √49 = 7.
+Solve the system: y = 2x and x + y = 12~(4, 8)~(8, 4)~(6, 6)~(3, 9)~Substitute: x + 2x = 12, so x = 4 and y = 8.
+Which set of points is a function?~{(1,2), (2,3), (3,4)}~{(1,2), (1,3), (2,4)}~{(2,1), (2,5), (3,0)}~{(0,0), (0,1), (1,1)}~A function gives each x only one y. Only the first set never repeats an x.
+The angles of a triangle add up to?~180°~360°~90°~270°~Every triangle's angles total 180°.
+Move (2, −3) 4 right and 5 up. Where is it now?~(6, 2)~(−2, 2)~(6, −8)~(7, 1)~x: 2 + 4 = 6. y: −3 + 5 = 2.
+Reflect (5, 2) over the x-axis.~(5, −2)~(−5, 2)~(−5, −2)~(2, 5)~Over the x-axis, x stays the same and y changes sign.
+What is the slope of a horizontal line?~0~undefined~1~−1~A horizontal line never rises, so its slope is 0.
+Line with slope −2 and y-intercept 5?~y = −2x + 5~y = 5x − 2~y = 2x + 5~y = −2x − 5~Use y = mx + b with m = −2 and b = 5.
+√50 is between which two whole numbers?~7 and 8~6 and 7~8 and 9~24 and 25~7² = 49 and 8² = 64, and 50 is between them.`,
+9:`Factor: x² − 9~(x + 3)(x − 3)~(x − 3)²~(x + 9)(x − 1)~(x + 3)²~Difference of squares: a² − b² = (a + b)(a − b).
+Solve: x² = 49~x = ±7~x = 7~x = 24.5~x = ±24.5~Both 7² and (−7)² equal 49.
+Discriminant of x² + 4x + 5?~−4~36~4~21~b² − 4ac = 16 − 20 = −4.
+Vertex of y = (x − 2)² + 3?~(2, 3)~(−2, 3)~(3, 2)~(2, −3)~Vertex form y = (x − h)² + k has vertex (h, k).
+Slope of the line 2x + 3y = 12?~−2/3~2/3~−3/2~4~Solve for y: y = −2/3 x + 4.
+Solve: |x − 4| = 6~x = 10 or x = −2~x = 10 only~x = 2 or x = −10~x = 10 or x = 2~x − 4 = 6 or x − 4 = −6.
+Simplify: (3x²)(4x³)~12x⁵~7x⁵~12x⁶~7x⁶~Multiply the numbers (12) and add the exponents (2 + 3 = 5).
+3, 6, 12, … What is the 6th term?~96~48~192~36~Each term doubles: 3 · 2⁵ = 96.
+Domain of f(x) = √(x − 3)?~x ≥ 3~x > 3~all real numbers~x ≥ −3~The inside of a square root can't be negative: x − 3 ≥ 0.
+Solve the system: x + y = 10 and x − y = 4~(7, 3)~(3, 7)~(6, 4)~(5, 5)~Add the equations: 2x = 14, so x = 7 and y = 3.
+Simplify √72~6√2~8√2~2√6~3√6~√72 = √36 · √2 = 6√2.
+$1,000 earns 5% compounded yearly. Value after 2 years?~$1,102.50~$1,100.00~$1,050.00~$1,105.00~1,000 × 1.05² = 1,000 × 1.1025 = 1,102.50.
+Which line is parallel to y = 3x + 1?~y = 3x − 4~y = −3x + 1~y = −⅓x + 2~y = x + 3~Parallel lines have equal slopes (3).
+A line has slope 2/5. What slope is perpendicular?~−5/2~5/2~−2/5~2/5~A perpendicular slope is the negative reciprocal.
+Solve: −3x + 7 ≥ 22~x ≤ −5~x ≥ −5~x ≤ 5~x ≥ 5~−3x ≥ 15. Dividing by a negative flips the sign: x ≤ −5.
+Positive solution of x² − 2x − 4 = 0, to 2 decimals?~3.24~1.24~2.00~4.47~x = (2 + √20)/2 = 1 + √5 ≈ 3.24.
+Range of y = x² + 1?~y ≥ 1~y ≥ 0~all real numbers~y ≤ 1~x² is never below 0, so y is never below 1.
+Simplify: (2x³)²~4x⁶~2x⁶~4x⁵~4x⁹~Square each part: 2² = 4 and (x³)² = x⁶.
+f(x) = 2x + 1 and g(x) = x². What is f(g(3))?~19~49~13~10~Inside first: g(3) = 9. Then f(9) = 19.`,
+10:`Each exterior angle of a regular octagon?~45°~135°~60°~40°~Exterior angles total 360°: 360 ÷ 8 = 45°.
+sin 30° = ?~0.5~0.866~1~0.577~In a 30-60-90 triangle, the side opposite 30° is half the hypotenuse.
+Right triangle: opposite = 7, hypotenuse = 25. What is sin θ?~7/25~24/25~7/24~25/7~sin θ = opposite ÷ hypotenuse.
+Arc length of a 60° arc in a circle of radius 6?~2π~6π~π~12π~60/360 × 2π(6) = 1/6 × 12π = 2π.
+Circle with center (3, −1) and radius 4?~(x − 3)² + (y + 1)² = 16~(x + 3)² + (y − 1)² = 16~(x − 3)² + (y + 1)² = 4~(x − 3)² + (y − 1)² = 16~Use (x − h)² + (y − k)² = r² with r² = 16.
+45-45-90 triangle with legs of 5. Hypotenuse?~5√2~10~5√3~25~In a 45-45-90 triangle, hypotenuse = leg × √2.
+30-60-90 triangle with short leg 4. Hypotenuse?~8~4√3~4√2~6~In a 30-60-90 triangle, hypotenuse = 2 × short leg.
+Similar triangles, scale factor 3. Small area is 10. Large area?~90~30~60~13~Areas scale by the square of the factor: 3² × 10 = 90.
+Volume of a pyramid with base area 36 and height 10?~120~360~180~46~V = ⅓ × base × height = ⅓ × 36 × 10 = 120.
+An inscribed angle intercepts an 80° arc. Its measure?~40°~80°~160°~100°~An inscribed angle is half of its arc.
+Vertical angles are always…~equal~supplementary~complementary~90°~Vertical angles are congruent (equal).
+A triangle has sides 5, 12, 13. It is…~a right triangle~acute~obtuse~not a triangle~5² + 12² = 169 = 13², so it has a right angle.
+Which side lengths cannot make a triangle?~3, 4, 8~3, 4, 5~5, 5, 5~6, 8, 9~Any two sides must add to more than the third: 3 + 4 < 8.
+Rotate (3, 1) 90° counterclockwise about the origin.~(−1, 3)~(1, −3)~(−3, −1)~(3, −1)~A 90° counterclockwise turn sends (x, y) to (−y, x).
+Surface area of a sphere with r = 3?~36π~12π~9π~108π~SA = 4πr² = 4π × 9 = 36π.
+A 12 ft ladder makes a 70° angle with the ground. How high does it reach?~11.28 ft~4.10 ft~32.97 ft~12.77 ft~height = 12 × sin 70° ≈ 11.28 ft.
+cos θ = 0.5 for an acute angle θ. Find θ.~60°~30°~45°~90°~cos 60° = 0.5. On the calculator: inv, cos, 0.5.
+Slope of a line perpendicular to y = −3x + 2?~1/3~3~−1/3~−3~The negative reciprocal of −3 is 1/3.
+How many diagonals does a pentagon have?~5~10~3~2~n(n − 3)/2 = 5 × 2 ÷ 2 = 5.
+Converse of "If it rains, then the ground is wet"?~If the ground is wet, then it rains.~If it does not rain, then the ground is not wet.~If the ground is not wet, then it did not rain.~It rains and the ground is wet.~The converse swaps the "if" part and the "then" part.`,
+11:`i² = ?~−1~1~i~−i~By definition i = √−1, so i² = −1.
+(2 + i)(2 − i) = ?~5~3~4~4 − 2i~4 − i² = 4 − (−1) = 5.
+log 1000 = ?~3~100~30~10~10³ = 1000.
+ln(e⁵) = ?~5~e~1~5e~ln and e undo each other.
+Inverse of f(x) = 2x + 6?~(x − 6)/2~(x + 6)/2~2x − 6~1/(2x + 6)~Swap x and y: x = 2y + 6, so y = (x − 6)/2.
+Solve eˣ = 20, to 2 decimals.~x = 3.00~x = 1.30~x = 10.00~x = 0.33~x = ln 20 ≈ 2.996, which rounds to 3.00.
+Horizontal asymptote of y = (3x + 1)/(x − 2)?~y = 3~y = 2~x = 2~y = 0~Same degree on top and bottom: the ratio of leading coefficients, 3/1.
+Vertical asymptote of y = (3x + 1)/(x − 2)?~x = 2~x = −2~y = 3~x = −1/3~The denominator is 0 at x = 2.
+Degree of 4x⁵ − 3x² + 7?~5~4~3~7~The highest power of x is 5.
+Remainder of (x³ − 2x + 4) ÷ (x − 2)?~8~4~0~12~Remainder theorem: f(2) = 8 − 4 + 4 = 8.
+2 + 6 + 18 + 54 + 162 = ?~242~162~486~240~Geometric sum: 2(3⁵ − 1)/(3 − 1) = 242.
+Simplify: (x² − 4)/(x − 2)~x + 2~x − 2~x² − 2~2~x² − 4 = (x + 2)(x − 2). Cancel the (x − 2).
+Solve: √(x + 5) = 4~x = 11~x = 21~x = −1~x = 3~Square both sides: x + 5 = 16, so x = 11.
+$500 at 6% compounded continuously for 10 years?~$911.06~$800.00~$895.42~$530.92~A = Pe^(rt) = 500e^0.6 ≈ 911.06.
+8^(2/3) = ?~4~2~16~5.33~The cube root of 8 is 2, then 2² = 4.
+Period of y = sin(2x)?~π~2π~4π~π/2~Period = 2π ÷ 2 = π.
+Amplitude of y = 3 cos x?~3~1~6~1/3~The amplitude is the number in front: 3.
+How many real solutions does x² + 4 = 0 have?~none~one~two~infinitely many~x² = −4 has no real solution (x = ±2i).
+[Statistics] How many ways to choose 3 items from 8? (₈C₃)~56~336~24~512~8·7·6 ÷ (3·2·1) = 336 ÷ 6 = 56.
+[Statistics] Mean 70, standard deviation 5, normal data. About what percent lies between 65 and 75?~68%~95%~50%~99.7%~Within 1 standard deviation of the mean holds about 68% of normal data.`,
+12:`[Calculus] d/dx (sin x) = ?~cos x~−cos x~−sin x~tan x~The derivative of sin x is cos x.
+[Calculus] d/dx (eˣ) = ?~eˣ~x·eˣ⁻¹~ln x~1/x~eˣ is its own derivative.
+[Calculus] d/dx (ln x) = ?~1/x~ln x~eˣ~x~The derivative of ln x is 1/x.
+[Calculus] lim as x→3 of (x² − 9)/(x − 3)?~6~0~3~does not exist~Factor: (x + 3)(x − 3)/(x − 3) = x + 3, which goes to 6.
+[Calculus] ∫ 2x dx = ?~x² + C~2x² + C~2 + C~x + C~Reverse the power rule: 2 · x²/2 = x², plus C.
+[Calculus] Derivative of (3x + 1)⁴?~12(3x + 1)³~4(3x + 1)³~12(3x + 1)⁴~3(3x + 1)³~Chain rule: 4(3x + 1)³ times the inside's derivative, 3.
+[Calculus] Derivative of x² sin x?~2x sin x + x² cos x~2x cos x~2x sin x~x² cos x~Product rule: f′g + fg′.
+[Calculus] s(t) = t³ − 2t. Velocity at t = 2?~10~4~12~8~v = s′(t) = 3t² − 2 = 12 − 2 = 10.
+[Precalculus] sin²θ + cos²θ = ?~1~0~tan θ~2~This is the Pythagorean identity.
+[Precalculus] Exact value of cos(π/3)?~1/2~√3/2~√2/2~1~π/3 is 60°, and cos 60° = 1/2.
+[Precalculus] Solve 2 sin x = 1 for 0 ≤ x ≤ π/2.~x = π/6~x = π/3~x = π/4~x = π/2~sin x = 1/2 when x = π/6 (30°).
+[Precalculus] tan(π/4) = ?~1~0~√3~undefined~At 45°, opposite = adjacent, so tan = 1.
+[Precalculus] 8 + 4 + 2 + 1 + … (forever) = ?~16~14~32~diverges~Infinite geometric sum: a/(1 − r) = 8/(1 − ½) = 16.
+[Precalculus] Magnitude of the vector ⟨3, 4⟩?~5~7~25~1~√(3² + 4²) = √25 = 5.
+[Precalculus] Determinant of the matrix [2 3; 1 4]?~5~11~8~3~ad − bc = 2·4 − 3·1 = 5.
+[Precalculus] sin(1.2) with 1.2 in radians, to 3 decimals?~0.932~0.021~0.362~0.993~Switch the calculator to RAD: sin(1.2) ≈ 0.932.
+[Statistics] A fair coin is flipped 3 times. P(exactly 2 heads)?~3/8~1/4~1/2~2/3~HHT, HTH and THH: 3 of the 8 possible outcomes.
+[Statistics] Test scores: mean 80, standard deviation 6. What is the z-score of 92?~2~−2~12~1.5~z = (92 − 80) ÷ 6 = 2.`};
+const G=['K','1','2','3','4','5','6','7','8','9','10','11','12'];
+const COURSE={9:'Algebra 1',10:'Geometry',11:'Algebra 2',12:'Precalculus'};
+const BQ={};G.forEach(g=>BQ[g]=BANK[g].trim().split('\n').map(l=>{let topic;l=l.replace(/^\[(.+?)\]\s*/,(m,t)=>{topic=t;return ''});const [q,a,w1,w2,w3,ex]=l.split('~');return {q,a,w:[w1,w2,w3],ex,topic}}));
+function makeRound(g){
+  const bank=shuffle(BQ[g].slice()).slice(0,10),gens=GEN[g],out=[],seen=new Set(bank.map(x=>x.q));let order=[],t=0;
+  while(out.length<25-bank.length&&t<400){t++;if(!order.length)order=shuffle(gens.slice());const it=order.pop()();if(seen.has(it.q)||it.w.length<3)continue;seen.add(it.q);out.push(it)}
+  return shuffle([...bank.map(x=>({...x})),...out]).map(x=>({...x,topic:x.topic||COURSE[g]||'',ord:shuffle([0,1,2,3])}));
+}
+window.__mathTest={GEN,BQ,makeRound};
+
+/* ---------- state ---------- */
+const name=g=>g==='K'?'Kindergarten':'Grade '+g;
+const calcGrade=g=>g!=='K'&&+g>=6;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stars=n=>n>=23?3:n>=19?2:n>=13?1:0;
+const starTxt=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const letter=pc=>pc>=90?'A':pc>=80?'B':pc>=70?'C':pc>=60?'D':'F';
+const KEY='math-class-quiz-v2';
+let S,view='quiz';
+let DB=null,IS_T=false,CAN_W=null,SET={calc:true,board:false},ROSTER=[],SCORES=[],classNote='';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function fresh(g){return{qs:makeRound(g),picks:Array(25).fill(null),i:0,secs:0,saved:''}}
+function P(g=S.grade){if(!S.prog[g]||!S.prog[g].qs)S.prog[g]=fresh(g);return S.prog[g]}
+const choices=q=>[q.a,...q.w];
+
+/* ---------- drawing ---------- */
+const APPLE='<svg viewBox="0 0 40 44" width="44" height="48" aria-hidden="true"><path d="M20 12c-6-4-17-3-17 10 0 11 8 20 12 20 2 0 3-1 5-1s3 1 5 1c4 0 12-9 12-20 0-13-11-14-17-10z" fill="#e0413a"/><path d="M12 18c-3 2-4 6-4 9" stroke="#ff9a8f" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M20 12c0-4 1-7 4-9" stroke="#6b3d16" stroke-width="3" fill="none"/><path d="M22 6c3-4 8-4 10-1-3 2-7 3-10 1z" fill="#45a85a"/></svg>';
+const apples=(n,gone=0)=>Array.from({length:n},(_,i)=>i>=n-gone?`<span class="gone">${APPLE}</span>`:APPLE).join('');
+function picHTML(pc){if(!pc)return '';
+  if(pc.t==='count')return `<div class="pic">${apples(pc.n)}</div>`;
+  if(pc.t==='add')return `<div class="pic">${apples(pc.a)}<span class="op">+</span>${apples(pc.b)}</div>`;
+  if(pc.t==='sub')return `<div class="pic">${apples(pc.a,pc.b)}</div>`;return ''}
+
+/* ---------- read aloud ---------- */
+const canSpeak='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+function spoken(s){return String(s).replace(/(\d)\/(\d)/g,'$1 over $2').replace(/−/g,' minus ').replace(/×/g,' times ').replace(/÷/g,' divided by ').replace(/=\s*\?/g,' equals what?').replace(/=/g,' equals ').replace(/__/g,' blank ').replace(/¢/g,' cents').replace(/</g,' is less than ').replace(/>/g,' is greater than ').replace(/≤/g,' is at most ').replace(/≥/g,' is at least ').replace(/²/g,' squared').replace(/³/g,' cubed').replace(/√/g,' square root of ').replace(/π/g,' pi ').replace(/°/g,' degrees').replace(/θ/g,' theta ').replace(/′/g,' prime')}
+function speak(){if(!canSpeak)return;const p=P();if(p.i>=25)return;const q=p.qs[p.i],c=choices(q);
+  let t=q.pic?(q.pic.t==='count'?'Count the apples. How many apples?':spoken(q.q)+'. Use the apples to help.'):spoken(q.q);
+  t+='. '+q.ord.map((ci,s)=>`${'ABCD'[s]}: ${spoken(c[ci])}`).join('. ');
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- render ---------- */
+function renderGrades(){
+  $('grades').innerHTML=G.map(g=>{const b=S.best[g],s=b!=null?stars(b):0;
+    return `<button class="gr" data-g="${g}" aria-pressed="${g===S.grade}" title="${name(g)}">${g}${s?`<span class="st">${'★'.repeat(s)}</span>`:''}</button>`}).join('');
+}
+function render(){
+  const g=S.grade,p=P(),qs=p.qs;
+  renderGrades();
+  const right=p.picks.filter(v=>v===0).length,done=p.picks.filter(v=>v!=null).length;
+  const tally=`<div class="tally" aria-hidden="true">${p.picks.map((v,k)=>`<span class="${v===0?'ok':v!=null?'no':k===p.i?'cur':''}"></span>`).join('')}</div>`;
+  const little=g==='K'||g==='1'||g==='2';
+  if(p.i>=25){
+    const pc=Math.round(right/25*100);
+    let note='';
+    if(p.saved==='yes')note=`Saved to the class scoreboard for ${esc(S.player)}.`;
+    else if(p.saved==='saving')note='Saving to the class scoreboard…';
+    else if(p.saved==='full')note='The scoreboard is full. Ask your teacher to delete old results.';
+    else if(p.saved==='no')note='This score could not be saved to the class scoreboard.';
+    else if(DB&&ROSTER.length&&!S.player)note='Pick your name at the top before your next round so your score is saved.';
+    $('board').innerHTML=`<div class="bhead"><span>${name(g)} · Report card</span><span>Score <b>${right} / 25</b>${S.timer?` · ${mm(p.secs)}`:''}</span></div>
+      <div class="rep"><div class="letter">${letter(pc)}</div><div class="bs">${starTxt(stars(right))}</div>
+      <div style="font-size:22px">${right} of 25 correct · ${pc}%</div>
+      <div>${pc>=90?'Outstanding work!':pc>=70?'Nice job. Keep it up!':'Good effort. Practice makes progress!'}</div>
+      ${note?`<div class="note">${note}</div>`:''}
+      <div class="btns"><button class="btn ghost" data-act="retry">New round</button>${g!=='12'?`<button class="btn" data-act="up">Go to ${name(G[G.indexOf(g)+1])}</button>`:''}</div></div>${tally}`;
+    $('answers').innerHTML='';$('next').disabled=true;$('next').textContent='Next question';
+  }else{
+    const q=qs[p.i],pk=p.picks[p.i],ans=pk!=null,c=choices(q);
+    const fb=!ans?'<div class="fb"></div>':pk===0?`<div class="fb ok">Correct! ${['Great job.','Nice work.','You got it.','Well done.'][p.i%4]}<span class="ex">${esc(q.ex)}</span></div>`:`<div class="fb no">Not quite. The answer is ${esc(q.a)}.<span class="ex">${esc(q.ex)}</span></div>`;
+    $('board').innerHTML=`<div class="bhead"><span>${name(g)} · Question <b>${p.i+1}</b> of 25${q.topic?`<span class="chip">${esc(q.topic)}</span>`:''}</span>
+      <span>${canSpeak?`<button class="say${little?' lg':''}" data-act="say"><svg width="18" height="16" viewBox="0 0 18 16" aria-hidden="true"><path d="M1 5h4l5-4v14l-5-4H1z" fill="currentColor"/><path d="M13 4c1.5 1.2 1.5 6.8 0 8M15.5 2c3 2.5 3 9.5 0 12" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>${little?'Read to me':'Read aloud'}</button>`:''}</span></div>
+      <div class="q"><div>${esc(q.q)}</div>${picHTML(q.pic)}</div>${fb}${tally}`;
+    $('answers').innerHTML=q.ord.map((ci,slot)=>{
+      let cls='';if(ans){if(ci===0)cls='right';else if(ci===pk)cls='wrong';else cls='dim'}
+      return `<button class="ans ${cls}" data-slot="${slot}" ${ans?'disabled':''}><span class="l">${'ABCD'[slot]}</span><span>${esc(c[ci])}</span></button>`}).join('');
+    $('next').disabled=!ans;$('next').textContent=p.i===24?'See report card':'Next question';
+  }
+  $('bar').innerHTML=`<span>${name(g)} · Q ${Math.min(p.i+1,25)}/25</span><span>Score ${right}/${done} · Streak ${S.streak}<span id="bt">${S.timer?' · '+mm(p.secs):''}</span></span>`;
+  $('sc').textContent=right;$('sw').textContent=done-right;$('ss').textContent=S.streak;
+  $('sm').style.width=(done?right/done*100:0)+'%';
+  $('sp').textContent=done?`${name(g)}: ${Math.round(right/done*100)}% correct, ${25-done} question${25-done===1?'':'s'} left · best streak ${S.bestStreak}`:`No answers yet in this ${name(g)} round.`;
+  $('timerOn').checked=!!S.timer;$('tm').textContent=S.timer?mm(p.secs):'';
+  $('book').innerHTML=G.map(x=>{const pp=S.prog[x],d=pp?pp.picks.filter(v=>v!=null).length:0,b=S.best[x];
+    return `<tr data-g="${x}" class="${x===g?'on':''}"><td>${name(x)}</td><td class="stars">${b!=null?starTxt(stars(b)):''}</td><td>${b!=null?`best ${b}/25`:d?`${d}/25 done`:'–'}</td></tr>`}).join('');
+  const totStars=G.reduce((a,x)=>a+(S.best[x]!=null?stars(S.best[x]):0),0);
+  $('tot').textContent=`All grades: ${totStars} of 39 stars earned`;
+  const calcAllowed=calcGrade(g),calcOn=calcAllowed&&SET.calc!==false;
+  $('calc').hidden=!calcOn;$('calcOff').hidden=!(calcAllowed&&!calcOn);
+  // header: student picker + tabs
+  $('whoBox').hidden=!(DB&&ROSTER.length);
+  const opts=['<option value="">Choose your name</option>',...ROSTER.map(n=>`<option${n===S.player?' selected':''}>${esc(n)}</option>`)];
+  if($('player').dataset.k!==opts.join('')){$('player').innerHTML=opts.join('');$('player').dataset.k=opts.join('')}
+  $('player').value=ROSTER.includes(S.player)?S.player:'';
+  const showClass=!!DB&&(IS_T||SET.board);
+  $('tabs').hidden=!showClass;if(!showClass&&view==='class')view='quiz';
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
+  $('quizView').hidden=view!=='quiz';$('classView').hidden=view!=='class';
+  $('grades').hidden=view!=='quiz';
+  if(view==='class')renderClass();
+  save();
+}
+
+/* ---------- class scoreboard ---------- */
+function renderClass(){
+  const names=[...ROSTER];SCORES.forEach(s=>{if(typeof s.student==='string'&&!names.includes(s.student))names.push(s.student)});
+  const rows=names.map(n=>{const mine=SCORES.filter(s=>s.student===n),best={};mine.forEach(s=>{if(G.includes(s.grade)&&typeof s.score==='number')best[s.grade]=Math.max(best[s.grade]??0,s.score)});
+    return {n,best,rounds:mine.length,stars:G.reduce((a,g)=>a+(best[g]!=null?stars(best[g]):0),0)}}).sort((a,b)=>b.stars-a.stars||b.rounds-a.rounds||a.n.localeCompare(b.n));
+  $('cbHint').textContent=classNote||(IS_T?`Best score for each student in each grade, ranked by stars. ${SET.board?'Students can see this page.':'Only you can see this page right now.'}`:'Best score for each student in each grade, ranked by stars.');
+  $('cbTable').innerHTML=rows.length?`<table class="sb"><thead><tr><th>#</th><th class="nm">Student</th><th>Stars</th><th>Rounds</th>${G.map(g=>`<th>${g}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr><td class="rk">${i+1}</td><td class="nm">${esc(r.n)}</td><td class="stars">${r.stars?'★ '+r.stars:'–'}</td><td>${r.rounds}</td>${G.map(g=>`<td class="${r.best[g]>=23?'hi':''}">${r.best[g]!=null?r.best[g]:'·'}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+    :`<div class="empty">${IS_T?'No students yet. Add names under Student names, then students pick their name before a round.':'No scores yet.'}</div>`;
+  const rec=SCORES.filter(s=>typeof s.at==='string').sort((a,b)=>b.at.localeCompare(a.at)).slice(0,15);
+  $('recentH').hidden=!rec.length;
+  $('recent').innerHTML=rec.map(s=>{const d=new Date(s.at);return `<li><span>${esc(s.student)} · ${esc(name(s.grade))}</span><span>${Number(s.score)||0}/25${typeof s.secs==='number'?' · '+mm(s.secs):''} · ${isNaN(d)?'':d.toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></li>`}).join('');
+  $('tools').hidden=!IS_T;
+  if(IS_T){$('setCalc').checked=SET.calc!==false;$('setBoard').checked=!!SET.board;
+    if(document.activeElement!==$('roster')&&!$('roster').dataset.dirty)$('roster').value=ROSTER.join('\n')}
+}
+
+/* ---------- quiz actions ---------- */
+function choose(slot){
+  const p=P();if(p.i>=25||p.picks[p.i]!=null)return;
+  const c=p.qs[p.i].ord[slot];p.picks[p.i]=c;
+  if(c===0){S.streak++;S.bestStreak=Math.max(S.bestStreak,S.streak)}else S.streak=0;
+  if(p.picks.every(v=>v!=null)){const r=p.picks.filter(v=>v===0).length;S.best[S.grade]=Math.max(S.best[S.grade]??0,r)}
+  render();
+}
+function next(){const p=P();if(p.i<25&&p.picks[p.i]!=null){p.i++;if(p.i>=25)saveRound(S.grade);render();if(canSpeak)try{speechSynthesis.cancel()}catch(e){}}}
+async function saveRound(g){
+  const p=P(g);if(p.saved||!DB||!S.player||!ROSTER.includes(S.player))return;
+  p.saved='saving';const score=p.picks.filter(v=>v===0).length;
+  try{await DB.collection('scores').add({student:S.player,grade:g,score,secs:S.timer?p.secs:null,at:new Date().toISOString()});p.saved='yes'}
+  catch(e){p.saved=e&&e.code==='quota_exceeded'?'full':'no'}
+  render();
+}
+function newRound(){S.prog[S.grade]=fresh(S.grade);S.streak=0;render()}
+function setGrade(g){S.grade=g;S.streak=0;render()}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-g],[data-slot],[data-act],[data-view]');if(!t)return;
+  if(t.dataset.slot!=null)choose(+t.dataset.slot);
+  else if(t.dataset.act==='retry')newRound();
+  else if(t.dataset.act==='up')setGrade(G[G.indexOf(S.grade)+1]);
+  else if(t.dataset.act==='say')speak();
+  else if(t.dataset.view){view=t.dataset.view;render()}
+  else if(t.dataset.g&&!t.closest('#classView'))setGrade(t.dataset.g);
+});
+$('next').onclick=next;
+$('restart').onclick=newRound;
+$('player').onchange=e=>{S.player=e.target.value;render()};
+$('timerOn').onchange=e=>{S.timer=e.target.checked;render()};
+function confReset(){$('conf').innerHTML='<button id="clear">Clear my scores</button>';$('clear').onclick=askClear}
+function askClear(){$('conf').innerHTML='<span>Clear the scores on this device?</span><button class="danger" id="yes">Yes, clear</button><button id="no">Cancel</button>';
+  $('yes').onclick=()=>{S.prog={};S.best={};S.streak=0;S.bestStreak=0;confReset();render()};$('no').onclick=confReset}
+$('clear').onclick=askClear;
+document.addEventListener('keydown',e=>{
+  if(view!=='quiz'||e.target.closest('input,textarea,select')||e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key.toLowerCase(),m={'1':0,'2':1,'3':2,'4':3,a:0,b:1,c:2,d:3};
+  if(k in m){choose(m[k]);e.preventDefault()}
+  else if(k==='enter'&&!e.target.closest('button'))next();
+});
+let tick=0;
+setInterval(()=>{if(!S||!S.timer||view!=='quiz'||document.visibilityState!=='visible')return;const p=P();if(p.i>=25)return;p.secs++;
+  $('tm').textContent=mm(p.secs);const bt=$('bt');if(bt)bt.textContent=' · '+mm(p.secs);if(++tick%5===0)save()},1000);
+
+/* ---------- teacher tools ---------- */
+async function writeSet(patch){SET={...SET,...patch};render();$('setMsg').className='msg';$('setMsg').textContent='Saving…';
+  try{await DB.doc('class/settings').set({calc:SET.calc!==false,board:!!SET.board});$('setMsg').textContent='Saved.'}catch(e){$('setMsg').className='msg err';$('setMsg').textContent='Could not save settings.'}}
+$('setCalc').onchange=e=>writeSet({calc:e.target.checked});
+$('setBoard').onchange=e=>writeSet({board:e.target.checked});
+$('roster').oninput=()=>{$('roster').dataset.dirty='1'};
+$('saveRoster').onclick=async()=>{
+  const names=[...new Set($('roster').value.split('\n').map(s=>s.trim().slice(0,40)).filter(Boolean))].slice(0,80);
+  $('rosterMsg').className='msg';$('rosterMsg').textContent='Saving…';
+  try{await DB.doc('class/roster').set({names});ROSTER=names;delete $('roster').dataset.dirty;$('rosterMsg').textContent=`Saved ${names.length} name${names.length===1?'':'s'}.`;render()}
+  catch(e){$('rosterMsg').className='msg err';$('rosterMsg').textContent='Could not save names.'}};
+function wipeReset(){$('wipe').innerHTML='<button id="wipeBtn">Delete all results</button>';$('wipeBtn').onclick=askWipe}
+function askWipe(){$('wipe').innerHTML=`<span>Delete all ${SCORES.length} saved rounds?</span><button class="danger" id="wy">Yes, delete</button><button id="wn">Cancel</button>`;
+  $('wn').onclick=wipeReset;$('wy').onclick=async()=>{$('wipe').textContent='Deleting…';for(const s of SCORES.slice()){try{await DB.doc('scores/'+s.id).delete()}catch(e){}}wipeReset()}}
+$('wipeBtn').onclick=askWipe;
+
+async function connect(){
+  const c=window.claude;if(!c||!c.use)return;
+  let db=null;try{db=await c.use('db')}catch(e){}
+  if(!db)return;
+  DB=db;
+  try{const u=await c.use('user');if(u){IS_T=!!(await u.canEdit());CAN_W=await u.can('data.write')}}catch(e){}
+  const timer=setTimeout(()=>{classNote="The class scoreboard can't be reached right now.";render()},10000);
+  const ok=()=>{clearTimeout(timer);if(classNote.startsWith("The class"))classNote=''};
+  db.doc('class/settings').onSnapshot(s=>{if(!s.metadata.fromCache)ok();const d=s.exists?s.data():{};SET={calc:d.calc!==false,board:!!d.board};render()},()=>{ok()});
+  db.doc('class/roster').onSnapshot(s=>{if(!s.metadata.fromCache)ok();const d=s.exists?s.data():{};ROSTER=Array.isArray(d.names)?d.names.filter(x=>typeof x==='string').slice(0,80):[];render()},()=>{ok()});
+  db.collection('scores').onSnapshot(s=>{if(!s.metadata.fromCache)ok();SCORES=s.docs.map(d=>({id:d.id,...d.data()}));if(view==='class')renderClass()},()=>{ok()});
+  render();
+}
+
+/* ---------- scientific calculator ---------- */
+let deg=true,inv=false,Ans=0;
+function evaluate(src){
+  const s=src.replace(/\s+/g,''),T=[];let i=0;
+  const ops={'×':'*','*':'*','÷':'/','/':'/','−':'-','-':'-','+':'+','^':'^','(':'(',')':')','!':'!'};
+  while(i<s.length){const r=s.slice(i);let m;
+    if(m=r.match(/^(\d+\.?\d*|\.\d+)/)){T.push({t:'n',v:parseFloat(m[1])});i+=m[1].length;continue}
+    if(m=r.match(/^(asin|acos|atan|sin|cos|tan|ln|log|sqrt|abs)/)){T.push({t:'f',v:m[1]});i+=m[1].length;continue}
+    if(m=r.match(/^(Ans|pi|e)/)){T.push({t:'c',v:m[1]});i+=m[1].length;continue}
+    const ch=r[0];
+    if(ch==='π'){T.push({t:'c',v:'pi'});i++;continue}
+    if(ch==='√'){T.push({t:'f',v:'sqrt'});i++;continue}
+    if(ch==='²'){T.push({t:'o',v:'^'},{t:'n',v:2});i++;continue}
+    if(ch==='³'){T.push({t:'o',v:'^'},{t:'n',v:3});i++;continue}
+    if(ops[ch]){T.push({t:'o',v:ops[ch]});i++;continue}
+    throw 0}
+  let q=0;const is=v=>T[q]&&T[q].t==='o'&&T[q].v===v;
+  const RD=Math.PI/180;
+  const F={sin:x=>Math.sin(deg?x*RD:x),cos:x=>Math.cos(deg?x*RD:x),tan:x=>Math.tan(deg?x*RD:x),asin:x=>Math.asin(x)/(deg?RD:1),acos:x=>Math.acos(x)/(deg?RD:1),atan:x=>Math.atan(x)/(deg?RD:1),ln:Math.log,log:Math.log10,sqrt:Math.sqrt,abs:Math.abs};
+  const fa=n=>{if(n<0||!Number.isInteger(n)||n>170)return NaN;return fact(n)};
+  const starts=t=>t&&(t.t==='n'||t.t==='c'||t.t==='f'||(t.t==='o'&&t.v==='('));
+  function expr(){let v=term();while(is('+')||is('-')){const o=T[q++].v,r=term();v=o==='+'?v+r:v-r}return v}
+  function term(){let v=unary();for(;;){if(is('*')||is('/')){const o=T[q++].v,r=unary();v=o==='*'?v*r:v/r}else if(starts(T[q]))v*=pow();else return v}}
+  function unary(){if(is('-')){q++;return -unary()}if(is('+')){q++;return unary()}return pow()}
+  function pow(){const b=post();if(is('^')){q++;return Math.pow(b,unary())}return b}
+  function post(){let v=prim();while(is('!')){q++;v=fa(v)}return v}
+  function prim(){const t=T[q++];if(!t)throw 0;
+    if(t.t==='n')return t.v;
+    if(t.t==='c')return t.v==='pi'?Math.PI:t.v==='e'?Math.E:Ans;
+    if(t.t==='f'){let a;if(is('(')){q++;a=expr();if(is(')'))q++}else a=post();return F[t.v](a)}
+    if(t.v==='('){const v=expr();if(is(')'))q++;return v}
+    throw 0}
+  if(!T.length)throw 0;
+  const v=expr();if(q<T.length)throw 0;return v;
+}
+const fmtc=v=>{if(!isFinite(v))return 'Error';if(Math.abs(v)<1e-12)v=0;const a=Math.abs(v);if(a>=1e12||(a<1e-6&&a>0))return v.toExponential(6).replace('e','×10^');return String(Number(v.toPrecision(10)))};
+const SCI=[['inv','inv'],['sin','sin('],['cos','cos('],['tan','tan('],['ln','ln('],['log','log('],['√','√('],['x²','²'],['xʸ','^'],['π','π'],['e','e'],['x!','!'],['(','('],[')',')'],['Ans','Ans'],['DEG','deg'],['C','clr'],['⌫','back']];
+const NUM=['7','8','9','÷','4','5','6','×','1','2','3','−','0','.','(−)','+'];
+$('sci').innerHTML=SCI.map(([l,k])=>`<button class="k fx${k==='clr'?' clr':''}" data-k="${k}" data-id="${k.replace(/\W/g,'')}">${l}</button>`).join('');
+$('num').innerHTML=NUM.map(l=>`<button class="k ${/[0-9.]/.test(l)?'n':l==='(−)'?'fx':'op'}" data-k="${l==='(−)'?'−':l}">${l}</button>`).join('')+'<button class="k eq" data-k="eq">=</button>';
+const kb=id=>document.querySelector(`#sci [data-id="${id}"]`);
+const cin=$('cin');
+function live(){const s=cin.value;if(!s.trim()){$('cout').textContent='';return}try{$('cout').textContent='= '+fmtc(evaluate(s))}catch(e){$('cout').textContent=''}}
+function ins(txt){if(document.activeElement===cin&&cin.selectionStart!=null)cin.setRangeText(txt,cin.selectionStart,cin.selectionEnd,'end');else cin.value+=txt;live()}
+function equals(){const s=cin.value;if(!s.trim())return;try{const v=evaluate(s),r=fmtc(v);$('hist').textContent=s+' =';if(r!=='Error'){Ans=v;cin.value=r.includes('×')?'Ans':r}$('cout').textContent=r}catch(e){$('cout').textContent='Syntax error'}}
+function setInv(on){inv=on;const lab={sin:['sin','sin⁻¹'],cos:['cos','cos⁻¹'],tan:['tan','tan⁻¹'],ln:['ln','eˣ'],log:['log','10ˣ']};
+  for(const k in lab)kb(k).textContent=lab[k][+on];kb('inv').classList.toggle('on',on)}
+$('calc').addEventListener('click',e=>{
+  const b=e.target.closest('[data-k]');if(!b)return;let k=b.dataset.k;
+  if(k==='inv')return setInv(!inv);
+  if(k==='deg'){deg=!deg;b.textContent=deg?'DEG':'RAD';$('mode').textContent=deg?'DEG':'RAD';return live()}
+  if(k==='clr'){cin.value='';$('hist').textContent='';return live()}
+  if(k==='back'){cin.value=cin.value.replace(/(asin\(|acos\(|atan\(|sin\(|cos\(|tan\(|ln\(|log\(|Ans|.)$/,'');return live()}
+  if(k==='eq')return equals();
+  if(inv){const m={'sin(':'asin(','cos(':'acos(','tan(':'atan(','ln(':'e^(','log(':'10^('};if(m[k]){k=m[k];setInv(false)}}
+  ins(k);
+});
+cin.addEventListener('input',live);
+cin.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();equals()}});
+
+function start(data){
+  let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  S=(data&&data.prog)?data:(saved&&saved.prog)?saved:{grade:'6',prog:{},best:{},streak:0,bestStreak:0,player:'',timer:false};
+  S.best=S.best||{};S.streak=S.streak||0;S.bestStreak=S.bestStreak||0;S.player=S.player||'';
+  if(!BQ[S.grade])S.grade='6';
+  render();connect();
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+
+</body></html>
