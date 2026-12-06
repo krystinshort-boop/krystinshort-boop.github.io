@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Quarters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@700&family=Shantell+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --wall: #ece4cc;
+    --wall-low: #ded3b4;
+    --trim: #8a5a34;
+    --trim-dark: #6e4626;
+    --board: #2f4a3a;
+    --chalk: #f4f1e6;
+    --floor-a: #b98552;
+    --floor-b: #bf8d5a;
+    --floor-seam: #9c6a3c;
+    --desk-light: #e6bd84;
+    --desk-dark: #cf9c5e;
+    --desk-edge: #9a6a35;
+    --pencil: #3a3a46;
+    --metal: #7c8189;
+    --ink: #3b3127;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: "Shantell Sans", Verdana, serif;
+    color: var(--ink);
+    background: var(--floor-a);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ---------- the wall ---------- */
+  .wall {
+    background: linear-gradient(var(--wall), var(--wall-low));
+    padding: 28px 16px 52px;
+    border-bottom: 14px solid var(--trim);
+  }
+  .wall-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .board {
+    position: relative;
+    flex: 1;
+    max-width: 680px;
+    background: radial-gradient(ellipse at 30% 20%, #3d5d49, var(--board) 70%);
+    border: 14px solid var(--trim);
+    border-radius: 6px;
+    box-shadow: inset 0 0 40px rgba(0,0,0,.35), 0 8px 18px rgba(0,0,0,.25);
+    padding: 30px 20px 36px;
+    text-align: center;
+    color: var(--chalk);
+  }
+  .board h1 {
+    font-family: "Cabin Sketch", Verdana, serif;
+    font-size: clamp(2.5rem, 9vw, 4.6rem);
+    margin: 0;
+    letter-spacing: 1px;
+    line-height: 1.05;
+    text-shadow: 0 0 2px rgba(255,255,255,.35);
+  }
+  .board p {
+    margin: 12px 0 0;
+    font-size: clamp(1rem, 3.4vw, 1.25rem);
+    opacity: .9;
+  }
+  .tray {
+    position: absolute;
+    left: -14px; right: -14px; bottom: -28px;
+    height: 12px;
+    background: var(--trim-dark);
+    border-radius: 0 0 4px 4px;
+  }
+  .chalk-stick {
+    position: absolute;
+    bottom: -23px;
+    height: 6px;
+    border-radius: 3px;
+  }
+  .chalk-stick.one { left: 16%; width: 34px; background: #fff; }
+  .chalk-stick.two { left: 24%; width: 20px; background: #f7d0d8; }
+  .eraser {
+    position: absolute;
+    bottom: -28px; right: 14%;
+    width: 56px; height: 14px;
+    background: #4b5b8a;
+    border-top: 5px solid #ddd;
+    border-radius: 3px;
+  }
+
+  .clock {
+    position: relative;
+    flex: none;
+    width: 86px; height: 86px;
+    margin-top: 6px;
+    border-radius: 50%;
+    background: #fff;
+    border: 6px solid #333;
+    box-shadow: 0 4px 8px rgba(0,0,0,.2);
+  }
+  .hand {
+    position: absolute;
+    left: 50%; bottom: 50%;
+    transform-origin: 50% 100%;
+    background: #222;
+    border-radius: 2px;
+  }
+  .hour { width: 4px; height: 21px; margin-left: -2px; }
+  .min  { width: 3px; height: 29px; margin-left: -1.5px; }
+  .sec  { width: 1.5px; height: 31px; margin-left: -.75px; background: #c0392b; }
+  .pin {
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 8px; height: 8px;
+    transform: translate(-50%, -50%);
+    background: #222;
+    border-radius: 50%;
+  }
+
+  .poster {
+    flex: none;
+    width: 104px;
+    margin-top: 18px;
+    padding: 12px 8px;
+    background: #fff8d6;
+    border: 1px solid #d8c98e;
+    transform: rotate(3deg);
+    box-shadow: 0 4px 8px rgba(0,0,0,.18);
+    font-size: .82rem;
+    text-align: center;
+    line-height: 1.3;
+  }
+  .poster b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+
+  @media (max-width: 720px) {
+    .clock, .poster { display: none; }
+  }
+
+  /* ---------- the floor ---------- */
+  .floor {
+    min-height: 62vh;
+    padding: 40px 16px 70px;
+    background:
+      repeating-linear-gradient(90deg,
+        var(--floor-a) 0 108px,
+        var(--floor-seam) 108px 110px,
+        var(--floor-b) 110px 218px,
+        var(--floor-seam) 218px 220px);
+  }
+  .floor h2 {
+    margin: 0 0 30px;
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #fff6e6;
+    text-shadow: 0 1px 3px rgba(0,0,0,.45);
+  }
+
+  .desks {
+    max-width: 980px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 40px 26px;
+  }
+
+  .desk {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0 0 60px;
+    background: none;
+    border: 0;
+    font: inherit;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .15s ease;
+  }
+  .desk:hover, .desk:focus-visible { transform: translateY(-5px); }
+  .desk:focus-visible { outline: none; }
+  .desk:focus-visible .top { box-shadow: 0 6px 0 var(--desk-edge), 0 0 0 4px #fff6e6, 0 12px 14px rgba(0,0,0,.3); }
+
+  /* metal legs */
+  .desk::before, .desk::after {
+    content: "";
+    position: absolute;
+    bottom: 2px;
+    width: 7px; height: 60px;
+    background: linear-gradient(90deg, #a7adb5, var(--metal));
+    border-radius: 3px;
+  }
+  .desk::before { left: 18%; }
+  .desk::after  { right: 18%; }
+
+  .top {
+    position: relative;
+    z-index: 1;
+    height: 112px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background:
+      repeating-linear-gradient(100deg, transparent 0 15px, rgba(120,70,20,.08) 15px 17px),
+      linear-gradient(160deg, var(--desk-light), var(--desk-dark));
+    box-shadow: 0 6px 0 var(--desk-edge), 0 12px 14px rgba(0,0,0,.3);
+    transform: perspective(600px) rotateX(26deg);
+  }
+
+  .word {
+    font-size: clamp(1.45rem, 4.6vw, 1.85rem);
+    font-weight: 600;
+    color: var(--pencil);
+    opacity: .82;
+    transform: rotate(var(--tilt, -3deg));
+  }
+
+  /* little desk clutter */
+  .pencil {
+    position: absolute;
+    bottom: 14px; right: 16px;
+    width: 46px; height: 7px;
+    background: linear-gradient(90deg, #f4a3b4 0 6px, #c9c9c9 6px 9px, #f2c230 9px 38px, #e8cfa3 38px 44px, #333 44px);
+    border-radius: 2px;
+    transform: rotate(-14deg);
+  }
+  .apple {
+    position: absolute;
+    top: 12px; left: 14px;
+    width: 18px; height: 16px;
+    background: #c8352f;
+    border-radius: 50% 50% 45% 45%;
+  }
+  .apple::after {
+    content: "";
+    position: absolute;
+    top: -5px; left: 8px;
+    width: 3px; height: 6px;
+    background: #5b3a1e;
+    border-radius: 2px;
+  }
+
+  .note {
+    position: absolute;
+    z-index: 2;
+    top: -12px; right: 6px;
+    padding: 4px 9px;
+    background: #ffe769;
+    font-size: .78rem;
+    transform: rotate(6deg);
+    box-shadow: 0 3px 6px rgba(0,0,0,.2);
+  }
+
+  footer {
+    margin-top: 50px;
+    text-align: center;
+    font-size: .95rem;
+    color: #fff6e6;
+    text-shadow: 0 1px 3px rgba(0,0,0,.45);
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%; bottom: 24px;
+    max-width: calc(100% - 32px);
+    transform: translate(-50%, 140%);
+    padding: 12px 18px;
+    background: #fff8d6;
+    border: 1px solid #d8c98e;
+    border-radius: 6px;
+    box-shadow: 0 6px 16px rgba(0,0,0,.25);
+    text-align: center;
+    transition: transform .25s ease;
+  }
+  .toast.show { transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+
+  <header class="wall">
+    <div class="wall-inner">
+      <div class="poster"><b>Hang in there.</b>It's almost Friday. Probably.</div>
+
+      <div class="board">
+        <h1>Quiz Quarters</h1>
+        <p>Pick a seat. Any seat. Assigned seating is canceled today.</p>
+        <span class="tray"></span>
+        <span class="chalk-stick one"></span>
+        <span class="chalk-stick two"></span>
+        <span class="eraser"></span>
+      </div>
+
+      <div class="clock" aria-hidden="true">
+        <span class="hand hour" id="hour"></span>
+        <span class="hand min" id="min"></span>
+        <span class="hand sec" id="sec"></span>
+        <span class="pin"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="floor">
+    <h2>Where are we sitting today?</h2>
+
+    <div class="desks">
+      <a class="desk" href="https://krystinshort-boop.github.io/math-quiz.html" style="--tilt:-4deg">
+        <div class="top"><span class="pencil"></span><span class="word">Math</span></div>
+      </a>
+
+      <a class="desk" href="https://krystinshort-boop.github.io/history-quiz.html" style="--tilt:2deg">
+        <div class="top"><span class="apple"></span><span class="word">History</span></div>
+      </a>
+
+      <button class="desk soon" type="button" style="--tilt:-2deg">
+        <span class="note">Soon</span>
+        <div class="top"><span class="word">Science</span></div>
+      </button>
+
+      <button class="desk soon" type="button" style="--tilt:3deg">
+        <span class="note">Soon</span>
+        <div class="top"><span class="pencil"></span><span class="word">Reading</span></div>
+      </button>
+
+      <button class="desk soon" type="button" style="--tilt:-3deg">
+        <span class="note">Soon</span>
+        <div class="top"><span class="word">Spelling</span></div>
+      </button>
+
+      <button class="desk soon" type="button" style="--tilt:1deg">
+        <span class="note">Soon</span>
+        <div class="top"><span class="apple"></span><span class="word">Geography</span></div>
+      </button>
+    </div>
+
+    <footer>No hall pass required. Gum is still a no.</footer>
+  </main>
+
+  <div class="toast" id="toast" role="status">This desk is still waiting on its lesson plan.</div>
+
+<script>
+  // Classroom clock that actually tells time, unlike the real ones
+  function tick() {
+    const now = new Date();
+    const s = now.getSeconds();
+    const m = now.getMinutes() + s / 60;
+    const h = (now.getHours() % 12) + m / 60;
+    document.getElementById("sec").style.transform  = "rotate(" + s * 6 + "deg)";
+    document.getElementById("min").style.transform  = "rotate(" + m * 6 + "deg)";
+    document.getElementById("hour").style.transform = "rotate(" + h * 30 + "deg)";
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // Desks without a game yet
+  const toast = document.getElementById("toast");
+  let timer;
+  document.querySelectorAll(".desk.soon").forEach(function (desk) {
+    desk.addEventListener("click", function () {
+      toast.classList.add("show");
+      clearTimeout(timer);
+      timer = setTimeout(function () { toast.classList.remove("show"); }, 2200);
+    });
+  });
+</script>
+</body>
+</html>
