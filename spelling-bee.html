@@ -244,7 +244,7 @@ function renderQ(first){
   const keys=['a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z',"'",'-'];
   $('pin').innerHTML=`<div class="ptop"><h2 id="pTitle">${esc(run.h.name)}</h2><button class="x" id="xBtn">Back to the hive</button></div>
   <div class="jar" aria-label="Word ${run.q+1} of ${run.order.length}">${jarHTML()}</div>
-  <div class="stage"><div class="qhead"><span>Word ${run.q+1} of ${run.order.length}${it.review?'<span class="tag">Buzzed back</span>':''}</span><button class="link" id="vBtn">Change voice</button></div>
+  <div class="stage"><div class="qhead"><span>Word ${run.q+1} of ${run.order.length}${it.review?'<span class="tag">Buzzed back</span>':''}</span></div>
   ${pics&&it.p?`<div class="pic" aria-hidden="true">${it.p}</div>`:`<div class="mic">${MIC}</div>`}
   <div class="sounds"><button class="say" id="sWord">${SPK}<span class="lg">Say the word</span><span class="sm">Word</span></button><button class="say alt" id="sSent">${SPK}<span class="lg">Use it in a sentence</span><span class="sm">Sentence</span></button><button class="say slow" id="sSlow">${SPK}<span class="lg">Say it slowly</span><span class="sm">Slowly</span></button></div>
   ${pics?`<p class="sent">${blankSentence(it.s,it.w)}</p>`:''}
@@ -256,7 +256,6 @@ function renderQ(first){
   $('sWord').onclick=()=>speak(it.w,.95);
   $('sSent').onclick=()=>speak(it.s,1);
   $('sSlow').onclick=()=>speak(it.w,.7);
-  $('vBtn').onclick=()=>{if(window.QQVoice)QQVoice.open()};
   const ans=$('ans');
   ans.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('go').click()}});
   const k=$('keys');if(k)k.onclick=e=>{const b=e.target.closest('.key');if(!b||run.done)return;if(b.dataset.k==='back')ans.value=ans.value.slice(0,-1);else ans.value+=b.dataset.k};
