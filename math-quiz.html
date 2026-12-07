@@ -247,6 +247,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
   </div>
 </main>
 
+<script src="voice.js"></script>
 <script>
 {
 /* ---------- helpers ---------- */
@@ -625,7 +626,7 @@ function spoken(s){return String(s).replace(/(\d)\/(\d)/g,'$1 over $2').replace(
 function speak(){if(!canSpeak)return;const p=P();if(p.i>=25)return;const q=p.qs[p.i],c=choices(q);
   let t=q.pic?(q.pic.t==='count'?'Count the apples. How many apples?':spoken(q.q)+'. Use the apples to help.'):spoken(q.q);
   t+='. '+q.ord.map((ci,s)=>`${'ABCD'[s]}: ${spoken(c[ci])}`).join('. ');
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+  if(window.QQVoice)QQVoice.speak(t,1)}
 
 /* ---------- render ---------- */
 function renderGrades(){
@@ -713,7 +714,7 @@ function choose(slot){
   if(p.picks.every(v=>v!=null)){const r=p.picks.filter(v=>v===0).length;S.best[S.grade]=Math.max(S.best[S.grade]??0,r)}
   render();
 }
-function next(){const p=P();if(p.i<25&&p.picks[p.i]!=null){p.i++;if(p.i>=25)saveRound(S.grade);render();if(canSpeak)try{speechSynthesis.cancel()}catch(e){}}}
+function next(){const p=P();if(p.i<25&&p.picks[p.i]!=null){p.i++;if(p.i>=25)saveRound(S.grade);render();if(window.QQVoice)QQVoice.stop()}}
 async function saveRound(g){
   const p=P(g);if(p.saved||!DB||!S.player||!ROSTER.includes(S.player))return;
   p.saved='saving';const score=p.picks.filter(v=>v===0).length;
