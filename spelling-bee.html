@@ -121,6 +121,12 @@ body .play{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 :root[data-theme="dark"] .btn{background:var(--honey);color:var(--black);box-shadow:0 5px 0 var(--honey2)}
 .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #000}
 .btn.ghost{background:var(--card);color:var(--ink);border:3px solid var(--line);box-shadow:none}
+.vp{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:10px;padding:12px;border-radius:14px;background:var(--cream);border:2px solid var(--line)}
+.vp label{font-weight:800}
+.vp select{flex:1 1 200px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 16px "Atkinson Hyperlegible Next",Verdana,serif;padding:0 8px}
+.vr{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--black);color:var(--honey);border-color:var(--black)}
 .link{background:none;border:0;color:var(--soft);text-decoration:underline;font-size:15px;min-height:40px}
 .fb{margin-top:16px;border-radius:16px;padding:14px 16px;font-size:18px;text-align:center}
 .fb.ok{background:var(--okbg);border:3px solid var(--green)}
@@ -184,7 +190,7 @@ const starRow=n=>'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';
 const PIC_GRADES=['K','1','2','3','4','5'];
 const TILE_GRADES=['K','1','2'];
 
-let S={grade:null,score:0,streak:0,best:{},miss:{},seen:{},tiles:{}};
+let S={grade:null,score:0,streak:0,best:{},miss:{},seen:{},tiles:{},voice:'',rate:1};
 try{const s=JSON.parse(localStorage.getItem('spellBee')||'null');if(s&&typeof s==='object')S={...S,...s}}catch(e){}
 const save=()=>{try{localStorage.setItem('spellBee',JSON.stringify(S))}catch(e){}};
 const totalStars=()=>Object.values(S.best).reduce((n,b)=>n+starsFor(b),0);
@@ -237,7 +243,8 @@ function renderQ(first){
   const keys=['a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z',"'",'-'];
   $('pin').innerHTML=`<div class="ptop"><h2 id="pTitle">${esc(run.h.name)}</h2><button class="x" id="xBtn">Back to the hive</button></div>
   <div class="jar" aria-label="Word ${run.q+1} of ${run.order.length}">${jarHTML()}</div>
-  <div class="stage"><div class="qhead"><span>Word ${run.q+1} of ${run.order.length}${it.review?'<span class="tag">Buzzed back</span>':''}</span><span>${esc(g.name)}</span></div>
+  <div class="stage"><div class="qhead"><span>Word ${run.q+1} of ${run.order.length}${it.review?'<span class="tag">Buzzed back</span>':''}</span><button class="link" id="vBtn">Change voice</button></div>
+  <div class="vp" id="vp" hidden><label for="vSel">Voice</label><select id="vSel"></select><span class="vr"><button class="chip" data-r="1" aria-pressed="${(S.rate||1)===1}">Normal speed</button><button class="chip" data-r="0.85" aria-pressed="${S.rate===0.85}">A little slower</button></span></div>
   ${pics&&it.p?`<div class="pic" aria-hidden="true">${it.p}</div>`:`<div class="mic">${MIC}</div>`}
   <div class="sounds"><button class="say" id="sWord">${SPK}<span class="lg">Say the word</span><span class="sm">Word</span></button><button class="say alt" id="sSent">${SPK}<span class="lg">Use it in a sentence</span><span class="sm">Sentence</span></button><button class="say slow" id="sSlow">${SPK}<span class="lg">Say it slowly</span><span class="sm">Slowly</span></button></div>
   ${pics?`<p class="sent">${blankSentence(it.s,it.w)}</p>`:''}
@@ -246,9 +253,12 @@ function renderQ(first){
   <div class="row"><button class="link" id="tilesTog">${tiles?'Use my own keyboard':'Use letter buttons'}</button><button class="btn" id="go">Check my spelling</button></div>
   ${tiles?`<div class="keys" id="keys">${keys.map(k=>`<button class="key" data-k="${k}">${k}</button>`).join('')}<button class="key wide" data-k="back">⌫ Back</button></div>`:''}</div>`;
   $('xBtn').onclick=closePlay;
-  $('sWord').onclick=()=>speak(it.w,.85);
-  $('sSent').onclick=()=>speak(it.s,.9);
-  $('sSlow').onclick=()=>speak(it.w,.45);
+  $('sWord').onclick=()=>speak(it.w,.95);
+  $('sSent').onclick=()=>speak(it.s,1);
+  $('sSlow').onclick=()=>speak(it.w,.7);
+  $('vBtn').onclick=()=>{const p=$('vp');p.hidden=!p.hidden;if(!p.hidden)fillVoices()};
+  $('vSel').onchange=e=>{S.voice=e.target.value;save();pickVoice();speak(it.w,.95)};
+  $('vp').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{S.rate=+b.dataset.r;save();$('vp').querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b));speak(it.w,.95)});
   const ans=$('ans');
   ans.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('go').click()}});
   const k=$('keys');if(k)k.onclick=e=>{const b=e.target.closest('.key');if(!b||run.done)return;if(b.dataset.k==='back')ans.value=ans.value.slice(0,-1);else ans.value+=b.dataset.k};
@@ -256,12 +266,12 @@ function renderQ(first){
   $('go').onclick=()=>{if(run.done)next();else check()};
   if(!tiles)ans.focus({preventScroll:true});
   $('play').scrollTop=0;
-  if(first!==false)setTimeout(()=>speak(it.w,.85),250);
+  if(first!==false)setTimeout(()=>speak(it.w,.95),250);
 }
 const norm=s=>s.trim().toLowerCase().replace(/[‘’ʼ]/g,"'").replace(/\s+/g,' ');
 function check(){
   const it=run.order[run.q];const typed=$('ans').value;
-  if(!typed.trim()){$('ans').focus();speak(it.w,.85);return}
+  if(!typed.trim()){$('ans').focus();speak(it.w,.95);return}
   const ok=norm(typed)===norm(it.w);run.done=true;run.res.push(ok);
   $('ans').readOnly=true;
   const h=run.h;S.seen[h.id]=[...new Set([...(S.seen[h.id]||[]),it.i])];
@@ -276,7 +286,7 @@ function check(){
     const c=norm(it.w),y=norm(typed);
     const mine=[...y].map((ch,i)=>`<span class="${c[i]===ch?'':'miss'}">${esc(ch)}</span>`).join('');
     $('fb').innerHTML=`<div class="fb no" role="status"><span class="h">Not quite. Here's how to spell it:</span><div class="spell">${letters(it.w)}</div><span class="lbl">You wrote:</span><div class="spell yours">${mine}</div></div>`;
-    speak(it.w.split('').join(', ').replace(/'/g,'apostrophe').replace(/-/g,'dash'),.8);
+    speak(it.w.toUpperCase().split('').join(', ').replace(/'/g,'apostrophe').replace(/-/g,'dash'),.9);
   }
   document.querySelector('.jar').innerHTML=jarHTML();
   const kk=$('keys');if(kk)kk.hidden=true;$('fb').scrollIntoView({behavior:'smooth',block:'center'});
@@ -299,10 +309,15 @@ function finish(){
 
 /* ---------- speech ---------- */
 const canSpeak='speechSynthesis' in window;let voice=null;
-function pickVoice(){if(!canSpeak)return;const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]US/i.test(v.lang));voice=vs.find(v=>/Samantha|Google US English|Jenny|Aria|Allison/i.test(v.name))||vs[0]||null}
+const NOVELTY=/Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley|eSpeak/i;
+function voiceScore(v){let s=0;const n=v.name;if(/natural|neural|online|premium|enhanced/i.test(n))s+=50;if(/Google US English/i.test(n))s+=40;if(/Ava|Samantha|Allison|Susan|Zoe|Evan|Nathan|Jenny|Aria|Guy|Joanna|Matthew/i.test(n))s+=20;if(/^en[-_]US/i.test(v.lang))s+=10;if(v.localService===false)s+=5;return s}
+function englishVoices(){return speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)&&!NOVELTY.test(v.name)).sort((a,b)=>voiceScore(b)-voiceScore(a))}
+function pickVoice(){if(!canSpeak)return;const vs=englishVoices();voice=vs.find(v=>v.name===S.voice)||vs[0]||null;fillVoices()}
 if(canSpeak){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 function stopSpeech(){if(canSpeak)speechSynthesis.cancel()}
-function speak(text,rate){if(!canSpeak)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=rate||.9;u.lang='en-US';if(voice)u.voice=voice;speechSynthesis.speak(u)}
+let spkT=null;
+function speak(text,rate){if(!canSpeak)return;speechSynthesis.cancel();clearTimeout(spkT);spkT=setTimeout(()=>{const u=new SpeechSynthesisUtterance(text);u.rate=Math.max(.5,(rate||1)*(S.rate||1));u.pitch=1;u.lang=voice?voice.lang:'en-US';if(voice)u.voice=voice;speechSynthesis.speak(u)},120)}
+function fillVoices(){const sel=$('vSel');if(!sel||!canSpeak)return;const vs=englishVoices();sel.innerHTML=vs.map(v=>`<option value="${esc(v.name)}"${voice&&v.name===voice.name?' selected':''}>${esc(v.name.replace(/Microsoft |Google |\(.*?\)/g,'').trim()||v.name)}</option>`).join('')||'<option>Default voice</option>'}
 
 document.addEventListener('keydown',e=>{if(!run||$('play').hidden)return;if(e.key==='Escape')closePlay();else if(e.key==='Enter'&&run.done&&document.activeElement!==$('go')){e.preventDefault();next()}});
 hud();renderHome();
