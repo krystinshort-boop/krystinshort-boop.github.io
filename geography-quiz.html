@@ -40,8 +40,6 @@ header.bar::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:
 .hud{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
 .home{color:#fff;text-decoration:none;font-weight:700;font-size:15px;margin-right:auto;display:flex;align-items:center;gap:6px;min-height:40px}
 .home:hover{text-decoration:underline}
-.hv{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--dash);background:transparent;color:#fff;font-weight:800;font-size:14px}
-.hv[hidden]{display:none}
 .stat{display:grid;justify-items:center;line-height:1.1;background:rgba(255,255,255,.1);border-radius:12px;padding:5px 12px;min-width:64px}
 .stat b{font-weight:800;font-size:19px;font-variant-numeric:tabular-nums;color:var(--dash)}
 .stat span{font-size:12px;opacity:.9}
@@ -125,8 +123,6 @@ footer{padding-block:10px 20px;color:var(--soft);font-size:15px;text-align:cente
 .tag{background:var(--dash);color:#3b2a00;border-radius:999px;padding:0 10px;font-weight:800;font-size:13px;margin-left:6px}
 .say{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 16px;border-radius:999px;border:0;background:var(--teal);color:#fff;font-weight:800;font-size:15px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
 .say svg{width:20px;height:20px}
-.sayrow{display:flex;flex-wrap:wrap;gap:8px}
-.say.pickv{background:var(--card);color:var(--ink);border:3px solid var(--teal);box-shadow:none}
 .art{margin:14px auto 0;max-width:560px;position:relative}
 .art svg.map,.art img,.art .emo,.art .ph{display:block;width:100%;height:auto;border-radius:14px;border:3px solid var(--line)}
 .art img{max-height:340px;object-fit:cover;background:var(--sand2);aspect-ratio:16/10}
@@ -191,7 +187,6 @@ footer{padding-block:10px 20px;color:var(--soft);font-size:15px;text-align:cente
     <a class="home" href="quiz-quarters/" aria-label="Back to Quiz Quarters">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Quiz Quarters
     </a>
-    <button class="hv" id="hVoice" type="button">Voice</button>
     <div class="stat"><b id="sScore">0</b><span>miles</span></div>
     <div class="stat"><b id="sStreak">0</b><span>streak</span></div>
     <div class="stat"><b id="sBadges">0</b><span>stars</span></div>
@@ -330,7 +325,7 @@ function renderQ(){
   <div class="meter"><div class="odo"><i style="width:${run.q/run.order.length*100}%"></i></div><b>${run.res.filter(Boolean).length} right</b></div>
   <div class="dots" aria-label="Question ${run.q+1} of ${run.order.length}">${dotsHTML()}</div>
   <div class="note"><div class="qhead"><span>Question ${run.q+1} of ${run.order.length}${it.review?'<span class="tag">Second chance</span>':''}</span>
-  <span class="sayrow"><button class="say" id="sayBtn">${speakerSVG()}Read it to me</button><button class="say pickv" id="voiceBtn" aria-label="Choose the read-aloud voice">Change voice</button></span></div>
+  <button class="say" id="sayBtn">${speakerSVG()}Read it to me</button></div>
   ${artHTML(it.art)}
   <p class="qt" id="qText">${esc(it.q)}</p>
   <div class="opts" id="opts">${it.opts.map((o,i)=>`<button class="opt" data-o="${esc(o)}"><span class="l">${L[i]}</span><span>${esc(o)}</span></button>`).join('')}</div>
@@ -339,7 +334,6 @@ function renderQ(){
   if(it.art&&it.art.t==='wiki')fillWiki(it.art,run.q);
   $('xBtn').onclick=closeQuiz;
   $('sayBtn').onclick=()=>speakQ(it);
-  $('voiceBtn').onclick=()=>{if(V&&V.open)V.open()};if(!V||!V.available)$('voiceBtn').hidden=true;
   $('opts').onclick=e=>{const b=e.target.closest('.opt');if(b&&run.picked===null)answer(b.dataset.o)};
   $('nextBtn').onclick=next;
   if(S.read)speakQ(it);
@@ -395,7 +389,6 @@ document.addEventListener('keydown',e=>{
 });
 
 hud();renderMap();
-if(V&&V.available&&V.open)$('hVoice').onclick=()=>V.open();else $('hVoice').hidden=true;
 </script>
 </body>
 </html>
