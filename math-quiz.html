@@ -35,6 +35,7 @@ h1{font-size:clamp(32px,5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:
 .grades{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
 .gr{min-width:44px;height:44px;padding:0 8px;border-radius:8px;border:2px solid color-mix(in srgb,var(--wallink) 35%,transparent);background:color-mix(in srgb,#fff 55%,transparent);font-family:"Atkinson Hyperlegible Next",Verdana,serif;font-weight:700;font-size:17px;color:#2a2205;position:relative}
 .gr[aria-pressed=true]{background:var(--board);color:var(--chalk);border-color:var(--board)}
+.courses{flex-basis:100%;grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px}.courses>span{font-weight:700;margin-right:4px}.gr.crs{padding:0 12px}.gr.hsb{padding:0 12px}
 .gr .st{position:absolute;top:-7px;right:-5px;font-size:11px;background:#fff;color:#b07800;border-radius:9px;padding:0 4px;border:1px solid #e3c25a;line-height:15px}
 main{padding-block:24px 48px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
@@ -156,7 +157,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
       <div>
         <a href="quiz-quarters/" style="display:inline-flex;align-items:center;gap:6px;min-height:40px;margin-bottom:6px;font:700 16px 'Atkinson Hyperlegible Next',Verdana,serif;color:inherit;text-decoration:none">&#8249; Quiz Quarters</a>
         <h1>Math Class Quiz</h1>
-        <p class="sub">25 multiple-choice questions for every grade, kindergarten to 12th. New questions every round.</p>
+        <p class="sub">25 questions a round for kindergarten through 8th grade, plus high school courses. Built on the Arkansas math standards, with new numbers every round.</p>
       </div>
       <div class="who">
         <span id="whoBox" hidden><label for="player">Student</label> <select id="player"></select></span>
@@ -227,7 +228,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
     <div class="tools" id="tools" hidden>
       <div class="card">
         <h2>Settings</h2>
-        <label class="sw"><input type="checkbox" id="setCalc"> Calculator for grades 6–12</label>
+        <label class="sw"><input type="checkbox" id="setCalc"> Calculator for grade 6 and up</label>
         <label class="sw"><input type="checkbox" id="setBoard"> Students can see the class scoreboard</label>
         <div class="msg" id="setMsg"></div>
       </div>
@@ -376,229 +377,693 @@ K:[
 ()=>{const n=R(5,10),k=R(2,4),C=comb(n,k),P=C*fact(k);return mk(`How many ways can you choose ${k} students from ${n}? (order doesn't matter)`,N(C),[N(P),N(n*k),N(C+n)],`ₙCₖ = ${n}!/(${k}!·${n-k}!). Count ordered picks (${N(P)}) and divide by ${k}! = ${fact(k)}: ${N(C)}.`,{topic:'Statistics'})}]
 };
 
+/* ---------- more generators, one per Arkansas standard ---------- */
+const T=(o,t)=>{o.topic=t;return o};
+const money=v=>'$'+v.toFixed(2);
+const EXTRA={
+K:[
+()=>{let a,b;do{a=R(1,10);b=R(1,10)}while(a===b);const m=Math.max(a,b);return T(mk(`Which is more: ${a} or ${b}?`,m,[Math.min(a,b),'They are the same',a+b],`${m} comes later when we count, so it is more.`),'Comparing')},
+()=>{const a=R(1,9);return T(mk(`${a} and how many more make 10?`,10-a,[11-a,9-a,10+a],`${a} + ${10-a} = 10.`),'Making 10')},
+()=>{const n=R(1,9);return T(mk(`10 + ${n} = ?`,10+n,[n,`${n}0`,11+n],`One ten and ${n} ones is ${10+n}.`),'Tens and ones')},
+()=>{const k=R(1,7)*10;return T(mk(`Count by tens: ${k}, ${k+10}, ${k+20}, __`,k+30,[k+21,k+25,k+40],`Each number is 10 more: ${k+20} + 10 = ${k+30}.`),'Counting')}],
+1:[
+()=>{let a,b;do{a=R(11,99);b=R(11,99)}while(a===b||fl(a/10)===fl(b/10));const s=a>b?'>':'<';return T(mk(`Which symbol makes this true? ${a} __ ${b}`,s,[s==='>'?'<':'>','=','+'],`Compare tens first: ${fl(a/10)} tens vs. ${fl(b/10)} tens.`),'Comparing')},
+()=>{const a=R(11,59),t=R(1,4)*10,s=a+t;return T(mk(`${a} + ${t} = ?`,s,[s+1,a+t/10,s-10],`Add tens to tens: ${fl(a/10)*10} + ${t} = ${fl(a/10)*10+t}, plus ${a%10} ones = ${s}.`),'Adding tens')},
+()=>{const a=R(5,9)*10,b=R(1,4)*10;return T(mk(`${a} − ${b} = ?`,a-b,[a+b,a-b-10,(a-b)/10],`${a/10} tens − ${b/10} tens = ${(a-b)/10} tens.`),'Subtracting tens')},
+()=>{const nm=pick(['Ana','Ben','Kai','Zoe','Eli']),it=pick(['shells','rocks','stickers','cars']),a=R(5,12),b=R(3,8),s=a+b;return T(mk(`${nm} has ${a} ${it} and finds ${b} more. How many ${it} now?`,s,[s-1,a-b,s+1],`${a} + ${b} = ${s}.`),'Word problems')},
+()=>{const a=R(2,7),b=R(2,7),c=R(1,6),s=a+b+c;return T(mk(`${a} + ${b} + ${c} = ?`,s,[s-1,s+1,a+b],`${a} + ${b} = ${a+b}, then + ${c} = ${s}.`),'Word problems')}],
+2:[
+()=>{const st=pick([5,10,100]),a=st*R(2,8);return T(mk(`Count by ${st}s: ${a}, ${a+st}, ${a+2*st}, __`,a+3*st,[a+3*st+1,a+2*st+1,a+4*st],`Add ${st} each time.`),'Skip counting')},
+()=>{const n=R(120,880),up=Math.random()<.5;return T(mk(`What is 100 ${up?'more':'less'} than ${n}?`,up?n+100:n-100,[up?n+10:n-10,up?n-100:n+100,up?n+1:n-1],`${up?'Add':'Subtract'} 1 in the hundreds place.`),'Ten and hundred more')},
+()=>{const r=R(2,5),c=R(2,5);return T(mk(`An array has ${r} rows with ${c} in each row. How many in all?`,r*c,[r+c,r*c+c,r*c-1],`${Array(r).fill(c).join(' + ')} = ${r*c}.`),'Arrays')},
+()=>{const a=R(30,95),b=R(10,a-5);return T(mk(`One string is ${a} cm. Another is ${b} cm. How much longer is the first?`,`${a-b} cm`,[`${a+b} cm`,`${a-b+10} cm`,`${a-b-1} cm`],`${a} − ${b} = ${a-b}.`),'Length problems')},
+()=>{const a=R(6,9),b=R(5,9);return T(mk(`${a} + ${b} = ?`,a+b,[a+b-1,a+b+1,a+b+10],`Make a ten: ${a} + ${10-a} = 10, then ${b-(10-a)} more = ${a+b}.`),'Fluency')}],
+3:[
+()=>{const a=R(2,9),b=R(2,9);return T(mk(`${a} × __ = ${a*b}`,b,[b+1,a*b-a,b-1],`${a} × ${b} = ${a*b}.`),'Missing factor')},
+()=>{const bx=R(3,8),per=R(4,9),gv=R(2,9),tot=bx*per-gv;return T(mk(`There are ${bx} boxes with ${per} markers each. ${gv} markers are given away. How many are left?`,tot,[bx*per+gv,bx*per,bx+per-gv],`${bx} × ${per} = ${bx*per}, then ${bx*per} − ${gv} = ${tot}.`),'Two-step problems')},
+()=>{const a=R(2,9),b=R(2,9)*10;return T(mk(`${a} × ${b} = ?`,N(a*b),[N(a*b/10),N(a*b*10),N(a+b)],`${a} × ${b/10} = ${a*b/10}, then times 10 = ${a*b}.`),'Multiplying by tens')},
+()=>{const a=R(200,799),b=R(110,a-50),add=Math.random()<.5;const r=add?a+b:a-b;return T(mk(`${a} ${add?'+':'−'} ${b} = ?`,r,[r+10,r-100,r+1],`Line up the places and ${add?'add':'subtract'}: ${r}.`),'Adding and subtracting')},
+()=>{const h=R(1,11),m=pick([0,10,15,20,30,40]),d=pick([15,20,25,35,40,45]),t=h*60+m+d,eh=fl(t/60),em=t%60,f=(H,M)=>`${H>12?H-12:H}:${String(M).padStart(2,'0')}`;return T(mk(`Practice starts at ${f(h,m)} and lasts ${d} minutes. When does it end?`,f(eh,em),[f(eh+1,em),f(eh,(em+10)%60),f(eh===1?12:eh-1,em),f(eh,(em+50)%60),f(h,(m+d+5)%60)],`Count on ${d} minutes from ${f(h,m)}.`),'Time')},
+()=>{const d=pick([3,4,6,8]),a=R(1,d-1);let b;do{b=R(1,d-1)}while(b===a);const g=a>b?`${a}/${d}`:`${b}/${d}`;return T(mk(`Which is greater: ${a}/${d} or ${b}/${d}?`,g,[g===`${a}/${d}`?`${b}/${d}`:`${a}/${d}`,'They are equal',`${d}/${d+1}`],`Same-size parts, so more parts is greater.`),'Comparing fractions')}],
+4:[
+()=>{const n=R(11000,98999),r=Math.round(n/1000)*1000;if(n%1000===500)return mk('skip','x',[]);return T(mk(`Round ${N(n)} to the nearest thousand.`,N(r),[N(r===fl(n/1000)*1000?r+1000:r-1000),N(Math.round(n/100)*100),N(Math.round(n/10000)*10000)],`Look at the hundreds digit: ${fl(n/100)%10}.`),'Rounding')},
+()=>{const a=R(2000,9000),b=R(1000,a-500),add=Math.random()<.5,r=add?a+b:a-b;return T(mk(`${N(a)} ${add?'+':'−'} ${N(b)} = ?`,N(r),[N(r+1000),N(r-10),N(r+100)],`Line up place values and regroup as needed.`),'Adding and subtracting')},
+()=>{const d=pick([3,4,5,6,8]),a=R(1,d-1),w=R(2,6);return T(mk(`${w} × ${a}/${d} = ?`,`${w*a}/${d}`,[`${w*a}/${w*d}`,`${a}/${w*d}`,`${w+a}/${d}`,`${w*a+1}/${d}`,`${a*w}/${d+w}`],`${w} groups of ${a}/${d} = ${w*a}/${d}.`),'Fraction times whole')},
+()=>{const [u,v,k]=pick([['feet','inches',12],['yards','feet',3],['hours','minutes',60],['kilometers','meters',1000],['liters','milliliters',1000]]),n=R(2,9);return T(mk(`How many ${v} are in ${n} ${u}?`,N(n*k),[N(n+k),N(n*k/10),N(n*k+k)],`1 ${u.replace(/s$/,'')} = ${N(k)} ${v}. ${n} × ${N(k)} = ${N(n*k)}.`),'Measurement units')},
+()=>{const n=R(1,99);if(n%10===0)return mk('skip','x',[]);return T(mk(`Write ${n}/100 as a decimal.`,fx(n/100),[fx(n/10),fx(n/1000),String(n)],`Hundredths go two places after the point.`),'Decimals')},
+()=>{const w=R(3,12),l=R(4,15);return T(mk(`A rectangle has area ${w*l} square feet and length ${l} feet. What is its width?`,`${w} feet`,[`${w*l-l} feet`,`${w+1} feet`,`${l} feet`,`${w-1} feet`,`${w*l*2} feet`],`${w*l} ÷ ${l} = ${w}.`),'Area and perimeter')}],
+5:[
+()=>{const a=R(112,489),b=R(12,49);return T(mk(`${a} × ${b} = ?`,N(a*b),[N(a*b+a),N(a*b-b*10),N(a*(b%10)+a*fl(b/10))],`${a} × ${fl(b/10)*10} = ${N(a*fl(b/10)*10)} and ${a} × ${b%10} = ${N(a*(b%10))}. Add them.`),'Multiplying')},
+()=>{const d=R(12,45),q=R(21,98);return T(mk(`${N(d*q)} ÷ ${d} = ?`,q,[q+1,q-1,q+10],`${d} × ${q} = ${N(d*q)}.`),'Dividing')},
+()=>{const [a,b]=pick([[1,2],[2,3],[3,4],[1,3],[2,5],[3,5]]),[c,d]=pick([[1,2],[1,4],[2,3],[3,4],[1,5],[4,5]]);return T(mk(`${a}/${b} × ${c}/${d} = ?`,fr(a*c,b*d),[fr(a+c,b+d),fr(a*d,b*c),fr(a*c,b+d),fr(a+c,b*d),fr(b*d,a*c)],`Multiply the tops and the bottoms: ${a*c}/${b*d}.`),'Multiplying fractions')},
+()=>{const w=R(2,9),u=pick([2,3,4,5]);return T(mk(`${w} ÷ 1/${u} = ?`,w*u,[`1/${w*u}`,w+u,`${w}/${u}`],`How many 1/${u}s fit in ${w}? ${w} × ${u} = ${w*u}.`),'Dividing fractions')},
+()=>{const x=R(0,6),y=R(0,6),dx=R(1,4),dy=R(1,4);return T(mk(`Start at (${x}, ${y}). Move right ${dx} and up ${dy}. Where are you?`,`(${x+dx}, ${y+dy})`,[`(${x+dy}, ${y+dx})`,`(${x+dx}, ${y})`,`(${y+dy}, ${x+dx})`,`(${x}, ${y+dy})`,`(${x+dx+1}, ${y+dy})`],`Right changes x; up changes y.`),'Coordinate plane')},
+()=>{const a=R(12,95)/10,b=R(2,9);return T(mk(`${fx(a)} × ${b} = ?`,fx(+(a*b).toFixed(1)),[fx(+(a*b*10).toFixed(1)),fx(+(a*b/10).toFixed(2)),fx(+(a+b).toFixed(1))],`Multiply ${Math.round(a*10)} × ${b} = ${Math.round(a*10)*b}, then place the decimal.`),'Decimal operations')}],
+6:[
+()=>{const g=R(2,6);let a,b;do{a=R(1,9);b=R(1,9)}while(a===b||gcd(a,b)!==1);return T(mk(`Simplify the ratio ${a*g}:${b*g}.`,`${a}:${b}`,[`${b}:${a}`,`${a*g}:${b}`,`${a+1}:${b+1}`],`Divide both by ${g}.`),'Ratios')},
+()=>{const b=R(2,6),e=R(2,4);return T(mk(`${b}${sup(e)} = ?`,N(b**e),[N(b*e),N(b**(e+1)),N(b+e)],`${Array(e).fill(b).join(' × ')} = ${b**e}.`),'Exponents')},
+()=>{const a=R(2,9),b=R(1,12),x=R(2,8);return T(mk(`Evaluate ${a}x + ${b} when x = ${x}.`,a*x+b,[a+x+b,a*(x+b),a*x],`${a} × ${x} + ${b} = ${a*x+b}.`),'Expressions')},
+()=>{const [a,b]=pick([[1,2],[2,3],[3,4],[3,8],[5,6]]),[c,d]=pick([[1,4],[1,3],[2,5],[1,6],[3,4]]);return T(mk(`${a}/${b} ÷ ${c}/${d} = ?`,fr(a*d,b*c),[fr(a*c,b*d),fr(b*c,a*d),fr(a+d,b+c)],`Multiply by the reciprocal: ${a}/${b} × ${d}/${c}.`),'Dividing fractions')},
+()=>{const b=R(3,14),h=R(2,12)*2;return T(mk(`Area of a triangle with base ${b} and height ${h}?`,`${b*h/2} sq units`,[`${b*h} sq units`,`${b+h} sq units`,`${b*h/2+b} sq units`],`A = 1/2 × ${b} × ${h} = ${b*h/2}.`),'Area')},
+()=>{const n=pick([4,5]);let d,s;do{d=Array.from({length:n},()=>R(2,20));s=d.reduce((a,b)=>a+b,0)}while(s%n);const m=s/n,md=[...d].sort((a,b)=>a-b);return T(mk(`What is the mean of ${d.join(', ')}?`,m,[m+1,s,Math.max(...d)-Math.min(...d)],`Sum = ${s}. ${s} ÷ ${n} = ${m}.`),'Center and spread')},
+()=>{const n=R(2,30);return T(mk(`|−${n}| = ?`,n,[`−${n}`,0,n+1],`Absolute value is the distance from 0.`),'Absolute value')}],
+7:[
+()=>{const a=nz(-15,15),b=nz(-15,15),add=Math.random()<.5,r=add?a+b:a-b;return T(mk(`${N(a)} ${add?'+':'−'} ${p(b)} = ?`,N(r),[N(-r),N(add?a-b:a+b),N(r+(r>0?-2:2))],add?`Add on the number line from ${N(a)}.`:`Subtracting ${p(b)} is adding ${N(-b)}.`),'Integers')},
+()=>{const o=R(4,20)*10,pc=pick([10,20,25,40,50]),up=Math.random()<.5,n=up?o*(1+pc/100):o*(1-pc/100);return T(mk(`A price changes from $${o} to $${n}. What is the percent ${up?'increase':'decrease'}?`,`${pc}%`,[`${Math.abs(n-o)}%`,`${100-pc}%`,`${pc/2}%`,`${pc+10}%`,`${pc*2}%`],`Change ${Math.abs(n-o)} ÷ original ${o} = ${pc}%.`),'Percent problems')},
+()=>{const a=R(2,6),b=R(1,9),c=R(2,7);return T(mk(`Simplify: ${a}(x + ${b}) + ${c}x`,`${a+c}x + ${a*b}`,[`${a+c}x + ${b}`,`${a}x + ${a*b+c}`,`${a*c}x + ${a*b}`,`${a+c}x + ${a*b+1}`,`${a+c+1}x + ${a*b}`],`${a}x + ${a*b} + ${c}x = ${a+c}x + ${a*b}.`),'Expressions')},
+()=>{const x=R(15,75),sup1=Math.random()<.5;return T(mk(`Two angles are ${sup1?'supplementary':'complementary'}. One is ${x}°. What is the other?`,`${(sup1?180:90)-x}°`,[`${(sup1?90:180)-x}°`,`${x}°`,`${360-x}°`],`${sup1?'Supplementary angles add to 180°':'Complementary angles add to 90°'}.`),'Angles')},
+()=>{const s=R(2,10),d=R(3,12);return T(mk(`On a map, 1 inch = ${s} miles. Two cities are ${d} inches apart. How far apart are they?`,`${s*d} miles`,[`${s+d} miles`,`${d} miles`,`${s*d+s} miles`],`${d} × ${s} = ${s*d}.`),'Scale drawings')}],
+8:[
+()=>{const n=R(2,15),cube=Math.random()<.4&&n<=10;return cube?T(mk(`∛${n**3} = ?`,n,[n*n,fl(n**3/3),n+1],`${n} × ${n} × ${n} = ${n**3}.`),'Roots'):T(mk(`√${n*n} = ?`,n,[n*n/2,n+1,2*n],`${n} × ${n} = ${n*n}.`),'Roots')},
+()=>{const m=nz(-6,6),b=nz(-9,9),k=Math.random()<.5;return k?T(mk(`What is the slope of y = ${lin(m,b)}?`,N(m),[N(b),N(-m),N(m+1)],`In y = mx + b, m is the slope.`),'Slope'):T(mk(`What is the y-intercept of y = ${lin(m,b)}?`,N(b),[N(m),N(-b),N(b+1)],`In y = mx + b, b is the y-intercept.`),'Slope')},
+()=>{const x=R(-5,8),y=R(-5,8),s=x+y,d=x-y;return T(mk(`Solve the system: x + y = ${N(s)} and x − y = ${N(d)}`,`(${N(x)}, ${N(y)})`,[`(${N(y)}, ${N(x)})`,`(${N(s)}, ${N(d)})`,`(${N(x+1)}, ${N(y-1)})`,`(${N(-x)}, ${N(y)})`,`(${N(x)}, ${N(-y)})`],`Add the equations: 2x = ${N(s+d)}, so x = ${N(x)} and y = ${N(y)}.`),'Systems')},
+()=>{const a=R(25,80),b=R(25,150-a);return T(mk(`A triangle has angles of ${a}° and ${b}°. What is the third angle?`,`${180-a-b}°`,[`${a+b}°`,`${360-a-b}°`,`${90-Math.min(a,b)}°`],`180 − ${a} − ${b} = ${180-a-b}.`),'Angles')},
+()=>{const r=R(2,8),h=R(2,12);return T(mk(`Volume of a cylinder with radius ${r} and height ${h} (in terms of π)?`,`${r*r*h}π`,[`${2*r*h}π`,`${r*h}π`,`${r*r*h*2}π`,`${r*r+h}π`,`${2*r*r*h+1}π`],`V = πr²h = π · ${r*r} · ${h}.`),'Volume')},
+()=>{const x=nz(-7,7),y=nz(-7,7),k=R(0,2);if(k===0)return T(mk(`Reflect (${N(x)}, ${N(y)}) over the y-axis.`,`(${N(-x)}, ${N(y)})`,[`(${N(x)}, ${N(-y)})`,`(${N(-x)}, ${N(-y)})`,`(${N(y)}, ${N(x)})`,`(${N(-y)}, ${N(x)})`,`(${N(x+1)}, ${N(y)})`],`Flip the sign of x.`),'Transformations');
+  if(k===1)return T(mk(`Reflect (${N(x)}, ${N(y)}) over the x-axis.`,`(${N(x)}, ${N(-y)})`,[`(${N(-x)}, ${N(y)})`,`(${N(-x)}, ${N(-y)})`,`(${N(y)}, ${N(x)})`,`(${N(y)}, ${N(-x)})`,`(${N(x)}, ${N(y+1)})`],`Flip the sign of y.`),'Transformations');
+  const a=nz(-4,4),b=nz(-4,4);return T(mk(`Translate (${N(x)}, ${N(y)}) by (x ${sg(a)}, y ${sg(b)}).`,`(${N(x+a)}, ${N(y+b)})`,[`(${N(x-a)}, ${N(y-b)})`,`(${N(x+b)}, ${N(y+a)})`,`(${N(x*a)}, ${N(y*b)})`,`(${N(x+a)}, ${N(y-b)})`,`(${N(x-a)}, ${N(y+b)})`],`Add ${N(a)} to x and ${N(b)} to y.`),'Transformations')}],
+A1:[
+()=>{const a=R(2,9),x=nz(-9,9),b=nz(-12,12),c=nz(-9,9),d=a*x+b-c*x;if(a===c)return mk('skip','x',[]);return T(mk(`Solve: ${lin(a,b)} = ${lin(c,d)}`,`x = ${N(x)}`,[`x = ${N(-x)}`,`x = ${N(x+1)}`,`x = ${fr(d-b,a+c)}`],`Collect x on one side: ${a-c}x = ${N(d-b)}, so x = ${N(x)}.`),'Solving equations')},
+()=>{let x1,x2,y1,m,b;do{x1=R(-5,5);x2=R(-5,6);m=nz(-4,4);b=R(-6,6)}while(x1===x2);y1=m*x1+b;const y2=m*x2+b;return T(mk(`Find the equation of the line through (${N(x1)}, ${N(y1)}) and (${N(x2)}, ${N(y2)}).`,`y = ${lin(m,b)}`,[`y = ${lin(-m,b)}`,`y = ${lin(m,-b)}`,`y = ${lin(b===0?m+1:b,m)}`,`y = ${lin(m,b+1)}`,`y = ${lin(m+1,b)}`,`y = ${lin(-m,b-1)}`],`Slope = ${N(y2-y1)}/${N(x2-x1)} = ${N(m)}. Then b = ${N(b)}.`),'Linear functions')},
+()=>{const x=R(-6,6),y=R(-6,6),a=R(1,4),b=nz(-3,3);const c=a*x+y,d=x+b*y;const yt=b===1?'+ y':b===-1?'− y':sg(b)+'y';return T(mk(`Solve: ${a===1?'':a}x + y = ${N(c)} and x ${yt} = ${N(d)}`,`(${N(x)}, ${N(y)})`,[`(${N(y)}, ${N(x)})`,`(${N(-x)}, ${N(y)})`,`(${N(x)}, ${N(-y)})`,`(${N(x+1)}, ${N(y)})`,`(${N(x)}, ${N(y+1)})`],`Substitute or eliminate. Check: ${a}(${N(x)}) + ${p(y)} = ${N(c)}.`),'Systems')},
+()=>{const a=pick([2,3,5,10,100]),b=pick([2,3]),t=R(1,4);return T(mk(`If f(t) = ${a} · ${b}ᵗ, what is f(${t})?`,N(a*b**t),[N(a*b*t),N((a*b)**t),N(a+b**t)],`${a} × ${b}${sup(t)} = ${a} × ${b**t} = ${N(a*b**t)}.`),'Exponential models')},
+()=>{const h=nz(-6,6),k=nz(-8,8),a=pick([1,-1,2,-2]);return T(mk(`What is the vertex of y = ${a===1?'':a===-1?'−':N(a)}(x ${sg(-h)})² ${sg(k)}?`,`(${N(h)}, ${N(k)})`,[`(${N(-h)}, ${N(k)})`,`(${N(h)}, ${N(-k)})`,`(${N(k)}, ${N(h)})`,`(${N(-h)}, ${N(-k)})`],`Vertex form y = a(x − h)² + k has vertex (h, k).`),'Key features')},
+()=>{const a=nz(-6,6),x=nz(-8,8),b=nz(-10,10),c=a*x+b,dir=pick(['<','>','≤','≥']),flip={'<':'>','>':'<','≤':'≥','≥':'≤'},d2=a<0?flip[dir]:dir;return T(mk(`Solve: ${lin(a,b)} ${dir} ${N(c)}`,`x ${d2} ${N(x)}`,[`x ${flip[d2]} ${N(x)}`,`x ${d2} ${N(-x)}`,`x ${flip[d2]} ${N(-x)}`],`Subtract ${N(b)}, then divide by ${N(a)}${a<0?' and flip the sign':''}.`),'Inequalities')}],
+GE:[
+()=>{const x=R(20,160),k=Math.random()<.5;return k?T(mk(`Two angles form a linear pair. One is ${x}°. The other?`,`${180-x}°`,[`${x}°`,`${Math.abs(90-x)}°`,`${360-x}°`,`${190-x}°`,`${170-x}°`],`A linear pair adds to 180°.`),'Lines and angles'):T(mk(`Two lines cross. One angle is ${x}°. What is its vertical angle?`,`${x}°`,[`${180-x}°`,`${Math.abs(90-x)}°`,`${360-x}°`,`${x+10}°`],`Vertical angles are equal.`),'Lines and angles')},
+()=>{const a=R(3,9),k=pick([1.5,2,2.5,3]),b=R(3,9);return T(mk(`Similar triangles: a side of ${a} matches a side of ${fx(a*k)}. Another side of the small triangle is ${b}. Its match?`,fx(b*k),[fx(b+a*k-a),fx(b/k),fx(b*k+1)],`Scale factor ${fx(a*k)} ÷ ${a} = ${k}. ${b} × ${k} = ${fx(b*k)}.`),'Similarity')},
+()=>{const r=R(2,12),d=pick([30,45,60,90,120,180]),num=2*r*d,g=gcd(num,360),n=num/g,dd=360/g,pi=(n,d)=>`${n===1?'':n}π${d===1?'':'/'+d}`;return T(mk(`Arc length of a ${d}° arc in a circle of radius ${r}?`,pi(n,dd),[pi(r*r*d/gcd(r*r*d,360),360/gcd(r*r*d,360)),`${2*r}π`,pi(r*d/gcd(r*d,360),360/gcd(r*d,360)),`${r}π`,`${r*r}π`,pi(n+1,dd)],`(${d}/360) × 2π(${r}).`),'Circles')},
+()=>{const r=R(2,9),h=R(3,12)*3,k=Math.random()<.5;return k?T(mk(`Volume of a cone with radius ${r} and height ${h} (in terms of π)?`,`${r*r*h/3}π`,[`${r*r*h}π`,`${r*h}π`,`${2*r*h/3}π`,`${r*r*h*3}π`,`${r+h}π`],`V = 1/3 πr²h.`),'Volume'):T(mk(`Volume of a cylinder with radius ${r} and height ${h} (in terms of π)?`,`${r*r*h}π`,[`${r*r*h/3}π`,`${2*r*h}π`,`${r*h}π`,`${r*r*h*3}π`,`${r+h}π`],`V = πr²h.`),'Volume')},
+()=>{let n,d;do{n=nz(-5,5);d=R(1,5)}while(gcd(n,d)!==1);return T(mk(`A line has slope ${fr(n,d)}. What is the slope of a perpendicular line?`,fr(-d,n),[fr(d,n),fr(-n,d),fr(n,d)],`Perpendicular slopes are negative reciprocals.`),'Slopes')},
+()=>{const arc=R(20,170)*2;return T(mk(`An inscribed angle intercepts an arc of ${arc}°. What is the angle?`,`${arc/2}°`,[`${arc}°`,`${180-arc/2}°`,`${arc*2}°`],`An inscribed angle is half its intercepted arc.`),'Circles')}],
+A2:[
+()=>{const [b,r,n,d]=pick([[8,2,1,3],[27,3,2,3],[16,2,3,4],[4,2,3,2],[25,5,3,2],[32,2,2,5],[81,3,3,4]]),v=r**n;return T(mk(`${b}^(${n}/${d}) = ?`,v,[b*n/d,r,v*r],`The ${d===2?'square':d===3?'cube':d+'th'} root of ${b} is ${r}; ${r}${sup(n)} = ${v}.`),'Rational exponents')},
+()=>{const P=pick([500,1000,2000,5000]),r=pick([2,3,4,5,6]),t=pick([2,3]),A=P*(1+r/100)**t;return T(mk(`$${N(P)} earns ${r}% compounded yearly. Value after ${t} years?`,money(A),[money(P*(1+r*t/100)),money(P*(1+r/100)),money(A+P*r/100)],`${N(P)}(1.${String(r).padStart(2,'0')})${sup(t)} = ${money(A)}.`),'Exponential models')},
+()=>{const a=R(1,5),r=pick([2,3,-2]),n=R(5,8);return T(mk(`Geometric sequence ${a}, ${N(a*r)}, ${N(a*r*r)}, … What is term ${n}?`,N(a*r**(n-1)),[N(a*r**n),N(a*r*(n-1)),N(a*r**(n-2))],`aₙ = ${a} · ${p(r)}${sup(n-1)}.`),'Sequences')},
+()=>{const a=nz(-3,3),b=R(-5,5),c=R(-5,5),k=nz(-3,3),v=k**3+a*k*k+b*k+c;return T(mk(`Remainder when ${poly([1,3],[a,2],[b,1],[c,0])} is divided by x ${sg(-k)}?`,N(v),[N(-v),N(c),N(v+k)],`Remainder theorem: plug in x = ${N(k)}.`),'Polynomials')},
+()=>{const a=R(2,7),b=nz(-9,9);return T(mk(`Inverse of f(x) = ${lin(a,b)}?`,`f⁻¹(x) = (x ${sg(-b)})/${a}`,[`f⁻¹(x) = (x ${sg(b)})/${a}`,`f⁻¹(x) = ${a}x ${sg(-b)}`,`f⁻¹(x) = 1/(${lin(a,b)})`],`Swap x and y, then solve: y = (x ${sg(-b)})/${a}.`),'Inverse functions')},
+()=>{const n=R(5,40),m=['1','i','−1','−i'][n%4];return T(mk(`i${sup(n)} = ?`,m,['1','i','−1','−i'].filter(x=>x!==m),`Powers of i repeat every 4. ${n} ÷ 4 leaves ${n%4}.`),'Complex numbers')}],
+PC:[
+()=>{const V=[['0','0','1'],['π/6','1/2','√3/2'],['π/4','√2/2','√2/2'],['π/3','√3/2','1/2'],['π/2','1','0'],['π','0','−1'],['3π/2','−1','0'],['2π/3','√3/2','−1/2'],['5π/6','1/2','−√3/2'],['7π/6','−1/2','−√3/2'],['5π/4','−√2/2','−√2/2'],['11π/6','−1/2','√3/2']];const [t,s,c]=pick(V),fn=Math.random()<.5?'sin':'cos',a=fn==='sin'?s:c,pool=['0','1','−1','1/2','−1/2','√2/2','−√2/2','√3/2','−√3/2'].filter(x=>x!==a);return T(mk(`${fn}(${t}) = ?`,a,shuffle(pool).slice(0,3),`Use the unit circle point at ${t}: (cos, sin) = (${c}, ${s}).`),'Unit circle')},
+()=>{const a=nz(-4,4),b=R(-5,5),c=nz(-3,3),x=R(-3,3),g=c*x,f=v=>a*v+b;return T(mk(`f(x) = ${lin(a,b)} and g(x) = ${lin(c,0)}. What is f(g(${N(x)}))?`,N(f(g)),[N(c*f(x)),N(f(x)),N(f(g)+a)],`g(${N(x)}) = ${N(g)}, then f(${N(g)}) = ${N(f(g))}.`),'Functions')},
+()=>{const [a,b,c]=pick([[3,4,5],[5,12,13],[8,15,17],[6,8,10],[7,24,25]]),s=pick([1,-1]),t=pick([1,-1]);return T(mk(`Magnitude of the vector ⟨${N(s*a)}, ${N(t*b)}⟩?`,c,[a+b,c*c,Math.abs(s*a+t*b)||c+1],`√(${a}² + ${b}²) = ${c}.`),'Vectors')},
+()=>{const a=R(-5,6),b=R(-5,6),c=R(-5,6),d=R(-5,6),D=a*d-b*c;return T(mk(`Determinant of [${N(a)} ${N(b)}; ${N(c)} ${N(d)}]?`,N(D),[N(a*d+b*c),N(-D),N(a*b-c*d)],`ad − bc = ${N(a*d)} − ${p(b*c)} = ${N(D)}.`),'Matrices')},
+()=>{const a=R(3,9),b=R(3,9),C=pick([60,90,120]),c2=a*a+b*b-2*a*b*Math.cos(C*Math.PI/180),cs=Math.round(c2);return T(mk(`Triangle: sides ${a} and ${b} with a ${C}° angle between them. c² = ?`,cs,[a*a+b*b,Math.round(a*a+b*b+2*a*b*Math.cos(C*Math.PI/180))===cs?cs+a:Math.round(a*a+b*b+2*a*b*Math.cos(C*Math.PI/180)),(a+b)**2],`c² = ${a}² + ${b}² − 2(${a})(${b})cos ${C}°.`),'Law of cosines')},
+()=>{const a=R(2,9)*pick([2,3,4]),[rn,rd]=pick([[1,2],[1,3],[1,4],[2,3],[3,4]]);return T(mk(`Sum of the infinite geometric series with first term ${a} and ratio ${rn}/${rd}?`,fr(a*rd,rd-rn),[fr(a*rd,rd+rn),fr(a*rn,rd),N(a*2)],`S = a/(1 − r) = ${a}/(${fr(rd-rn,rd)}).`),'Sequences')},
+()=>{const L=[[30,'π/6'],[45,'π/4'],[60,'π/3'],[90,'π/2'],[120,'2π/3'],[135,'3π/4'],[150,'5π/6'],[180,'π'],[270,'3π/2']],[d,r]=pick(L),oth=shuffle(L.filter(x=>x[0]!==d)).slice(0,3).map(x=>x[0]+'°');return T(mk(`Convert ${r} radians to degrees.`,d+'°',oth,`Multiply by 180/π.`),'Radians')}],
+ST:[
+()=>{let d;do{d=Array.from({length:5},()=>R(1,20)).sort((a,b)=>a-b)}while(new Set(d).size<4);const md=d[2],s=d.reduce((a,b)=>a+b,0),mean=+(s/5).toFixed(1);return Math.random()<.5?T(mk(`Median of ${shuffle(d.slice()).join(', ')}?`,md,[mean===md?md+1:mean,d[0],d[4]-d[0]],`Order them: ${d.join(', ')}. The middle is ${md}.`),'Center'):T(mk(`Mean of ${d.join(', ')}?`,fx(mean),[fx(md===mean?md+1:md),fx(s),fx(d[4]-d[0])],`Sum ${s} ÷ 5 = ${fx(mean)}.`),'Center')},
+()=>{const q1=R(10,40),q3=q1+R(5,30);return T(mk(`Q1 = ${q1} and Q3 = ${q3}. What is the IQR?`,q3-q1,[q3+q1,(q1+q3)/2,q3],`IQR = Q3 − Q1.`),'Spread')},
+()=>{const n=R(5,9),k=R(2,4);let P=1;for(let i=0;i<k;i++)P*=n-i;return T(mk(`How many ways can ${n} people fill ${k} different jobs (order matters)?`,N(P),[N(P/fact(k)),N(n**k),N(n*k)],`${Array.from({length:k},(_,i)=>n-i).join(' × ')} = ${N(P)}.`),'Counting')},
+()=>{const a=pick([0.2,0.3,0.4,0.5,0.6]),b=pick([0.1,0.25,0.5,0.7]);return T(mk(`A and B are independent. P(A) = ${a}, P(B) = ${b}. P(A and B)?`,fx(+(a*b).toFixed(3)),[fx(+(a+b).toFixed(2)),fx(+(a+b-a*b).toFixed(3)),fx(+Math.abs(a-b).toFixed(2))],`Multiply: ${a} × ${b}.`),'Independence')},
+()=>{const w=R(2,20)*5,pw=pick([0.1,0.2,0.25,0.4,0.5]),c=R(1,8);const ev=+(w*pw-c).toFixed(2);const M2=v=>(v<0?'−$':'$')+Math.abs(v).toFixed(2);return T(mk(`A game costs $${c}. You win $${w} with probability ${pw}. Expected net gain?`,M2(ev),[M2(w*pw),M2(w-c),M2(-ev),M2(w*pw+c),M2(-c)],`${w} × ${pw} − ${c} = ${M2(ev)}.`),'Expected value')},
+()=>{const mu=R(50,90),sd=R(3,10),k=pick([1,2,3]),pc={1:'68%',2:'95%',3:'99.7%'}[k];return T(mk(`Normal data: mean ${mu}, SD ${sd}. About what percent is between ${mu-k*sd} and ${mu+k*sd}?`,pc,['68%','95%','99.7%','50%'].filter(x=>x!==pc),`That's within ${k} SD of the mean.`),'Normal distribution')},
+()=>{const a=R(10,40),b=R(10,40),t=a+b;return T(mk(`${a} of ${t} seniors drive to school. One senior is picked at random. P(drives)?`,fr(a,t),[fr(b,t),fr(a,b),fr(a+1,t),fr(a,t+a),fr(1,2)],`${a} out of ${t}.`),'Probability')}]
+};
+GEN.A1=GEN[9];GEN.GE=GEN[10];GEN.A2=GEN[11].slice(0,4);GEN.ST=[GEN[11][4],GEN[12][5]];GEN.PC=[GEN[12][3],GEN[12][4]];
+GEN[6].splice(4,1);
+const GTAG={K:['Counting','Adding','Taking away','Counting','Comparing'],1:['Adding within 20','Subtracting within 20','Place value','Ten more, ten less','Missing number'],2:['Adding','Subtracting','Money','Odd and even','Place value'],3:['Fluency','Fluency','Rounding','Area','Perimeter'],4:['Multiplying','Dividing','Adding fractions','Factors and multiples','Angles'],5:['Decimal operations','Powers of ten','Adding fractions','Volume','Expressions'],6:['Percent','Equations','Equations','GCF and LCM','Unit rate'],7:['Integers','Equations','Percent problems','Circles','Probability'],8:['Slope','Pythagorean theorem','Exponents','Scientific notation','Equations'],A1:['Polynomials','Expressions','Quadratics','Functions','Sequences'],GE:['Polygons','Distance','Midpoint','Right triangles','Circles'],A2:['Logarithms','Exponential equations','Complex numbers','Series'],ST:['Normal distribution','Counting'],PC:['Radians','Limits']};
+for(const g in GTAG)GEN[g]=GEN[g].map((f,i)=>()=>{const o=f();o.topic=GTAG[g][i];return o});
+for(const g in EXTRA)GEN[g]=GEN[g].concat(EXTRA[g]);
+for(const g of ['9','10','11','12'])delete GEN[g];
+
 /* ---------- question bank: concept questions with worked explanations ---------- */
 const BANK={
-K:`Which shape is round?~Circle~Square~Triangle~Rectangle~A circle is round. It has no corners and no straight sides.
-How many sides does a triangle have?~3~4~5~0~A triangle has 3 sides and 3 corners.
-How many corners does a square have?~4~3~5~6~A square has 4 equal sides and 4 corners.
-How many fingers are on one hand?~5~4~10~6~Count them: a thumb and 4 fingers make 5.
-Count by tens: 10, 20, 30, __~40~31~50~35~Counting by tens adds 10 each time: 30 + 10 = 40.
-Which one is the number ten?~10~1~100~20~Ten is written with a 1 and a 0: 10.
-You have 3 crayons and get 1 more. How many now?~4~3~2~5~3 and 1 more is 4.
-6 − 6 = ?~0~6~12~1~Take away all 6 and nothing is left: 0.
-5 + 0 = ?~5~0~6~50~Adding zero changes nothing, so 5 + 0 = 5.
-What comes next? 1, 2, 3, 4, __~5~6~3~7~Count up by one: after 4 comes 5.
-Which is more: 7 or 4?~7~4~They are the same~Neither~7 comes after 4 when we count, so 7 is more.
-Count on: 17, 18, 19, __~20~21~10~30~After 19 comes 20.
-What number comes before 8?~7~9~6~5~Count: 6, 7, 8. The number just before 8 is 7.
-Which shape has 4 equal sides?~Square~Circle~Triangle~Oval~All 4 sides of a square are the same length.`,
-1:`Which is greater: 61 or 59?~61~59~They are equal~Can't tell~Compare the tens first: 6 tens is more than 5 tens.
-50 + 20 = ?~70~52~30~72~5 tens + 2 tens = 7 tens = 70.
-80 − 30 = ?~50~110~40~60~8 tens − 3 tens = 5 tens = 50.
-Count by fives: 5, 10, 15, __~20~16~25~30~Add 5 each time: 15 + 5 = 20.
-The short hand is on 3 and the long hand is on 12. What time is it?~3:00~12:03~12:00~3:30~The short hand shows the hour (3). The long hand on 12 means o'clock.
-How many sides does a rectangle have?~4~3~5~6~A rectangle has 4 sides and 4 square corners.
-Which number has 7 tens and 2 ones?~72~27~9~702~7 tens is 70, plus 2 ones makes 72.
-Tom has 12 marbles. He gives 5 away. How many are left?~7~17~8~6~Giving away means subtract: 12 − 5 = 7.
-A pizza is cut into 2 equal parts. How many parts is one half?~1~2~3~4~One half means 1 of 2 equal parts.
-100 comes right after which number?~99~101~90~10~Count: 98, 99, 100.
-11 + 11 = ?~22~21~12~23~1 ten + 1 ten = 2 tens and 1 one + 1 one = 2 ones: 22.
-3 + 4 + 2 = ?~9~8~10~7~3 + 4 = 7, then 7 + 2 = 9.
-__ − 3 = 9~12~6~11~13~Think: 9 + 3 = 12, so 12 − 3 = 9.`,
-2:`3 + 3 + 3 + 3 = ?~12~9~15~10~Four 3s: 3, 6, 9, 12.
-Which number is 3 hundreds, 0 tens, 7 ones?~307~370~37~3007~Hundreds 3, tens 0, ones 7 makes 307.
-How many cents is a quarter worth?~25¢~10¢~5¢~50¢~A quarter is worth 25 cents.
-How many centimeters are in 1 meter?~100~10~1,000~12~1 meter = 100 centimeters.
-Count by hundreds: 200, 300, 400, __~500~401~410~600~Add 100 each time: 400 + 100 = 500.
-A clock shows 7:30. What time is it 1 hour later?~8:30~7:31~8:00~6:30~Add 1 to the hour and keep the minutes: 8:30.
-Which shape has 6 sides?~Hexagon~Pentagon~Octagon~Square~Hexa means 6. A pentagon has 5 sides and an octagon has 8.
-Which is true?~529 < 592~529 > 592~529 = 592~592 < 529~Same hundreds (5). Compare tens: 2 tens < 9 tens, so 529 < 592.
-Sam had 52 stickers and got 19 more. How many does he have now?~71~61~33~72~Got more means add: 52 + 19 = 71.
-A rectangle has 3 rows of 4 squares. How many squares in all?~12~7~10~16~3 rows of 4: 4 + 4 + 4 = 12.
-How many sides do 2 triangles have in all?~6~3~5~8~Each triangle has 3 sides: 3 + 3 = 6.
-1 dollar is how many cents?~100¢~10¢~50¢~1,000¢~One dollar equals 100 cents.
-What is 100 more than 645?~745~655~646~545~Add 1 to the hundreds digit: 6 becomes 7, so 745.`,
-3:`Which fraction means one half?~1/2~2/1~1/3~2/2~One half is 1 part out of 2 equal parts: 1/2.
-Which fraction is largest?~3/4~1/4~2/4~1/2~1/2 is the same as 2/4. Of all these fourths, 3/4 is the most.
-9 × 0 = ?~0~9~1~90~Anything times 0 is 0.
-7 × 1 = ?~7~1~8~0~Anything times 1 stays the same.
-4 × 25 = ?~100~29~125~90~Four quarters make a dollar: 25 + 25 + 25 + 25 = 100.
-532 + 289 = ?~821~811~721~822~Ones: 2 + 9 = 11, carry 1. Tens: 3 + 8 + 1 = 12, carry 1. Hundreds: 5 + 2 + 1 = 8. Answer 821.
-700 − 256 = ?~444~556~454~544~Count up: 256 + 44 = 300, then + 400 = 700. 44 + 400 = 444.
-24 cookies are shared equally by 6 friends. How many does each get?~4~18~30~6~Sharing equally means divide: 24 ÷ 6 = 4.
-5 bags have 8 apples each. How many apples in all?~40~13~45~35~Equal groups means multiply: 5 × 8 = 40.
-Which fraction is equal to 2/4?~1/2~2/8~4/2~1/4~2 out of 4 parts is half of the whole, so 2/4 = 1/2.
-How many minutes are in 1 hour?~60~100~30~24~1 hour = 60 minutes.
-A movie starts at 2:15 and lasts 45 minutes. When does it end?~3:00~2:60~3:15~2:45~15 + 45 = 60 minutes, which is 1 hour. 2:15 + 1 hour of minutes = 3:00.
-Which is the same as 4 × 3?~3 + 3 + 3 + 3~4 + 3~4 + 4 + 4 + 4~43~4 × 3 means 4 groups of 3: 3 + 3 + 3 + 3.
-How many grams are in 1 kilogram?~1,000~100~10~10,000~Kilo means 1,000: 1 kg = 1,000 g.`,
-4:`125 × 8 = ?~1,000~1,008~900~825~100 × 8 = 800 and 25 × 8 = 200. 800 + 200 = 1,000.
-Which number is prime?~13~15~21~9~13 has only two factors: 1 and 13. 15 = 3 × 5, 21 = 3 × 7, 9 = 3 × 3.
-Which fraction equals 0.7?~7/10~7/100~1/7~70/10~0.7 is seven tenths: 7/10.
-Write 0.45 as a fraction.~45/100~45/10~4/5~45/1,000~0.45 is forty-five hundredths: 45/100.
-Which is greater: 0.6 or 0.58?~0.6~0.58~They are equal~Can't tell~0.6 = 0.60, and 60 hundredths is more than 58 hundredths.
-Round 48,762 to the nearest thousand.~49,000~48,000~48,800~50,000~The hundreds digit is 7 (5 or more), so round up to 49,000.
-How many degrees is a straight angle?~180°~90°~360°~100°~A straight angle makes a straight line: 180°.
-3 × 2/5 = ?~6/5~6/15~3/10~5/6~Multiply only the top: 3 × 2 = 6, so 6/5.
-1,000 × 6 = ?~6,000~600~60,000~1,006~6 thousands = 6,000.
-4,503 − 1,786 = ?~2,717~2,817~3,283~2,727~Regroup carefully. Check: 2,717 + 1,786 = 4,503.
-How many inches are in 3 feet?~36~30~12~33~1 foot = 12 inches, so 3 × 12 = 36.
-The rule is "add 7": 4, 11, 18, 25, __~32~31~33~28~25 + 7 = 32.
-Which fraction equals 1/3?~2/6~1/6~3/1~2/3~Multiply the top and bottom by 2: 1/3 = 2/6.
-28 students sit in groups of 4. How many groups?~7~6~8~24~28 ÷ 4 = 7.`,
-5:`0.6 × 0.4 = ?~0.24~2.4~0.024~0.1~6 × 4 = 24. There are two decimal places in all, so 0.24.
-4.8 ÷ 0.6 = ?~8~0.8~80~4.2~Multiply both by 10: 48 ÷ 6 = 8.
-2/3 × 3/5 = ?~2/5~5/8~9/10~6/8~Multiply across: 6/15, which simplifies to 2/5.
-1/4 ÷ 2 = ?~1/8~1/2~2/4~8~Half of a fourth is an eighth: 1/4 × 1/2 = 1/8.
-10³ = ?~1,000~30~100~10,000~10 × 10 × 10 = 1,000.
-(8 + 2) × 5 = ?~50~18~40~30~Parentheses first: 8 + 2 = 10. Then 10 × 5 = 50.
-Round 3.476 to the nearest tenth.~3.5~3.4~3.48~4~The hundredths digit is 7, so round the tenths up: 3.5.
-Which number is largest?~0.9~0.89~0.099~0.809~Compare the tenths: 9 tenths beats 8, 0 and 8 tenths.
-What is the x-coordinate of the point (3, 5)?~3~5~8~15~In (x, y), x comes first: 3.
-Write 2 1/2 as an improper fraction.~5/2~3/2~7/2~2/5~2 wholes = 4/2. Add 1/2 to get 5/2.
-Write 7/4 as a mixed number.~1 3/4~1 1/4~1 4/3~3 1/4~7 ÷ 4 = 1 remainder 3, so 1 3/4.
-How many milliliters are in 3 liters?~3,000~300~30~30,000~1 L = 1,000 mL, so 3 L = 3,000 mL.
-A recipe uses 3/4 cup of flour per batch. How much for 4 batches?~3 cups~3/16 cup~4 3/4 cups~12 cups~4 × 3/4 = 12/4 = 3 cups.
-Which means "add 6 and 2, then multiply by 3"?~(6 + 2) × 3~6 + 2 × 3~6 × 2 + 3~3 + 6 × 2~Parentheses make the adding happen first.
-Which decimal equals 3/5?~0.6~0.35~3.5~0.53~3/5 = 6/10 = 0.6.`,
-6:`Simplify the ratio 12 boys to 18 girls.~2:3~3:2~1:2~4:5~Divide both by 6: 12:18 = 2:3.
-Write 3/8 as a decimal.~0.375~3.8~0.83~0.035~3 ÷ 8 = 0.375.
-Evaluate 2³ × 3²~72~36~54~30~2³ = 8 and 3² = 9. 8 × 9 = 72.
-What is the LCM of 6 and 8?~24~48~14~2~Multiples of 8: 8, 16, 24. 24 is the first one 6 also divides.
-|−9| = ?~9~−9~0~1/9~Absolute value is distance from 0, so it is never negative: 9.
-Area of a triangle with base 10 and height 6?~30~60~16~32~A = ½ × base × height = ½ × 10 × 6 = 30.
-A car travels 240 miles in 4 hours. What is its speed?~60 mph~960 mph~236 mph~40 mph~Speed = distance ÷ time = 240 ÷ 4 = 60 mph.
-2/3 ÷ 4/9 = ?~3/2~8/27~2/3~4/3~Multiply by the reciprocal: 2/3 × 9/4 = 18/12 = 3/2.
-What is the mean of 4, 8, 6, 10, 7?~7~6~8~35~The sum is 35. Divide by 5 values: 7.
-What is the median of 3, 9, 4, 7, 12?~7~4~9~7.5~In order: 3, 4, 7, 9, 12. The middle value is 7.
-Which expression equals 3(x + 4)?~3x + 12~3x + 4~x + 12~7x~Distribute: 3·x + 3·4 = 3x + 12.
-Volume of a cube with 5 cm sides?~125 cm³~25 cm³~15 cm³~150 cm³~V = 5 × 5 × 5 = 125 cm³.
-Which value is a solution of x > 5?~6~5~0~−6~Only 6 is greater than 5. 5 is not greater than itself.
-Write 1.25 as a fraction.~5/4~1/25~4/5~12/5~1.25 = 125/100 = 5/4.
-Which number is least?~−7~−2~0~3~On a number line, −7 is farthest to the left.
-Surface area of a cube with 3-unit sides?~54~27~9~36~6 faces × (3 × 3) = 6 × 9 = 54.`,
-7:`−36 ÷ (−9) = ?~4~−4~−27~324~Negative ÷ negative is positive: 36 ÷ 9 = 4.
-Solve: x/4 + 2 = 9~x = 28~x = 44~x = 7/4~x = 11~Subtract 2: x/4 = 7. Multiply by 4: x = 28.
-What is 8% sales tax on $25?~$2.00~$0.20~$8.00~$27.00~0.08 × 25 = 2.00.
-Simplify: 5x + 3 − 2x + 7~3x + 10~7x + 10~3x + 4~13x~Combine like terms: 5x − 2x = 3x and 3 + 7 = 10.
-Solve: 2x + 3 < 11~x < 4~x > 4~x < 7~x < 5.5~Subtract 3: 2x < 8. Divide by 2: x < 4.
-Solve the proportion 3/5 = x/40~x = 24~x = 8~x = 38~x = 15~40 ÷ 5 = 8, so x = 3 × 8 = 24.
-On a map 1 inch = 25 miles. How far is 3.5 inches?~87.5 miles~75 miles~28.5 miles~92.5 miles~3.5 × 25 = 87.5 miles.
-What is the supplement of a 65° angle?~115°~25°~295°~35°~Supplementary angles add to 180°: 180 − 65 = 115.
-What is the complement of a 65° angle?~25°~115°~35°~295°~Complementary angles add to 90°: 90 − 65 = 25.
-A price goes from $40 to $50. What is the percent change?~25% increase~20% increase~10% increase~25% decrease~The change is 10. 10 ÷ 40 = 0.25 = a 25% increase.
-Two coins are flipped. What is P(both heads)?~1/4~1/2~1/3~3/4~The outcomes are HH, HT, TH, TT. Only 1 of the 4 is both heads.
-Expand: −2(3x − 4)~−6x + 8~−6x − 8~6x − 8~−6x + 4~−2 · 3x = −6x and −2 · (−4) = +8.
-(−2)³ = ?~−8~8~−6~6~(−2)(−2)(−2) = 4 · (−2) = −8.
-Simple interest on $500 at 4% per year for 3 years?~$60~$20~$560~$600~I = P × r × t = 500 × 0.04 × 3 = 60.
-Area of a trapezoid with bases 6 and 10 and height 4?~32~64~40~20~A = ½(6 + 10) × 4 = 8 × 4 = 32.
-Write −3/4 as a decimal.~−0.75~−0.34~−1.33~0.75~3 ÷ 4 = 0.75. Keep the negative sign.`,
-8:`√144 = ?~12~72~14~11~12 × 12 = 144.
-∛64 = ?~4~8~16~21.33~4 × 4 × 4 = 64.
-5⁰ = ?~1~0~5~undefined~Any nonzero number to the 0 power is 1.
-3⁻² = ?~1/9~−9~−6~9~A negative exponent means the reciprocal: 1/3² = 1/9.
-Volume of a cylinder with r = 3 and h = 10?~90π~30π~60π~9π~V = πr²h = π × 9 × 10 = 90π.
-Volume of a cone with r = 3 and h = 10?~30π~90π~10π~60π~V = ⅓πr²h = ⅓ × 90π = 30π.
-Volume of a sphere with r = 3?~36π~27π~12π~108π~V = 4/3 πr³ = 4/3 × 27π = 36π.
-Which number is irrational?~√7~√49~0.25~3/8~7 is not a perfect square, so √7 never ends or repeats. √49 = 7.
-Solve the system: y = 2x and x + y = 12~(4, 8)~(8, 4)~(6, 6)~(3, 9)~Substitute: x + 2x = 12, so x = 4 and y = 8.
-Which set of points is a function?~{(1,2), (2,3), (3,4)}~{(1,2), (1,3), (2,4)}~{(2,1), (2,5), (3,0)}~{(0,0), (0,1), (1,1)}~A function gives each x only one y. Only the first set never repeats an x.
-The angles of a triangle add up to?~180°~360°~90°~270°~Every triangle's angles total 180°.
-Move (2, −3) 4 right and 5 up. Where is it now?~(6, 2)~(−2, 2)~(6, −8)~(7, 1)~x: 2 + 4 = 6. y: −3 + 5 = 2.
-Reflect (5, 2) over the x-axis.~(5, −2)~(−5, 2)~(−5, −2)~(2, 5)~Over the x-axis, x stays the same and y changes sign.
-What is the slope of a horizontal line?~0~undefined~1~−1~A horizontal line never rises, so its slope is 0.
-Line with slope −2 and y-intercept 5?~y = −2x + 5~y = 5x − 2~y = 2x + 5~y = −2x − 5~Use y = mx + b with m = −2 and b = 5.
-√50 is between which two whole numbers?~7 and 8~6 and 7~8 and 9~24 and 25~7² = 49 and 8² = 64, and 50 is between them.`,
-9:`Factor: x² − 9~(x + 3)(x − 3)~(x − 3)²~(x + 9)(x − 1)~(x + 3)²~Difference of squares: a² − b² = (a + b)(a − b).
-Solve: x² = 49~x = ±7~x = 7~x = 24.5~x = ±24.5~Both 7² and (−7)² equal 49.
-Discriminant of x² + 4x + 5?~−4~36~4~21~b² − 4ac = 16 − 20 = −4.
-Vertex of y = (x − 2)² + 3?~(2, 3)~(−2, 3)~(3, 2)~(2, −3)~Vertex form y = (x − h)² + k has vertex (h, k).
-Slope of the line 2x + 3y = 12?~−2/3~2/3~−3/2~4~Solve for y: y = −2/3 x + 4.
-Solve: |x − 4| = 6~x = 10 or x = −2~x = 10 only~x = 2 or x = −10~x = 10 or x = 2~x − 4 = 6 or x − 4 = −6.
-Simplify: (3x²)(4x³)~12x⁵~7x⁵~12x⁶~7x⁶~Multiply the numbers (12) and add the exponents (2 + 3 = 5).
-3, 6, 12, … What is the 6th term?~96~48~192~36~Each term doubles: 3 · 2⁵ = 96.
-Domain of f(x) = √(x − 3)?~x ≥ 3~x > 3~all real numbers~x ≥ −3~The inside of a square root can't be negative: x − 3 ≥ 0.
-Solve the system: x + y = 10 and x − y = 4~(7, 3)~(3, 7)~(6, 4)~(5, 5)~Add the equations: 2x = 14, so x = 7 and y = 3.
-Simplify √72~6√2~8√2~2√6~3√6~√72 = √36 · √2 = 6√2.
-$1,000 earns 5% compounded yearly. Value after 2 years?~$1,102.50~$1,100.00~$1,050.00~$1,105.00~1,000 × 1.05² = 1,000 × 1.1025 = 1,102.50.
-Which line is parallel to y = 3x + 1?~y = 3x − 4~y = −3x + 1~y = −⅓x + 2~y = x + 3~Parallel lines have equal slopes (3).
-A line has slope 2/5. What slope is perpendicular?~−5/2~5/2~−2/5~2/5~A perpendicular slope is the negative reciprocal.
-Solve: −3x + 7 ≥ 22~x ≤ −5~x ≥ −5~x ≤ 5~x ≥ 5~−3x ≥ 15. Dividing by a negative flips the sign: x ≤ −5.
-Positive solution of x² − 2x − 4 = 0, to 2 decimals?~3.24~1.24~2.00~4.47~x = (2 + √20)/2 = 1 + √5 ≈ 3.24.
-Range of y = x² + 1?~y ≥ 1~y ≥ 0~all real numbers~y ≤ 1~x² is never below 0, so y is never below 1.
-Simplify: (2x³)²~4x⁶~2x⁶~4x⁵~4x⁹~Square each part: 2² = 4 and (x³)² = x⁶.
-f(x) = 2x + 1 and g(x) = x². What is f(g(3))?~19~49~13~10~Inside first: g(3) = 9. Then f(9) = 19.`,
-10:`Each exterior angle of a regular octagon?~45°~135°~60°~40°~Exterior angles total 360°: 360 ÷ 8 = 45°.
-sin 30° = ?~0.5~0.866~1~0.577~In a 30-60-90 triangle, the side opposite 30° is half the hypotenuse.
-Right triangle: opposite = 7, hypotenuse = 25. What is sin θ?~7/25~24/25~7/24~25/7~sin θ = opposite ÷ hypotenuse.
-Arc length of a 60° arc in a circle of radius 6?~2π~6π~π~12π~60/360 × 2π(6) = 1/6 × 12π = 2π.
-Circle with center (3, −1) and radius 4?~(x − 3)² + (y + 1)² = 16~(x + 3)² + (y − 1)² = 16~(x − 3)² + (y + 1)² = 4~(x − 3)² + (y − 1)² = 16~Use (x − h)² + (y − k)² = r² with r² = 16.
-45-45-90 triangle with legs of 5. Hypotenuse?~5√2~10~5√3~25~In a 45-45-90 triangle, hypotenuse = leg × √2.
-30-60-90 triangle with short leg 4. Hypotenuse?~8~4√3~4√2~6~In a 30-60-90 triangle, hypotenuse = 2 × short leg.
-Similar triangles, scale factor 3. Small area is 10. Large area?~90~30~60~13~Areas scale by the square of the factor: 3² × 10 = 90.
-Volume of a pyramid with base area 36 and height 10?~120~360~180~46~V = ⅓ × base × height = ⅓ × 36 × 10 = 120.
-An inscribed angle intercepts an 80° arc. Its measure?~40°~80°~160°~100°~An inscribed angle is half of its arc.
-Vertical angles are always…~equal~supplementary~complementary~90°~Vertical angles are congruent (equal).
-A triangle has sides 5, 12, 13. It is…~a right triangle~acute~obtuse~not a triangle~5² + 12² = 169 = 13², so it has a right angle.
-Which side lengths cannot make a triangle?~3, 4, 8~3, 4, 5~5, 5, 5~6, 8, 9~Any two sides must add to more than the third: 3 + 4 < 8.
-Rotate (3, 1) 90° counterclockwise about the origin.~(−1, 3)~(1, −3)~(−3, −1)~(3, −1)~A 90° counterclockwise turn sends (x, y) to (−y, x).
-Surface area of a sphere with r = 3?~36π~12π~9π~108π~SA = 4πr² = 4π × 9 = 36π.
-A 12 ft ladder makes a 70° angle with the ground. How high does it reach?~11.28 ft~4.10 ft~32.97 ft~12.77 ft~height = 12 × sin 70° ≈ 11.28 ft.
-cos θ = 0.5 for an acute angle θ. Find θ.~60°~30°~45°~90°~cos 60° = 0.5. On the calculator: inv, cos, 0.5.
-Slope of a line perpendicular to y = −3x + 2?~1/3~3~−1/3~−3~The negative reciprocal of −3 is 1/3.
-How many diagonals does a pentagon have?~5~10~3~2~n(n − 3)/2 = 5 × 2 ÷ 2 = 5.
-Converse of "If it rains, then the ground is wet"?~If the ground is wet, then it rains.~If it does not rain, then the ground is not wet.~If the ground is not wet, then it did not rain.~It rains and the ground is wet.~The converse swaps the "if" part and the "then" part.`,
-11:`i² = ?~−1~1~i~−i~By definition i = √−1, so i² = −1.
-(2 + i)(2 − i) = ?~5~3~4~4 − 2i~4 − i² = 4 − (−1) = 5.
-log 1000 = ?~3~100~30~10~10³ = 1000.
-ln(e⁵) = ?~5~e~1~5e~ln and e undo each other.
-Inverse of f(x) = 2x + 6?~(x − 6)/2~(x + 6)/2~2x − 6~1/(2x + 6)~Swap x and y: x = 2y + 6, so y = (x − 6)/2.
-Solve eˣ = 20, to 2 decimals.~x = 3.00~x = 1.30~x = 10.00~x = 0.33~x = ln 20 ≈ 2.996, which rounds to 3.00.
-Horizontal asymptote of y = (3x + 1)/(x − 2)?~y = 3~y = 2~x = 2~y = 0~Same degree on top and bottom: the ratio of leading coefficients, 3/1.
-Vertical asymptote of y = (3x + 1)/(x − 2)?~x = 2~x = −2~y = 3~x = −1/3~The denominator is 0 at x = 2.
-Degree of 4x⁵ − 3x² + 7?~5~4~3~7~The highest power of x is 5.
-Remainder of (x³ − 2x + 4) ÷ (x − 2)?~8~4~0~12~Remainder theorem: f(2) = 8 − 4 + 4 = 8.
-2 + 6 + 18 + 54 + 162 = ?~242~162~486~240~Geometric sum: 2(3⁵ − 1)/(3 − 1) = 242.
-Simplify: (x² − 4)/(x − 2)~x + 2~x − 2~x² − 2~2~x² − 4 = (x + 2)(x − 2). Cancel the (x − 2).
-Solve: √(x + 5) = 4~x = 11~x = 21~x = −1~x = 3~Square both sides: x + 5 = 16, so x = 11.
-$500 at 6% compounded continuously for 10 years?~$911.06~$800.00~$895.42~$530.92~A = Pe^(rt) = 500e^0.6 ≈ 911.06.
-8^(2/3) = ?~4~2~16~5.33~The cube root of 8 is 2, then 2² = 4.
-Period of y = sin(2x)?~π~2π~4π~π/2~Period = 2π ÷ 2 = π.
-Amplitude of y = 3 cos x?~3~1~6~1/3~The amplitude is the number in front: 3.
-How many real solutions does x² + 4 = 0 have?~none~one~two~infinitely many~x² = −4 has no real solution (x = ±2i).
-[Statistics] How many ways to choose 3 items from 8? (₈C₃)~56~336~24~512~8·7·6 ÷ (3·2·1) = 336 ÷ 6 = 56.
-[Statistics] Mean 70, standard deviation 5, normal data. About what percent lies between 65 and 75?~68%~95%~50%~99.7%~Within 1 standard deviation of the mean holds about 68% of normal data.`,
-12:`[Calculus] d/dx (sin x) = ?~cos x~−cos x~−sin x~tan x~The derivative of sin x is cos x.
-[Calculus] d/dx (eˣ) = ?~eˣ~x·eˣ⁻¹~ln x~1/x~eˣ is its own derivative.
-[Calculus] d/dx (ln x) = ?~1/x~ln x~eˣ~x~The derivative of ln x is 1/x.
-[Calculus] lim as x→3 of (x² − 9)/(x − 3)?~6~0~3~does not exist~Factor: (x + 3)(x − 3)/(x − 3) = x + 3, which goes to 6.
-[Calculus] ∫ 2x dx = ?~x² + C~2x² + C~2 + C~x + C~Reverse the power rule: 2 · x²/2 = x², plus C.
-[Calculus] Derivative of (3x + 1)⁴?~12(3x + 1)³~4(3x + 1)³~12(3x + 1)⁴~3(3x + 1)³~Chain rule: 4(3x + 1)³ times the inside's derivative, 3.
-[Calculus] Derivative of x² sin x?~2x sin x + x² cos x~2x cos x~2x sin x~x² cos x~Product rule: f′g + fg′.
-[Calculus] s(t) = t³ − 2t. Velocity at t = 2?~10~4~12~8~v = s′(t) = 3t² − 2 = 12 − 2 = 10.
-[Precalculus] sin²θ + cos²θ = ?~1~0~tan θ~2~This is the Pythagorean identity.
-[Precalculus] Exact value of cos(π/3)?~1/2~√3/2~√2/2~1~π/3 is 60°, and cos 60° = 1/2.
-[Precalculus] Solve 2 sin x = 1 for 0 ≤ x ≤ π/2.~x = π/6~x = π/3~x = π/4~x = π/2~sin x = 1/2 when x = π/6 (30°).
-[Precalculus] tan(π/4) = ?~1~0~√3~undefined~At 45°, opposite = adjacent, so tan = 1.
-[Precalculus] 8 + 4 + 2 + 1 + … (forever) = ?~16~14~32~diverges~Infinite geometric sum: a/(1 − r) = 8/(1 − ½) = 16.
-[Precalculus] Magnitude of the vector ⟨3, 4⟩?~5~7~25~1~√(3² + 4²) = √25 = 5.
-[Precalculus] Determinant of the matrix [2 3; 1 4]?~5~11~8~3~ad − bc = 2·4 − 3·1 = 5.
-[Precalculus] sin(1.2) with 1.2 in radians, to 3 decimals?~0.932~0.021~0.362~0.993~Switch the calculator to RAD: sin(1.2) ≈ 0.932.
-[Statistics] A fair coin is flipped 3 times. P(exactly 2 heads)?~3/8~1/4~1/2~2/3~HHT, HTH and THH: 3 of the 8 possible outcomes.
-[Statistics] Test scores: mean 80, standard deviation 6. What is the z-score of 92?~2~−2~12~1.5~z = (92 − 80) ÷ 6 = 2.`};
-const G=['K','1','2','3','4','5','6','7','8','9','10','11','12'];
-const COURSE={9:'Algebra 1',10:'Geometry',11:'Algebra 2',12:'Precalculus'};
-const BQ={};G.forEach(g=>BQ[g]=BANK[g].trim().split('\n').map(l=>{let topic;l=l.replace(/^\[(.+?)\]\s*/,(m,t)=>{topic=t;return ''});const [q,a,w1,w2,w3,ex]=l.split('~');return {q,a,w:[w1,w2,w3],ex,topic}}));
+"K":`[Counting|K.CC.A.1] Count by tens: 10, 20, 30, __. What comes next?~40~31~35~50~Counting by tens adds one more ten each time: 30, then 40.
+[Counting|K.CC.A.1] What number comes right before 10?~9~11~8~1~When we count, 9 comes just before 10.
+[Counting|K.CC.A.2] Start at 14 and count on. What number comes next?~15~13~16~41~After 14 we say 15.
+[Counting|K.CC.A.3] Which number is "twelve"?~12~21~2~20~Twelve is written with a 1 and a 2: 12.
+[Counting|K.CC.A.3] Which number is "zero"?~0~10~1~6~Zero means none at all. We write it 0.
+[Counting|K.CC.B.4] You count 6 bears. Then you count them again in a new order. How many now?~6~7~5~12~Moving things around does not change how many there are.
+[Counting|K.CC.B.5] How many fingers are on one hand?~5~4~10~6~Count them: 1, 2, 3, 4, 5.
+[Counting|K.CC.B.5] How many wheels are on a tricycle?~3~2~4~1~Tri means three. A tricycle has 3 wheels.
+[Comparing|K.CC.C.6] Mia has 4 stickers. Leo has 7. Who has more?~Leo~Mia~They are the same~Nobody~7 is more than 4, so Leo has more.
+[Comparing|K.CC.C.6] Which group has fewer: 3 cars or 8 cars?~3 cars~8 cars~They are equal~Neither~3 is less than 8, so 3 cars is fewer.
+[Comparing|K.CC.C.7] Which number is smaller: 9 or 6?~6~9~They are equal~15~6 comes before 9 when we count, so 6 is smaller.
+[Adding|K.OA.A.1] 2 birds sit on a fence. 3 more fly over. How many birds now?~5~4~6~1~2 and 3 more make 5.
+[Adding|K.OA.A.2] You have 4 crayons and get 2 more. How many crayons?~6~5~7~2~Count on from 4: 5, 6. You have 6.
+[Taking away|K.OA.A.2] There are 5 cookies. You eat 1. How many are left?~4~6~5~3~5 take away 1 leaves 4.
+[Taking away|K.OA.A.2] 8 balloons. 3 float away. How many are left?~5~11~6~4~8 take away 3 is 5.
+[Making numbers|K.OA.A.3] Which shows another way to make 5?~4 and 1~3 and 3~2 and 2~5 and 1~4 + 1 = 5.
+[Making numbers|K.OA.A.3] 6 is the same as 4 and __?~2~3~1~10~4 + 2 = 6.
+[Making 10|K.OA.A.4] 7 and how many more make 10?~3~2~4~17~7 + 3 = 10.
+[Making 10|K.OA.A.4] 9 and how many more make 10?~1~2~0~19~9 + 1 = 10.
+[Facts to 5|K.OA.A.5] 3 + 2 = ?~5~4~6~1~3 and 2 more is 5.
+[Facts to 5|K.OA.A.5] 4 − 4 = ?~0~4~8~1~Take away all of them and none are left.
+[Tens and ones|K.NBT.A.1] 13 is 10 and __ more.~3~1~13~30~13 is one ten and three ones.
+[Tens and ones|K.NBT.A.1] 10 and 8 more makes what number?~18~81~108~10~One ten and eight ones is 18.
+[Measuring|K.MD.A.1] Which word tells how heavy something is?~Weight~Length~Color~Shape~Weight tells how heavy.
+[Measuring|K.MD.A.2] A pencil and a crayon stand side by side. The pencil sticks up higher. Which is longer?~The pencil~The crayon~They are the same~You can't tell~The one that sticks out farther is longer.
+[Measuring|K.MD.A.2] Which is heavier: a bowling ball or a feather?~A bowling ball~A feather~They weigh the same~A cloud~A bowling ball is much heavier.
+[Sorting|K.MD.B.3] You sort buttons by color. Which is a color group?~Red buttons~Big buttons~Round buttons~Old buttons~Sorting by color puts all red buttons together.
+[Shapes|K.G.A.1] The clock is above the board. Where is the board?~Below the clock~Above the clock~Beside the door~Inside the clock~If the clock is above, the board is below.
+[Shapes|K.G.A.2] Which shape has 4 equal sides?~Square~Triangle~Circle~Oval~A square has 4 sides that are all the same length.
+[Shapes|K.G.A.2] A can of soup is shaped like a…~Cylinder~Cube~Cone~Sphere~A can has round ends and straight sides: a cylinder.
+[Shapes|K.G.A.2] A ball is shaped like a…~Sphere~Cube~Cylinder~Cone~A ball is round all over: a sphere.
+[Shapes|K.G.A.2] An ice cream cone is shaped like a…~Cone~Cube~Sphere~Square~It has a point and a round top: a cone.
+[Shapes|K.G.A.3] Which shape is flat?~Circle~Sphere~Cube~Cone~A circle is flat. The others are solid shapes.
+[Shapes|K.G.A.3] Which shape is solid, not flat?~Cube~Square~Triangle~Rectangle~A cube is solid like a block.
+[Shapes|K.G.B.4] How many corners does a square have?~4~3~0~5~A square has 4 corners.
+[Shapes|K.G.B.4] How many corners does a circle have?~0~1~4~2~A circle is round and has no corners.
+[Shapes|K.G.B.6] Two triangles put together can make a…~Square~Circle~Oval~Heart~Two triangles side by side can make a square.
+[Counting|K.CC.A.1] Count by ones: 97, 98, 99, __~100~91~90~101~After 99 comes 100.
+[Comparing|K.CC.C.6] 5 cats and 5 dogs. Which is true?~They are the same~More cats~More dogs~No cats~5 and 5 are equal.
+[Adding|K.OA.A.2] 1 + 1 + 1 = ?~3~2~4~111~Count each one: 1, 2, 3.`,
+"1":`[Word problems|1.OA.A.1] Sam has 9 marbles. He gives away 4. How many are left?~5~13~6~4~9 − 4 = 5.
+[Word problems|1.OA.A.1] 7 kids are on the bus. 6 more get on. How many kids now?~13~12~1~14~7 + 6 = 13.
+[Word problems|1.OA.A.1] Ava has 12 beads. Ben has 8. How many more does Ava have?~4~20~3~5~12 − 8 = 4.
+[Word problems|1.OA.A.2] 3 red, 4 blue and 5 green fish. How many fish?~12~11~7~9~3 + 4 = 7, and 7 + 5 = 12.
+[Properties|1.OA.B.3] If 6 + 8 = 14, then 8 + 6 = ?~14~2~13~48~You can add in any order. The total stays 14.
+[Properties|1.OA.B.3] 2 + 6 + 4 is easiest to add by making a ten from…~6 + 4~2 + 6~2 + 4~6 + 6~6 + 4 = 10, then 10 + 2 = 12.
+[Fact families|1.OA.B.4] Which helps solve 15 − 7?~7 + 8 = 15~15 + 7 = 22~7 − 15~5 + 7 = 12~Think addition: 7 plus what makes 15? 8.
+[Fact families|1.OA.B.4] Which fact belongs with 4 + 9 = 13?~13 − 9 = 4~13 + 4 = 17~9 − 4 = 5~4 + 13 = 17~The same three numbers: 4, 9 and 13.
+[Counting on|1.OA.C.5] Count on 3 from 8. Where do you land?~11~10~5~12~9, 10, 11.
+[Adding within 20|1.OA.C.6] 8 + 7 = ?~15~14~16~1~8 + 2 = 10, plus 5 more is 15.
+[Adding within 20|1.OA.C.6] 9 + 9 = ?~18~19~17~99~A double: 9 + 9 = 18.
+[Subtracting within 20|1.OA.C.6] 16 − 9 = ?~7~6~8~25~9 + 7 = 16, so 16 − 9 = 7.
+[Equal sign|1.OA.D.7] Which is true?~6 + 2 = 4 + 4~6 + 2 = 9~5 = 3 + 3~7 = 7 + 1~6 + 2 is 8 and 4 + 4 is 8. Both sides match.
+[Equal sign|1.OA.D.7] What does the = sign mean?~Both sides are the same amount~Add the numbers~The answer comes next~Bigger than~The equal sign means both sides are worth the same.
+[Missing number|1.OA.D.8] 8 + __ = 11~3~19~2~4~8 + 3 = 11.
+[Missing number|1.OA.D.8] __ − 5 = 7~12~2~11~13~7 + 5 = 12, so 12 − 5 = 7.
+[Counting to 120|1.NBT.A.1] What comes after 109?~110~1010~100~119~After 109 comes 110.
+[Counting to 120|1.NBT.A.1] Count by ones: 117, 118, __~119~120~108~200~117, 118, 119.
+[Place value|1.NBT.B.2] 4 tens and 7 ones is…~47~74~11~407~4 tens is 40, plus 7 ones is 47.
+[Place value|1.NBT.B.2] How many tens are in 90?~9~0~90~10~90 is 9 tens.
+[Place value|1.NBT.B.2] 10 ones make…~1 ten~10 tens~1 hundred~0 tens~Ten ones bundle into one ten.
+[Comparing|1.NBT.B.3] Which is true?~52 > 25~52 < 25~52 = 25~25 > 52~52 has 5 tens; 25 has only 2.
+[Comparing|1.NBT.B.3] Which symbol makes this true? 38 __ 83~<~>~=~+~38 is less than 83.
+[Adding tens|1.NBT.C.4] 30 + 40 = ?~70~7~34~80~3 tens + 4 tens = 7 tens = 70.
+[Adding tens|1.NBT.C.4] 24 + 30 = ?~54~27~57~64~Add the tens: 20 + 30 = 50, plus 4 ones = 54.
+[Ten more, ten less|1.NBT.C.5] What is 10 less than 63?~53~62~73~43~Take away one ten: 63 → 53.
+[Subtracting tens|1.NBT.C.6] 80 − 30 = ?~50~5~110~40~8 tens − 3 tens = 5 tens.
+[Length|1.MD.A.1] A pen is longer than a crayon. A pencil is longer than the pen. Which is longest?~The pencil~The pen~The crayon~They're equal~Pencil is longer than the pen, which is longer than the crayon.
+[Length|1.MD.A.2] A book is 6 paper clips long. Each clip is the same size. How long is the book?~6 paper clips~6 inches~60 clips~1 clip~Lay clips end to end with no gaps and count them.
+[Time|1.MD.B.3] The short hand is on 3 and the long hand is on 12. What time is it?~3:00~12:03~3:30~12:00~Long hand on 12 means o'clock. Short hand shows the hour: 3.
+[Time|1.MD.B.3] The short hand is between 7 and 8. The long hand is on 6. What time is it?~7:30~6:07~8:30~7:06~Long hand on 6 means half past. It's half past 7.
+[Data|1.MD.C.4] A tally chart shows 5 votes for pizza and 3 for tacos. How many more chose pizza?~2~8~3~5~5 − 3 = 2.
+[Data|1.MD.C.4] 4 kids like red, 6 like blue, 2 like green. How many kids voted?~12~10~6~8~4 + 6 + 2 = 12.
+[Shapes|1.G.A.1] What makes a triangle a triangle?~3 straight sides~It is red~It is big~It points up~Size, color and direction don't matter. 3 straight sides and 3 corners do.
+[Shapes|1.G.A.2] Two squares side by side make a…~Rectangle~Circle~Triangle~Cone~Two squares together form a longer rectangle.
+[Halves and fourths|1.G.A.3] A pizza is cut into 4 equal pieces. Each piece is a…~Fourth~Half~Third~Whole~4 equal parts are fourths, or quarters.
+[Halves and fourths|1.G.A.3] A sandwich is cut into 2 equal parts. Each part is…~One half~One fourth~One third~One whole~2 equal parts are halves.
+[Halves and fourths|1.G.A.3] Which is bigger: half of a pie or a fourth of the same pie?~Half~A fourth~They are equal~You can't tell~More pieces means smaller pieces. Halves are bigger than fourths.
+[Shapes|1.G.A.1] How many sides does a hexagon have?~6~5~8~4~Hexagon: 6 sides.
+[Adding within 20|1.OA.C.6] 5 + 5 + 5 = ?~15~10~555~20~5, 10, 15.`,
+"2":`[Word problems|2.OA.A.1] A class has 26 students. 9 are absent. How many are here?~17~35~16~27~26 − 9 = 17.
+[Word problems|2.OA.A.1] Jo read 34 pages Monday and 28 Tuesday. How many pages in all?~62~52~6~72~34 + 28 = 62.
+[Word problems|2.OA.A.1] A shelf holds 50 books. 38 are on it. How many more fit?~12~88~22~13~50 − 38 = 12.
+[Fluency|2.OA.B.2] 7 + 8 = ?~15~14~16~56~7 + 7 = 14, plus 1 = 15.
+[Fluency|2.OA.B.2] 13 − 6 = ?~7~8~6~19~6 + 7 = 13.
+[Odd and even|2.OA.C.3] Which number is odd?~17~12~20~34~Odd numbers end in 1, 3, 5, 7 or 9.
+[Odd and even|2.OA.C.3] 8 is even because it can be written as…~4 + 4~5 + 3~7 + 1~6 + 2~An even number splits into two equal groups.
+[Arrays|2.OA.C.4] An array has 3 rows with 5 in each row. How many in all?~15~8~35~10~5 + 5 + 5 = 15.
+[Arrays|2.OA.C.4] 4 rows of 2 chairs. Which addition shows it?~2 + 2 + 2 + 2~4 + 2~4 + 4 + 4 + 4~2 + 4 + 2~Add one 2 for each of the 4 rows.
+[Place value|2.NBT.A.1] What is the value of the 6 in 642?~600~6~60~642~The 6 is in the hundreds place.
+[Place value|2.NBT.A.1] 100 is the same as…~10 tens~100 tens~1 ten~10 ones~Ten tens make one hundred.
+[Place value|2.NBT.A.1] 3 hundreds, 0 tens, 8 ones is…~308~38~380~803~Hundreds 3, tens 0, ones 8: 308.
+[Skip counting|2.NBT.A.2] Count by 5s: 35, 40, 45, __~50~46~55~60~Add 5 each time.
+[Skip counting|2.NBT.A.2] Count by 100s: 300, 400, __~500~410~401~600~Add 100 each time.
+[Number forms|2.NBT.A.3] Which is five hundred twelve?~512~5,012~521~50,012~Five hundred = 500, twelve = 12, so 512.
+[Number forms|2.NBT.A.3] 400 + 70 + 3 = ?~473~4,703~437~743~That's expanded form for 473.
+[Comparing|2.NBT.A.4] Which is true?~519 > 491~519 < 491~519 = 491~491 > 519~Compare hundreds first: 5 hundreds beats 4 hundreds.
+[Comparing|2.NBT.A.4] Which number is greatest?~807~780~708~87~807 has 8 hundreds, the most of any of these.
+[Adding|2.NBT.B.5] 45 + 37 = ?~82~72~712~81~5 + 7 = 12 ones, carry 1 ten: 4 + 3 + 1 = 8 tens. 82.
+[Subtracting|2.NBT.B.5] 71 − 25 = ?~46~54~56~45~Regroup: 11 − 5 = 6, 6 − 2 = 4. 46.
+[Adding|2.NBT.B.6] 12 + 23 + 31 + 14 = ?~80~70~79~81~12 + 23 = 35, + 31 = 66, + 14 = 80.
+[Adding 3-digit|2.NBT.B.7] 352 + 216 = ?~568~558~136~578~Hundreds 5, tens 6, ones 8: 568.
+[Subtracting 3-digit|2.NBT.B.7] 645 − 213 = ?~432~858~422~442~6 − 2 = 4, 4 − 1 = 3, 5 − 3 = 2.
+[Ten and hundred more|2.NBT.B.8] What is 100 more than 286?~386~296~287~186~Add 1 to the hundreds digit.
+[Ten and hundred more|2.NBT.B.8] What is 10 less than 504?~494~404~503~514~504 − 10 = 494.
+[Measuring|2.MD.A.1] Which tool measures the length of a desk?~Ruler~Clock~Scale~Thermometer~A ruler or yardstick measures length.
+[Measuring|2.MD.A.2] A rope is 3 feet long. About how many inches is that?~36~3~12~30~1 foot = 12 inches. 3 × 12 = 36.
+[Measuring|2.MD.A.3] About how long is a car?~4 meters~4 centimeters~40 meters~4 inches~Most cars are about 4 or 5 meters long.
+[Measuring|2.MD.A.4] A red ribbon is 14 cm. A blue one is 9 cm. How much longer is the red?~5 cm~23 cm~4 cm~14 cm~14 − 9 = 5.
+[Length problems|2.MD.B.5] A frog jumps 18 inches, then 15 inches. How far in all?~33 inches~3 inches~23 inches~32 inches~18 + 15 = 33.
+[Time|2.MD.C.7] The long hand is on 9 and the short hand is near 4. What time is it?~3:45~9:20~4:45~4:09~Long hand on 9 is 45 minutes; short hand just before 4 means 3:45.
+[Time|2.MD.C.7] Which time is in the morning?~7:30 a.m.~7:30 p.m.~9:00 p.m.~11:00 p.m.~a.m. means midnight to noon.
+[Money|2.MD.C.8] How many cents is a quarter?~25¢~10¢~5¢~50¢~A quarter is 25 cents.
+[Money|2.MD.C.8] You have 2 dimes and 3 pennies. How much money?~23¢~5¢~32¢~13¢~20¢ + 3¢ = 23¢.
+[Data|2.MD.D.10] A bar graph shows 8 dogs and 5 cats. How many more dogs?~3~13~5~8~8 − 5 = 3.
+[Shapes|2.G.A.1] How many angles does a pentagon have?~5~4~6~8~Pentagon: 5 sides and 5 angles.
+[Shapes|2.G.A.1] A cube has how many faces?~6~4~8~12~Count the square faces: top, bottom and 4 sides.
+[Partitioning|2.G.A.2] A rectangle has 2 rows of 3 squares. How many squares?~6~5~23~9~3 + 3 = 6.
+[Fractions of shapes|2.G.A.3] A pie is cut into 3 equal pieces. What is one piece called?~One third~One half~One fourth~Three wholes~3 equal parts are thirds.
+[Fractions of shapes|2.G.A.3] How many fourths make one whole?~4~2~1~8~Four fourths = one whole.`,
+"3":`[Multiplication meaning|3.OA.A.1] What does 4 × 6 mean?~4 groups of 6~4 plus 6~6 take away 4~46~Multiplication means equal groups: 4 groups with 6 in each.
+[Division meaning|3.OA.A.2] 24 cookies are shared equally by 6 kids. How many does each get?~4~18~30~6~24 ÷ 6 = 4.
+[Word problems|3.OA.A.3] Each pack has 8 pencils. How many pencils in 7 packs?~56~15~48~64~7 × 8 = 56.
+[Word problems|3.OA.A.3] 36 chairs are put in 4 equal rows. How many in each row?~9~32~40~8~36 ÷ 4 = 9.
+[Missing factor|3.OA.A.4] 7 × __ = 63~9~8~56~70~7 × 9 = 63.
+[Missing factor|3.OA.A.4] 48 ÷ __ = 6~8~42~7~54~6 × 8 = 48.
+[Properties|3.OA.B.5] If 3 × 8 = 24, then 8 × 3 = ?~24~11~38~83~Order doesn't change a product (commutative property).
+[Properties|3.OA.B.5] 6 × 7 is the same as 6 × 5 plus…~6 × 2~6 × 7~5 × 2~7 × 2~Break 7 into 5 + 2: 6 × 5 + 6 × 2 = 30 + 12 = 42.
+[Division as unknown factor|3.OA.B.6] Which helps solve 32 ÷ 8?~8 × 4 = 32~32 − 8 = 24~8 + 4 = 12~32 × 8 = 256~Division asks: 8 times what is 32?
+[Fluency|3.OA.C.7] 9 × 6 = ?~54~56~45~63~9 × 6 = 54.
+[Fluency|3.OA.C.7] 56 ÷ 7 = ?~8~9~7~49~7 × 8 = 56.
+[Two-step problems|3.OA.D.8] You have $20. You buy 3 books for $4 each. How much is left?~$8~$12~$17~$16~3 × 4 = 12, then 20 − 12 = 8.
+[Two-step problems|3.OA.D.8] 5 boxes have 6 crayons each. 4 crayons break. How many good crayons?~26~30~34~15~5 × 6 = 30, 30 − 4 = 26.
+[Patterns|3.OA.D.9] Any number times 2 is always…~Even~Odd~Bigger than 100~A multiple of 5~Doubling always makes an even number.
+[Patterns|3.OA.D.9] What is the rule? 4, 8, 12, 16, …~Add 4~Add 2~Times 2~Add 8~Each number is 4 more than the one before.
+[Rounding|3.NBT.A.1] Round 467 to the nearest hundred.~500~400~470~460~67 is more than 50, so round up to 500.
+[Adding and subtracting|3.NBT.A.2] 503 − 248 = ?~255~355~265~751~Regroup across zero: 503 − 248 = 255.
+[Multiplying by tens|3.NBT.A.3] 6 × 40 = ?~240~24~46~2,400~6 × 4 = 24, then times 10 = 240.
+[Fractions|3.NF.A.1] What does 3/4 mean?~3 of 4 equal parts~4 of 3 equal parts~3 + 4~34 pieces~The bottom number tells how many equal parts; the top tells how many you have.
+[Fractions|3.NF.A.1] A bar is cut into 8 equal parts. 5 are shaded. What fraction is shaded?~5/8~8/5~3/8~5/3~5 shaded out of 8 equal parts.
+[Fractions on a number line|3.NF.A.2] On a number line from 0 to 1 split into 3 equal parts, the first mark is…~1/3~3/1~1/2~3/3~Each jump is one third.
+[Equivalent fractions|3.NF.A.3] Which fraction equals 1/2?~2/4~2/3~1/4~3/4~2 of 4 equal parts covers half.
+[Equivalent fractions|3.NF.A.3] 6/6 is equal to…~1~6~0~12~6 of 6 parts is the whole thing.
+[Comparing fractions|3.NF.A.3] Which is greater: 1/3 or 1/6?~1/3~1/6~They are equal~You can't tell~Fewer parts means bigger parts, so thirds are bigger than sixths.
+[Comparing fractions|3.NF.A.3] Which is greater: 5/8 or 3/8?~5/8~3/8~They are equal~8/8~Same size parts, and 5 is more than 3.
+[Time|3.MD.A.1] Recess starts at 10:15 and lasts 25 minutes. When does it end?~10:40~10:35~10:50~11:15~15 + 25 = 40 minutes past 10.
+[Mass and volume|3.MD.A.2] Which is the best unit for the mass of an apple?~Grams~Kilograms~Liters~Meters~An apple is light, about 150 grams.
+[Mass and volume|3.MD.A.2] Which holds about 1 liter?~A water bottle~A spoon~A swimming pool~A raindrop~A big water bottle holds about 1 liter.
+[Graphs|3.MD.B.3] In a picture graph, each ☺ = 5 students. Pizza has 4 ☺. How many chose pizza?~20~4~9~45~4 × 5 = 20.
+[Measuring|3.MD.B.4] A ruler marks quarter inches. A bug is 2 and 3 quarter-marks long. How long is it?~2 3/4 inches~2 1/3 inches~3 2/4 inches~23 inches~3 quarters past 2 is 2 3/4.
+[Area|3.MD.C.5] What does area measure?~The space covering a flat shape~The distance around~How heavy it is~How tall it is~Area counts the square units inside.
+[Area|3.MD.C.7] A room is 9 feet by 7 feet. What is its area?~63 square feet~16 square feet~32 square feet~56 square feet~9 × 7 = 63.
+[Area|3.MD.C.7] An L-shaped garden splits into a 4×5 rectangle and a 2×3 rectangle. Total area?~26 square units~20 square units~14 square units~29 square units~20 + 6 = 26.
+[Perimeter|3.MD.D.8] A square has sides of 6 inches. What is its perimeter?~24 inches~36 inches~12 inches~6 inches~Add 4 sides: 6 + 6 + 6 + 6 = 24.
+[Perimeter|3.MD.D.8] A rectangle's perimeter is 20. Its length is 6. What is its width?~4~14~8~10~6 + 6 = 12, and 20 − 12 = 8 for two widths, so each is 4.
+[Shapes|3.G.A.1] A square, a rhombus and a rectangle are all…~Quadrilaterals~Triangles~Pentagons~Circles~They all have 4 sides.
+[Shapes|3.G.A.1] Which shape is a quadrilateral but NOT a rectangle?~Rhombus with no right angles~Square~Rectangle~A 4-by-2 box~A rectangle needs 4 right angles.
+[Partitioning|3.G.A.2] A hexagon is split into 6 equal parts. Each part is what fraction of the area?~1/6~1/3~6~1/2~6 equal parts: each is one sixth.
+[Fluency|3.OA.C.7] 8 × 8 = ?~64~16~56~88~8 × 8 = 64.
+[Multiplying by tens|3.NBT.A.3] 9 × 70 = ?~630~79~63~6,300~9 × 7 = 63, times 10 = 630.`,
+"4":`[Multiplicative comparison|4.OA.A.1] 35 = 5 × 7 means 35 is __ times as many as 7.~5~7~35~2~35 is 5 times as many as 7.
+[Multiplicative comparison|4.OA.A.2] A red ribbon is 4 times as long as a 6-inch blue one. How long is the red?~24 inches~10 inches~2 inches~46 inches~4 × 6 = 24.
+[Multi-step problems|4.OA.A.3] 98 students ride in vans that hold 12 each. How many vans are needed?~9~8~8 r2~10~98 ÷ 12 = 8 r2, so the 2 extra students need a 9th van.
+[Multi-step problems|4.OA.A.3] A farmer packs 125 eggs in cartons of 12. How many eggs are left over?~5~10~2~0~12 × 10 = 120, leaving 5.
+[Factors and multiples|4.OA.B.4] Which number is prime?~29~27~21~25~29 has only two factors: 1 and 29.
+[Factors and multiples|4.OA.B.4] Which is NOT a factor of 36?~8~9~12~4~36 ÷ 8 is 4.5, not a whole number.
+[Factors and multiples|4.OA.B.4] Which number is a multiple of 7?~42~37~27~17~7 × 6 = 42.
+[Patterns|4.OA.C.5] Rule: start at 3, add 4. What is the 5th number?~19~23~20~15~3, 7, 11, 15, 19.
+[Place value|4.NBT.A.1] In 4,444, the first 4 is how many times the second 4?~10~4~100~1~Each place is 10 times the place to its right.
+[Place value|4.NBT.A.2] Which is 30,000 + 500 + 6?~30,506~35,600~3,506~30,560~Expanded form: 30,000 + 0 + 500 + 0 + 6.
+[Comparing|4.NBT.A.2] Which is greatest?~65,201~56,210~65,120~60,521~Compare ten-thousands, then thousands, then hundreds.
+[Rounding|4.NBT.A.3] Round 74,682 to the nearest thousand.~75,000~74,000~74,700~70,000~682 is more than 500, so round up.
+[Adding and subtracting|4.NBT.B.4] 6,003 − 2,457 = ?~3,546~4,456~3,646~8,460~Regroup across zeros: 6,003 − 2,457 = 3,546.
+[Multiplying|4.NBT.B.5] 3,214 × 3 = ?~9,642~9,632~6,428~3,217~3 × 3,214 = 9,642.
+[Multiplying|4.NBT.B.5] 23 × 40 = ?~920~92~860~9,200~23 × 4 = 92, times 10 = 920.
+[Dividing|4.NBT.B.6] 845 ÷ 5 = ?~169~179~159~840~5 × 169 = 845.
+[Equivalent fractions|4.NF.A.1] Which equals 3/5?~6/10~5/3~3/10~6/5~Multiply top and bottom by 2.
+[Comparing fractions|4.NF.A.2] Which is greater: 2/3 or 3/5?~2/3~3/5~They are equal~You can't tell~Common denominator 15: 10/15 > 9/15.
+[Comparing fractions|4.NF.A.2] Which fraction is less than 1/2?~3/8~5/8~4/6~3/4~Half of 8 is 4, and 3 is less than 4.
+[Adding fractions|4.NF.B.3] 3/8 + 4/8 = ?~7/8~7/16~12/8~1/8~Add the tops when the bottoms match.
+[Mixed numbers|4.NF.B.3] 2 1/4 + 1 2/4 = ?~3 3/4~3 3/8~4 1/4~1 1/4~Add wholes (3) and fourths (3/4).
+[Mixed numbers|4.NF.B.3] Write 11/4 as a mixed number.~2 3/4~3 1/4~2 1/4~4 1/11~11 ÷ 4 = 2 r3, so 2 3/4.
+[Fraction times whole|4.NF.B.4] 4 × 2/3 = ?~8/3~8/12~6/3~2/12~4 groups of 2 thirds = 8 thirds.
+[Decimals|4.NF.C.5] 3/10 + 45/100 = ?~75/100~48/100~48/110~7/10~3/10 = 30/100, plus 45/100 = 75/100.
+[Decimals|4.NF.C.6] Write 7/100 as a decimal.~0.07~0.7~7.0~0.007~Hundredths are two places after the point.
+[Decimals|4.NF.C.7] Which is greater: 0.6 or 0.58?~0.6~0.58~They are equal~You can't tell~0.6 is 0.60, and 60 hundredths beats 58.
+[Measurement units|4.MD.A.1] How many inches are in 4 feet?~48~16~40~12~4 × 12 = 48.
+[Measurement units|4.MD.A.1] How many grams are in 3 kilograms?~3,000~300~30~3~1 kilogram = 1,000 grams.
+[Measurement units|4.MD.A.1] How many minutes are in 2 hours?~120~200~60~100~2 × 60 = 120.
+[Measurement problems|4.MD.A.2] A movie starts at 6:45 p.m. and lasts 1 hour 50 minutes. When does it end?~8:35 p.m.~7:35 p.m.~8:15 p.m.~8:45 p.m.~6:45 + 1:00 = 7:45, + 50 min = 8:35.
+[Area and perimeter|4.MD.A.3] A rectangle has area 72 sq ft and length 9 ft. What is its width?~8 ft~63 ft~81 ft~18 ft~72 ÷ 9 = 8.
+[Line plots|4.MD.B.4] Plant heights: 1/4, 1/4, 2/4, 3/4 inch. Tallest minus shortest?~2/4 inch~1/4 inch~3/4 inch~1 inch~3/4 − 1/4 = 2/4.
+[Angles|4.MD.C.5] How many degrees are in a full circle turn?~360°~180°~90°~100°~A full turn is 360 degrees.
+[Angles|4.MD.C.7] Two angles together make 145°. One is 60°. What is the other?~85°~205°~95°~75°~145 − 60 = 85.
+[Angles|4.G.A.1] An angle smaller than 90° is called…~Acute~Obtuse~Right~Straight~Acute angles are less than 90°.
+[Lines|4.G.A.1] Lines that never cross and stay the same distance apart are…~Parallel~Perpendicular~Intersecting~Curved~Railroad tracks are parallel.
+[Classifying shapes|4.G.A.2] A triangle with one 90° angle is a…~Right triangle~Acute triangle~Obtuse triangle~Equilateral triangle~One right angle makes it a right triangle.
+[Symmetry|4.G.A.3] How many lines of symmetry does a square have?~4~2~1~0~2 through the middles and 2 through the corners.
+[Symmetry|4.G.A.3] Which letter has a line of symmetry?~A~F~G~R~A folds evenly down the middle.
+[Dividing|4.NBT.B.6] 1,260 ÷ 4 = ?~315~305~325~1,256~4 × 315 = 1,260.`,
+"5":`[Expressions|5.OA.A.1] 2 × (8 + 4) − 6 = ?~18~14~22~10~Parentheses first: 12. Then 2 × 12 = 24, minus 6 = 18.
+[Expressions|5.OA.A.1] 20 − 12 ÷ 4 = ?~17~2~8~23~Divide first: 12 ÷ 4 = 3. Then 20 − 3 = 17.
+[Expressions|5.OA.A.2] Which means "add 8 and 7, then multiply by 3"?~3 × (8 + 7)~3 × 8 + 7~8 + 7 × 3~(3 + 8) × 7~Parentheses show the adding happens first.
+[Patterns|5.OA.B.3] Pattern A adds 3, pattern B adds 6, both start at 0. B's terms are always…~Twice A's~3 more than A's~Half of A's~The same~0, 3, 6, 9 and 0, 6, 12, 18: each B term is double.
+[Place value|5.NBT.A.1] In 5.55, the first 5 is how many times the middle 5?~10~100~5~1/10~Each place is 10 times the place to its right.
+[Powers of ten|5.NBT.A.2] 10³ = ?~1,000~30~100~10,000~10 × 10 × 10 = 1,000.
+[Powers of ten|5.NBT.A.2] 4.7 ÷ 100 = ?~0.047~470~0.47~4.700~Dividing by 100 moves digits two places right of the point.
+[Decimals|5.NBT.A.3] Which is 3 tenths, 4 thousandths?~0.304~0.34~3.4~0.0034~Tenths place 3, hundredths 0, thousandths 4.
+[Comparing decimals|5.NBT.A.3] Which is greatest?~0.52~0.5~0.499~0.125~0.520 beats 0.500 and 0.499.
+[Rounding decimals|5.NBT.A.4] Round 6.374 to the nearest tenth.~6.4~6.3~6.37~6~The hundredths digit is 7, so round up.
+[Multiplying|5.NBT.B.5] 327 × 24 = ?~7,848~7,748~1,962~6,540~327 × 20 = 6,540 and 327 × 4 = 1,308. Total 7,848.
+[Dividing|5.NBT.B.6] 1,512 ÷ 24 = ?~63~62~73~53~24 × 63 = 1,512.
+[Decimal operations|5.NBT.B.7] 3.6 × 0.5 = ?~1.8~18~0.18~3.1~Half of 3.6 is 1.8.
+[Decimal operations|5.NBT.B.7] 4.8 ÷ 0.6 = ?~8~0.8~80~2.88~48 ÷ 6 = 8.
+[Decimal operations|5.NBT.B.7] 7 − 2.35 = ?~4.65~5.35~4.75~9.35~7.00 − 2.35 = 4.65.
+[Adding fractions|5.NF.A.1] 1/3 + 1/4 = ?~7/12~2/7~1/7~2/12~Common denominator 12: 4/12 + 3/12.
+[Subtracting fractions|5.NF.A.1] 5/6 − 1/4 = ?~7/12~4/2~1/3~4/12~10/12 − 3/12 = 7/12.
+[Fraction word problems|5.NF.A.2] You eat 1/2 of a pizza and your friend eats 1/3. How much is left?~1/6~2/5~1/5~5/6~1/2 + 1/3 = 5/6, so 1/6 is left.
+[Fractions as division|5.NF.B.3] 3 pies are shared by 4 people equally. Each gets…~3/4 of a pie~4/3 of a pie~1/4 of a pie~1 pie~3 ÷ 4 = 3/4.
+[Multiplying fractions|5.NF.B.4] 2/3 × 3/5 = ?~2/5~5/8~9/10~5/15~Multiply tops and bottoms: 6/15, which simplifies to 2/5.
+[Multiplying fractions|5.NF.B.4] A rectangle is 1/2 m by 3/4 m. What is its area?~3/8 sq m~4/6 sq m~5/4 sq m~1/4 sq m~1/2 × 3/4 = 3/8.
+[Scaling|5.NF.B.5] Without multiplying, 5 × 3/4 is…~Less than 5~More than 5~Equal to 5~Equal to 3/4~Multiplying by less than 1 makes it smaller.
+[Fraction word problems|5.NF.B.6] A recipe needs 2/3 cup of sugar. You make 3 batches. How much sugar?~2 cups~6/9 cup~2/9 cup~3 2/3 cups~3 × 2/3 = 6/3 = 2.
+[Dividing fractions|5.NF.B.7] 4 ÷ 1/2 = ?~8~2~1/8~4 1/2~How many halves are in 4? Eight.
+[Dividing fractions|5.NF.B.7] 1/3 ÷ 2 = ?~1/6~2/3~6~3/2~Split a third into 2 equal parts: each is 1/6.
+[Converting units|5.MD.A.1] How many centimeters are in 2.5 meters?~250~25~2,500~0.25~1 m = 100 cm.
+[Converting units|5.MD.A.1] How many ounces are in 3 pounds?~48~36~30~16~1 lb = 16 oz. 3 × 16 = 48.
+[Line plots|5.MD.B.2] Four cups hold 1/4, 1/2, 1/2 and 3/4 liter. If you pour them together, how much?~2 liters~1 3/4 liters~2 1/4 liters~1 1/2 liters~1/4 + 1/2 + 1/2 + 3/4 = 8/4 = 2.
+[Volume|5.MD.C.3] Volume is measured in…~Cubic units~Square units~Inches only~Degrees~Volume counts unit cubes.
+[Volume|5.MD.C.5] A box is 5 cm × 4 cm × 3 cm. What is its volume?~60 cubic cm~12 cubic cm~47 cubic cm~23 cubic cm~5 × 4 × 3 = 60.
+[Volume|5.MD.C.5] Two boxes: 3×3×2 and 4×2×2. Total volume?~34 cubic units~18 cubic units~16 cubic units~29 cubic units~18 + 16 = 34.
+[Coordinate plane|5.G.A.1] In the point (4, 7), the 4 tells you to move…~Right 4~Up 4~Left 4~Down 4~The first number is the x-coordinate: move right.
+[Coordinate plane|5.G.A.1] Where do the x-axis and y-axis meet?~The origin (0, 0)~(1, 1)~(0, 10)~The y-intercept only~That point is called the origin.
+[Coordinate plane|5.G.A.2] Start at (2, 3). Move right 4 and up 1. Where are you?~(6, 4)~(3, 7)~(6, 3)~(2, 7)~x: 2 + 4 = 6; y: 3 + 1 = 4.
+[Classifying shapes|5.G.B.3] All squares are also…~Rectangles~Triangles~Trapezoids only~Circles~A square has 4 right angles, so it's a rectangle.
+[Classifying shapes|5.G.B.4] Which is NOT always a parallelogram?~Trapezoid~Rectangle~Rhombus~Square~A trapezoid might have only one pair of parallel sides.
+[Decimal operations|5.NBT.B.7] 0.25 + 0.6 = ?~0.85~0.31~0.085~8.5~0.25 + 0.60 = 0.85.
+[Powers of ten|5.NBT.A.2] 0.36 × 1,000 = ?~360~36~3.6~3,600~Move the point 3 places right.
+[Expressions|5.OA.A.1] (15 + 5) ÷ (6 − 2) = ?~5~10~4~20~20 ÷ 4 = 5.
+[Multiplying fractions|5.NF.B.4] 1/2 of 3/5 = ?~3/10~3/5~4/7~1/5~1/2 × 3/5 = 3/10.`,
+"6":`[Ratios|6.RP.A.1] A class has 12 girls and 15 boys. What is the ratio of girls to boys?~4:5~5:4~12:27~3:5~12:15 simplifies to 4:5.
+[Ratios|6.RP.A.1] A recipe uses 2 cups flour for every 3 cups milk. What is milk to flour?~3:2~2:3~2:5~3:5~Order matters: milk first, so 3:2.
+[Unit rate|6.RP.A.2] A car drives 240 miles in 4 hours. What is its speed?~60 mph~960 mph~244 mph~40 mph~240 ÷ 4 = 60 miles per hour.
+[Unit rate|6.RP.A.3] 5 pounds of apples cost $7.50. What is the price per pound?~$1.50~$2.50~$37.50~$1.05~7.50 ÷ 5 = 1.50.
+[Ratio tables|6.RP.A.3] If 3 tickets cost $18, what do 7 tickets cost?~$42~$21~$126~$36~One ticket is $6, so 7 × 6 = 42.
+[Percent|6.RP.A.3] 18 is what percent of 60?~30%~18%~42%~3%~18 ÷ 60 = 0.30 = 30%.
+[Percent|6.RP.A.3] 40% of a number is 20. What is the number?~50~8~80~60~20 ÷ 0.40 = 50.
+[Unit conversion|6.RP.A.3] How many feet are in 5 yards?~15~60~8~5/3~1 yard = 3 feet.
+[Dividing fractions|6.NS.A.1] 3/4 ÷ 1/8 = ?~6~3/32~1/6~8/3~3/4 × 8/1 = 24/4 = 6.
+[Dividing fractions|6.NS.A.1] How many 2/3-cup servings are in 4 cups?~6~8/3~2 2/3~12~4 ÷ 2/3 = 4 × 3/2 = 6.
+[Long division|6.NS.B.2] 2,856 ÷ 12 = ?~238~228~248~2,844~12 × 238 = 2,856.
+[Decimals|6.NS.B.3] 4.25 × 3.2 = ?~13.6~1.36~136~12.75~425 × 32 = 13,600, with 3 decimal places: 13.600.
+[GCF and LCM|6.NS.B.4] What is the LCM of 6 and 8?~24~48~2~14~Multiples of 8: 8, 16, 24. 24 is also a multiple of 6.
+[GCF and LCM|6.NS.B.4] Use the GCF to rewrite 36 + 24.~12(3 + 2)~6(6 + 3)~4(9 + 4)~2(18 + 24)~GCF of 36 and 24 is 12.
+[Integers|6.NS.C.5] A diver is 30 feet below sea level. Which integer shows that?~−30~30~0~−3~Below sea level is negative.
+[Integers|6.NS.C.6] What is the opposite of −8?~8~−8~0~1/8~Opposites are the same distance from 0 on opposite sides.
+[Coordinate plane|6.NS.C.6] The point (−3, 5) is in which quadrant?~II~I~III~IV~x negative and y positive: Quadrant II.
+[Comparing integers|6.NS.C.7] Which is true?~−7 < −2~−7 > −2~−2 < −7~−7 = −2~−7 is farther left on the number line.
+[Absolute value|6.NS.C.7] |−12| = ?~12~−12~0~1/12~Absolute value is distance from 0, always positive.
+[Distance on a grid|6.NS.C.8] Distance from (2, −4) to (2, 5)?~9 units~1 unit~7 units~11 units~Same x. From −4 up to 5 is 9.
+[Exponents|6.EE.A.1] 2⁵ = ?~32~10~25~16~2 × 2 × 2 × 2 × 2 = 32.
+[Expressions|6.EE.A.2] Which means "5 less than a number n"?~n − 5~5 − n~5n~n + 5~Start with n and take away 5.
+[Expressions|6.EE.A.2] Evaluate 3x² when x = 4.~48~144~24~36~4² = 16, then 3 × 16 = 48.
+[Equivalent expressions|6.EE.A.3] 4(x + 3) = ?~4x + 12~4x + 3~x + 12~4x + 7~Distribute: 4 · x + 4 · 3.
+[Equivalent expressions|6.EE.A.4] Which is equal to 2y + 3y?~5y~6y~5y²~6y²~Combine like terms: 2 + 3 = 5.
+[Equations|6.EE.B.5] Which value makes 3x = 21 true?~7~18~24~63~3 × 7 = 21.
+[Variables|6.EE.B.6] Tickets cost $9 each. Which shows the cost of t tickets?~9t~t + 9~9 − t~t ÷ 9~Multiply the price by the number of tickets.
+[Equations|6.EE.B.7] Solve: x ÷ 4 = 9~x = 36~x = 13~x = 5~x = 2.25~Multiply both sides by 4.
+[Inequalities|6.EE.B.8] "You must be at least 48 inches tall" means…~h ≥ 48~h > 48~h ≤ 48~h = 48~"At least" includes 48 itself.
+[Dependent variables|6.EE.C.9] d = 50t. If t = 3 hours, what is d?~150~53~17~350~50 × 3 = 150.
+[Area|6.G.A.1] Area of a triangle with base 10 and height 6?~30~60~16~32~A = 1/2 × 10 × 6 = 30.
+[Area|6.G.A.1] Area of a parallelogram with base 8 and height 5?~40~20~13~26~A = base × height.
+[Volume|6.G.A.2] A prism is 2 1/2 × 2 × 4 units. Volume?~20 cubic units~16 cubic units~8 1/2 cubic units~10 cubic units~2.5 × 2 × 4 = 20.
+[Surface area|6.G.A.4] Surface area of a cube with 3 cm edges?~54 sq cm~27 sq cm~36 sq cm~18 sq cm~6 faces × 9 = 54.
+[Statistics|6.SP.A.1] Which is a statistical question?~How many hours do students in my class sleep?~How old am I?~What is 4 + 4?~What color is my bike?~A statistical question expects answers that vary.
+[Center and spread|6.SP.A.3] Data: 2, 4, 4, 5, 10. What is the median?~4~5~10~8~The middle value of the ordered list is 4.
+[Center and spread|6.SP.A.3] Data: 3, 7, 8, 10, 12. What is the mean?~8~7~10~40~Sum is 40, divided by 5 is 8.
+[Center and spread|6.SP.A.3] Data: 6, 9, 15, 20. What is the range?~14~11~20~6~20 − 6 = 14.
+[Displays|6.SP.B.4] Which display shows the median and quartiles?~Box plot~Pie chart~Picture graph~Line graph~A box plot shows the 5-number summary.
+[Outliers|6.SP.B.5] Data: 12, 14, 13, 15, 60. Which measure is most affected by 60?~Mean~Median~Mode~Minimum~An outlier pulls the mean toward it.`,
+"7":`[Unit rate|7.RP.A.1] You walk 1/2 mile in 1/4 hour. What is your speed?~2 mph~1/8 mph~1/2 mph~4 mph~(1/2) ÷ (1/4) = 2.
+[Proportions|7.RP.A.2] Which table is proportional?~(1, 3), (2, 6), (4, 12)~(1, 3), (2, 5), (4, 9)~(1, 4), (2, 6), (4, 10)~(0, 2), (1, 3), (2, 4)~y is always 3 times x.
+[Proportions|7.RP.A.2] y = 7x. What is the constant of proportionality?~7~x~1/7~0~In y = kx, k is the constant.
+[Proportions|7.RP.A.2] On a proportional graph, what does the point (1, r) show?~The unit rate~The y-intercept~The slope is 1~Nothing~At x = 1, y equals the unit rate.
+[Percent problems|7.RP.A.3] A $60 jacket is 30% off. What is the sale price?~$42~$18~$30~$57~30% of 60 is 18. 60 − 18 = 42.
+[Percent problems|7.RP.A.3] A meal costs $40. You tip 20%. Total?~$48~$42~$60~$8~20% of 40 is 8.
+[Percent problems|7.RP.A.3] A town grows from 500 to 600 people. Percent increase?~20%~100%~16.7%~10%~Increase of 100 out of 500 = 20%.
+[Percent problems|7.RP.A.3] Sales tax is 9% on a $25 item. How much tax?~$2.25~$9.00~$2.50~$27.25~0.09 × 25 = 2.25.
+[Integers|7.NS.A.1] −8 + 13 = ?~5~−21~21~−5~Move 13 right from −8: you land at 5.
+[Integers|7.NS.A.1] 4 − (−6) = ?~10~−2~2~−10~Subtracting a negative is adding: 4 + 6.
+[Integers|7.NS.A.1] It's −5°F and the temperature rises 12°. New temperature?~7°F~−17°F~17°F~−7°F~−5 + 12 = 7.
+[Integers|7.NS.A.2] −6 × (−7) = ?~42~−42~13~−13~Negative times negative is positive.
+[Integers|7.NS.A.2] −45 ÷ 9 = ?~−5~5~−36~−54~Different signs give a negative.
+[Rational numbers|7.NS.A.2] Write 3/8 as a decimal.~0.375~0.38~3.8~0.83~3 ÷ 8 = 0.375.
+[Rational numbers|7.NS.A.2] 2/3 as a decimal is…~0.666… (repeating)~0.23~0.67 exactly~1.5~2 ÷ 3 repeats the 6 forever.
+[Rational numbers|7.NS.A.3] −3/4 × 8 = ?~−6~6~−2/3~−32~−3/4 × 8 = −24/4 = −6.
+[Expressions|7.EE.A.1] 3(2x − 4) + 5x = ?~11x − 12~11x − 4~6x − 7~11x + 12~6x − 12 + 5x = 11x − 12.
+[Expressions|7.EE.A.1] Factor: 6x + 18~6(x + 3)~3(2x + 18)~6(x + 18)~2(3x + 18)~6 goes into both terms.
+[Expressions|7.EE.A.2] A price p gets a 15% raise. Which expression shows the new price?~1.15p~0.15p~p + 15~0.85p~p + 0.15p = 1.15p.
+[Estimation|7.EE.B.3] You earn $12.50 an hour and work 19 hours. Best estimate of pay?~About $250~About $25~About $2,500~About $125~12.50 × 20 = 250.
+[Equations|7.EE.B.4] Solve: 4x + 7 = 31~x = 6~x = 9.5~x = 24~x = 8~Subtract 7: 4x = 24. Divide by 4.
+[Equations|7.EE.B.4] Solve: 3(x − 2) = 15~x = 7~x = 3~x = 5.67~x = 13~Divide by 3: x − 2 = 5.
+[Inequalities|7.EE.B.4] Solve: −2x > 10~x < −5~x > −5~x < 5~x > 5~Dividing by a negative flips the sign.
+[Inequalities|7.EE.B.4] You have $50. Shirts cost $12. Which shows how many you can buy?~12s ≤ 50~12s ≥ 50~s + 12 ≤ 50~50s ≤ 12~Total spent can't be more than $50.
+[Scale drawings|7.G.A.1] A map scale is 1 inch = 20 miles. Two towns are 3.5 inches apart. How far?~70 miles~23.5 miles~35 miles~60 miles~3.5 × 20 = 70.
+[Triangles|7.G.A.2] Can sides of 3, 4 and 9 make a triangle?~No~Yes~Only a right triangle~Only if it's equilateral~3 + 4 is not more than 9.
+[Cross sections|7.G.A.3] Slicing a cylinder straight across (parallel to the base) makes a…~Circle~Rectangle~Triangle~Square~The cut matches the round base.
+[Circles|7.G.B.4] Circumference of a circle with diameter 10 (π ≈ 3.14)?~31.4~78.5~15.7~314~C = πd.
+[Circles|7.G.B.4] Area of a circle with radius 4 (π ≈ 3.14)?~50.24~25.12~12.56~16~A = πr² = 3.14 × 16.
+[Angles|7.G.B.5] Two angles are supplementary. One is 65°. The other?~115°~25°~295°~65°~Supplementary angles add to 180°.
+[Angles|7.G.B.5] Vertical angles are always…~Equal~Supplementary~Complementary~Right angles~Angles across from each other are equal.
+[Volume and surface area|7.G.B.6] Volume of a triangular prism: triangle area 12, length 10?~120~22~60~240~V = base area × length.
+[Sampling|7.SP.A.1] Which sample is most likely to be fair?~50 students chosen at random~Your 5 best friends~Only the football team~People who answer an online poll~Random samples avoid bias.
+[Sampling|7.SP.A.2] 6 of 40 sampled students prefer soccer. About how many of 400 students?~60~6~240~46~6/40 = 15%, and 15% of 400 is 60.
+[Comparing data|7.SP.B.3] Class A's mean is 82, Class B's is 76, both MAD 3. The difference is about…~2 MADs~6 MADs~1 MAD~0 MADs~6 ÷ 3 = 2.
+[Probability|7.SP.C.5] A probability of 0 means the event is…~Impossible~Certain~Likely~Unlikely but possible~0 means it never happens.
+[Probability|7.SP.C.6] A coin lands heads 46 times in 100 flips. Experimental P(heads)?~0.46~0.5~0.54~46~Results ÷ trials.
+[Probability|7.SP.C.7] Roll a fair number cube. P(even)?~1/2~1/3~1/6~2/3~3 even faces (2, 4, 6) out of 6.
+[Compound events|7.SP.C.8] Flip a coin and roll a number cube. How many outcomes?~12~8~6~36~2 × 6 = 12.
+[Compound events|7.SP.C.8] Flip two coins. P(both heads)?~1/4~1/2~1/3~2/4~HH is 1 of 4 outcomes: HH, HT, TH, TT.`,
+"8":`[Irrational numbers|8.NS.A.1] Which number is irrational?~√2~√9~0.75~1/3~√2 can't be written as a fraction; its decimal never repeats.
+[Irrational numbers|8.NS.A.1] Write 0.333… as a fraction.~1/3~3/10~33/100~3/1~Repeating 3s equal one third.
+[Estimating roots|8.NS.A.2] √50 is between which two whole numbers?~7 and 8~6 and 7~8 and 9~25 and 26~7² = 49 and 8² = 64.
+[Exponents|8.EE.A.1] 3⁻² = ?~1/9~−9~−6~9~A negative exponent means reciprocal: 1/3².
+[Exponents|8.EE.A.1] (2³)² = ?~64~32~12~2⁵~Multiply exponents: 2⁶ = 64.
+[Exponents|8.EE.A.1] 5⁰ = ?~1~0~5~50~Any nonzero number to the 0 power is 1.
+[Roots|8.EE.A.2] Solve x² = 49.~x = 7 or x = −7~x = 7 only~x = 24.5~x = 49~Both 7 and −7 square to 49.
+[Roots|8.EE.A.2] ∛64 = ?~4~8~16~21.3~4 × 4 × 4 = 64.
+[Scientific notation|8.EE.A.3] Which is larger: 3 × 10⁸ or 9 × 10⁷?~3 × 10⁸~9 × 10⁷~They are equal~You can't tell~3 × 10⁸ = 300,000,000; 9 × 10⁷ = 90,000,000.
+[Scientific notation|8.EE.A.4] (2 × 10³)(4 × 10⁵) = ?~8 × 10⁸~8 × 10¹⁵~6 × 10⁸~8 × 10²~Multiply 2 × 4, add exponents 3 + 5.
+[Slope|8.EE.B.5] Pool A fills 3 gallons per minute. Pool B: g = 4m. Which fills faster?~Pool B~Pool A~Same rate~You can't tell~4 > 3 gallons per minute.
+[Slope|8.EE.B.6] What is the slope of y = −2x + 5?~−2~5~2~−5~In y = mx + b, m is the slope.
+[Slope|8.EE.B.6] What is the y-intercept of y = 3x − 4?~−4~3~4~0~b = −4.
+[Equations|8.EE.C.7] Solve: 5x − 3 = 2x + 12~x = 5~x = 3~x = 9/7~x = 15~5x − 2x = 12 + 3, so 3x = 15.
+[Equations|8.EE.C.7] How many solutions does 2(x + 3) = 2x + 6 have?~Infinitely many~One~None~Two~Both sides are identical.
+[Equations|8.EE.C.7] How many solutions does 3x + 1 = 3x + 5 have?~None~One~Infinitely many~Two~1 can never equal 5.
+[Systems|8.EE.C.8] Solve: x + y = 10 and x − y = 4~(7, 3)~(3, 7)~(6, 4)~(5, 5)~Add the equations: 2x = 14, x = 7, y = 3.
+[Systems|8.EE.C.8] Two parallel lines as a system have…~No solution~One solution~Infinitely many solutions~Two solutions~Parallel lines never meet.
+[Functions|8.F.A.1] Which set of points is NOT a function?~(1, 2), (1, 5), (3, 4)~(1, 2), (2, 2), (3, 2)~(0, 1), (1, 2), (2, 3)~(5, 0), (6, 1), (7, 4)~The input 1 has two outputs.
+[Functions|8.F.A.2] f(x) = 2x + 1 vs. g: (0, 3), (1, 6). Which has the greater rate of change?~g~f~Same~You can't tell~g changes by 3 per step; f by 2.
+[Functions|8.F.A.3] Which equation is NOT linear?~y = x²~y = 3x~y = −x + 4~y = 0.5x − 2~x² makes a curve.
+[Functions|8.F.B.4] A gym costs $25 to join plus $10 a month. Which equation fits?~c = 10m + 25~c = 25m + 10~c = 35m~c = 10m~$10 per month is the rate; $25 is the start.
+[Functions|8.F.B.4] A line passes through (0, 2) and (3, 8). Equation?~y = 2x + 2~y = 3x + 2~y = 2x + 8~y = 6x + 2~Slope = (8 − 2)/3 = 2; intercept 2.
+[Functions|8.F.B.5] A graph goes up steeply, then is flat, then goes down. During the flat part, y is…~Constant~Increasing~Decreasing~Zero~Flat means not changing.
+[Transformations|8.G.A.1] After a translation, a shape's size…~Stays the same~Doubles~Halves~Changes shape~Slides keep size and shape.
+[Transformations|8.G.A.3] Reflect (3, −2) over the x-axis.~(3, 2)~(−3, −2)~(−3, 2)~(2, 3)~Flip the sign of y.
+[Transformations|8.G.A.3] Dilate (4, 6) by a scale factor of 1/2 from the origin.~(2, 3)~(8, 12)~(4.5, 6.5)~(2, 6)~Multiply each coordinate by 1/2.
+[Transformations|8.G.A.3] Rotate (2, 5) 90° counterclockwise about the origin.~(−5, 2)~(5, −2)~(−2, −5)~(5, 2)~(x, y) → (−y, x).
+[Similarity|8.G.A.4] Similar figures have…~Same shape, maybe different size~Same size only~Different shapes~Equal areas always~Similar means scaled copies.
+[Angles|8.G.A.5] Two angles of a triangle are 50° and 70°. The third?~60°~120°~70°~180°~180 − 50 − 70 = 60.
+[Angles|8.G.A.5] Parallel lines cut by a transversal: alternate interior angles are…~Equal~Supplementary~Complementary~Always 90°~Alternate interior angles are congruent.
+[Pythagorean theorem|8.G.B.7] Legs 9 and 12. Hypotenuse?~15~21~108~13~9² + 12² = 81 + 144 = 225; √225 = 15.
+[Pythagorean theorem|8.G.B.7] A 13-ft ladder reaches 12 ft up a wall. How far is its base from the wall?~5 ft~1 ft~25 ft~17.7 ft~13² − 12² = 25; √25 = 5.
+[Pythagorean theorem|8.G.B.8] Distance from (1, 1) to (4, 5)?~5~7~25~3~Δx = 3, Δy = 4, so 5.
+[Volume|8.G.C.9] Volume of a cylinder, radius 3, height 10 (in terms of π)?~90π~30π~60π~9π~V = πr²h = π · 9 · 10.
+[Volume|8.G.C.9] Volume of a sphere, radius 3 (in terms of π)?~36π~27π~12π~108π~V = 4/3 π r³ = 4/3 · 27π = 36π.
+[Volume|8.G.C.9] Volume of a cone, radius 3, height 4 (in terms of π)?~12π~36π~4π~48π~V = 1/3 π r² h = 1/3 · 9 · 4 π.
+[Scatter plots|8.SP.A.1] As study time goes up, test scores go up. This is a…~Positive association~Negative association~No association~Nonlinear association~Both rise together.
+[Trend lines|8.SP.A.3] Trend line: y = 5x + 60, x = hours studied. What does 5 mean?~5 more points per hour~60 points at 0 hours~5 hours total~5 students~The slope is the change in y per x.
+[Two-way tables|8.SP.A.4] Of 40 students, 25 play sports and 15 of those also play music. What fraction of athletes play music?~3/5~3/8~15/40~5/8~15 ÷ 25 = 3/5.`,
+"A1":`[Expressions|A-SSE.A.1] In 3x² − 5x + 7, what is the coefficient of x?~−5~3~7~5~The coefficient is the number multiplying x, including its sign.
+[Expressions|A-SSE.A.1] In P(1 + r)ᵗ, what does P stand for?~The starting amount~The rate~The time~The final amount~P is the principal, the starting value.
+[Expressions|A-SSE.A.2] Factor: x² − 49~(x + 7)(x − 7)~(x − 7)²~(x + 7)²~x(x − 49)~Difference of squares: a² − b² = (a + b)(a − b).
+[Expressions|A-SSE.A.2] Factor: 2x² + 8x~2x(x + 4)~2(x² + 8x)~x(2x + 4)~2x(x + 8)~GCF is 2x.
+[Expressions|A-SSE.B.3] Which form of x² − 6x + 8 shows its zeros?~(x − 2)(x − 4)~(x − 3)² − 1~x² − 6x + 8~x(x − 6) + 8~Factored form shows x = 2 and x = 4.
+[Expressions|A-SSE.B.3] Complete the square: x² + 10x + __~25~10~100~5~Half of 10 is 5, and 5² = 25.
+[Polynomials|A-APR.A.1] (3x² + 2x − 1) − (x² − 4x + 5) = ?~2x² + 6x − 6~2x² − 2x + 4~4x² + 6x − 6~2x² + 6x + 4~Distribute the minus sign, then combine.
+[Polynomials|A-APR.A.1] (2x + 3)(x − 4) = ?~2x² − 5x − 12~2x² − 12~2x² + 5x − 12~2x² − 8x − 1~FOIL: 2x² − 8x + 3x − 12.
+[Creating equations|A-CED.A.1] A phone plan is $30 plus $5 per GB. You pay $55. How many GB?~5~11~17~25~30 + 5g = 55, so g = 5.
+[Creating equations|A-CED.A.2] A plumber charges $60 plus $45 per hour. Which equation?~C = 45h + 60~C = 60h + 45~C = 105h~C = 45 + 60~$45 per hour is the slope.
+[Creating equations|A-CED.A.3] You need at least 20 items, and apples cost $1, oranges $2, budget $30. Which pair fits both?~15 apples, 5 oranges~5 apples, 15 oranges~10 apples, 5 oranges~25 apples, 5 oranges~15 + 5 = 20 items; 15 + 10 = $25.
+[Rearranging formulas|A-CED.A.4] Solve A = lw for w.~w = A/l~w = Al~w = A − l~w = l/A~Divide both sides by l.
+[Rearranging formulas|A-CED.A.4] Solve y = mx + b for x.~x = (y − b)/m~x = y − b − m~x = (y + b)/m~x = m(y − b)~Subtract b, then divide by m.
+[Solving equations|A-REI.B.3] Solve: 2(3x − 1) = 4x + 10~x = 6~x = 4~x = 2~x = 12~6x − 2 = 4x + 10, so 2x = 12.
+[Solving equations|A-REI.B.3] Solve: x/3 + 2 = 7~x = 15~x = 3~x = 27~x = 5/3~x/3 = 5, so x = 15.
+[Inequalities|A-REI.B.3] Solve: −3x + 4 ≤ 19~x ≥ −5~x ≤ −5~x ≥ 5~x ≤ 5~−3x ≤ 15; divide by −3 and flip.
+[Quadratics|A-REI.B.4] Solve: x² = 81~x = ±9~x = 9~x = 40.5~x = ±40.5~Take the square root of both sides.
+[Quadratics|A-REI.B.4] Solve: x² − 5x + 6 = 0~x = 2 or x = 3~x = −2 or x = −3~x = 1 or x = 6~x = 5 or x = 6~(x − 2)(x − 3) = 0.
+[Quadratics|A-REI.B.4] The discriminant of x² + 2x + 5 is −16. How many real solutions?~None~One~Two~Infinitely many~A negative discriminant means no real roots.
+[Systems|A-REI.C.6] Solve: y = 2x and x + y = 9~(3, 6)~(6, 3)~(2, 7)~(4.5, 4.5)~Substitute: x + 2x = 9, x = 3, y = 6.
+[Systems|A-REI.C.6] Solve: 2x + y = 7 and x − y = 2~(3, 1)~(1, 3)~(2, 3)~(4, −1)~Add: 3x = 9, so x = 3, y = 1.
+[Graphs|A-REI.D.10] Is (2, 5) on the line y = 3x − 1?~Yes~No~Only if x = 0~You can't tell~3(2) − 1 = 5. It works.
+[Graphs|A-REI.D.12] The graph of y > x + 1 has…~A dashed line, shaded above~A solid line, shaded above~A dashed line, shaded below~A solid line, shaded below~Strict > means dashed; y greater means above.
+[Functions|F-IF.A.1] f(x) = x² − 3. What is f(−2)?~1~−7~7~−1~(−2)² − 3 = 4 − 3 = 1.
+[Functions|F-IF.A.2] If g(x) = 5x − 2, solve g(x) = 18.~x = 4~x = 88~x = 3.2~x = 20~5x − 2 = 18, 5x = 20.
+[Sequences|F-IF.A.3] Arithmetic sequence: a₁ = 4, d = 3. What is a₁₀?~31~34~30~40~a₁₀ = 4 + 9 · 3 = 31.
+[Key features|F-IF.B.4] Where does y = (x − 3)² + 2 have its vertex?~(3, 2)~(−3, 2)~(3, −2)~(2, 3)~Vertex form: y = (x − h)² + k.
+[Domain|F-IF.B.5] A function gives the cost of n concert tickets. A sensible domain is…~Whole numbers 0, 1, 2, …~All real numbers~Negative numbers~Fractions only~You can't buy part of a ticket.
+[Rate of change|F-IF.B.6] f(x) = x² from x = 1 to x = 3. Average rate of change?~4~8~2~9~(9 − 1) ÷ (3 − 1) = 4.
+[Graphs|F-IF.C.7] Which opens downward?~y = −2x² + 3~y = 2x² − 3~y = x² + 1~y = 0.5x²~A negative leading coefficient opens down.
+[Compare functions|F-IF.C.9] f(x) = 3x + 1 and g: (0, 5), (2, 9). Which has the larger y-intercept?~g~f~They are equal~You can't tell~g starts at 5; f starts at 1.
+[Building functions|F-BF.A.1] A bacteria count starts at 100 and doubles each hour. Model?~N = 100 · 2ᵗ~N = 100 + 2t~N = 2 · 100ᵗ~N = 100t²~Doubling is exponential growth.
+[Transformations|F-BF.B.3] y = f(x) + 4 moves the graph…~Up 4~Down 4~Right 4~Left 4~Adding outside the function shifts up.
+[Linear vs exponential|F-LE.A.1] Which grows by equal factors over equal intervals?~Exponential~Linear~Constant~Quadratic only~Exponential functions multiply by the same factor.
+[Linear vs exponential|F-LE.A.3] Eventually, which is bigger: 2ˣ or 100x?~2ˣ~100x~They stay equal~Neither~Exponential growth always overtakes linear growth.
+[Exponential models|F-LE.B.5] In y = 500(0.8)ˣ, the value decreases by what percent each step?~20%~80%~8%~0.8%~0.8 = 1 − 0.20.
+[Statistics|S-ID.A.2] Data: 4, 8, 8, 10, 20. Which is more resistant to the outlier 20?~Median~Mean~Range~Sum~The median barely moves when an extreme value changes.
+[Statistics|S-ID.B.6] The line of best fit is y = 2.5x + 10. Predict y at x = 8.~30~20.5~28~2.5~2.5 · 8 + 10 = 30.
+[Statistics|S-ID.C.8] A correlation coefficient r = −0.92 means…~Strong negative linear relationship~Weak positive relationship~No relationship~Strong positive relationship~Close to −1 is strongly negative.
+[Statistics|S-ID.C.9] Ice cream sales and sunburns rise together. This shows…~Correlation, not necessarily causation~Ice cream causes sunburn~Sunburn causes ice cream sales~No correlation~A third factor, hot sunny weather, drives both.`,
+"GE":`[Definitions|G-CO.A.1] A segment that cuts another segment into two equal parts is a…~Bisector~Transversal~Ray~Chord~Bisect means cut into two equal parts.
+[Definitions|G-CO.A.1] Two lines that meet at a right angle are…~Perpendicular~Parallel~Skew~Collinear~Perpendicular lines form 90° angles.
+[Transformations|G-CO.A.2] Which transformation does NOT keep size?~Dilation by 3~Reflection~Rotation~Translation~Dilations stretch or shrink.
+[Transformations|G-CO.A.3] How many rotations (less than 360°) map a regular hexagon onto itself?~5~6~3~1~60°, 120°, 180°, 240°, 300°.
+[Transformations|G-CO.A.5] Translate (2, −3) by (x + 4, y + 1).~(6, −2)~(−2, −4)~(6, −4)~(8, −3)~Add 4 to x and 1 to y.
+[Congruence|G-CO.B.7] If △ABC ≅ △DEF, which is true?~AB = DE~AB = EF~∠A = ∠F~BC = DF~Corresponding parts match by letter order.
+[Congruence|G-CO.B.8] Which is NOT a valid way to prove triangles congruent?~SSA~SSS~SAS~ASA~SSA (angle not between the sides) doesn't always work.
+[Lines and angles|G-CO.C.9] Points on the perpendicular bisector of a segment are…~Equidistant from its endpoints~On the segment~Always at the midpoint only~Farther from one end~Every point on it is the same distance from both ends.
+[Triangles|G-CO.C.10] An exterior angle of a triangle equals…~The sum of the two remote interior angles~180°~The adjacent interior angle~90°~Exterior angle theorem.
+[Triangles|G-CO.C.10] The segment joining midpoints of two sides of a triangle is…~Parallel to the third side and half as long~Equal to the third side~Perpendicular to the third side~Twice the third side~Midsegment theorem.
+[Parallelograms|G-CO.C.11] The diagonals of a parallelogram…~Bisect each other~Are always equal~Are always perpendicular~Never meet~Each diagonal cuts the other in half.
+[Constructions|G-CO.D.12] To construct a perpendicular bisector you need…~A compass and straightedge~A protractor only~A ruler and calculator~Graph paper only~Classic constructions use compass and straightedge.
+[Similarity|G-SRT.A.1] A dilation with scale factor 2 makes a segment of length 5 become…~10~7~2.5~25~Multiply the length by the scale factor.
+[Similarity|G-SRT.A.3] Two triangles with two pairs of equal angles are…~Similar~Congruent always~Right triangles~Not related~AA similarity.
+[Similarity|G-SRT.B.5] Similar triangles: sides 6 and 9 correspond. If another side of the small one is 4, the matching side is…~6~7~13~2.67~Scale factor 9/6 = 1.5, and 4 × 1.5 = 6.
+[Right triangles|G-SRT.C.6] In a right triangle, sin(θ) = …~opposite ÷ hypotenuse~adjacent ÷ hypotenuse~opposite ÷ adjacent~hypotenuse ÷ opposite~SOH: sine is opposite over hypotenuse.
+[Right triangles|G-SRT.C.7] sin(30°) equals…~cos(60°)~cos(30°)~tan(60°)~sin(60°)~Sine of an angle equals cosine of its complement.
+[Right triangles|G-SRT.C.8] A 30°-60°-90° triangle has a short leg of 5. Hypotenuse?~10~5√3~5√2~15~The hypotenuse is twice the short leg.
+[Right triangles|G-SRT.C.8] A 45°-45°-90° triangle has legs of 6. Hypotenuse?~6√2~12~6√3~36~Hypotenuse = leg × √2.
+[Right triangles|G-SRT.C.8] A ramp rises 3 ft over a 4 ft run. Its length?~5 ft~7 ft~25 ft~3.5 ft~3-4-5 right triangle.
+[Circles|G-C.A.1] All circles are…~Similar~Congruent~The same size~Never similar~Any circle can be dilated onto any other.
+[Circles|G-C.A.2] An inscribed angle intercepts a 100° arc. The angle measures…~50°~100°~200°~80°~An inscribed angle is half its arc.
+[Circles|G-C.A.2] A tangent line and the radius at the point of tangency are…~Perpendicular~Parallel~Equal~Congruent~They meet at 90°.
+[Circles|G-C.B.5] Arc length of a 90° arc in a circle of radius 8 (in terms of π)?~4π~16π~8π~2π~(90/360) × 2π × 8 = 4π.
+[Circles|G-C.B.5] Area of a 60° sector in a circle of radius 6 (in terms of π)?~6π~36π~12π~2π~(60/360) × 36π = 6π.
+[Circle equations|G-GPE.A.1] Center and radius of (x − 2)² + (y + 5)² = 49?~(2, −5), r = 7~(−2, 5), r = 7~(2, −5), r = 49~(2, 5), r = 7~Center (h, k), and r² = 49.
+[Coordinate proofs|G-GPE.B.4] Points (0, 0), (4, 0), (4, 3), (0, 3) form a…~Rectangle~Square~Trapezoid~Rhombus~4 right angles, unequal sides.
+[Slopes|G-GPE.B.5] A line has slope 2/3. A perpendicular line has slope…~−3/2~3/2~−2/3~2/3~Perpendicular slopes are negative reciprocals.
+[Slopes|G-GPE.B.5] Parallel lines have…~Equal slopes~Opposite slopes~Reciprocal slopes~Zero slopes~Parallel lines rise at the same rate.
+[Partitioning|G-GPE.B.6] Find the point 1/4 of the way from (0, 0) to (8, 12).~(2, 3)~(4, 6)~(6, 9)~(1, 3)~1/4 of 8 is 2; 1/4 of 12 is 3.
+[Perimeter|G-GPE.B.7] Perimeter of the triangle (0, 0), (3, 0), (0, 4)?~12~7~10~14~Sides 3, 4 and 5.
+[Volume|G-GMD.A.3] Volume of a pyramid with base area 30 and height 10?~100~300~150~40~V = 1/3 × B × h.
+[Volume|G-GMD.A.3] A cylinder and a cone have the same base and height. The cone's volume is…~1/3 the cylinder's~Equal~Half~3 times~V(cone) = 1/3 πr²h.
+[Cross sections|G-GMD.B.4] Rotating a rectangle around one side makes a…~Cylinder~Cone~Sphere~Pyramid~Spin a rectangle and you sweep out a cylinder.
+[Modeling|G-MG.A.1] A tree trunk is best modeled as a…~Cylinder~Cube~Pyramid~Sphere~Trunks are round with roughly straight sides.
+[Modeling|G-MG.A.2] A town has 12,000 people on 4 square miles. Population density?~3,000 per sq mi~48,000 per sq mi~12,004 per sq mi~400 per sq mi~12,000 ÷ 4.
+[Probability|S-CP.A.1] A card is drawn from a standard deck. P(heart)?~1/4~1/13~1/2~13/4~13 hearts in 52 cards.
+[Probability|S-CP.A.2] Events A and B are independent if…~P(A and B) = P(A) · P(B)~P(A) = P(B)~P(A) + P(B) = 1~They can't both happen~Independence means one doesn't affect the other.
+[Probability|S-CP.B.7] P(A) = 0.5, P(B) = 0.4, P(A and B) = 0.2. P(A or B)?~0.7~0.9~0.2~0.1~0.5 + 0.4 − 0.2.
+[Probability|S-CP.A.3] P(A and B) = 0.12 and P(B) = 0.4. P(A | B)?~0.3~0.048~0.52~0.28~0.12 ÷ 0.4 = 0.3.`,
+"A2":`[Complex numbers|N-CN.A.1] i² = ?~−1~1~i~0~By definition, i = √−1, so i² = −1.
+[Complex numbers|N-CN.A.1] i³ = ?~−i~i~−1~1~i³ = i² · i = −i.
+[Complex numbers|N-CN.A.2] (3 + 2i)(3 − 2i) = ?~13~5~9 − 4i~9 + 4i~9 − 4i² = 9 + 4.
+[Complex numbers|N-CN.C.7] Solve x² + 16 = 0.~x = ±4i~x = ±4~x = 4i only~No solution at all~x² = −16, so x = ±4i.
+[Rational exponents|N-RN.A.1] 8^(2/3) = ?~4~16/3~2~64~Cube root of 8 is 2; 2² = 4.
+[Rational exponents|N-RN.A.2] √x written with an exponent is…~x^(1/2)~x²~2x~x^(−2)~A square root is the 1/2 power.
+[Polynomials|A-APR.B.2] If p(3) = 0, then which is a factor of p(x)?~x − 3~x + 3~3x~x − 1/3~Factor theorem.
+[Polynomials|A-APR.B.2] Remainder when x³ − 2x + 1 is divided by x − 2?~5~1~−3~9~p(2) = 8 − 4 + 1 = 5.
+[Polynomials|A-APR.B.3] Zeros of y = x(x − 4)(x + 1)?~0, 4, −1~0, −4, 1~4, −1 only~1, 4~Set each factor to zero.
+[Polynomials|A-APR.C.4] (a + b)² = ?~a² + 2ab + b²~a² + b²~a² + ab + b²~2a + 2b~Square of a sum identity.
+[Rational expressions|A-APR.D.6] Simplify (x² − 9)/(x − 3).~x + 3~x − 3~x² − 3~x + 9~Factor the top: (x + 3)(x − 3).
+[Rational equations|A-REI.A.2] Solve: 6/x = 3/(x − 2)~x = 4~x = 2~x = −4~x = 1~6(x − 2) = 3x, so 3x = 12.
+[Radical equations|A-REI.A.2] Solve: √(x + 5) = 4~x = 11~x = 21~x = −1~x = 3~Square both sides: x + 5 = 16.
+[Exponential equations|F-LE.A.4] Solve: 3ˣ = 81~x = 4~x = 27~x = 3~x = 9~3⁴ = 81.
+[Logarithms|F-LE.A.4] log₂ 32 = ?~5~16~4~6~2⁵ = 32.
+[Logarithms|F-LE.A.4] Solve: log x = 3 (base 10)~x = 1,000~x = 30~x = 0.001~x = 3~10³ = 1,000.
+[Logarithms|F-LE.A.4] log(a · b) = ?~log a + log b~log a · log b~log a − log b~a log b~Product rule for logs.
+[Logarithms|F-LE.A.4] ln(e⁵) = ?~5~e~1~5e~ln and e undo each other.
+[Exponential models|F-IF.C.8] y = 200(1.06)ᵗ grows at what rate?~6% per period~106% per period~0.06% per period~1.06% per period~1.06 = 1 + 0.06.
+[Exponential models|F-LE.A.2] A $1,000 deposit earns 5% compounded yearly. Value after 2 years?~$1,102.50~$1,100.00~$1,050.00~$1,250.00~1,000 × 1.05² = 1,102.50.
+[Inverse functions|F-BF.B.4] Inverse of f(x) = 2x + 6?~f⁻¹(x) = (x − 6)/2~f⁻¹(x) = 2x − 6~f⁻¹(x) = x/2 + 6~f⁻¹(x) = 1/(2x + 6)~Swap x and y, then solve for y.
+[Inverse functions|F-BF.B.4] The inverse of y = 10ˣ is…~y = log x~y = x¹⁰~y = 10/x~y = −10ˣ~Logs undo exponentials.
+[Transformations|F-BF.B.3] y = f(x − 2) moves the graph…~Right 2~Left 2~Up 2~Down 2~Inside the function, minus means right.
+[Transformations|F-BF.B.3] y = −f(x) reflects the graph over the…~x-axis~y-axis~line y = x~origin only~Every y-value changes sign.
+[Even and odd|F-BF.B.3] f(x) = x⁴ + 2 is…~Even~Odd~Neither~Both~f(−x) = f(x).
+[Polynomial graphs|F-IF.C.7] End behavior of y = −x³: as x → ∞, y → …~−∞~∞~0~1~A negative odd-degree term falls to the right.
+[Rational graphs|F-IF.C.7] Vertical asymptote of y = 1/(x − 4)?~x = 4~x = −4~y = 4~y = 0~The denominator is zero at x = 4.
+[Piecewise|F-IF.C.7] f(x) = |x − 3|. Its vertex is at…~(3, 0)~(−3, 0)~(0, 3)~(0, −3)~The absolute value is smallest when x = 3.
+[Sequences|F-BF.A.2] Geometric sequence 3, 6, 12, 24, … What is a₈?~384~768~192~48~a₈ = 3 · 2⁷ = 384.
+[Series|A-SSE.B.4] Sum of 2 + 6 + 18 + 54 + 162?~242~162~240~486~Add them, or use a₁(rⁿ − 1)/(r − 1) = 2(243 − 1)/2.
+[Trig|F-TF.A.1] How many radians are in a full circle?~2π~π~360~π/2~360° = 2π radians.
+[Trig|F-TF.A.2] On the unit circle, cos(π) = ?~−1~1~0~π~The point at π is (−1, 0).
+[Trig|F-TF.C.8] sin²θ + cos²θ = ?~1~0~2~tan θ~Pythagorean identity.
+[Trig graphs|F-TF.B.5] The period of y = sin(2x) is…~π~2π~4π~π/2~Period = 2π ÷ 2.
+[Trig graphs|F-TF.B.5] The amplitude of y = 3cos x is…~3~1~6~3π~The coefficient in front gives the amplitude.
+[Normal distribution|S-ID.A.4] In a normal distribution, about what percent lies within 1 standard deviation of the mean?~68%~95%~99.7%~50%~The 68-95-99.7 rule.
+[Data collection|S-IC.B.3] Randomly assigning people to a treatment group or a control group is a…~Experiment~Survey~Observational study~Census~Random assignment makes it an experiment.
+[Margin of error|S-IC.B.4] A poll says 54% ± 3%. The true value is likely between…~51% and 57%~54% and 57%~50% and 54%~48% and 60%~54 − 3 and 54 + 3.
+[Systems|A-REI.C.7] How many times can a line and a parabola intersect at most?~2~1~3~4~Substituting gives a quadratic with up to 2 solutions.
+[Polynomials|A-APR.B.3] A degree-4 polynomial can have at most how many real zeros?~4~3~5~8~The degree caps the number of zeros.`,
+"PC":`[Unit circle|F-TF.A.2] sin(π/6) = ?~1/2~√3/2~√2/2~1~30° on the unit circle has y = 1/2.
+[Unit circle|F-TF.A.2] cos(π/4) = ?~√2/2~1/2~√3/2~1~45°: both coordinates are √2/2.
+[Unit circle|F-TF.A.2] tan(π/3) = ?~√3~1/√3~1~√3/2~sin/cos = (√3/2)/(1/2).
+[Unit circle|F-TF.A.2] In which quadrant are sine and cosine both negative?~III~II~IV~I~Both x and y are negative in Quadrant III.
+[Unit circle|F-TF.A.3] sin(5π/6) = ?~1/2~−1/2~√3/2~−√3/2~Reference angle π/6 in Quadrant II, where sine is positive.
+[Radians|F-TF.A.1] Convert 3π/4 to degrees.~135°~45°~270°~120°~3π/4 × 180/π = 135.
+[Radians|F-TF.A.1] Arc length of a 2-radian angle in a circle of radius 5?~10~2.5~7~10π~s = rθ.
+[Trig graphs|F-TF.B.5] The midline of y = 2sin x + 3 is…~y = 3~y = 2~y = 5~y = 0~The added constant shifts the midline.
+[Trig graphs|F-TF.B.5] The period of y = cos(x/2) is…~4π~π~2π~π/2~Period = 2π ÷ (1/2).
+[Inverse trig|F-TF.B.6] arcsin(1) = ?~π/2~0~π~1~sin(π/2) = 1.
+[Identities|F-TF.C.9] sin(2θ) = ?~2 sin θ cos θ~2 sin θ~sin²θ − cos²θ~sin θ + cos θ~Double-angle formula.
+[Identities|F-TF.C.9] cos(−θ) = ?~cos θ~−cos θ~sin θ~−sin θ~Cosine is an even function.
+[Law of sines|G-SRT.D.10] Use the Law of Sines when you know…~Two angles and a side~Three sides~Two sides and the included angle~Only one side~AAS or ASA calls for the Law of Sines.
+[Law of cosines|G-SRT.D.11] c² = a² + b² − 2ab cos C. If C = 90°, this becomes…~The Pythagorean theorem~The Law of Sines~Zero~The area formula~cos 90° = 0.
+[Triangle area|G-SRT.D.9] Area with sides 8 and 10 and included angle 30°?~20~40~80~10~1/2 · 8 · 10 · sin 30° = 20.
+[Vectors|N-VM.A.1] What is the magnitude of the vector ⟨3, 4⟩?~5~7~25~1~√(9 + 16).
+[Vectors|N-VM.B.4] ⟨2, −1⟩ + ⟨−5, 4⟩ = ?~⟨−3, 3⟩~⟨7, −5⟩~⟨−3, −5⟩~⟨3, 3⟩~Add matching components.
+[Vectors|N-VM.B.5] 3⟨2, −4⟩ = ?~⟨6, −12⟩~⟨5, −1⟩~⟨6, −4⟩~⟨2, −12⟩~Multiply each component by 3.
+[Matrices|N-VM.C.8] A 2×3 matrix times a 3×4 matrix gives a…~2×4 matrix~3×3 matrix~2×3 matrix~It can't be done~Inner dimensions match; outer ones give the size.
+[Matrices|N-VM.C.10] The identity matrix acts like the number…~1~0~−1~Infinity~AI = A, just like a · 1 = a.
+[Matrices|N-VM.C.12] The determinant of [1 2; 3 4] is…~−2~10~2~−10~1·4 − 2·3 = −2.
+[Complex numbers|N-CN.B.4] The modulus of 6 − 8i is…~10~14~2~−2~√(36 + 64).
+[Complex numbers|N-CN.B.5] Multiplying a complex number by i rotates it…~90° counterclockwise~180°~90° clockwise~It doesn't rotate~i is the point at 90° on the unit circle.
+[Polar|N-CN.B.4] The point (r, θ) = (2, π) in rectangular form is…~(−2, 0)~(2, 0)~(0, 2)~(0, −2)~x = 2cos π, y = 2sin π.
+[Functions|F-BF.A.1] If f(x) = x² and g(x) = x + 3, what is f(g(1))?~16~4~7~10~g(1) = 4, f(4) = 16.
+[Functions|F-BF.A.1] If f(x) = x² and g(x) = x + 3, what is g(f(1))?~4~16~7~10~f(1) = 1, g(1) = 4.
+[Inverse functions|F-BF.B.4] If f(2) = 7, then f⁻¹(7) = ?~2~7~1/7~−2~The inverse swaps inputs and outputs.
+[Rational functions|F-IF.C.7] Horizontal asymptote of y = (3x² + 1)/(x² − 4)?~y = 3~y = 0~y = −1/4~None~Same degree: ratio of leading coefficients.
+[Rational functions|F-IF.C.7] y = (x² − 1)/(x − 1) has a hole at…~x = 1~x = −1~x = 0~No hole~The (x − 1) factor cancels.
+[Polynomials|A-APR.B.3] By the Fundamental Theorem of Algebra, a degree-5 polynomial has how many complex zeros (with multiplicity)?~5~4~6~At most 2~Degree n gives exactly n complex zeros.
+[Logarithms|F-BF.B.5] Solve: e^(2x) = 10~x = ln(10)/2~x = 5~x = 10/2e~x = ln 5~Take ln of both sides: 2x = ln 10.
+[Logarithms|F-BF.B.5] log₃ 9 + log₃ 3 = ?~3~12~2~27~2 + 1.
+[Conics|G-GPE.A.2] y = x² is what conic section?~Parabola~Circle~Ellipse~Hyperbola~A squared term in only one variable gives a parabola.
+[Conics|G-GPE.A.3] x²/25 + y²/9 = 1 is a…~Ellipse~Circle~Hyperbola~Parabola~Plus sign with different denominators.
+[Conics|G-GPE.A.3] x²/16 − y²/9 = 1 is a…~Hyperbola~Ellipse~Circle~Parabola~A minus sign between the squared terms.
+[Sequences|A-SSE.B.4] Infinite geometric series 8 + 4 + 2 + 1 + … sums to…~16~15~∞~8~S = a/(1 − r) = 8/(1/2).
+[Limits|F-IF.A.2] As x → ∞, 1/x → …~0~1~∞~−1~1 divided by huge numbers gets close to 0.
+[Binomial theorem|A-APR.C.5] Coefficient of x² in (x + 1)⁴?~6~4~1~12~C(4, 2) = 6.
+[Parametric|F-IF.C.7] x = t, y = t². Eliminating t gives…~y = x²~y = 2x~x = y²~y = √x~Substitute x for t.
+[Modeling|F-TF.B.5] A Ferris wheel is modeled with a sine function because its height is…~Periodic~Linear~Exponential~Constant~It repeats every turn.`,
+"ST":`[Data types|S-ID.A.1] Favorite color is what kind of data?~Categorical~Quantitative~Continuous~Numerical~Colors are categories, not numbers.
+[Data types|S-ID.A.1] Height in centimeters is…~Quantitative~Categorical~Qualitative~A category~It's measured with numbers.
+[Displays|S-ID.A.1] Which display is best for comparing two groups' medians and spreads?~Side-by-side box plots~A pie chart~A single dot plot~A table of names~Box plots show median and quartiles side by side.
+[Shape|S-ID.A.3] A distribution with a long tail to the right is…~Skewed right~Skewed left~Symmetric~Uniform~The tail tells the direction of skew.
+[Shape|S-ID.A.3] In a right-skewed distribution, the mean is usually…~Greater than the median~Less than the median~Equal to the median~Zero~The long tail pulls the mean up.
+[Spread|S-ID.A.2] Q1 = 20 and Q3 = 35. What is the IQR?~15~55~27.5~35~IQR = Q3 − Q1.
+[Outliers|S-ID.A.3] Q1 = 20, Q3 = 35. Above which value is a point an outlier (1.5 × IQR rule)?~57.5~50~42.5~70~35 + 1.5 × 15.
+[Spread|S-ID.A.2] Which measures spread?~Standard deviation~Mean~Median~Mode~Standard deviation measures how spread out data are.
+[Normal distribution|S-ID.A.4] About what percent of a normal distribution lies within 2 standard deviations of the mean?~95%~68%~99.7%~50%~Empirical rule.
+[Normal distribution|S-ID.A.4] Heights: mean 64 in, SD 3 in. About what percent are taller than 70 in?~2.5%~5%~16%~34%~70 is +2 SD. 5% is outside ±2, half above.
+[z-scores|S-ID.A.4] A z-score of 0 means the value equals…~The mean~The median always~The standard deviation~Zero~z = (x − mean)/SD.
+[Two-way tables|S-ID.B.5] 60 of 150 students are juniors. What is the marginal relative frequency of juniors?~40%~60%~150%~2.5%~60 ÷ 150 = 0.40.
+[Regression|S-ID.B.6] A residual is…~Actual minus predicted~Predicted minus actual~The slope~The intercept~Residual = observed − predicted.
+[Regression|S-ID.B.6] A residual plot with no pattern suggests…~A linear model fits well~The model is wrong~Data are categorical~The slope is zero~Random scatter means the line captured the trend.
+[Correlation|S-ID.C.8] Which r shows the strongest linear relationship?~−0.95~0.80~0.10~−0.40~Strength is how close |r| is to 1.
+[Correlation|S-ID.C.9] Cities with more fire stations have more fires. Best explanation?~Bigger cities have more of both~Fire stations cause fires~Fires build stations~Pure coincidence~A lurking variable, population, drives both.
+[Sampling|S-IC.A.1] Every 10th person on a list is surveyed. This is…~Systematic sampling~A simple random sample~Convenience sampling~A census~A fixed interval pattern.
+[Sampling|S-IC.B.3] Dividing a school by grade and randomly sampling within each grade is…~Stratified sampling~Cluster sampling~Convenience sampling~Voluntary response~Strata are groups sampled separately.
+[Bias|S-IC.B.3] A website poll that anyone can answer has…~Voluntary response bias~No bias~Stratified design~Random assignment~People with strong opinions answer more.
+[Studies|S-IC.B.3] Watching students' habits without changing anything is…~An observational study~An experiment~A simulation~A census~No treatment is imposed.
+[Experiments|S-IC.B.5] Why use a control group?~To compare against the treatment~To make the study bigger~To avoid collecting data~To pick the outcome~It shows what happens without the treatment.
+[Inference|S-IC.A.2] A simulation shows a result happens 1 time in 1,000 by chance. The result is…~Statistically significant~Expected~Proof of nothing~Certain~Very unlikely by chance alone.
+[Margin of error|S-IC.B.4] A larger sample usually makes the margin of error…~Smaller~Larger~Zero~Negative~More data gives a more precise estimate.
+[Probability rules|S-CP.A.1] The complement of rolling a 6 on a number cube has probability…~5/6~1/6~1/2~6~1 − 1/6.
+[Probability rules|S-CP.B.7] P(A) = 0.3 and P(B) = 0.5, mutually exclusive. P(A or B)?~0.8~0.15~0.65~0.2~No overlap, so just add.
+[Independence|S-CP.A.2] P(A) = 0.6 and P(B) = 0.5, independent. P(A and B)?~0.3~1.1~0.1~0.5~Multiply: 0.6 × 0.5.
+[Conditional probability|S-CP.A.3] In a class, 12 of 20 girls and 9 of 15 boys play sports. P(plays sports | girl)?~3/5~12/35~21/35~1/2~12 ÷ 20.
+[Conditional probability|S-CP.A.5] Knowing it's cloudy raises the chance of rain. So rain and clouds are…~Dependent~Independent~Mutually exclusive~Complements~One changes the other's probability.
+[Counting|S-CP.B.9] How many ways can 5 runners finish 1st, 2nd and 3rd?~60~10~125~15~5 × 4 × 3 (permutations).
+[Counting|S-CP.B.9] How many 3-person committees from 7 people?~35~210~21~343~C(7, 3) = 35.
+[Counting|S-CP.B.9] A license plate has 3 letters then 3 digits. How many plates?~17,576,000~1,000~17,576~36⁶~26³ × 10³.
+[Expected value|S-MD.A.2] A game pays $10 with probability 0.2 and $0 otherwise. Expected value?~$2~$10~$8~$0.20~10 × 0.2.
+[Expected value|S-MD.B.5] A ticket costs $5 and wins $100 with probability 0.02. Expected net gain?~−$3~$2~$95~−$5~0.02 × 100 = 2, minus 5.
+[Binomial|S-MD.A.3] Flip a fair coin 4 times. P(exactly 4 heads)?~1/16~1/4~4/16~1/8~(1/2)⁴.
+[Fair decisions|S-MD.B.6] Which is a fair way to pick 1 of 6 students?~Roll a number cube~Pick your friend~Ask who wants it~Choose the tallest~Each student has a 1/6 chance.
+[Statistics|S-ID.A.2] Data: 5, 5, 6, 8, 11. Mode?~5~6~7~11~5 appears most often.
+[Statistics|S-ID.A.2] Adding 10 to every data value changes the standard deviation by…~0~10~100~It doubles~Shifting doesn't change spread.
+[Statistics|S-ID.A.2] Multiplying every value by 3 changes the standard deviation by a factor of…~3~9~1~0~Scaling multiplies the spread.
+[Normal distribution|S-ID.A.4] Test scores have mean 70 and SD 10. A score of 85 has z = …~1.5~15~0.85~−1.5~(85 − 70)/10.
+[Regression|S-ID.B.6] Extrapolating far beyond the data is risky because…~The pattern may not continue~Lines always go to zero~Residuals become exact~r becomes 1~The trend might change outside the observed range.`};
+const G=['K','1','2','3','4','5','6','7','8','A1','GE','A2','PC','ST'];
+const GR=G.slice(0,9),HSC=G.slice(9);
+const COURSE={A1:'Algebra 1',GE:'Geometry',A2:'Algebra 2',PC:'Precalculus',ST:'Statistics'};
+const SHORT={A1:'Alg 1',GE:'Geom',A2:'Alg 2',PC:'Precalc',ST:'Stats'};
+const BQ={};G.forEach(g=>BQ[g]=BANK[g].trim().split('\n').map(l=>{let topic;l=l.replace(/^\[(.+?)\]\s*/,(m,t)=>{topic=t.split('|')[0];return ''});const [q,a,w1,w2,w3,ex]=l.split('~');return {q,a,w:[w1,w2,w3],ex,topic}}));
 function makeRound(g){
   const bank=shuffle(BQ[g].slice()).slice(0,10),gens=GEN[g],out=[],seen=new Set(bank.map(x=>x.q));let order=[],t=0;
   while(out.length<25-bank.length&&t<400){t++;if(!order.length)order=shuffle(gens.slice());const it=order.pop()();if(seen.has(it.q)||it.w.length<3)continue;seen.add(it.q);out.push(it)}
-  return shuffle([...bank.map(x=>({...x})),...out]).map(x=>({...x,topic:x.topic||COURSE[g]||'',ord:shuffle([0,1,2,3])}));
+  return shuffle([...bank.map(x=>({...x})),...out]).map(x=>({...x,topic:x.topic||'',v:2,ord:shuffle([0,1,2,3])}));
 }
 window.__mathTest={GEN,BQ,makeRound};
 
 /* ---------- state ---------- */
-const name=g=>g==='K'?'Kindergarten':'Grade '+g;
-const calcGrade=g=>g!=='K'&&+g>=6;
+const name=g=>g==='K'?'Kindergarten':COURSE[g]||'Grade '+g;
+const calcGrade=g=>!!COURSE[g]||(g!=='K'&&+g>=6);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stars=n=>n>=23?3:n>=19?2:n>=13?1:0;
@@ -630,8 +1095,10 @@ function speak(){if(!canSpeak)return;const p=P();if(p.i>=25)return;const q=p.qs[
 
 /* ---------- render ---------- */
 function renderGrades(){
-  $('grades').innerHTML=G.map(g=>{const b=S.best[g],s=b!=null?stars(b):0;
-    return `<button class="gr" data-g="${g}" aria-pressed="${g===S.grade}" title="${name(g)}">${g}${s?`<span class="st">${'★'.repeat(s)}</span>`:''}</button>`}).join('');
+  const btn=(g,lab,on,cls='')=>{const b=S.best[g],s=b!=null?stars(b):0;return `<button class="gr${cls}" data-g="${g}" aria-pressed="${on}" title="${name(g)}">${lab}${s?`<span class="st">${'★'.repeat(s)}</span>`:''}</button>`};
+  const hs=HSC.includes(S.grade),hsStars=HSC.reduce((a,c)=>a+(S.best[c]!=null?stars(S.best[c]):0),0);
+  $('grades').innerHTML=GR.map(g=>btn(g,g,g===S.grade)).join('')+`<button class="gr hsb" data-g="HS" aria-pressed="${hs}" title="High school courses">HS${hsStars?`<span class="st">${hsStars}★</span>`:''}</button>`+
+    (hs?`<div class="courses" role="group" aria-label="Choose a high school course"><span>Pick a course:</span>${HSC.map(c=>btn(c,COURSE[c],c===S.grade,' crs')).join('')}</div>`:'');
 }
 function render(){
   const g=S.grade,p=P(),qs=p.qs;
@@ -652,7 +1119,7 @@ function render(){
       <div style="font-size:22px">${right} of 25 correct · ${pc}%</div>
       <div>${pc>=90?'Outstanding work!':pc>=70?'Nice job. Keep it up!':'Good effort. Practice makes progress!'}</div>
       ${note?`<div class="note">${note}</div>`:''}
-      <div class="btns"><button class="btn ghost" data-act="retry">New round</button>${g!=='12'?`<button class="btn" data-act="up">Go to ${name(G[G.indexOf(g)+1])}</button>`:''}</div></div>${tally}`;
+      <div class="btns"><button class="btn ghost" data-act="retry">New round</button>${g!=='8'&&!COURSE[g]?`<button class="btn" data-act="up">Go to ${name(G[G.indexOf(g)+1])}</button>`:''}</div></div>${tally}`;
     $('answers').innerHTML='';$('next').disabled=true;$('next').textContent='Next question';
   }else{
     const q=qs[p.i],pk=p.picks[p.i],ans=pk!=null,c=choices(q);
@@ -673,7 +1140,7 @@ function render(){
   $('book').innerHTML=G.map(x=>{const pp=S.prog[x],d=pp?pp.picks.filter(v=>v!=null).length:0,b=S.best[x];
     return `<tr data-g="${x}" class="${x===g?'on':''}"><td>${name(x)}</td><td class="stars">${b!=null?starTxt(stars(b)):''}</td><td>${b!=null?`best ${b}/25`:d?`${d}/25 done`:'–'}</td></tr>`}).join('');
   const totStars=G.reduce((a,x)=>a+(S.best[x]!=null?stars(S.best[x]):0),0);
-  $('tot').textContent=`All grades: ${totStars} of 39 stars earned`;
+  $('tot').textContent=`All grades and courses: ${totStars} of ${G.length*3} stars earned`;
   const calcAllowed=calcGrade(g),calcOn=calcAllowed&&SET.calc!==false;
   $('calc').hidden=!calcOn;$('calcOff').hidden=!(calcAllowed&&!calcOn);
   // header: student picker + tabs
@@ -696,7 +1163,7 @@ function renderClass(){
   const rows=names.map(n=>{const mine=SCORES.filter(s=>s.student===n),best={};mine.forEach(s=>{if(G.includes(s.grade)&&typeof s.score==='number')best[s.grade]=Math.max(best[s.grade]??0,s.score)});
     return {n,best,rounds:mine.length,stars:G.reduce((a,g)=>a+(best[g]!=null?stars(best[g]):0),0)}}).sort((a,b)=>b.stars-a.stars||b.rounds-a.rounds||a.n.localeCompare(b.n));
   $('cbHint').textContent=classNote||(IS_T?`Best score for each student in each grade, ranked by stars. ${SET.board?'Students can see this page.':'Only you can see this page right now.'}`:'Best score for each student in each grade, ranked by stars.');
-  $('cbTable').innerHTML=rows.length?`<table class="sb"><thead><tr><th>#</th><th class="nm">Student</th><th>Stars</th><th>Rounds</th>${G.map(g=>`<th>${g}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr><td class="rk">${i+1}</td><td class="nm">${esc(r.n)}</td><td class="stars">${r.stars?'★ '+r.stars:'–'}</td><td>${r.rounds}</td>${G.map(g=>`<td class="${r.best[g]>=23?'hi':''}">${r.best[g]!=null?r.best[g]:'·'}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+  $('cbTable').innerHTML=rows.length?`<table class="sb"><thead><tr><th>#</th><th class="nm">Student</th><th>Stars</th><th>Rounds</th>${G.map(g=>`<th>${SHORT[g]||g}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr><td class="rk">${i+1}</td><td class="nm">${esc(r.n)}</td><td class="stars">${r.stars?'★ '+r.stars:'–'}</td><td>${r.rounds}</td>${G.map(g=>`<td class="${r.best[g]>=23?'hi':''}">${r.best[g]!=null?r.best[g]:'·'}</td>`).join('')}</tr>`).join('')}</tbody></table>`
     :`<div class="empty">${IS_T?'No students yet. Add names under Student names, then students pick their name before a round.':'No scores yet.'}</div>`;
   const rec=SCORES.filter(s=>typeof s.at==='string').sort((a,b)=>b.at.localeCompare(a.at)).slice(0,15);
   $('recentH').hidden=!rec.length;
@@ -723,7 +1190,7 @@ async function saveRound(g){
   render();
 }
 function newRound(){S.prog[S.grade]=fresh(S.grade);S.streak=0;render()}
-function setGrade(g){S.grade=g;S.streak=0;render()}
+function setGrade(g){if(g==='HS')g=S.lastHS||'A1';if(COURSE[g])S.lastHS=g;S.grade=g;S.streak=0;render()}
 
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-g],[data-slot],[data-act],[data-view]');if(!t)return;
@@ -846,6 +1313,8 @@ function start(data){
   let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   S=(data&&data.prog)?data:(saved&&saved.prog)?saved:{grade:'6',prog:{},best:{},streak:0,bestStreak:0,player:'',timer:false};
   S.best=S.best||{};S.streak=S.streak||0;S.bestStreak=S.bestStreak||0;S.player=S.player||'';
+  const MIG={9:'A1',10:'GE',11:'A2',12:'PC'};for(const o in MIG){if(S.best[o]!=null){S.best[MIG[o]]=Math.max(S.best[MIG[o]]??0,S.best[o]);delete S.best[o]}if(S.prog[o])delete S.prog[o];if(S.grade===o)S.grade=MIG[o]}
+  for(const g in S.prog){const q=S.prog[g]&&S.prog[g].qs;if(!G.includes(g)||(q&&q.length&&q[0].v!==2))delete S.prog[g]}
   if(!BQ[S.grade])S.grade='6';
   render();connect();
 }
