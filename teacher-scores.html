@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teacher Score Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ec;--card:#fff;--ink:#2b2f4a;--soft:#5b6180;--line:#dcd6c8;--acc:#2f7cf6;--ok:#128a4a;--bad:#c62828;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#161827;--card:#20233a;--ink:#eef0ff;--soft:#b5bad6;--line:#353a5c;--acc:#7aa8ff;--ok:#5cd68d;--bad:#ff7b7b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161827;--card:#20233a;--ink:#eef0ff;--soft:#b5bad6;--line:#353a5c;--acc:#7aa8ff;--ok:#5cd68d;--bad:#ff7b7b;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible Next",Verdana,sans-serif;padding:max(16px,env(safe-area-inset-top)) max(16px,3vw) 40px}
+.w{max-width:960px;margin:0 auto}
+a{color:var(--acc)}
+h1{font-size:clamp(26px,4vw,36px);margin:10px 0 4px}
+p.sub{color:var(--soft);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+label{display:grid;gap:4px;font-weight:700;font-size:15px}
+input,select,button{font:inherit;color:inherit}
+input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;min-width:180px}
+button{min-height:44px;border:0;border-radius:10px;background:var(--acc);color:#fff;font-weight:800;padding:0 18px;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.msg{min-height:1.5em;margin-top:8px;color:var(--soft)}
+.msg.err{color:var(--bad);font-weight:700}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.first td{border-top:2px solid var(--line)}
+.sum{color:var(--soft);font-size:15px;margin:0 0 10px}
+</style>
+</head>
+<body>
+<div class="w">
+  <a href="quiz-quarters/">&#8249; Quiz Quarters</a>
+  <h1>Teacher score sheet</h1>
+  <p class="sub">This week's scores, Monday through Sunday. Pick a subject, then a grade. The list starts fresh every Monday.</p>
+
+  <div class="card" id="lockCard">
+    <form class="row" id="keyForm">
+      <label>Teacher passcode<input id="key" type="password" autocomplete="off" required></label>
+      <button type="submit">Open scores</button>
+    </form>
+    <div class="msg" id="keyMsg" role="status"></div>
+  </div>
+
+  <div class="card" id="pickCard" hidden>
+    <div class="row">
+      <label>Subject<select id="subj"></select></label>
+      <label>Grade<select id="grade"></select></label>
+      <button class="ghost" id="refresh" type="button">Refresh</button>
+      <button id="dl" type="button" disabled>Download spreadsheet</button>
+    </div>
+    <div class="msg" id="pickMsg" role="status"></div>
+  </div>
+
+  <div class="card" id="tableCard" hidden>
+    <p class="sum" id="sum"></p>
+    <div class="tablewrap"><table><thead><tr><th>Name</th><th>Day</th><th>Time</th><th class="num">Score</th><th class="num">Correct</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </div>
+</div>
+<script src="scores-config.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const URL_=(window.QQ_SCORES_URL||'').trim();
+let KEY='',LAST=null;
+try{KEY=sessionStorage.getItem('qqTeacherKey')||''}catch(e){}
+async function api(params){const r=await fetch(URL_+'?'+new URLSearchParams({mode:'teacher',key:KEY,...params}));if(!r.ok)throw new Error('http');return r.json()}
+const DAY=d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})};
+
+if(!URL_){$('keyForm').hidden=true;$('keyMsg').innerHTML='The scoreboard isn\'t switched on yet. Once the scores web address is added to <b>scores-config.js</b>, this page will work.'}
+$('keyForm').onsubmit=async e=>{e.preventDefault();KEY=$('key').value.trim();$('keyMsg').className='msg';$('keyMsg').textContent='Checking…';await load(true)};
+$('subj').onchange=()=>load(false,true);$('grade').onchange=()=>load();$('refresh').onclick=()=>load();
+async function load(first,subjChanged){
+  try{
+    const sv=first?'':$('subj').value,gv=first||subjChanged?'':$('grade').value;
+    const d=await api({subject:sv,grade:gv});
+    if(!d.ok){$('keyMsg').className='msg err';$('keyMsg').textContent=d.error||'That passcode didn\'t work.';$('lockCard').hidden=false;$('pickCard').hidden=true;$('tableCard').hidden=true;return}
+    try{sessionStorage.setItem('qqTeacherKey',KEY)}catch(e){}
+    $('lockCard').hidden=true;$('pickCard').hidden=false;
+    if(first||!$('subj').options.length){$('subj').innerHTML=d.subjects.length?d.subjects.map(s=>`<option>${esc(s)}</option>`).join(''):'<option value="">No scores yet this week</option>';
+      if(d.subjects.length){return load(false,true)}}
+    if(subjChanged||first){$('grade').innerHTML=d.grades.map(g=>`<option value="${esc(g)}">Grade ${esc(g)}</option>`).join('')||'<option value="">None</option>';if(d.grades.length&&!gv)return load()}
+    render(d);
+  }catch(err){$('pickMsg').className='msg err';$('pickMsg').textContent='Couldn\'t reach the scores. Check your internet and try Refresh.';$('keyMsg').className='msg err';$('keyMsg').textContent='Couldn\'t reach the scores right now.'}
+}
+function render(d){
+  LAST=d;const rows=d.rows||[];$('tableCard').hidden=false;$('dl').disabled=!rows.length;$('pickMsg').className='msg';$('pickMsg').textContent='';
+  const names=new Set(rows.map(r=>r.name.toLowerCase()));
+  $('sum').textContent=rows.length?`${rows.length} game${rows.length===1?'':'s'} played by ${names.size} student${names.size===1?'':'s'} this week (week of ${DAY(d.week)}).`:'No games played yet this week for this subject and grade.';
+  let prev='';
+  $('tb').innerHTML=rows.map(r=>{const first=r.name.toLowerCase()!==prev;prev=r.name.toLowerCase();return `<tr class="${first?'first':''}"><td>${first?esc(r.name):''}</td><td>${DAY(r.date)}</td><td>${esc((r.at.split(' ')[1]||'').slice(0,5))}</td><td class="num">${r.score.toLocaleString()}</td><td class="num">${r.correct} / ${r.total}</td></tr>`}).join('');
+}
+$('dl').onclick=()=>{if(!LAST)return;const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const lines=[['Name','Date','Time','Subject','Grade','Score','Correct','Out of'].map(q).join(',')].concat(LAST.rows.map(r=>[r.name,r.date,(r.at.split(' ')[1]||''),r.subject,r.grade,r.score,r.correct,r.total].map(q).join(',')));
+  const blob=new Blob([lines.join('\r\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`scores-${($('subj').value||'all').replace(/\W+/g,'-')}-grade-${$('grade').value||'all'}-week-of-${LAST.week}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+if(URL_&&KEY)load(true);
+</script>
+</body>
+</html>
