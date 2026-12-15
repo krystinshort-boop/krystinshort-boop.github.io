@@ -62,33 +62,45 @@ nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding-top:8px}
 .hero p{max-width:60ch;color:#d6f5e8;margin:12px 0 0;font-size:19px}
 .safety{margin-top:14px;display:flex;gap:10px;align-items:flex-start;background:rgba(255,207,74,.14);border:2px dashed var(--gold);color:#fff3cf;border-radius:14px;padding:10px 14px;max-width:760px;font-size:17px}
 .safety b{color:var(--gold)}
-.board{position:relative;margin:26px 0 90px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,34px) 150px}
-.board>svg.traces{position:absolute;inset:-10px;width:calc(100% + 20px);height:calc(100% + 20px);pointer-events:none}
-.traces path{fill:none;stroke:var(--trace);stroke-width:6;stroke-linecap:round}
-.traces path.lit{stroke:var(--lit);filter:drop-shadow(0 0 5px var(--lit))}
-.traces path.pulse{stroke:#fff;stroke-width:4;stroke-dasharray:6 40;animation:run 1.4s linear infinite;opacity:.0}
-.traces path.pulse.lit{opacity:.9}
-@keyframes run{to{stroke-dashoffset:-46}}
-.chipc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:118px;height:118px;border-radius:16px;background:#111;border:4px solid #2c2c2c;display:grid;place-items:center;text-align:center;color:#fff;font:800 13px/1.2 "Atkinson Hyperlegible Next",Verdana,serif;box-shadow:0 0 0 6px var(--pcb),0 0 24px rgba(93,255,176,.4)}
-.chipc b{display:block;font-size:34px;color:var(--lit)}
-.chipc::before,.chipc::after{content:"";position:absolute;inset:-14px 12px;border-left:6px dotted #b9b9b9;border-right:6px dotted #b9b9b9;pointer-events:none}
-.tile{position:relative;z-index:1;display:grid;grid-template-rows:auto 1fr auto;gap:8px;text-align:left;background:var(--card);border:4px solid #133d31;border-radius:22px;padding:16px 18px 18px;box-shadow:0 8px 0 rgba(0,0,0,.3);transition:transform .15s,box-shadow .15s;min-height:250px}
-.tile:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 12px 0 rgba(0,0,0,.3),0 0 26px rgba(93,255,176,.45)}
-.tile:nth-of-type(2):hover,.tile:nth-of-type(4):hover{transform:translateY(-4px) rotate(.6deg)}
-.tile .top{display:flex;align-items:center;gap:10px}
-.tile h2{margin:0;font-size:clamp(22px,2.6vw,28px);line-height:1.1}
-.tile .led{width:16px;height:16px;border-radius:50%;background:#c8cfd9;margin-left:auto;flex:none}
-.tile .pic{display:grid;place-items:center;height:130px}
-.tile .pic svg{width:min(220px,100%);height:100%;max-height:130px;display:block;overflow:visible}
-.tile p{margin:0;color:var(--soft);font-size:17px}
-.tile.mix{border-color:#16c4d6}.tile.fw{border-color:#ff4f9a}.tile.bf{border-color:#ffc53d}.tile.mz{border-color:#8be22a}
-@media (max-width:640px){nav.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none} .tab{flex:none;min-height:44px} header.bar{position:relative}}
-@media (max-width:900px){.board{column-gap:clamp(18px,3vw,34px)} .chipc,.board>svg.traces{display:none}}
-@media (max-width:640px){
-  .board{grid-template-columns:minmax(0,1fr);margin-bottom:80px}
-  .chipc,.board>svg.traces{display:none}
-  .tile{min-height:0}
-}
+.lab{position:relative;margin:22px 0 26px;border-radius:26px;overflow:hidden;border:6px solid #0a2f25;box-shadow:0 10px 0 rgba(0,0,0,.35);
+  background:
+    linear-gradient(180deg,transparent 0 calc(100% - 120px),#5d6b7c calc(100% - 120px) calc(100% - 104px),#c9d3dc calc(100% - 104px)),
+    linear-gradient(#e9f7f2 2px,transparent 2px) 0 0/44px 44px,
+    linear-gradient(90deg,#e9f7f2 2px,transparent 2px) 0 0/44px 44px,
+    #d4efe6}
+.wall{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px clamp(14px,3vw,34px) 6px}
+.wall svg{display:block;height:auto;filter:drop-shadow(0 4px 0 rgba(0,0,0,.18))}
+.wall .poster1{width:min(230px,34%)}.wall .clock{width:min(90px,14%)}.wall .poster2{width:min(170px,26%)}
+.unit{position:relative;margin:8px clamp(10px,3vw,34px) 0;padding:0 18px;border-left:14px solid #8a5a2b;border-right:14px solid #8a5a2b;border-radius:10px 10px 0 0}
+.unit::before{content:"";position:absolute;left:-14px;right:-14px;top:-16px;height:16px;background:#a8743d;border-radius:8px 8px 0 0}
+.lshelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,40px);align-items:end;padding-top:14px}
+.plank{height:20px;margin:0 -18px 18px;background:linear-gradient(#c18a4f,#9a6531);box-shadow:0 7px 0 #5b3716,0 16px 16px rgba(0,0,0,.22);position:relative}
+.basket{position:relative;display:block;width:100%;border:0;background:none;padding:0;text-align:center;cursor:pointer;transform-origin:50% 100%;transition:transform .18s ease}
+.basket svg{width:100%;height:auto;display:block;overflow:visible}
+.basket:hover,.basket:focus-visible{transform:translateY(-8px) rotate(-1.5deg)}
+.basket:nth-child(2):hover,.basket:nth-child(2):focus-visible{transform:translateY(-8px) rotate(1.5deg)}
+.basket.pulled{transition:transform .42s cubic-bezier(.3,-.4,.5,1),opacity .42s;transform:translateY(-60px) scale(1.12) rotate(-4deg);opacity:.2}
+.basket .tag{position:absolute;left:50%;bottom:7%;transform:translateX(-50%) rotate(-2deg);width:min(88%,260px);background:#fffdf3;border:3px solid #3b2a18;border-radius:12px;padding:6px 10px 8px;box-shadow:0 4px 0 rgba(0,0,0,.25);display:grid;gap:0;justify-items:center}
+.basket:nth-child(2) .tag{transform:translateX(-50%) rotate(2deg)}
+.basket .tag b{font:800 clamp(18px,2.2vw,23px)/1.1 "Atkinson Hyperlegible Next",Verdana,serif;color:#1b2140;display:flex;align-items:center;gap:8px}
+.basket .tag small{font:400 clamp(14px,1.5vw,16px)/1.2 "Mooli",Verdana,serif;color:#4f587c}
+.basket .led{width:14px;height:14px;border-radius:50%;background:#c8cfd9;box-shadow:inset 0 0 0 2px rgba(0,0,0,.2);flex:none}
+.basket.on .led{background:#2bd67b;box-shadow:0 0 10px #2bd67b}
+.pullhint{position:absolute;top:-6px;right:6%;background:#ffcf4a;color:#3a2a00;font:800 14px "Atkinson Hyperlegible Next",Verdana,serif;padding:2px 10px;border-radius:999px;opacity:0;transition:opacity .15s;pointer-events:none}
+.basket:hover .pullhint,.basket:focus-visible .pullhint{opacity:1}
+.bench{display:flex;align-items:flex-end;justify-content:space-around;gap:10px;height:120px;padding:0 20px 18px}
+.bench svg{height:96px;width:auto;display:block}
+.bub{animation:bubup 2.4s ease-in infinite}
+.bub:nth-of-type(2){animation-delay:.8s}.bub:nth-of-type(3){animation-delay:1.6s}
+@keyframes bubup{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-34px);opacity:0}}
+.twinkle{animation:tw 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tw{50%{transform:scale(.55);opacity:.5}}
+.bflap{transform-box:fill-box;transform-origin:50% 50%;animation:flap .5s ease-in-out infinite alternate}
+@media (prefers-reduced-motion: reduce){.bub,.twinkle,.bflap{animation:none}}
+@media (max-width:640px){nav.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none} .tab{flex:none;min-height:44px} header.bar{position:relative}
+  .wall .poster2{display:none}.wall .poster1{width:60%}.wall .clock{width:22%}
+  .lshelf{grid-template-columns:minmax(0,1fr)}.unit{padding:0 10px}.plank{margin:0 -10px 18px}
+  .bench svg{height:70px}.bench{height:96px}}
 
 /* stations shared */
 .station{padding-top:18px;padding-bottom:110px}
@@ -163,7 +175,6 @@ nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding-top:8px}
 .pview svg{width:100%;height:170px;display:block}
 .family svg{width:100%;height:150px;display:block}
 .family .baby svg{height:170px}
-#tileBf svg{width:100%;height:120px;display:block}
 .trait{margin-top:8px}
 .trait .lbl{font:800 14px "Atkinson Hyperlegible Next",Verdana,serif;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
 .opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
@@ -226,39 +237,129 @@ nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding-top:8px}
   <div class="w">
     <div class="hero">
       <h1><span>Science</span> <span>Room</span></h1>
-      <p>Four stations, zero chores. Mix real stuff and find out what it makes, launch fireworks in their true colors, raise a few butterflies, and drag a metal ball through a maze with a magnet. Every discovery lights up the board.</p>
-      <div class="safety"><span aria-hidden="true">🥽</span><div><b>Lab rule:</b> everything here happens safely on the computer. Real chemicals and real fireworks are for trained adults. If you want to try a kitchen mix for real, ask a grown-up first, and never taste a lab mix.</div></div>
+      <p>Pick a basket off the shelf and get to work. Mix real stuff, launch fireworks in their true colors, raise some butterflies, or drag a steel ball through a maze with a magnet. Every discovery lights up a basket.</p>
     </div>
-    <div class="board" id="board">
-      <svg class="traces" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <path id="tr-mix" d="M50 50 H40 V24 H28"/><path class="pulse" id="tp-mix" d="M50 50 H40 V24 H28"/>
-        <path id="tr-fw" d="M50 50 H60 V24 H72"/><path class="pulse" id="tp-fw" d="M50 50 H60 V24 H72"/>
-        <path id="tr-bf" d="M50 50 H40 V76 H28"/><path class="pulse" id="tp-bf" d="M50 50 H40 V76 H28"/>
-        <path id="tr-mz" d="M50 50 H60 V76 H72"/><path class="pulse" id="tp-mz" d="M50 50 H60 V76 H72"/>
-      </svg>
-      <div class="chipc" aria-hidden="true"><div><b id="chipN">0</b>discoveries</div></div>
 
-      <button class="tile mix" data-go="mix" data-st="mix">
-        <div class="top"><h2>Mixing Station</h2><span class="led"></span></div>
-        <div class="pic"><svg viewBox="0 0 220 120"><rect x="10" y="104" width="200" height="10" rx="4" fill="#2b2f4a"/><path d="M60 20h40M66 20v28L44 100h72L94 48V20" fill="#e9fbff" stroke="#16c4d6" stroke-width="5" stroke-linejoin="round"/><path d="M52 82h56l8 18H44z" fill="#8be22a"/><circle cx="70" cy="72" r="5" fill="#fff"/><circle cx="84" cy="62" r="4" fill="#fff"/><circle cx="78" cy="48" r="3" fill="#fff"/><rect x="128" y="50" width="34" height="50" rx="6" fill="#ff4f9a"/><rect x="134" y="38" width="22" height="14" rx="4" fill="#ff8ab9"/><rect x="170" y="64" width="30" height="36" rx="6" fill="#ffc53d"/></svg></div>
-        <p>Baking soda, vinegar, cabbage juice and more. See what fizzes.</p>
-      </button>
-      <button class="tile fw" data-go="fw" data-st="fw">
-        <div class="top"><h2>Fireworks Station</h2><span class="led"></span></div>
-        <div class="pic"><svg viewBox="0 0 220 120"><rect x="0" y="0" width="220" height="120" rx="14" fill="#0b0d2b"/><g stroke-width="4" stroke-linecap="round"><g stroke="#ff2a3d"><path d="M70 50l0-26M70 50l22-12M70 50l22 14M70 50l0 28M70 50l-22 14M70 50l-22-12"/></g><g stroke="#2f8bff"><path d="M150 44l0-22M150 44l18-10M150 44l18 12M150 44l0 24M150 44l-18 12M150 44l-18-10"/></g><g stroke="#3cff6a"><path d="M112 82l0-14M112 82l12 6M112 82l-12 6M112 82l0 14"/></g></g><circle cx="70" cy="50" r="5" fill="#fff"/><circle cx="150" cy="44" r="5" fill="#fff"/></svg></div>
-        <p>Metal salts give fireworks their colors. Pick yours and launch.</p>
-      </button>
-      <button class="tile bf" data-go="bf" data-st="bf">
-        <div class="top"><h2>Butterfly Traits</h2><span class="led"></span></div>
-        <div class="pic" id="tileBf"></div>
-        <p>Pick a mom and a dad. See which traits the babies get.</p>
-      </button>
-      <button class="tile mz" data-go="mz" data-st="mz">
-        <div class="top"><h2>Magnet Maze</h2><span class="led"></span></div>
-        <div class="pic"><svg viewBox="0 0 220 120"><rect x="20" y="6" width="180" height="108" rx="8" fill="#f7f1e3" stroke="#8a5a2b" stroke-width="8"/><g stroke="#2b2f4a" stroke-width="6" stroke-linecap="round"><path d="M60 10v60M100 50v60M140 10v60M180 50v60M100 50h40"/></g><circle cx="40" cy="30" r="9" fill="#9aa7b8" stroke="#56606e" stroke-width="2"/><path d="M196 14l0 22l-12-6z" fill="#ff4f9a"/><path d="M118 96a10 10 0 0 1 20 0" fill="none" stroke="#e0443a" stroke-width="7"/></svg></div>
-        <p>Your mouse (or finger) is the magnet. Guide the ball to the flag.</p>
-      </button>
+    <div class="lab">
+      <div class="wall" aria-hidden="true">
+        <svg class="poster1" viewBox="0 0 230 150"><rect x="2" y="2" width="226" height="146" rx="8" fill="#fff" stroke="#1b2140" stroke-width="4"/><text x="115" y="26" text-anchor="middle" font-family="Atkinson Hyperlegible Next,Verdana" font-weight="800" font-size="17" fill="#1b2140">Periodic Table</text>
+          <g font-family="Verdana" font-weight="700" font-size="9" text-anchor="middle">
+          <rect x="14" y="36" width="20" height="20" fill="#ff8a8a"/><text x="24" y="50" fill="#1b2140">H</text><rect x="196" y="36" width="20" height="20" fill="#b9a6ff"/><text x="206" y="50">He</text>
+          <rect x="14" y="58" width="20" height="20" fill="#ffb36b"/><text x="24" y="72">Li</text><rect x="36" y="58" width="20" height="20" fill="#ffe07a"/><text x="46" y="72">Be</text>
+          <rect x="108" y="58" width="20" height="20" fill="#9fe3a8"/><text x="118" y="72">B</text><rect x="130" y="58" width="20" height="20" fill="#9fe3a8"/><text x="140" y="72">C</text><rect x="152" y="58" width="20" height="20" fill="#9fe3a8"/><text x="162" y="72">N</text><rect x="174" y="58" width="20" height="20" fill="#9fe3a8"/><text x="184" y="72">O</text><rect x="196" y="58" width="20" height="20" fill="#b9a6ff"/><text x="206" y="72">Ne</text>
+          <rect x="14" y="80" width="20" height="20" fill="#ffb36b"/><text x="24" y="94">Na</text><rect x="36" y="80" width="20" height="20" fill="#ffe07a"/><text x="46" y="94">Mg</text>
+          <rect x="108" y="80" width="20" height="20" fill="#cfd6e4"/><text x="118" y="94">Al</text><rect x="130" y="80" width="20" height="20" fill="#9fe3a8"/><text x="140" y="94">Si</text><rect x="152" y="80" width="20" height="20" fill="#9fe3a8"/><text x="162" y="94">P</text><rect x="174" y="80" width="20" height="20" fill="#9fe3a8"/><text x="184" y="94">S</text><rect x="196" y="80" width="20" height="20" fill="#b9a6ff"/><text x="206" y="94">Ar</text>
+          <rect x="14" y="102" width="20" height="20" fill="#ffb36b"/><text x="24" y="116">K</text><rect x="36" y="102" width="20" height="20" fill="#ffe07a"/><text x="46" y="116">Ca</text>
+          <rect x="58" y="102" width="20" height="20" fill="#8fd3ff"/><text x="68" y="116">Fe</text><rect x="80" y="102" width="20" height="20" fill="#8fd3ff"/><text x="90" y="116">Cu</text>
+          <rect x="108" y="102" width="20" height="20" fill="#cfd6e4"/><text x="118" y="116">Zn</text><rect x="130" y="102" width="20" height="20" fill="#9fe3a8"/><text x="140" y="116">Ge</text><rect x="152" y="102" width="20" height="20" fill="#9fe3a8"/><text x="162" y="116">As</text><rect x="174" y="102" width="20" height="20" fill="#9fe3a8"/><text x="184" y="116">Se</text><rect x="196" y="102" width="20" height="20" fill="#b9a6ff"/><text x="206" y="116">Kr</text>
+          <rect x="14" y="124" width="20" height="20" fill="#ffb36b"/><text x="24" y="138">Rb</text><rect x="36" y="124" width="20" height="20" fill="#ffe07a"/><text x="46" y="138">Sr</text><rect x="58" y="124" width="20" height="20" fill="#8fd3ff"/><text x="68" y="138">Ag</text><rect x="80" y="124" width="20" height="20" fill="#ffe07a"/><text x="90" y="138">Ba</text></g></svg>
+        <svg class="clock" viewBox="0 0 90 90"><circle cx="45" cy="45" r="40" fill="#fff" stroke="#1b2140" stroke-width="6"/><g stroke="#1b2140" stroke-width="3"><path d="M45 12v8M45 70v8M12 45h8M70 45h8"/></g><path d="M45 45V24M45 45l14 9" stroke="#1b2140" stroke-width="5" stroke-linecap="round"/><circle cx="45" cy="45" r="4" fill="#ff4f9a"/></svg>
+        <svg class="poster2" viewBox="0 0 170 150"><rect x="2" y="2" width="166" height="146" rx="8" fill="#ffcf4a" stroke="#1b2140" stroke-width="4"/><text x="85" y="30" text-anchor="middle" font-family="Atkinson Hyperlegible Next,Verdana" font-weight="800" font-size="19" fill="#1b2140">SAFETY FIRST</text><path d="M30 70c0-14 22-16 30-6h50c8-10 30-8 30 6v10c0 14-22 18-32 6H62c-10 12-32 8-32-6z" fill="#7fd9ff" stroke="#1b2140" stroke-width="4"/><path d="M60 66h50" stroke="#1b2140" stroke-width="4"/><text x="85" y="122" text-anchor="middle" font-family="Atkinson Hyperlegible Next,Verdana" font-weight="800" font-size="16" fill="#1b2140">Goggles on!</text></svg>
+      </div>
+
+      <div class="unit">
+        <div class="lshelf">
+          <button class="basket mix" data-pull="mix" data-st="mix" aria-label="Mixing Station: beakers, powders and potions">
+            <span class="pullhint">Pull it off!</span>
+            <svg viewBox="0 0 300 230" aria-hidden="true">
+              <!-- beakers & powders -->
+              <path d="M58 20h30M64 20v34L40 110h66L82 54V20" fill="#e8fbff" stroke="#16a3b8" stroke-width="5" stroke-linejoin="round"/><path d="M50 88h46l10 22H40z" fill="#8be22a"/>
+              <circle class="bub" cx="70" cy="80" r="5" fill="#fff"/><circle class="bub" cx="78" cy="70" r="4" fill="#fff"/><circle class="bub" cx="66" cy="60" r="3" fill="#fff"/>
+              <rect x="112" y="30" width="52" height="80" rx="4" fill="#e8fbff" stroke="#16a3b8" stroke-width="5"/><rect x="115" y="62" width="46" height="46" fill="#2f7cf6" opacity=".85"/><g stroke="#16a3b8" stroke-width="3"><path d="M146 44h14M150 56h10M146 68h14"/></g>
+              <g transform="rotate(14 190 60)"><rect x="176" y="18" width="16" height="84" rx="8" fill="#fff" stroke="#16a3b8" stroke-width="4"/><rect x="179" y="62" width="10" height="38" rx="5" fill="#ff4f9a"/></g>
+              <g transform="rotate(-8 214 60)"><rect x="202" y="24" width="16" height="80" rx="8" fill="#fff" stroke="#16a3b8" stroke-width="4"/><rect x="205" y="66" width="10" height="36" rx="5" fill="#ffc53d"/></g>
+              <rect x="226" y="50" width="48" height="60" rx="8" fill="#fff" stroke="#1b2140" stroke-width="4"/><rect x="230" y="42" width="40" height="12" rx="3" fill="#7b4dff"/><rect x="232" y="68" width="36" height="20" rx="3" fill="#ffcf4a"/><text x="250" y="83" text-anchor="middle" font-family="Verdana" font-weight="700" font-size="11" fill="#1b2140">SODA</text>
+              <!-- wicker basket -->
+              <path d="M18 102h264l-20 120H38z" fill="#d9a35b" stroke="#7a4a1d" stroke-width="5" stroke-linejoin="round"/>
+              <g stroke="#a8743d" stroke-width="4"><path d="M24 132h252M28 162h244M33 192h234"/></g>
+              <g stroke="#b98247" stroke-width="3"><path d="M60 104l-4 116M100 104l-2 116M140 104v116M180 104v116M220 104l2 116M258 104l4 116"/></g>
+              <rect x="12" y="96" width="276" height="14" rx="7" fill="#c18a4f" stroke="#7a4a1d" stroke-width="4"/>
+            </svg>
+            <span class="tag"><b><span class="led"></span>Mixing Station</b><small>Beakers, powders &amp; potions</small></span>
+          </button>
+
+          <button class="basket fw" data-pull="fw" data-st="fw" aria-label="Fireworks Station: metal salts and rockets">
+            <span class="pullhint">Pull it off!</span>
+            <svg viewBox="0 0 300 230" aria-hidden="true">
+              <!-- sparkle -->
+              <g class="twinkle"><path d="M150 4l6 16 16 6-16 6-6 16-6-16-16-6 16-6z" fill="#ffcf4a"/></g>
+              <g class="twinkle" style="animation-delay:.6s"><path d="M236 20l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#ff4f9a"/></g>
+              <!-- rockets -->
+              <g stroke="#1b2140" stroke-width="3">
+                <rect x="58" y="44" width="30" height="70" fill="#ff2a3d"/><path d="M58 44l15-24 15 24z" fill="#ffe0e3"/>
+                <rect x="100" y="58" width="30" height="56" fill="#2f8bff"/><path d="M100 58l15-22 15 22z" fill="#dbe9ff"/>
+                <rect x="142" y="50" width="30" height="64" fill="#3cd96a"/><path d="M142 50l15-22 15 22z" fill="#dcffe6"/>
+                <rect x="184" y="62" width="30" height="52" fill="#ffc21a"/><path d="M184 62l15-20 15 20z" fill="#fff4cf"/>
+              </g>
+              <g stroke="#7a4a1d" stroke-width="3" fill="none"><path d="M73 20q4-10 -2-16M115 36q5-8 0-14M157 28q-5-8 2-14M199 42q4-8 -1-14"/></g>
+              <!-- salt jars -->
+              <g font-family="Verdana" font-weight="700" font-size="12" text-anchor="middle"><rect x="226" y="54" width="36" height="52" rx="6" fill="#fff" stroke="#1b2140" stroke-width="3"/><text x="244" y="80" fill="#ff2a3d" font-size="15">Sr</text><rect x="18" y="58" width="36" height="48" rx="6" fill="#fff" stroke="#1b2140" stroke-width="3"/><text x="36" y="84" fill="#2f8bff" font-size="15">Cu</text></g>
+              <!-- red crate -->
+              <path d="M14 108h272l-12 114H26z" fill="#d8343f" stroke="#6b0f17" stroke-width="5" stroke-linejoin="round"/>
+              <rect x="10" y="100" width="280" height="14" rx="4" fill="#b52430" stroke="#6b0f17" stroke-width="4"/>
+              <g fill="#ffd2d6"><circle cx="34" cy="126" r="4"/><circle cx="266" cy="126" r="4"/><circle cx="40" cy="206" r="4"/><circle cx="260" cy="206" r="4"/></g>
+              <text x="150" y="150" text-anchor="middle" font-family="Atkinson Hyperlegible Next,Verdana" font-weight="800" font-size="22" fill="#ffe2e5" letter-spacing="3">FIREWORKS</text>
+            </svg>
+            <span class="tag"><b><span class="led"></span>Fireworks Station</b><small>Metal salts &amp; rockets</small></span>
+          </button>
+        </div>
+        <div class="plank"></div>
+
+        <div class="lshelf">
+          <button class="basket bf" data-pull="bf" data-st="bf" aria-label="Butterfly Traits: butterfly families">
+            <span class="pullhint">Pull it off!</span>
+            <svg viewBox="0 0 300 230" aria-hidden="true">
+              <!-- net -->
+              <path d="M210 116L262 8" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/>
+              <ellipse cx="248" cy="40" rx="34" ry="20" transform="rotate(-25 248 40)" fill="rgba(255,255,255,.55)" stroke="#5b3716" stroke-width="4"/>
+              <!-- habitat jar -->
+              <rect x="70" y="20" width="110" height="96" rx="14" fill="rgba(232,251,255,.85)" stroke="#16a3b8" stroke-width="5"/>
+              <rect x="64" y="12" width="122" height="16" rx="5" fill="#8be22a" stroke="#3b7a10" stroke-width="4"/>
+              <path d="M90 110c6-24 20-30 26-50M140 110c-4-18-14-26-10-46" stroke="#3cbf5a" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <g transform="translate(110 56)"><g class="bflap"><path d="M0 0c-14-14-30-6-24 6s18 6 24-6zM0 0c14-14 30-6 24 6s-18 6-24-6z" fill="#ff8a1c" stroke="#2b1d3a" stroke-width="2.5"/></g><ellipse cx="0" cy="2" rx="3" ry="9" fill="#2b1d3a"/></g>
+              <g transform="translate(152 80) scale(.8)"><g class="bflap" style="animation-delay:.2s"><path d="M0 0c-14-14-30-6-24 6s18 6 24-6zM0 0c14-14 30-6 24 6s-18 6-24-6z" fill="#3d8bff" stroke="#2b1d3a" stroke-width="2.5"/></g><ellipse cx="0" cy="2" rx="3" ry="9" fill="#2b1d3a"/></g>
+              <g transform="translate(46 70) scale(.75)"><g class="bflap" style="animation-delay:.35s"><path d="M0 0c-14-14-30-6-24 6s18 6 24-6zM0 0c14-14 30-6 24 6s-18 6-24-6z" fill="#a45cff" stroke="#2b1d3a" stroke-width="2.5"/></g><ellipse cx="0" cy="2" rx="3" ry="9" fill="#2b1d3a"/></g>
+              <!-- wicker basket -->
+              <path d="M18 102h264l-20 120H38z" fill="#e2b56e" stroke="#7a4a1d" stroke-width="5" stroke-linejoin="round"/>
+              <g stroke="#b98247" stroke-width="4"><path d="M24 132h252M28 162h244M33 192h234"/></g>
+              <g stroke="#c99556" stroke-width="3"><path d="M60 104l-4 116M100 104l-2 116M140 104v116M180 104v116M220 104l2 116M258 104l4 116"/></g>
+              <rect x="12" y="96" width="276" height="14" rx="7" fill="#c99556" stroke="#7a4a1d" stroke-width="4"/>
+            </svg>
+            <span class="tag"><b><span class="led"></span>Butterfly Traits</b><small>Moms, dads &amp; babies</small></span>
+          </button>
+
+          <button class="basket mz" data-pull="mz" data-st="mz" aria-label="Magnet Maze: magnets and steel balls">
+            <span class="pullhint">Pull it off!</span>
+            <svg viewBox="0 0 300 230" aria-hidden="true">
+              <!-- horseshoe magnet -->
+              <path d="M70 104V60a40 40 0 0 1 80 0v44" fill="none" stroke="#e0443a" stroke-width="26"/>
+              <rect x="57" y="88" width="26" height="20" fill="#d9dde3"/><rect x="137" y="88" width="26" height="20" fill="#d9dde3"/>
+              <!-- steel balls -->
+              <g stroke="#56606e" stroke-width="2"><circle cx="190" cy="94" r="14" fill="#c7d0dc"/><circle cx="218" cy="100" r="12" fill="#c7d0dc"/><circle cx="244" cy="92" r="14" fill="#c7d0dc"/><circle cx="206" cy="74" r="11" fill="#c7d0dc"/></g>
+              <g fill="#fff"><circle cx="185" cy="89" r="4"/><circle cx="214" cy="96" r="3"/><circle cx="239" cy="87" r="4"/><circle cx="202" cy="70" r="3"/></g>
+              <!-- paperclip -->
+              <path d="M30 100V60a8 8 0 0 1 16 0v34a5 5 0 0 1-10 0V64" fill="none" stroke="#8d9bb0" stroke-width="4" stroke-linecap="round"/>
+              <!-- metal bin -->
+              <path d="M16 106h268l-14 116H30z" fill="#9aa8bc" stroke="#3b4658" stroke-width="5" stroke-linejoin="round"/>
+              <rect x="10" y="98" width="280" height="14" rx="4" fill="#b9c4d4" stroke="#3b4658" stroke-width="4"/>
+              <rect x="120" y="126" width="60" height="16" rx="8" fill="#3b4658"/>
+              <g stroke="#7d8aa0" stroke-width="3"><path d="M40 170h220M44 196h212"/></g>
+            </svg>
+            <span class="tag"><b><span class="led"></span>Magnet Maze</b><small>Magnets &amp; steel balls</small></span>
+          </button>
+        </div>
+        <div class="plank"></div>
+      </div>
+
+      <div class="bench" aria-hidden="true">
+        <svg viewBox="0 0 90 100"><rect x="20" y="86" width="50" height="10" rx="3" fill="#1b2140"/><path d="M50 86V40" stroke="#1b2140" stroke-width="8"/><path d="M50 50L28 22" stroke="#1b2140" stroke-width="12" stroke-linecap="round"/><rect x="14" y="10" width="20" height="16" rx="3" fill="#1b2140" transform="rotate(-50 24 18)"/><rect x="26" y="60" width="34" height="6" rx="2" fill="#5d6b7c"/></svg>
+        <svg viewBox="0 0 90 100"><circle cx="45" cy="62" r="30" fill="#e8fbff" stroke="#16a3b8" stroke-width="5"/><path d="M36 14h18v22H36z" fill="#e8fbff" stroke="#16a3b8" stroke-width="5"/><path d="M17 66a28 28 0 0 0 56 0z" fill="#ff4f9a" opacity=".85"/><circle class="bub" cx="40" cy="60" r="4" fill="#fff"/><circle class="bub" cx="50" cy="56" r="3" fill="#fff"/><circle class="bub" cx="45" cy="48" r="3" fill="#fff"/></svg>
+        <svg viewBox="0 0 90 100"><rect x="16" y="86" width="58" height="10" rx="3" fill="#1b2140"/><rect x="36" y="40" width="18" height="48" fill="#8d9bb0" stroke="#1b2140" stroke-width="3"/><path d="M45 38c-10-10 0-20 0-30 8 10 12 18 6 28" fill="#2f8bff" opacity=".8"/></svg>
+      </div>
     </div>
+
+    <div class="safety"><span aria-hidden="true">🥽</span><div><b>Lab rule:</b> everything here happens safely on the computer. Real chemicals and real fireworks are for trained adults. If you want to try a kitchen mix for real, ask a grown-up first, and never taste a lab mix.</div></div>
+    <div style="height:90px"></div>
   </div>
 </section>
 
@@ -365,10 +466,9 @@ try{const s=JSON.parse(localStorage.getItem(SAVE)||'{}');if(s&&typeof s==='objec
 function save(){try{localStorage.setItem(SAVE,JSON.stringify(P))}catch(e){}}
 function discTotal(){return P.mix.length+P.fw.length+Math.min(P.bf,1)+Math.min(P.mz,1)}
 function paintProgress(){
-  const n=discTotal();$('discN').textContent=n;$('chipN').textContent=n;
+  const n=discTotal();$('discN').textContent=n;
   const on={mix:P.mix.length>0,fw:P.fw.length>0,bf:P.bf>0,mz:P.mz>0};
   document.querySelectorAll('[data-st]').forEach(el=>el.classList.toggle('on',!!on[el.dataset.st]));
-  for(const k in on){const a=$('tr-'+k),b=$('tp-'+k);if(a){a.classList.toggle('lit',on[k]);b.classList.toggle('lit',on[k])}}
 }
 function zap(circuitId){
   const c=$(circuitId);c.classList.remove('zap');void c.offsetWidth;c.classList.add('zap');
@@ -394,6 +494,8 @@ function show(v){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const v=b.dataset.go;if(location.hash.slice(1)!==v)location.hash=v;else show(v)});
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pull]');if(!b||b.classList.contains('pulled'))return;const v=b.dataset.pull;
+  if(reduce){location.hash=v;return}b.classList.add('pulled');setTimeout(()=>{location.hash=v;setTimeout(()=>b.classList.remove('pulled'),50)},420)});
 
 /* =====================================================================
    MIXING STATION
@@ -919,7 +1021,6 @@ const Maze=(()=>{
 })();
 
 /* ---------- boot ---------- */
-$('tileBf').innerHTML=`<div style="width:min(220px,100%);height:120px;padding:6px 0">${bfly({color:'Purple',pattern:'Spots',size:'Large',antenna:'Long'})}</div>`;
 paintShelf();paintBeakerList();paintFound();paintSalts();paintParents();paintProgress();
 show(location.hash.slice(1)||'hub');
 window.__sr={Beaker,Sky,Maze,matchRule,RULES,P};
