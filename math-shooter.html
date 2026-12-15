@@ -617,7 +617,7 @@ function startGame(){
   G={grade:S.grade,qs:buildRound(S.grade,ROUND),qi:-1,score:0,shields:3,streak:0,correct:0,missed:[],ship:{x:W/2,t:0},bolts:[],pods:[],ufos:[],rocks:[],parts:[],paused:false,over:false,cool:0,qStart:0,lock:0,mouseX:null,firing:false};
   nextQ();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
 }
-function speed(){return (34+ (+G.grade-3)*6 + G.qi*1.6)} // px per second fall speed
+function speed(){const secs=(24-(+G.grade-3)*2)*(1-G.qi*0.012);return Math.max(200,H-130)/secs} // fall speed: about 24s for 3rd grade down to 18s for 6th, speeding up a little each question
 function nextQ(){
   G.qi++;G.pods=[];G.ufos=[];G.lock=0;
   if(G.qi>=G.qs.length||G.shields<=0){endGame();return}
