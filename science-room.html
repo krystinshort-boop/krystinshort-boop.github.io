@@ -1,0 +1,909 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Science Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&family=Mooli&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pcb:#0d3b2e; --pcb2:#0a2f25; --trace:#1f6b52; --lit:#5dffb0; --gold:#ffcf4a;
+  --card:#ffffff; --ink:#1b2140; --soft:#4f587c; --line:#d9e2f2;
+  --pink:#ff4f9a; --aqua:#16c4d6; --lime:#8be22a; --sun:#ffc53d; --orange:#ff8a3d; --blue:#2f7cf6; --violet:#7b4dff;
+  --mom:#e2367f; --dad:#1f78e0; --ok:#14a85a;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --card:#1d2250; --ink:#f1f3ff; --soft:#b9c0ea; --line:#363d7c; --mom:#ff6aa8; --dad:#5aa6ff; --ok:#4ee08e; color-scheme:dark; }
+}
+:root[data-theme="dark"]{ --card:#1d2250; --ink:#f1f3ff; --soft:#b9c0ea; --line:#363d7c; --mom:#ff6aa8; --dad:#5aa6ff; --ok:#4ee08e; color-scheme:dark; }
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{
+  background-color:var(--pcb);
+  background-image:
+    radial-gradient(circle at 12px 12px, rgba(255,207,74,.35) 2.5px, transparent 3.5px),
+    linear-gradient(90deg, transparent 23px, rgba(93,255,176,.07) 23px 25px, transparent 25px),
+    linear-gradient(transparent 23px, rgba(93,255,176,.07) 23px 25px, transparent 25px);
+  background-size:96px 96px, 48px 48px, 48px 48px;
+  color:var(--ink); font:18px/1.55 "Mooli",Verdana,serif; overflow-x:clip; min-height:100vh;
+}
+h1,h2,h3,button,.hd{font-family:"Atkinson Hyperlegible Next",Verdana,serif}
+button{font-size:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.g{padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+.w{max-width:1100px;margin:0 auto}
+
+/* top bar */
+header.bar{position:sticky;top:0;z-index:30;background:linear-gradient(90deg,#062a20,#0f4a39);color:#fff;padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:8px;border-bottom:3px solid var(--lit);box-shadow:0 0 18px rgba(93,255,176,.35)}
+.hud{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.home{color:#fff;text-decoration:none;font:700 16px "Atkinson Hyperlegible Next",Verdana,serif;margin-right:auto;min-height:44px;display:flex;align-items:center}
+.home:hover{text-decoration:underline}
+.chip{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:2px solid rgba(93,255,176,.5);border-radius:14px;padding:4px 12px;font:700 15px "Atkinson Hyperlegible Next",Verdana,serif}
+.chip b{color:var(--gold);font-size:20px;font-variant-numeric:tabular-nums}
+.chip.zap{animation:chipzap 1s}
+@keyframes chipzap{30%{background:var(--lit);color:#04231a;transform:scale(1.12)}}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding-top:8px}
+.tab{flex:1 1 auto;min-height:48px;border-radius:14px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-weight:800;font-size:16px;padding:6px 12px;display:flex;align-items:center;justify-content:center;gap:8px}
+.tab .led{width:12px;height:12px;border-radius:50%;background:#33433d;box-shadow:inset 0 0 0 2px rgba(0,0,0,.3);flex:none}
+.tab.on .led,.tile.on .led{background:var(--lit);box-shadow:0 0 10px var(--lit)}
+.tab[aria-current="page"]{background:var(--lit);color:#04231a;border-color:var(--lit)}
+.tab:hover{border-color:var(--lit)}
+
+/* hub */
+.hero{padding-top:clamp(22px,4vw,40px);color:#fff}
+.hero h1{margin:0;font-size:clamp(42px,7vw,72px);line-height:1;font-weight:800;letter-spacing:-.01em}
+.hero h1 span{display:inline-block;animation:glow 3s ease-in-out infinite}
+.hero h1 span:nth-child(1){color:var(--pink)} .hero h1 span:nth-child(2){color:var(--aqua);animation-delay:.5s}
+@keyframes glow{50%{text-shadow:0 0 22px currentColor}}
+.hero p{max-width:60ch;color:#d6f5e8;margin:12px 0 0;font-size:19px}
+.safety{margin-top:14px;display:flex;gap:10px;align-items:flex-start;background:rgba(255,207,74,.14);border:2px dashed var(--gold);color:#fff3cf;border-radius:14px;padding:10px 14px;max-width:760px;font-size:17px}
+.safety b{color:var(--gold)}
+.board{position:relative;margin:26px 0 90px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,34px) 150px}
+.board>svg.traces{position:absolute;inset:-10px;width:calc(100% + 20px);height:calc(100% + 20px);pointer-events:none}
+.traces path{fill:none;stroke:var(--trace);stroke-width:6;stroke-linecap:round}
+.traces path.lit{stroke:var(--lit);filter:drop-shadow(0 0 5px var(--lit))}
+.traces path.pulse{stroke:#fff;stroke-width:4;stroke-dasharray:6 40;animation:run 1.4s linear infinite;opacity:.0}
+.traces path.pulse.lit{opacity:.9}
+@keyframes run{to{stroke-dashoffset:-46}}
+.chipc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:118px;height:118px;border-radius:16px;background:#111;border:4px solid #2c2c2c;display:grid;place-items:center;text-align:center;color:#fff;font:800 13px/1.2 "Atkinson Hyperlegible Next",Verdana,serif;box-shadow:0 0 0 6px var(--pcb),0 0 24px rgba(93,255,176,.4)}
+.chipc b{display:block;font-size:34px;color:var(--lit)}
+.chipc::before,.chipc::after{content:"";position:absolute;inset:-14px 12px;border-left:6px dotted #b9b9b9;border-right:6px dotted #b9b9b9;pointer-events:none}
+.tile{position:relative;z-index:1;display:grid;grid-template-rows:auto 1fr auto;gap:8px;text-align:left;background:var(--card);border:4px solid #133d31;border-radius:22px;padding:16px 18px 18px;box-shadow:0 8px 0 rgba(0,0,0,.3);transition:transform .15s,box-shadow .15s;min-height:250px}
+.tile:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 12px 0 rgba(0,0,0,.3),0 0 26px rgba(93,255,176,.45)}
+.tile:nth-of-type(2):hover,.tile:nth-of-type(4):hover{transform:translateY(-4px) rotate(.6deg)}
+.tile .top{display:flex;align-items:center;gap:10px}
+.tile h2{margin:0;font-size:clamp(22px,2.6vw,28px);line-height:1.1}
+.tile .led{width:16px;height:16px;border-radius:50%;background:#c8cfd9;margin-left:auto;flex:none}
+.tile .pic{display:grid;place-items:center;height:130px}
+.tile .pic svg{width:min(220px,100%);height:100%;max-height:130px;display:block;overflow:visible}
+.tile p{margin:0;color:var(--soft);font-size:17px}
+.tile.mix{border-color:#16c4d6}.tile.fw{border-color:#ff4f9a}.tile.bf{border-color:#ffc53d}.tile.mz{border-color:#8be22a}
+@media (max-width:640px){nav.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none} .tab{flex:none;min-height:44px} header.bar{position:relative}}
+@media (max-width:900px){.board{column-gap:clamp(18px,3vw,34px)} .chipc,.board>svg.traces{display:none}}
+@media (max-width:640px){
+  .board{grid-template-columns:minmax(0,1fr);margin-bottom:80px}
+  .chipc,.board>svg.traces{display:none}
+  .tile{min-height:0}
+}
+
+/* stations shared */
+.station{padding-top:18px;padding-bottom:110px}
+.sthead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:6px 20px;color:#fff}
+.sthead h1{margin:0;font-size:clamp(32px,5vw,48px);line-height:1.05}
+.sthead p{margin:4px 0 0;color:#d6f5e8;max-width:62ch}
+.circuit{height:14px;margin:12px 0 16px;border-radius:7px;background:repeating-linear-gradient(90deg,var(--trace) 0 30px,transparent 30px 38px);position:relative;overflow:hidden}
+.circuit::after{content:"";position:absolute;inset:0;width:30%;left:-30%;background:linear-gradient(90deg,transparent,var(--lit),#fff,var(--lit),transparent)}
+.circuit.zap::after{animation:sweep 1.1s ease-out}
+@keyframes sweep{to{left:100%}}
+.panel{background:var(--card);border-radius:22px;padding:clamp(14px,2.4vw,22px);box-shadow:0 8px 0 rgba(0,0,0,.28)}
+.panel h2{margin:0 0 10px;font-size:22px}
+.btn{min-height:52px;border-radius:16px;border:0;padding:8px 20px;font-weight:800;font-size:19px;background:var(--blue);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.25);transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.go{background:linear-gradient(180deg,#22d37f,#12a862)}
+.btn.warm{background:linear-gradient(180deg,#ff6aa8,#e2367f)}
+.btn.ghost{background:transparent;color:var(--ink);border:3px solid var(--line);box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.explain{margin-top:16px;border-radius:20px;padding:16px 18px;background:var(--card);border:4px solid var(--lit);box-shadow:0 0 0 4px rgba(93,255,176,.25),0 8px 0 rgba(0,0,0,.25);animation:pop .35s}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.explain h3{margin:0;font-size:clamp(23px,3vw,28px);line-height:1.15}
+.explain .tag{display:inline-block;margin:8px 0 4px;padding:3px 12px;border-radius:999px;font:800 15px "Atkinson Hyperlegible Next",Verdana,serif;background:#ffe9a8;color:#5a3d00}
+.explain .tag.chem{background:#ffd3e6;color:#7a0f3f}
+.explain .tag.phys{background:#d4ecff;color:#0b3f78}
+.explain .tag.ind{background:#e8dcff;color:#3b1d8a}
+.explain dl{margin:10px 0 0;display:grid;gap:8px}
+.explain dt{font:800 15px "Atkinson Hyperlegible Next",Verdana,serif;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+.explain dd{margin:0 0 4px;font-size:19px}
+.explain p{margin:8px 0 0;font-size:19px}
+.say{margin-top:12px;min-height:46px;border-radius:14px;border:3px solid var(--line);background:transparent;color:var(--ink);font-weight:800;font-size:16px;padding:4px 16px;display:inline-flex;align-items:center;gap:8px}
+.say:hover{border-color:var(--blue)}
+.note{font-size:16px;color:var(--soft);margin:10px 0 0}
+
+/* mixing */
+.mixgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.mixgrid{grid-template-columns:minmax(0,1fr)}}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.ing{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;text-align:left;min-height:62px;border-radius:16px;border:3px solid var(--line);background:var(--card);padding:6px 10px;font-weight:800;font-size:16px;line-height:1.15;transition:transform .1s,border-color .1s}
+.ing:hover{border-color:var(--aqua);transform:translateY(-2px)}
+.ing:disabled{opacity:.4;transform:none;cursor:not-allowed}
+.ing .sw{width:30px;height:38px;border-radius:6px 6px 10px 10px;background:var(--c);border:2px solid rgba(0,0,0,.25);position:relative}
+.ing .sw.pow{border-radius:50% 50% 8px 8px;height:30px;background:radial-gradient(circle at 35% 30%,#fff,var(--c))}
+.ing small{display:block;font:400 13px "Mooli",Verdana,serif;color:var(--soft)}
+.beakerwrap{position:relative;display:grid;justify-items:center}
+#beaker{width:min(360px,100%);aspect-ratio:360/400;display:block}
+.inbeaker{min-height:40px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 10px}
+.inbeaker span{background:#eef3fb;color:#1b2140;border-radius:999px;padding:3px 12px;font:700 15px "Atkinson Hyperlegible Next",Verdana,serif}
+.inbeaker em{color:var(--soft);font-style:normal}
+.found{margin-top:16px}
+.found h2{font-size:19px}
+.foundlist{display:flex;flex-wrap:wrap;gap:6px}
+.foundlist span{border-radius:999px;padding:3px 10px;font:700 14px "Atkinson Hyperlegible Next",Verdana,serif;background:#eef3fb;color:#8a93ad;border:2px dashed #c8d0e2}
+.foundlist span.got{background:#e3fff1;color:#0c5b37;border:2px solid #36c983}
+
+/* fireworks */
+.fwgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px;align-items:start}
+@media (max-width:820px){.fwgrid{grid-template-columns:minmax(0,1fr)}}
+.salts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.salt{min-height:76px;border-radius:16px;border:3px solid var(--line);background:var(--card);text-align:left;padding:8px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;font-weight:800;font-size:17px;line-height:1.15}
+.salt .orb{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 15%,var(--c) 55%);box-shadow:0 0 12px var(--c)}
+.salt small{display:block;font:400 13px "Mooli",Verdana,serif;color:var(--soft)}
+.salt[aria-pressed="true"]{border-color:var(--c);box-shadow:0 0 0 3px var(--c),0 0 18px var(--c)}
+#sky{width:100%;aspect-ratio:720/440;display:block;border-radius:18px;background:#05061a;touch-action:manipulation}
+
+/* butterflies */
+.bfgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:820px){.bfgrid{grid-template-columns:minmax(0,1fr)}}
+.parent h2{display:flex;align-items:center;gap:8px}
+.parent.mom h2{color:var(--mom)}.parent.dad h2{color:var(--dad)}
+.pview{display:grid;place-items:center;height:170px}
+.pview svg{width:100%;height:170px;display:block}
+.family svg{width:100%;height:150px;display:block}
+.family .baby svg{height:170px}
+#tileBf svg{width:100%;height:120px;display:block}
+.trait{margin-top:8px}
+.trait .lbl{font:800 14px "Atkinson Hyperlegible Next",Verdana,serif;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.opt{min-height:42px;border-radius:12px;border:3px solid var(--line);background:transparent;color:var(--ink);font-weight:800;font-size:15px;padding:2px 12px;display:inline-flex;align-items:center;gap:6px}
+.opt i{width:16px;height:16px;border-radius:50%;background:var(--c);display:inline-block;border:2px solid rgba(0,0,0,.2)}
+.opt[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--card)}
+.family{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;text-align:center}
+.family .fv{height:150px;display:grid;place-items:center}
+.family .baby .fv{height:170px}
+.family h3{margin:4px 0 0;font-size:19px}
+.family .mom h3{color:var(--mom)}.family .dad h3{color:var(--dad)}
+.traitrows{display:grid;gap:6px;margin-top:12px}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:8px;text-align:center;font-weight:700;font-size:16px}
+.tr>div{border-radius:10px;padding:4px 6px;background:#f2f5fb;color:#1b2140}
+.tr .from-mom{background:#ffe0ee;color:#7a0f3f;outline:3px solid var(--mom)}
+.tr .from-dad{background:#dcecff;color:#0b3f78;outline:3px solid var(--dad)}
+.tr .head{background:none;color:var(--soft);font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.sibs{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px}
+.sib{flex:none;width:92px;height:92px;border-radius:16px;border:3px solid var(--line);background:var(--card);padding:4px}
+.sib[aria-pressed="true"]{border-color:var(--sun);box-shadow:0 0 0 3px var(--sun)}
+.sib svg{width:100%;height:100%;display:block}
+.flap{transform-box:view-box;transform-origin:50% 50%;animation:flap .6s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleX(.62)}}
+.still .flap{animation:none}
+@media (prefers-reduced-motion: reduce){.flap,.hero h1 span,.traces path.pulse{animation:none}}
+
+/* maze */
+.mazewrap{position:relative}
+#maze{width:100%;aspect-ratio:720/450;display:block;border-radius:18px;touch-action:none;cursor:none;background:#f7f1e3}
+.mazebar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.stars{font:800 20px "Atkinson Hyperlegible Next",Verdana,serif}
+.stars b{color:#d18a00}
+.frame{padding:14px;border-radius:24px;background:linear-gradient(135deg,#8a5a2b,#5b3716);box-shadow:0 8px 0 rgba(0,0,0,.3),inset 0 0 0 4px #b98247}
+</style>
+</head>
+<body>
+<header class="bar g">
+  <div class="w">
+    <div class="hud">
+      <a class="home" href="quiz-quarters/" aria-label="Back to Quiz Quarters">‹ Quiz Quarters</a>
+      <div class="chip" id="discChip" title="Things you've discovered">Discoveries <b id="discN">0</b></div>
+    </div>
+    <nav class="tabs" aria-label="Stations">
+      <button class="tab" data-go="hub"><span class="led" aria-hidden="true"></span>Lab</button>
+      <button class="tab" data-go="mix" data-st="mix"><span class="led" aria-hidden="true"></span>Mixing</button>
+      <button class="tab" data-go="fw" data-st="fw"><span class="led" aria-hidden="true"></span>Fireworks</button>
+      <button class="tab" data-go="bf" data-st="bf"><span class="led" aria-hidden="true"></span>Butterflies</button>
+      <button class="tab" data-go="mz" data-st="mz"><span class="led" aria-hidden="true"></span>Magnet Maze</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ================= LAB HUB ================= -->
+<section id="hub" class="g">
+  <div class="w">
+    <div class="hero">
+      <h1><span>Science</span> <span>Room</span></h1>
+      <p>Four stations, zero chores. Mix real stuff and find out what it makes, launch fireworks in their true colors, raise a few butterflies, and drag a metal ball through a maze with a magnet. Every discovery lights up the board.</p>
+      <div class="safety"><span aria-hidden="true">🥽</span><div><b>Lab rule:</b> everything here happens safely on the computer. Real chemicals and real fireworks are for trained adults. If you want to try a kitchen mix for real, ask a grown-up first, and never taste a lab mix.</div></div>
+    </div>
+    <div class="board" id="board">
+      <svg class="traces" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path id="tr-mix" d="M50 50 H40 V24 H28"/><path class="pulse" id="tp-mix" d="M50 50 H40 V24 H28"/>
+        <path id="tr-fw" d="M50 50 H60 V24 H72"/><path class="pulse" id="tp-fw" d="M50 50 H60 V24 H72"/>
+        <path id="tr-bf" d="M50 50 H40 V76 H28"/><path class="pulse" id="tp-bf" d="M50 50 H40 V76 H28"/>
+        <path id="tr-mz" d="M50 50 H60 V76 H72"/><path class="pulse" id="tp-mz" d="M50 50 H60 V76 H72"/>
+      </svg>
+      <div class="chipc" aria-hidden="true"><div><b id="chipN">0</b>discoveries</div></div>
+
+      <button class="tile mix" data-go="mix" data-st="mix">
+        <div class="top"><h2>Mixing Station</h2><span class="led"></span></div>
+        <div class="pic"><svg viewBox="0 0 220 120"><rect x="10" y="104" width="200" height="10" rx="4" fill="#2b2f4a"/><path d="M60 20h40M66 20v28L44 100h72L94 48V20" fill="#e9fbff" stroke="#16c4d6" stroke-width="5" stroke-linejoin="round"/><path d="M52 82h56l8 18H44z" fill="#8be22a"/><circle cx="70" cy="72" r="5" fill="#fff"/><circle cx="84" cy="62" r="4" fill="#fff"/><circle cx="78" cy="48" r="3" fill="#fff"/><rect x="128" y="50" width="34" height="50" rx="6" fill="#ff4f9a"/><rect x="134" y="38" width="22" height="14" rx="4" fill="#ff8ab9"/><rect x="170" y="64" width="30" height="36" rx="6" fill="#ffc53d"/></svg></div>
+        <p>Baking soda, vinegar, cabbage juice and more. See what fizzes.</p>
+      </button>
+      <button class="tile fw" data-go="fw" data-st="fw">
+        <div class="top"><h2>Fireworks Station</h2><span class="led"></span></div>
+        <div class="pic"><svg viewBox="0 0 220 120"><rect x="0" y="0" width="220" height="120" rx="14" fill="#0b0d2b"/><g stroke-width="4" stroke-linecap="round"><g stroke="#ff2a3d"><path d="M70 50l0-26M70 50l22-12M70 50l22 14M70 50l0 28M70 50l-22 14M70 50l-22-12"/></g><g stroke="#2f8bff"><path d="M150 44l0-22M150 44l18-10M150 44l18 12M150 44l0 24M150 44l-18 12M150 44l-18-10"/></g><g stroke="#3cff6a"><path d="M112 82l0-14M112 82l12 6M112 82l-12 6M112 82l0 14"/></g></g><circle cx="70" cy="50" r="5" fill="#fff"/><circle cx="150" cy="44" r="5" fill="#fff"/></svg></div>
+        <p>Metal salts give fireworks their colors. Pick yours and launch.</p>
+      </button>
+      <button class="tile bf" data-go="bf" data-st="bf">
+        <div class="top"><h2>Butterfly Traits</h2><span class="led"></span></div>
+        <div class="pic" id="tileBf"></div>
+        <p>Pick a mom and a dad. See which traits the babies get.</p>
+      </button>
+      <button class="tile mz" data-go="mz" data-st="mz">
+        <div class="top"><h2>Magnet Maze</h2><span class="led"></span></div>
+        <div class="pic"><svg viewBox="0 0 220 120"><rect x="20" y="6" width="180" height="108" rx="8" fill="#f7f1e3" stroke="#8a5a2b" stroke-width="8"/><g stroke="#2b2f4a" stroke-width="6" stroke-linecap="round"><path d="M60 10v60M100 50v60M140 10v60M180 50v60M100 50h40"/></g><circle cx="40" cy="30" r="9" fill="#9aa7b8" stroke="#56606e" stroke-width="2"/><path d="M196 14l0 22l-12-6z" fill="#ff4f9a"/><path d="M118 96a10 10 0 0 1 20 0" fill="none" stroke="#e0443a" stroke-width="7"/></svg></div>
+        <p>Your mouse (or finger) is the magnet. Guide the ball to the flag.</p>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MIXING ================= -->
+<section id="mix" class="station g" hidden>
+  <div class="w">
+    <div class="sthead"><div><h1>Mixing Station</h1><p>Add up to four things to the beaker, then hit <b>Mix it!</b> Everything here is real kitchen and classroom stuff, so what happens on screen is what really happens.</p></div></div>
+    <div class="circuit" id="cMix"></div>
+    <div class="mixgrid">
+      <div class="panel">
+        <h2>The shelf</h2>
+        <div class="shelf" id="shelf"></div>
+        <p class="note">🥽 Real-life rule: ask a grown-up before mixing anything, and never taste or sniff lab mixes.</p>
+      </div>
+      <div class="panel beakerwrap">
+        <canvas id="beaker" width="360" height="400" aria-label="Beaker"></canvas>
+        <div class="inbeaker" id="inBeaker" aria-live="polite"><em>The beaker is empty.</em></div>
+        <div class="row" style="justify-content:center">
+          <button class="btn go" id="mixBtn" disabled>Mix it!</button>
+          <button class="btn ghost" id="emptyBtn" disabled>Empty beaker</button>
+        </div>
+      </div>
+    </div>
+    <div id="mixCard" hidden></div>
+    <div class="panel found"><h2>Mixes you've discovered: <span id="foundN">0</span> of <span id="foundT">0</span></h2><div class="foundlist" id="foundList"></div></div>
+  </div>
+</section>
+
+<!-- ================= FIREWORKS ================= -->
+<section id="fw" class="station g" hidden>
+  <div class="w">
+    <div class="sthead"><div><h1>Fireworks Station</h1><p>Real fireworks get their colors from metal salts. Pick one to see its color, or pick up to three to pack into one firework. Then launch.</p></div></div>
+    <div class="circuit" id="cFw"></div>
+    <div class="fwgrid">
+      <div class="panel">
+        <h2>Metal salts</h2>
+        <div class="salts" id="salts"></div>
+        <div class="row" style="margin-top:14px">
+          <button class="btn warm" id="launchBtn" disabled>🚀 Launch!</button>
+          <button class="btn ghost" id="clearSalts" disabled>Clear</button>
+        </div>
+        <p class="note">🎆 This is a computer-only station. Real fireworks and these chemicals are for trained adults with safety gear. Never try this at home.</p>
+      </div>
+      <div class="panel" style="padding:10px"><canvas id="sky" width="720" height="440" aria-label="Night sky for fireworks"></canvas></div>
+    </div>
+    <div id="fwCard" hidden></div>
+  </div>
+</section>
+
+<!-- ================= BUTTERFLIES ================= -->
+<section id="bf" class="station g" hidden>
+  <div class="w">
+    <div class="sthead"><div><h1>Butterfly Traits</h1><p>Traits are things like wing color and pattern that parents pass down to their babies. Pick a mom and a dad, then make a baby and see what it got from each of them.</p></div></div>
+    <div class="circuit" id="cBf"></div>
+    <div class="bfgrid">
+      <div class="panel parent mom"><h2>♀ Mom butterfly</h2><div class="pview" id="momView"></div><div id="momOpts"></div></div>
+      <div class="panel parent dad"><h2>♂ Dad butterfly</h2><div class="pview" id="dadView"></div><div id="dadOpts"></div></div>
+    </div>
+    <div class="row" style="margin:18px 0 0;justify-content:center"><button class="btn go" id="babyBtn">🥚 Make a baby</button><button class="btn ghost" id="newFam" style="background:var(--card)">New family</button></div>
+    <div class="panel" id="famPanel" style="margin-top:18px" hidden>
+      <h2>The family</h2>
+      <div class="family" id="family"></div>
+      <div class="traitrows" id="traitRows"></div>
+      <h2 style="margin-top:16px">Brothers and sisters <span style="font-weight:400;color:var(--soft);font-size:16px">(tap one to compare)</span></h2>
+      <div class="sibs" id="sibs"></div>
+    </div>
+    <div id="bfCard" hidden></div>
+  </div>
+</section>
+
+<!-- ================= MAGNET MAZE ================= -->
+<section id="mz" class="station g" hidden>
+  <div class="w">
+    <div class="sthead"><div><h1>Magnet Maze</h1><p>Your mouse is a magnet. Get close to the steel ball and it rolls toward you. Pull it gently around the corners, grab the stars, and get it to the flag. Pull too hard and it slams into the walls.</p></div></div>
+    <div class="circuit" id="cMz"></div>
+    <div class="panel">
+      <div class="mazebar">
+        <div class="stars">⭐ Stars: <b id="starN">0</b> / <span id="starT">3</span></div>
+        <div class="row"><button class="btn ghost" id="resetBall">Back to start</button><button class="btn" id="newMaze">New maze</button></div>
+      </div>
+      <div class="frame"><div class="mazewrap"><canvas id="maze" width="720" height="450" aria-label="Magnet maze. Move the mouse or your finger near the ball to pull it."></canvas></div></div>
+      <p class="note">On a touchscreen, put your finger near the ball and slide. Lift your finger to turn the magnet off.</p>
+    </div>
+    <div id="mzCard" hidden></div>
+  </div>
+</section>
+</main>
+
+<script src="voice.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const hex2rgb=h=>{h=h.replace('#','');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]};
+const rgb=(c,a=1)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+const lerpC=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- saved progress ---------- */
+const SAVE='scienceRoom';
+let P={mix:[],fw:[],bf:0,mz:0};
+try{const s=JSON.parse(localStorage.getItem(SAVE)||'{}');if(s&&typeof s==='object')P=Object.assign(P,s)}catch(e){}
+function save(){try{localStorage.setItem(SAVE,JSON.stringify(P))}catch(e){}}
+function discTotal(){return P.mix.length+P.fw.length+Math.min(P.bf,1)+Math.min(P.mz,1)}
+function paintProgress(){
+  const n=discTotal();$('discN').textContent=n;$('chipN').textContent=n;
+  const on={mix:P.mix.length>0,fw:P.fw.length>0,bf:P.bf>0,mz:P.mz>0};
+  document.querySelectorAll('[data-st]').forEach(el=>el.classList.toggle('on',!!on[el.dataset.st]));
+  for(const k in on){const a=$('tr-'+k),b=$('tp-'+k);if(a){a.classList.toggle('lit',on[k]);b.classList.toggle('lit',on[k])}}
+}
+function zap(circuitId){
+  const c=$(circuitId);c.classList.remove('zap');void c.offsetWidth;c.classList.add('zap');
+  const ch=$('discChip');ch.classList.remove('zap');void ch.offsetWidth;ch.classList.add('zap');
+  paintProgress();
+}
+
+/* ---------- read-aloud ---------- */
+function sayBtn(text){return `<button class="say" data-say="${esc(text)}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Read it to me</button>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b&&window.QQVoice)QQVoice.speak(b.dataset.say)});
+
+/* ---------- navigation ---------- */
+const VIEWS=['hub','mix','fw','bf','mz'];
+function show(v){
+  if(!VIEWS.includes(v))v='hub';
+  VIEWS.forEach(id=>$(id).hidden=id!==v);
+  document.querySelectorAll('.tab').forEach(t=>{if(t.dataset.go===v)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
+  if(window.QQVoice)QQVoice.stop();
+  scrollTo(0,0);
+  if(v==='mz')Maze.start();else Maze.stop();
+  if(v==='fw')Sky.start();else Sky.stop();
+  if(v==='mix')Beaker.start();else Beaker.stop();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const v=b.dataset.go;if(location.hash.slice(1)!==v)location.hash=v;else show(v)});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+/* =====================================================================
+   MIXING STATION
+   ===================================================================== */
+const ING=[
+  {id:'soda',name:'Baking soda',sub:'a base',c:'#ffffff',pow:1},
+  {id:'vinegar',name:'Vinegar',sub:'an acid',c:'#eef6ff'},
+  {id:'lemon',name:'Lemon juice',sub:'an acid',c:'#fff1a0'},
+  {id:'cabbage',name:'Red cabbage juice',sub:'color detective',c:'#7b3fb8'},
+  {id:'water',name:'Water',sub:'plain',c:'#d6efff'},
+  {id:'red',name:'Red water',sub:'food coloring',c:'#ff2d3d'},
+  {id:'yellow',name:'Yellow water',sub:'food coloring',c:'#ffd60a'},
+  {id:'blue',name:'Blue water',sub:'food coloring',c:'#2f6bff'},
+  {id:'soap',name:'Dish soap',sub:'soapy',c:'#7fe0a0'},
+  {id:'milk',name:'Milk',sub:'has fat in it',c:'#fbfbf3'},
+  {id:'oil',name:'Cooking oil',sub:'oily',c:'#f2c84b'},
+  {id:'salt',name:'Salt',sub:'crystals',c:'#ffffff',pow:1},
+  {id:'sugar',name:'Sugar',sub:'crystals',c:'#ffffff',pow:1},
+  {id:'starch',name:'Cornstarch',sub:'fine powder',c:'#ffffff',pow:1},
+];
+const INGBY=Object.fromEntries(ING.map(i=>[i.id,i]));
+const WATERY=['water','red','yellow','blue','vinegar','lemon','cabbage'];
+const COLORS=['red','yellow','blue'];
+const CHEM='Chemical change: something new was made',PHYS='Physical change: nothing new was made',IND='Color change: an indicator at work';
+// need = list of groups; one item from every group must be in the beaker
+const RULES=[
+  {id:'volcano',name:'Foam volcano',need:[['soda'],['vinegar','lemon'],['soap']],fx:'foam',col:'blend',tag:'chem',change:CHEM,
+   happened:'It fizzed, then puffed up into a giant pile of foam that climbed out of the beaker.',
+   made:'Carbon dioxide gas, trapped inside millions of soap bubbles.',
+   why:'The baking soda and the acid reacted and made carbon dioxide gas. The dish soap caught the gas in tiny bubbles, so instead of escaping, it all piled up as foam. That is the secret behind the classic volcano project.'},
+  {id:'rainbowfizz',name:'Fizzing color change',need:[['soda'],['vinegar','lemon'],['cabbage']],fx:'shift',col:'#3d7dff',from:'#ff4fa3',tag:'chem',change:CHEM,
+   happened:'The cabbage juice turned pink, then fizzed like crazy and slowly changed toward purple and blue.',
+   made:'Carbon dioxide gas, plus a color show.',
+   why:'Red cabbage juice changes color for acids and bases. The acid turned it pink. Then the baking soda (a base) used up the acid while making carbon dioxide gas, so the color moved back toward purple and blue.'},
+  {id:'fizz',name:'Fizz!',need:[['soda'],['vinegar','lemon']],fx:'fizz',col:'blend',tag:'chem',change:CHEM,
+   happened:'It bubbled and fizzed all the way up the beaker.',
+   made:'A gas called carbon dioxide (the same gas that makes soda pop fizzy), plus water and a kind of salt.',
+   why:'Baking soda is a base. {acid} is an acid. When an acid and a base meet, they react and make brand-new stuff. The bubbles are carbon dioxide gas escaping into the air.'},
+  {id:'curds',name:'Curds',need:[['milk'],['vinegar','lemon']],fx:'curdle',col:'#f6f1d2',tag:'chem',change:CHEM,
+   happened:'The milk got lumpy. Soft white clumps formed and floated in a thin, yellowish liquid.',
+   made:'Curds (the clumps) and whey (the liquid).',
+   why:'Milk has a protein in it called casein. The acid changed the protein so it stuck together in clumps. People use this same trick to start making some kinds of cheese.'},
+  {id:'swirl',name:'Milk color explosion',need:[['milk'],['soap'],COLORS],fx:'swirl',col:'#fbfbf3',tag:'phys',change:PHYS,
+   happened:'The food coloring zoomed away from the soap and spun into wild swirls.',
+   made:'Nothing new, just a very fancy-looking mixture.',
+   why:'Milk has tiny drops of fat in it, and its surface acts like a stretchy skin. Dish soap breaks that skin and grabs onto the fat, so the milk starts moving and drags the colors along with it.'},
+  {id:'acidpink',name:'Acid turns it pink',need:[['cabbage'],['vinegar','lemon']],fx:'calm',col:'#ff4fa3',tag:'ind',change:IND,
+   happened:'The purple cabbage juice turned bright pink.',
+   made:'A pink liquid that is telling you, "There is an acid in here!"',
+   why:'Red cabbage juice is an indicator: a liquid that changes color to show acids and bases. Acids like {acid} turn it pink or red.'},
+  {id:'basegreen',name:'Base turns it green',need:[['cabbage'],['soda']],fx:'calm',col:'#22b893',tag:'ind',change:IND,
+   happened:'The purple cabbage juice turned blue-green.',
+   made:'A green liquid that is telling you, "There is a base in here!"',
+   why:'Red cabbage juice is an indicator. Bases like baking soda turn it blue or green. Acids would turn it pink.'},
+  {id:'emulsion',name:'Soap makes peace',need:[['oil'],WATERY,['soap']],fx:'emulsion',col:'#f4e8b8',tag:'phys',change:PHYS,
+   happened:'The oil and water mixed together into a cloudy liquid instead of splitting apart.',
+   made:'An emulsion: tiny oil droplets spread out through the water.',
+   why:'One end of a soap particle likes water and the other end likes oil, so soap grabs both and holds them together. That is exactly how soap gets grease off dirty dishes.'},
+  {id:'layers',name:'Oil floats',need:[['oil'],WATERY],fx:'layers',col:'blend',tag:'phys',change:PHYS,
+   happened:'The oil would not mix. It floated up and made its own layer on top.',
+   made:'Two layers: water on the bottom, oil on top.',
+   why:'Oil and water do not mix. Oil is less dense than water (lighter for its size), so it floats. You can stir all day and it will still separate again.'},
+  {id:'oobleck',name:'Oobleck',need:[['starch'],['water','red','yellow','blue']],fx:'oobleck',col:'blend',tag:'phys',change:PHYS,
+   happened:'It turned into a thick goo that moves slowly, like melting slime.',
+   made:'Oobleck: hit it fast and it feels solid, go slow and it drips like a liquid.',
+   why:'The tiny cornstarch grains float in the water without dissolving. When you push hard, the grains jam together and act like a solid. When you go slow, they slide past each other like a liquid. Scientists call this a non-Newtonian fluid.'},
+  {id:'brown',name:'Brown',need:[['red'],['yellow'],['blue']],fx:'calm',col:'#7a4a24',tag:'phys',change:PHYS,
+   happened:'All three colors mixed into brown.',
+   made:'Brown water.',
+   why:'Each food coloring soaks up some colors of light. Put red, yellow and blue together and they soak up almost all of it, so what is left looks brown. No new substance was made, the colors are just mixed.'},
+  {id:'purple',name:'Purple',need:[['red'],['blue']],fx:'calm',col:'#8a3ffc',tag:'phys',change:PHYS,
+   happened:'Red and blue swirled together into purple.',made:'Purple water.',
+   why:'Red and blue are both mixed in the same water, and together our eyes see purple. Nothing new was made. It is just a mixture of two colors.'},
+  {id:'green',name:'Green',need:[['blue'],['yellow']],fx:'calm',col:'#2fbf4a',tag:'phys',change:PHYS,
+   happened:'Blue and yellow swirled together into green.',made:'Green water.',
+   why:'Blue and yellow are mixed in the same water, and together our eyes see green. It is a mixture, not a new substance.'},
+  {id:'orange',name:'Orange',need:[['red'],['yellow']],fx:'calm',col:'#ff8a1c',tag:'phys',change:PHYS,
+   happened:'Red and yellow swirled together into orange.',made:'Orange water.',
+   why:'Red and yellow are mixed in the same water, and together our eyes see orange. It is a mixture, not a new substance.'},
+  {id:'saltwater',name:'Salt disappears',need:[['salt'],WATERY],fx:'dissolve',col:'blend',tag:'phys',change:PHYS,
+   happened:'The salt crystals sank, shrank and seemed to vanish.',made:'Salt water, which scientists call a solution.',
+   why:'The salt dissolved: it broke into pieces too tiny to see and spread all through the water. It is still in there. If the water dried up, the salt would be left behind.'},
+  {id:'sugarwater',name:'Sugar disappears',need:[['sugar'],WATERY],fx:'dissolve',col:'blend',tag:'phys',change:PHYS,
+   happened:'The sugar crystals sank, shrank and seemed to vanish.',made:'Sugar water, a solution.',
+   why:'The sugar dissolved into pieces too small to see. The water would taste sweet (but we do not taste lab mixes). If the water dried up, the sugar would be left behind.'},
+  {id:'sodawater',name:'Quiet baking soda',need:[['soda'],['water','red','yellow','blue']],fx:'dissolve',col:'blend',tag:'phys',change:PHYS,
+   happened:'The baking soda dissolved, but there were no bubbles.',made:'Baking soda water.',
+   why:'Baking soda only fizzes when it meets an acid, like vinegar or lemon juice. Plain water is not an acid, so it just dissolves. Try adding an acid next!'},
+  {id:'twoacids',name:'Two acids',need:[['vinegar'],['lemon']],fx:'calm',col:'blend',tag:'phys',change:PHYS,
+   happened:'They mixed together, but nothing fizzed.',made:'A sour mixture of two acids.',
+   why:'Both of these are acids. Acids react with bases, not with each other. Add a base like baking soda and see what happens.'},
+  {id:'oilsoap',name:'Slippery mix',need:[['oil'],['soap']],fx:'emulsion',col:'#cfe7a6',tag:'phys',change:PHYS,
+   happened:'The soap and oil blended into a thick, slippery mix.',made:'A soapy, oily mixture.',
+   why:'Part of each soap particle likes oil, so soap and oil get along. Add water and you can see soap pull oil and water together.'},
+  {id:'powders',name:'Powder pile',need:[['salt','sugar','soda','starch'],['salt','sugar','soda','starch']],pair:true,fx:'powder',col:'#ffffff',tag:'phys',change:PHYS,
+   happened:'The powders sat together in a pile.',made:'A mixture of dry powders.',
+   why:'Dry powders do not react with each other much. With a magnifying glass and a lot of patience, you could even pick the grains apart. That is a sign of a mixture.'},
+];
+const RULEBY=Object.fromEntries(RULES.map(r=>[r.id,r]));
+function matchRule(items){
+  const set=new Set(items);let best=null;
+  for(const r of RULES){
+    if(r.pair){const p=items.filter(i=>INGBY[i].pow);const uniq=new Set(p);if(uniq.size<2||p.length!==items.length)continue}
+    else if(!r.need.every(g=>g.some(x=>set.has(x))))continue;
+    if(!best||r.need.length>best.need.length)best=r;
+  }
+  return best;
+}
+function dyeColor(set){
+  const r=set.has('red'),y=set.has('yellow'),b=set.has('blue');
+  if(r&&y&&b)return'#7a4a24';if(r&&b)return'#8a3ffc';if(b&&y)return'#2fbf4a';if(r&&y)return'#ff8a1c';
+  if(r)return'#ff2d3d';if(y)return'#ffd60a';if(b)return'#2f6bff';return null;
+}
+function blendColor(items){
+  const set=new Set(items);const d=dyeColor(set);
+  if(set.has('cabbage')&&!d){/* cabbage alone or with neutrals stays purple */return '#7b3fb8'}
+  if(d)return d;
+  const liq=items.filter(i=>!INGBY[i].pow);
+  if(!liq.length)return '#ffffff';
+  const acc=[0,0,0];liq.forEach(i=>{const c=hex2rgb(INGBY[i].c);acc[0]+=c[0];acc[1]+=c[1];acc[2]+=c[2]});
+  return '#'+acc.map(v=>Math.round(v/liq.length).toString(16).padStart(2,'0')).join('');
+}
+
+const Beaker=(()=>{
+  const cv=$('beaker'),ctx=cv.getContext('2d');
+  const W=360,H=400,dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;ctx.scale(dpr,dpr);
+  const L=70,R=290,TOP=60,BOT=370; // inner glass bounds
+  let items=[],level=0,levelT=0,col=hex2rgb('#d6efff'),colT=col.slice(),fx='none',fxT=0,parts=[],pour=null,raf=0,last=0,shiftFrom=null,shiftTo=null,swirlCols=[];
+  function surfaceY(){return BOT-(BOT-TOP-20)*level}
+  function add(id){
+    if(items.length>=4)return;items.push(id);
+    pour={c:hex2rgb(INGBY[id].c),pow:!!INGBY[id].pow,t:0};
+    const liqN=items.filter(i=>!INGBY[i].pow).length,powN=items.length-liqN;
+    levelT=Math.min(.82,liqN*.19+powN*.05+(items.length?0.04:0));
+    colT=hex2rgb(blendColor(items));fx='none';parts=parts.filter(p=>p.k==='bub'&&false);
+  }
+  function empty(){items=[];levelT=0;fx='none';parts=[];pour=null}
+  function react(rule){
+    fx=rule?rule.fx:'calm';fxT=0;parts=[];
+    const blend=hex2rgb(blendColor(items));
+    if(rule&&rule.col!=='blend')colT=hex2rgb(rule.col);else colT=blend;
+    if(fx==='shift'){shiftFrom=hex2rgb(rule.from);shiftTo=hex2rgb(rule.col);col=shiftFrom.slice();colT=shiftFrom.slice()}
+    if(fx==='swirl'){swirlCols=items.filter(i=>COLORS.includes(i)).map(i=>hex2rgb(INGBY[i].c));col=hex2rgb('#fbfbf3');colT=col.slice()}
+    if(fx==='layers'){colT=hex2rgb(blendColor(items.filter(i=>i!=='oil')))}
+    if(fx==='dissolve'){for(let i=0;i<40;i++)parts.push({k:'xtal',x:rnd(L+30,R-30),y:rnd(TOP-20,TOP+30),vy:rnd(40,90),s:rnd(3,6),life:1})}
+    if(fx==='curdle'){for(let i=0;i<26;i++)parts.push({k:'curd',x:rnd(L+20,R-20),y:rnd(surfaceY()+10,BOT-15),r:rnd(6,15),ph:rnd(0,6),a:0})}
+  }
+  function glassPath(){ctx.beginPath();ctx.moveTo(L-14,TOP-30);ctx.lineTo(L,TOP-14);ctx.lineTo(L,BOT-12);ctx.quadraticCurveTo(L,BOT+12,L+24,BOT+12);ctx.lineTo(R-24,BOT+12);ctx.quadraticCurveTo(R,BOT+12,R,BOT-12);ctx.lineTo(R,TOP-14);ctx.lineTo(R+10,TOP-24)}
+  function frame(ts){
+    const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;fxT+=dt;
+    level+=(levelT-level)*Math.min(1,dt*4);
+    if(fx==='shift'){const k=Math.min(1,Math.max(0,(fxT-.8)/5));colT=lerpC(shiftFrom,shiftTo,k)}
+    col=lerpC(col,colT,Math.min(1,dt*2.5));
+    ctx.clearRect(0,0,W,H);
+    // bench glow
+    ctx.fillStyle='rgba(93,255,176,.18)';ctx.beginPath();ctx.ellipse(W/2,BOT+22,150,14,0,0,Math.PI*2);ctx.fill();
+    // liquid clip
+    ctx.save();ctx.beginPath();ctx.moveTo(L+3,TOP-10);ctx.lineTo(L+3,BOT-12);ctx.quadraticCurveTo(L+3,BOT+9,L+24,BOT+9);ctx.lineTo(R-24,BOT+9);ctx.quadraticCurveTo(R-3,BOT+9,R-3,BOT-12);ctx.lineTo(R-3,TOP-10);ctx.closePath();ctx.clip();
+    const sy=surfaceY();
+    if(level>.005){
+      const jig=(fx==='fizz'||fx==='foam'||fx==='shift')&&fxT<9?3:fx==='oobleck'?1.5:.8;
+      const powOnly=items.length&&items.every(i=>INGBY[i].pow);
+      ctx.beginPath();ctx.moveTo(L,BOT+20);
+      for(let x=L;x<=R;x+=6){const y=sy+Math.sin(x*.05+ts*.004)*jig+Math.sin(x*.11-ts*.006)*jig*.6;ctx.lineTo(x,powOnly?sy+((x-L)*(R-x))/-900+8:y)}
+      ctx.lineTo(R,BOT+20);ctx.closePath();
+      const g=ctx.createLinearGradient(0,sy,0,BOT);
+      g.addColorStop(0,rgb(lerpC(col,[255,255,255],.25),powOnly?1:.88));g.addColorStop(1,rgb(lerpC(col,[0,0,0],.12),powOnly?1:.95));
+      ctx.fillStyle=g;ctx.fill();
+      if(powOnly){ctx.fillStyle='rgba(0,0,0,.06)';for(let i=0;i<60;i++){ctx.fillRect(L+((i*53)%(R-L)),sy+6+((i*29)%(BOT-sy-10||1)),2,2)}}
+      // layers: oil band
+      if(fx==='layers'){const oh=Math.min(70,(BOT-sy)*.38),oy=sy+Math.min(1,fxT/1.5)*0;ctx.fillStyle='rgba(242,200,75,.92)';ctx.beginPath();ctx.moveTo(L,sy);for(let x=L;x<=R;x+=6)ctx.lineTo(x,sy+oh+Math.sin(x*.07+ts*.002)*2.5);ctx.lineTo(R,sy-6);ctx.lineTo(L,sy-6);ctx.closePath();ctx.fill();
+        // rising droplets early on
+        if(fxT<3&&Math.random()<.5)parts.push({k:'drop',x:rnd(L+20,R-20),y:BOT-10,vy:-rnd(50,110),r:rnd(4,8)})}
+      if(fx==='emulsion'){if(parts.length<70)parts.push({k:'cloud',x:rnd(L,R),y:rnd(sy+6,BOT),r:rnd(2,4),ph:rnd(0,6)})}
+      if(fx==='oobleck'){ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=3;for(let i=0;i<3;i++){const rr=((ts*.03+i*40)%120);ctx.globalAlpha=Math.max(0,1-rr/120)*.8;ctx.beginPath();ctx.ellipse(W/2,sy+16,rr,rr*.18,0,0,Math.PI*2);ctx.stroke()}ctx.globalAlpha=1}
+      if(fx==='swirl'){ctx.lineCap='round';swirlCols.forEach((c,i)=>{for(let j=0;j<3;j++){const a=ts*.0012*(j%2?1:-1)+i*2.1+j*1.3,rr=40+j*26+Math.sin(ts*.001+i)*10;ctx.strokeStyle=rgb(c,.8);ctx.lineWidth=10-j*2;ctx.beginPath();ctx.arc(W/2+Math.cos(a*.7)*20,(sy+BOT)/2+Math.sin(a*.5)*14,rr,a,a+1.6+j*.4);ctx.stroke()}})}
+    }
+    // particles
+    const spawnBub=(rate)=>{if(Math.random()<rate*dt*60)parts.push({k:'bub',x:rnd(L+14,R-14),y:BOT-4,r:rnd(2,7),vy:-rnd(70,190),w:rnd(0,6)})};
+    if(level>.02){
+      if((fx==='fizz'||fx==='shift')&&fxT<8)spawnBub(fxT<4?3.2:1.4);
+      if(fx==='foam'&&fxT<10)spawnBub(2.5);
+      if(fx==='calm'||fx==='none'&&items.length)spawnBub(.04);
+      if(fx==='dissolve'&&fxT<5)spawnBub(.12);
+    }
+    for(const p of parts){
+      if(p.k==='bub'){p.y+=p.vy*dt;p.x+=Math.sin(ts*.01+p.w)*.6;if(p.y<sy+2)p.dead=1;ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.stroke()}
+      else if(p.k==='xtal'){p.y+=p.vy*dt;if(p.y>sy)p.life-=dt*.45;if(p.y>BOT-6){p.y=BOT-6}if(p.life<=0)p.dead=1;ctx.fillStyle=`rgba(255,255,255,${Math.max(0,p.life)})`;ctx.strokeStyle=`rgba(120,140,170,${Math.max(0,p.life)*.6})`;const s=p.s*Math.max(.2,p.life);ctx.fillRect(p.x-s/2,p.y-s/2,s,s);ctx.strokeRect(p.x-s/2,p.y-s/2,s,s)}
+      else if(p.k==='curd'){p.a=Math.min(1,p.a+dt*.6);p.y+=Math.sin(ts*.001+p.ph)*.15;ctx.fillStyle=`rgba(255,255,248,${p.a})`;ctx.beginPath();for(let k=0;k<7;k++){const an=k/7*Math.PI*2,rr=p.r*(.75+.25*Math.sin(k*2.3+p.ph));ctx.lineTo(p.x+Math.cos(an)*rr,p.y+Math.sin(an)*rr)}ctx.closePath();ctx.fill()}
+      else if(p.k==='drop'){p.y+=p.vy*dt;if(p.y<sy+40)p.dead=1;ctx.fillStyle='rgba(242,200,75,.95)';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()}
+      else if(p.k==='cloud'){ctx.fillStyle='rgba(255,250,225,.55)';ctx.beginPath();ctx.arc(p.x+Math.sin(ts*.001+p.ph)*3,p.y,p.r,0,7);ctx.fill()}
+    }
+    parts=parts.filter(p=>!p.dead);
+    ctx.restore();
+    // foam on top (outside clip so it can overflow)
+    const foamH=(fx==='fizz'||fx==='shift')?Math.max(0,Math.min(26,fxT*14)-(fxT>6?(fxT-6)*6:0)):fx==='foam'?Math.max(18,Math.min(150,fxT*45)-(fxT>8?(fxT-8)*10:0)):0;
+    if(foamH>0&&level>.02){
+      const fc=fx==='foam'?lerpC(col,[255,255,255],.6):[255,255,255];
+      ctx.fillStyle=rgb(fc,.95);
+      const top=sy-foamH;
+      for(let x=L+8;x<=R-8;x+=16){const r=12+Math.sin(x*.3+ts*.003)*4;ctx.beginPath();ctx.arc(x,top+r*.6+Math.sin(x*.2+ts*.004)*3,r,0,7);ctx.fill()}
+      ctx.fillRect(L+3,top+8,R-L-6,foamH-4);
+      if(fx==='foam'&&top<TOP-10){ // overflow down the sides
+        const spill=Math.min(BOT-TOP,(TOP-10-top)*2.2);
+        [[L-6,-1],[R+6,1]].forEach(([x,s])=>{ctx.beginPath();ctx.moveTo(x-12,TOP-14);ctx.quadraticCurveTo(x+s*16,TOP+spill*.4,x+s*4,TOP+spill);ctx.quadraticCurveTo(x+s*-6,TOP+spill*.4,x+12,TOP-14);ctx.fill();ctx.beginPath();ctx.arc(x+s*4,TOP+spill,9,0,7);ctx.fill()});
+        for(let i=0;i<6;i++){ctx.beginPath();ctx.arc(L+20+i*((R-L-40)/5),top-6+Math.sin(i+ts*.003)*4,16,0,7);ctx.fill()}
+      }
+    }
+    // pour stream
+    if(pour){pour.t+=dt;const a=Math.max(0,1-Math.max(0,pour.t-.5)/.3);
+      if(pour.pow){ctx.fillStyle=rgb([240,240,240],a);for(let i=0;i<14;i++){ctx.beginPath();ctx.arc(W/2+rnd(-10,10),rnd(0,sy),rnd(1.5,3),0,7);ctx.fill()}}
+      else{ctx.strokeStyle=rgb(pour.c,.9*a);ctx.lineWidth=10;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(W/2+30,0);ctx.quadraticCurveTo(W/2+10,sy*.4,W/2,sy);ctx.stroke()}
+      if(pour.t>.8)pour=null}
+    // glass
+    glassPath();ctx.lineWidth=7;ctx.strokeStyle='rgba(22,196,214,.95)';ctx.lineJoin='round';ctx.stroke();
+    ctx.lineWidth=3;ctx.strokeStyle='rgba(255,255,255,.7)';ctx.beginPath();ctx.moveTo(L+14,TOP+20);ctx.lineTo(L+14,BOT-40);ctx.stroke();
+    ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='700 13px "Atkinson Hyperlegible Next",Verdana';
+    for(let i=1;i<=4;i++){const y=BOT-(BOT-TOP-20)*i*.2;ctx.fillRect(R-34,y,22,3);ctx.fillText(i*100,R-66,y+5)}
+    raf=requestAnimationFrame(frame);
+  }
+  return{add,empty,react,get items(){return items},start(){if(!raf){last=0;raf=requestAnimationFrame(frame)}},stop(){cancelAnimationFrame(raf);raf=0}};
+})();
+
+function paintShelf(){
+  $('shelf').innerHTML=ING.map(i=>`<button class="ing" data-ing="${i.id}"><span class="sw${i.pow?' pow':''}" style="--c:${i.c}"></span><span>${i.name}<small>${i.sub}</small></span></button>`).join('');
+}
+let mixed=false;
+function paintBeakerList(){
+  const it=Beaker.items;
+  $('inBeaker').innerHTML=it.length?it.map(i=>`<span>${INGBY[i].name}</span>`).join(''):'<em>The beaker is empty.</em>';
+  $('mixBtn').disabled=!it.length;$('emptyBtn').disabled=!it.length;
+  document.querySelectorAll('.ing').forEach(b=>b.disabled=it.length>=4&&!mixed);
+}
+function paintFound(){
+  $('foundT').textContent=RULES.length;$('foundN').textContent=P.mix.length;
+  $('foundList').innerHTML=RULES.map(r=>`<span class="${P.mix.includes(r.id)?'got':''}">${P.mix.includes(r.id)?r.name:'???'}</span>`).join('');
+}
+$('shelf').addEventListener('click',e=>{const b=e.target.closest('[data-ing]');if(!b)return;if(mixed){Beaker.empty();mixed=false;$('mixCard').hidden=true}Beaker.add(b.dataset.ing);paintBeakerList()});
+$('emptyBtn').onclick=()=>{Beaker.empty();mixed=false;paintBeakerList();$('mixCard').hidden=true;if(window.QQVoice)QQVoice.stop()};
+$('mixBtn').onclick=()=>{
+  const items=Beaker.items.slice();if(!items.length)return;
+  const uniq=[...new Set(items)];
+  const names=uniq.map(i=>INGBY[i].name.toLowerCase());
+  const list=names.length>1?names.slice(0,-1).join(', ')+' and '+names[names.length-1]:names[0];
+  let rule=matchRule(uniq),html,speech;
+  if(rule){
+    const acid=uniq.includes('vinegar')?'Vinegar':uniq.includes('lemon')?'Lemon juice (it has citric acid)':'The acid';
+    const fill=s=>s.replace('{acid}',acid).replace('Acids like Vinegar','Acids like vinegar').replace('Acids like Lemon juice (it has citric acid)','Acids like lemon juice');
+    const isNew=!P.mix.includes(rule.id);
+    if(isNew){P.mix.push(rule.id);save();zap('cMix')}
+    html=`<h3>${isNew?'New discovery: ':''}${esc(rule.name)}</h3><span class="tag ${rule.tag}">${esc(rule.change)}</span>
+      <dl><dt>You mixed</dt><dd>${esc(list[0].toUpperCase()+list.slice(1))}</dd><dt>What happened</dt><dd>${esc(fill(rule.happened))}</dd><dt>What it made</dt><dd>${esc(fill(rule.made))}</dd><dt>Why</dt><dd>${esc(fill(rule.why))}</dd></dl>`;
+    speech=`${rule.name}. You mixed ${list}. ${fill(rule.happened)} It made ${fill(rule.made).replace(/^A /,'a ')} ${fill(rule.why)}`;
+    paintFound();
+  }else{
+    const single=uniq.length===1;
+    const facts={soda:'Baking soda is a base. It fizzes when it meets an acid.',vinegar:'Vinegar is an acid. It reacts with bases like baking soda.',lemon:'Lemon juice is an acid. It has citric acid in it.',cabbage:'Red cabbage juice is an indicator. It turns pink for acids and green for bases.',water:'Water dissolves lots of things, like salt and sugar.',red:'Try mixing it with another color.',yellow:'Try mixing it with another color.',blue:'Try mixing it with another color.',soap:'Soap is great at grabbing grease and oil.',milk:'Milk has fat and protein in it. Acids make it clump.',oil:'Oil does not mix with water.',salt:'Salt dissolves in water.',sugar:'Sugar dissolves in water.',starch:'Cornstarch does something weird with water.'};
+    const hint=single?facts[uniq[0]]:'Nothing big happened, so this is just a mixture. Nothing new was made.';
+    html=`<h3>${single?'Just one thing in there':'No big reaction this time'}</h3><span class="tag phys">${single?'Add something else to mix':PHYS}</span><p>${esc(single?'You only have '+names[0]+' in the beaker. '+hint:'You mixed '+list+'. '+hint)}</p><p><b>Try this:</b> mix an acid with a base, two colors together, or something with water. Experimenting is the whole point!</p>`;
+    speech=(single?'You only have '+names[0]+'. '+hint:'You mixed '+list+'. '+hint)+' Try mixing an acid with a base, or two colors together.';
+  }
+  Beaker.react(rule);mixed=true;paintBeakerList();
+  const c=$('mixCard');c.className='explain';c.innerHTML=html+sayBtn(speech);c.hidden=false;
+  setTimeout(()=>c.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'}),400);
+};
+
+/* =====================================================================
+   FIREWORKS STATION
+   ===================================================================== */
+const SALTS=[
+  {id:'sodium',name:'Sodium',chem:'sodium nitrate',color:'yellow-gold',c:'#ffc21a'},
+  {id:'strontium',name:'Strontium',chem:'strontium carbonate',color:'red',c:'#ff2a3d'},
+  {id:'calcium',name:'Calcium',chem:'calcium chloride',color:'orange',c:'#ff8a1c'},
+  {id:'barium',name:'Barium',chem:'barium nitrate',color:'green',c:'#3cff6a'},
+  {id:'copper',name:'Copper',chem:'copper chloride',color:'blue',c:'#2f8bff'},
+  {id:'potassium',name:'Potassium',chem:'potassium nitrate',color:'pale purple (lilac)',c:'#c48bff'},
+];
+const SALTBY=Object.fromEntries(SALTS.map(s=>[s.id,s]));
+let picked=[];
+function paintSalts(){
+  $('salts').innerHTML=SALTS.map(s=>`<button class="salt" data-salt="${s.id}" style="--c:${s.c}" aria-pressed="${picked.includes(s.id)}"><span class="orb"></span><span>${s.name}<small>${s.chem}</small></span></button>`).join('');
+  $('launchBtn').disabled=!picked.length;$('clearSalts').disabled=!picked.length;
+}
+$('salts').addEventListener('click',e=>{const b=e.target.closest('[data-salt]');if(!b)return;const id=b.dataset.salt;
+  if(picked.includes(id))picked=picked.filter(x=>x!==id);else{if(picked.length>=3)picked.shift();picked.push(id)}paintSalts()});
+$('clearSalts').onclick=()=>{picked=[];paintSalts()};
+
+const Sky=(()=>{
+  const cv=$('sky'),ctx=cv.getContext('2d');const W=720,H=440,dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;ctx.scale(dpr,dpr);
+  const starsBg=Array.from({length:70},()=>({x:rnd(0,W),y:rnd(0,H*.7),r:rnd(.5,1.6),p:rnd(0,6)}));
+  const city=[];{let x=0;while(x<W){const w=rnd(30,70);city.push({x,w,h:rnd(30,90)});x+=w}}
+  let rockets=[],sparks=[],flashes=[],raf=0,last=0;
+  function launch(cols,x){rockets.push({x:x??rnd(W*.25,W*.75),y:H,vy:-rnd(430,500),vx:rnd(-30,30),cols,trail:[]})}
+  function burst(r){
+    const n=reduce?60:170;
+    flashes.push({x:r.x,y:r.y,t:0,c:r.cols[0]});
+    for(let i=0;i<n;i++){const a=rnd(0,Math.PI*2),s=Math.sqrt(Math.random())*rnd(150,240);const c=r.cols[i%r.cols.length];
+      sparks.push({x:r.x,y:r.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,c:hex2rgb(c),life:rnd(1.3,2.2),max:2.2,tw:Math.random()<.3})}
+  }
+  function frame(ts){
+    const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;
+    const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#05061a');g.addColorStop(1,'#1a1450');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    for(const s of starsBg){ctx.fillStyle=`rgba(255,255,255,${.4+.4*Math.sin(ts*.002+s.p)})`;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,7);ctx.fill()}
+    ctx.globalCompositeOperation='lighter';
+    for(const f of flashes){f.t+=dt;const a=Math.max(0,1-f.t/.5);const rg=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,160);rg.addColorStop(0,`rgba(255,255,255,${.6*a})`);rg.addColorStop(.3,rgb(hex2rgb(f.c),.35*a));rg.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=rg;ctx.fillRect(f.x-160,f.y-160,320,320)}
+    flashes=flashes.filter(f=>f.t<.5);
+    for(const r of rockets){r.vy+=220*dt;r.x+=r.vx*dt;r.y+=r.vy*dt;r.trail.push([r.x,r.y]);if(r.trail.length>14)r.trail.shift();
+      ctx.strokeStyle='rgba(255,210,140,.8)';ctx.lineWidth=3;ctx.beginPath();r.trail.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();
+      ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(r.x,r.y,3,0,7);ctx.fill();
+      if(r.vy>-40){r.dead=1;burst(r)}}
+    rockets=rockets.filter(r=>!r.dead);
+    for(const p of sparks){p.life-=dt;p.vx*=Math.pow(.35,dt);p.vy=p.vy*Math.pow(.35,dt)+70*dt;const ox=p.x,oy=p.y;p.x+=p.vx*dt;p.y+=p.vy*dt;
+      let a=Math.max(0,p.life/p.max);if(p.tw&&p.life<1)a*=Math.random()<.5?1:.2;
+      ctx.strokeStyle=rgb(p.c,a);ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(p.x,p.y);ctx.stroke();
+      ctx.fillStyle=rgb(lerpC(p.c,[255,255,255],.5),a);ctx.beginPath();ctx.arc(p.x,p.y,1.6,0,7);ctx.fill()}
+    sparks=sparks.filter(p=>p.life>0);
+    ctx.globalCompositeOperation='source-over';
+    ctx.fillStyle='#070818';for(const b of city){ctx.fillRect(b.x,H-b.h,b.w-3,b.h)}
+    ctx.fillStyle='rgba(255,214,120,.55)';for(const b of city){for(let y=H-b.h+8;y<H-8;y+=14)for(let x=b.x+6;x<b.x+b.w-10;x+=12)if((x*7+y*3)%5<1)ctx.fillRect(x,y,4,6)}
+    raf=requestAnimationFrame(frame);
+  }
+  return{launch,start(){if(!raf){last=0;raf=requestAnimationFrame(frame)}},stop(){cancelAnimationFrame(raf);raf=0}};
+})();
+
+$('launchBtn').onclick=()=>{
+  if(!picked.length)return;
+  const ss=picked.map(id=>SALTBY[id]);
+  let cols=ss.map(s=>s.c);
+  const hasSr=picked.includes('strontium'),hasCu=picked.includes('copper'),hasNa=picked.includes('sodium');
+  if(hasSr&&hasCu)cols=cols.concat(['#b04cff','#b04cff']);
+  if(hasNa&&ss.length>1)cols=cols.concat(['#ffc21a']);
+  Sky.launch(cols);
+  if(ss.length>1&&!reduce)setTimeout(()=>Sky.launch(cols,null),650);
+  let newOnes=0;picked.forEach(id=>{if(!P.fw.includes(id)){P.fw.push(id);newOnes++}});if(newOnes){save();setTimeout(()=>zap('cFw'),1100)}
+  const nm=ss.map(s=>s.name.toLowerCase());
+  const list=nm.length>1?nm.slice(0,-1).join(', ')+' and '+nm[nm.length-1]:nm[0];
+  let title,body;
+  if(ss.length===1){const s=ss[0];title=`${s.name} makes ${s.color}`;
+    body=`You packed your firework with ${s.chem}, which has the metal ${s.name.toLowerCase()} in it. It burned ${s.color}.`+(s.id==='potassium'?' Potassium\'s purple is pale and easy to wash out, so real fireworks usually make purple by mixing strontium (red) and copper (blue) instead.':'');}
+  else{title='A mixed firework!';
+    body=`You packed ${list} into one firework. Each metal burns with its own color, so you get all of them at once: `+ss.map(s=>`${s.name.toLowerCase()} made ${s.color}`).join(', ')+'.';
+    if(hasSr&&hasCu)body+=' Red strontium and blue copper burning together look purple. That is how real fireworks makers get purple!';
+    if(hasNa)body+=' Watch out for sodium: its yellow is so bright it can drown out the other colors, so firework makers use it carefully.';}
+  const why='When a metal gets really, really hot, its tiny particles called electrons soak up energy. Then they let that energy go as light, and every metal gives off its own color, like a fingerprint. That is how real fireworks get their colors, and scientists use the same idea (called a flame test) to figure out which metals are in something.';
+  const c=$('fwCard');c.className='explain';
+  c.innerHTML=`<h3>${esc(title)}</h3><span class="tag">Real firework chemistry</span><p>${esc(body)}</p><p><b>Why it works:</b> ${esc(why)}</p><p class="note">🎆 Reminder: real fireworks and these metal salts are only for trained adults. You did it the safe way, on the computer.</p>`+sayBtn(title+'. '+body+' '+why);
+  c.hidden=false;
+};
+
+/* =====================================================================
+   BUTTERFLY TRAITS
+   ===================================================================== */
+const TRAITS=[
+  {k:'color',name:'Wing color',opts:[['Orange','#ff8a1c'],['Blue','#3d8bff'],['Yellow','#ffd23f'],['Purple','#a45cff']]},
+  {k:'pattern',name:'Wing pattern',opts:[['Spots'],['Stripes'],['Plain']]},
+  {k:'size',name:'Size',opts:[['Small'],['Medium'],['Large']]},
+  {k:'antenna',name:'Antennae',opts:[['Long'],['Short'],['Curly']]},
+];
+const COLHEX=Object.fromEntries(TRAITS[0].opts);
+let mom={color:'Orange',pattern:'Spots',size:'Large',antenna:'Long'},dad={color:'Blue',pattern:'Stripes',size:'Small',antenna:'Curly'};
+let babies=[],babyI=-1,clipN=0;
+function bfly(t,{still=false}={}){
+  const id='cp'+(++clipN),c=COLHEX[t.color]||'#ff8a1c',s=t.size==='Small'?.62:t.size==='Medium'?.8:1;
+  const dark='#2b1d3a';
+  const upper='M0 -6 C 10 -46, 62 -66, 78 -40 C 90 -20, 60 4, 4 6 Z',lower='M2 4 C 40 6, 66 24, 54 48 C 42 66, 12 44, 2 14 Z';
+  const wing=(flip)=>`<g transform="scale(${flip},1)"><path d="${upper}" fill="${c}" stroke="${dark}" stroke-width="3"/><path d="${lower}" fill="${c}" stroke="${dark}" stroke-width="3"/>${
+    t.pattern==='Spots'?`<circle cx="50" cy="-34" r="8" fill="#fff" stroke="${dark}" stroke-width="2"/><circle cx="30" cy="-20" r="5" fill="${dark}"/><circle cx="66" cy="-46" r="4" fill="${dark}"/><circle cx="34" cy="28" r="7" fill="#fff" stroke="${dark}" stroke-width="2"/>`:
+    t.pattern==='Stripes'?`<g clip-path="url(#${id}${flip<0?'l':'r'})" stroke="${dark}" stroke-width="7"><path d="M20 -70 L 4 20 M44 -72 L 24 30 M68 -70 L 44 50 M92 -60 L 62 60"/></g>`:''}
+    <path d="M10 -6 C 30 -30, 56 -44, 70 -40" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="3" stroke-linecap="round"/></g>`;
+  const ant=t.antenna==='Long'?`<path d="M-3 -18 C -10 -40, -18 -56, -24 -66 M3 -18 C 10 -40, 18 -56, 24 -66" stroke="${dark}" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="-24" cy="-66" r="4.5" fill="${dark}"/><circle cx="24" cy="-66" r="4.5" fill="${dark}"/>`
+    :t.antenna==='Short'?`<path d="M-3 -18 L -12 -36 M3 -18 L 12 -36" stroke="${dark}" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="-12" cy="-36" r="4.5" fill="${dark}"/><circle cx="12" cy="-36" r="4.5" fill="${dark}"/>`
+    :`<path d="M-3 -18 C -8 -40, -26 -50, -28 -60 C -30 -70, -18 -72, -18 -64 C -18 -58, -24 -58, -24 -62 M3 -18 C 8 -40, 26 -50, 28 -60 C 30 -70, 18 -72, 18 -64 C 18 -58, 24 -58, 24 -62" stroke="${dark}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  return `<svg viewBox="-100 -80 200 160" class="${still?'still':''}" role="img" aria-label="${t.color} butterfly, ${t.pattern.toLowerCase()}, ${t.size.toLowerCase()}, ${t.antenna.toLowerCase()} antennae">
+    <defs><clipPath id="${id}r"><path d="${upper}"/><path d="${lower}"/></clipPath><clipPath id="${id}l"><path d="${upper}"/><path d="${lower}"/></clipPath></defs>
+    <g transform="scale(${s})"><g class="flap">${wing(1)}${wing(-1)}</g>${ant}
+    <ellipse cx="0" cy="8" rx="6" ry="30" fill="${dark}"/><circle cx="0" cy="-20" r="8" fill="${dark}"/><circle cx="-3" cy="-22" r="1.8" fill="#fff"/><circle cx="3" cy="-22" r="1.8" fill="#fff"/></g></svg>`;
+}
+function optsHTML(who,t){return TRAITS.map(tr=>`<div class="trait"><div class="lbl">${tr.name}</div><div class="opts">${tr.opts.map(([n,h])=>`<button class="opt" data-who="${who}" data-k="${tr.k}" data-v="${n}" aria-pressed="${t[tr.k]===n}">${h?`<i style="--c:${h}"></i>`:''}${n}</button>`).join('')}</div></div>`).join('')}
+function paintParents(){$('momView').innerHTML=bfly(mom);$('dadView').innerHTML=bfly(dad);$('momOpts').innerHTML=optsHTML('mom',mom);$('dadOpts').innerHTML=optsHTML('dad',dad)}
+document.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const o=b.dataset.who==='mom'?mom:dad;o[b.dataset.k]=b.dataset.v;
+  if(babies.length){babies=[];babyI=-1;$('famPanel').hidden=true;$('bfCard').hidden=true}paintParents()});
+function makeBaby(){
+  const b={},from={};TRAITS.forEach(t=>{const m=Math.random()<.5;from[t.k]=m?'mom':'dad';b[t.k]=(m?mom:dad)[t.k]});
+  // make sure the first two babies aren't identical when parents differ, so kids see variety
+  const prev=babies[babies.length-1];
+  if(prev&&TRAITS.every(t=>prev.t[t.k]===b[t.k])&&TRAITS.some(t=>mom[t.k]!==dad[t.k])){const t=TRAITS.filter(t=>mom[t.k]!==dad[t.k])[Math.floor(Math.random()*TRAITS.filter(t=>mom[t.k]!==dad[t.k]).length)];from[t.k]=from[t.k]==='mom'?'dad':'mom';b[t.k]=(from[t.k]==='mom'?mom:dad)[t.k]}
+  // a baby should show a MIX, so if the parents differ on 2+ traits, make sure both parents gave at least one
+  const diff=TRAITS.filter(t=>mom[t.k]!==dad[t.k]);
+  if(diff.length>=2){const fromM=diff.filter(t=>from[t.k]==='mom'),fromD=diff.filter(t=>from[t.k]==='dad');
+    if(!fromM.length||!fromD.length){const t=diff[Math.floor(Math.random()*diff.length)];from[t.k]=from[t.k]==='mom'?'dad':'mom';b[t.k]=(from[t.k]==='mom'?mom:dad)[t.k]}}
+  babies.push({t:b,from});if(babies.length>12)babies.shift();babyI=babies.length-1;
+  P.bf=(P.bf||0)+1;save();zap('cBf');paintFamily();
+}
+function paintFamily(){
+  const bb=babies[babyI];if(!bb)return;$('famPanel').hidden=false;
+  $('family').innerHTML=`<div class="mom"><div class="fv">${bfly(mom,{still:true})}</div><h3>Mom</h3></div><div class="baby"><div class="fv">${bfly(bb.t)}</div><h3>Baby #${babies.length>12?babyI+1:babyI+1}</h3></div><div class="dad"><div class="fv">${bfly(dad,{still:true})}</div><h3>Dad</h3></div>`;
+  $('traitRows').innerHTML=`<div class="tr"><div class="head">Mom</div><div class="head">Baby got…</div><div class="head">Dad</div></div>`+TRAITS.map(t=>{const f=bb.from[t.k],same=mom[t.k]===dad[t.k];
+    return `<div class="tr"><div class="${f==='mom'?'from-mom':''}">${mom[t.k]}</div><div><b>${t.name}:</b> ${bb.t[t.k]}<br><small>${same?'both had it':'from '+(f==='mom'?'Mom':'Dad')}</small></div><div class="${f==='dad'?'from-dad':''}">${dad[t.k]}</div></div>`}).join('');
+  $('sibs').innerHTML=babies.map((x,i)=>`<button class="sib" data-sib="${i}" aria-pressed="${i===babyI}" aria-label="Baby ${i+1}">${bfly(x.t,{still:true})}</button>`).join('');
+  const fm=TRAITS.filter(t=>bb.from[t.k]==='mom'&&mom[t.k]!==dad[t.k]).map(t=>`${t.name.toLowerCase()} (${bb.t[t.k].toLowerCase()})`);
+  const fd=TRAITS.filter(t=>bb.from[t.k]==='dad'&&mom[t.k]!==dad[t.k]).map(t=>`${t.name.toLowerCase()} (${bb.t[t.k].toLowerCase()})`);
+  const sm=TRAITS.filter(t=>mom[t.k]===dad[t.k]).map(t=>t.name.toLowerCase());
+  const j=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0];
+  let txt='';
+  if(fm.length)txt+=`From Mom, this baby got the ${j(fm)}. `;
+  if(fd.length)txt+=`From Dad, it got the ${j(fd)}. `;
+  if(sm.length)txt+=`Mom and Dad both had the same ${j(sm)}, so the baby got that either way. `;
+  const why='Every baby gets a set of instructions, called genes, from Mom and another set from Dad. That is why babies have a mix of traits from both parents. Which parent\'s trait shows up is a little like flipping a coin for each trait, so brothers and sisters look alike but are not all exactly the same.';
+  const sibNote=babies.length>1?`You have made ${babies.length} babies with these parents. Tap them below and compare. Notice how they are similar, but not all twins?`:'Make a few more babies with the same parents and see if they all come out the same.';
+  const real='In real life, traits can be more complicated (some traits blend, and some hide for a generation), but every baby still gets traits from both parents.';
+  const c=$('bfCard');c.className='explain';
+  c.innerHTML=`<h3>Baby #${babyI+1} is a mix of both parents</h3><span class="tag">Inherited traits</span><p>${esc(txt)}</p><p><b>Why:</b> ${esc(why)}</p><p>${esc(sibNote)}</p><p class="note">${esc(real)}</p>`+sayBtn(txt+' '+why+' '+sibNote);
+  c.hidden=false;
+}
+$('babyBtn').onclick=makeBaby;
+$('sibs').addEventListener('click',e=>{const b=e.target.closest('[data-sib]');if(!b)return;babyI=+b.dataset.sib;paintFamily()});
+$('newFam').onclick=()=>{const pick=a=>a[Math.floor(Math.random()*a.length)][0];mom={},dad={};TRAITS.forEach(t=>{mom[t.k]=pick(t.opts);dad[t.k]=pick(t.opts)});babies=[];babyI=-1;$('famPanel').hidden=true;$('bfCard').hidden=true;paintParents()};
+
+/* =====================================================================
+   MAGNET MAZE
+   ===================================================================== */
+const Maze=(()=>{
+  const cv=$('maze'),ctx=cv.getContext('2d');const W=720,H=450,dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;ctx.scale(dpr,dpr);
+  const COLS=8,ROWS=5,CW=W/COLS,CH=H/ROWS,T=12,BR=14,RANGE=220;
+  let walls=[],stars=[],ball,mag={x:0,y:0,on:false,inside:false},raf=0,last=0,won=false,seed=Date.now()%100000,confetti=[],finish;
+  function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+  function build(){
+    const R=rng(seed);const cell=Array.from({length:ROWS},()=>Array.from({length:COLS},()=>({n:1,e:1,s:1,w:1,v:0})));
+    const st=[[0,0]];cell[0][0].v=1;
+    while(st.length){const [r,c]=st[st.length-1];const nb=[[r-1,c,'n','s'],[r+1,c,'s','n'],[r,c-1,'w','e'],[r,c+1,'e','w']].filter(([y,x])=>y>=0&&y<ROWS&&x>=0&&x<COLS&&!cell[y][x].v);
+      if(!nb.length){st.pop();continue}const [y,x,a,b]=nb[Math.floor(R()*nb.length)];cell[r][c][a]=0;cell[y][x][b]=0;cell[y][x].v=1;st.push([y,x])}
+    walls=[];
+    for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const k=cell[r][c],x=c*CW,y=r*CH;
+      if(k.n)walls.push({x:x-T/2,y:y-T/2,w:CW+T,h:T});if(k.w)walls.push({x:x-T/2,y:y-T/2,w:T,h:CH+T});
+      if(r===ROWS-1&&k.s)walls.push({x:x-T/2,y:y+CH-T/2,w:CW+T,h:T});if(c===COLS-1&&k.e)walls.push({x:x+CW-T/2,y:y-T/2,w:T,h:CH+T})}
+    // solution path for stars
+    const prev={},q=[[0,0]],key=(r,c)=>r+','+c;prev[key(0,0)]=null;
+    while(q.length){const [r,c]=q.shift();if(r===ROWS-1&&c===COLS-1)break;const k=cell[r][c];
+      [[!k.n,r-1,c],[!k.s,r+1,c],[!k.w,r,c-1],[!k.e,r,c+1]].forEach(([open,y,x])=>{if(open&&!(key(y,x) in prev)){prev[key(y,x)]=[r,c];q.push([y,x])}})}
+    const path=[];let cur=[ROWS-1,COLS-1];while(cur){path.unshift(cur);cur=prev[key(cur[0],cur[1])]}
+    stars=[.28,.55,.8].map(f=>{const [r,c]=path[Math.min(path.length-2,Math.max(1,Math.round(path.length*f)))];return{x:(c+.5)*CW,y:(r+.5)*CH,got:false}});
+    finish={x:(COLS-.5)*CW,y:(ROWS-.5)*CH};
+    reset();
+  }
+  function reset(){ball={x:CW/2,y:CH/2,vx:0,vy:0};stars.forEach(s=>s.got=false);won=false;confetti=[];$('starN').textContent=0;$('starT').textContent=stars.length;$('mzCard').hidden=true}
+  function toCanvas(e){const b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)/b.width*W,y:(e.clientY-b.top)/b.height*H}}
+  cv.addEventListener('pointermove',e=>{const p=toCanvas(e);mag.x=p.x;mag.y=p.y;mag.inside=true;if(e.pointerType==='mouse')mag.on=true});
+  cv.addEventListener('pointerdown',e=>{const p=toCanvas(e);mag.x=p.x;mag.y=p.y;mag.on=true;mag.inside=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+  cv.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse'){mag.on=false;mag.inside=false}});
+  cv.addEventListener('pointercancel',()=>{mag.on=false;mag.inside=false});
+  cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){mag.on=false;mag.inside=false}});
+  function collide(){
+    for(const w of walls){const cx=Math.max(w.x,Math.min(ball.x,w.x+w.w)),cy=Math.max(w.y,Math.min(ball.y,w.y+w.h));let dx=ball.x-cx,dy=ball.y-cy;const d2=dx*dx+dy*dy;
+      if(d2<BR*BR){let d=Math.sqrt(d2);if(d<.001){dx=ball.x-(w.x+w.w/2);dy=ball.y-(w.y+w.h/2);d=Math.hypot(dx,dy)||1}const nx=dx/d,ny=dy/d,pen=BR-Math.sqrt(d2);
+        ball.x+=nx*pen;ball.y+=ny*pen;const vn=ball.vx*nx+ball.vy*ny;if(vn<0){ball.vx-=1.3*vn*nx;ball.vy-=1.3*vn*ny;ball.vx*=.9;ball.vy*=.9}}}
+    ball.x=Math.max(BR,Math.min(W-BR,ball.x));ball.y=Math.max(BR,Math.min(H-BR,ball.y));
+  }
+  function step(dt){
+    if(mag.on&&!won){const dx=mag.x-ball.x,dy=mag.y-ball.y,d=Math.hypot(dx,dy);
+      if(d<RANGE&&d>2){const a=Math.min(1700,3.6e6/Math.max(d*d,400))*(d<BR+4?d/(BR+4):1);ball.vx+=dx/d*a*dt;ball.vy+=dy/d*a*dt}}
+    const fr=Math.exp(-2.2*dt);ball.vx*=fr;ball.vy*=fr;
+    const sp=Math.hypot(ball.vx,ball.vy),MAX=560;if(sp>MAX){ball.vx*=MAX/sp;ball.vy*=MAX/sp}
+    ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;collide();
+    stars.forEach(s=>{if(!s.got&&Math.hypot(s.x-ball.x,s.y-ball.y)<BR+14){s.got=true;$('starN').textContent=stars.filter(x=>x.got).length;burst(s.x,s.y,['#ffc53d','#fff3a0'],24)}});
+    if(!won&&Math.hypot(finish.x-ball.x,finish.y-ball.y)<30)win();
+  }
+  function burst(x,y,cols,n){for(let i=0;i<n;i++){const a=rnd(0,7),s=rnd(80,260);confetti.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-80,c:cols[i%cols.length],life:rnd(.8,1.6),r:rnd(3,6)})}}
+  function win(){won=true;ball.vx=ball.vy=0;burst(finish.x,finish.y,['#ff4f9a','#16c4d6','#ffc53d','#8be22a','#7b4dff'],reduce?30:120);
+    const got=stars.filter(s=>s.got).length;P.mz=(P.mz||0)+1;save();zap('cMz');
+    const head=got===stars.length?'You made it, and grabbed every star!':`You made it! You grabbed ${got} of ${stars.length} stars.`;
+    const sci='Magnets pull on metals like iron and steel, and that pull can go right through things, like the wall of this picture. The pull gets weaker the farther away the magnet is, which is why you had to keep the magnet close to the ball.';
+    const c=$('mzCard');c.className='explain';c.innerHTML=`<h3>${esc(head)}</h3><span class="tag">Magnetism</span><p>${esc(sci)}</p><div class="row" style="margin-top:10px"><button class="btn" id="again">Try a new maze</button></div>`+sayBtn(head+' '+sci);c.hidden=false;
+    $('again').onclick=()=>{seed++;build()};
+    setTimeout(()=>c.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'}),300);
+  }
+  function drawStar(x,y,r){ctx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;ctx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}ctx.closePath()}
+  function frame(ts){
+    const dt=Math.min(.033,(ts-(last||ts))/1000);last=ts;
+    for(let i=0;i<4;i++)step(dt/4);
+    ctx.fillStyle='#f7f1e3';ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle='rgba(138,90,43,.08)';ctx.lineWidth=1;for(let x=0;x<W;x+=CW){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
+    // start + finish
+    ctx.fillStyle='rgba(22,196,214,.18)';ctx.fillRect(4,4,CW-8,CH-8);ctx.fillStyle='#0b7e8a';ctx.font='800 15px "Atkinson Hyperlegible Next",Verdana';ctx.fillText('START',14,CH-14);
+    ctx.fillStyle='rgba(255,79,154,.18)';ctx.fillRect(W-CW+4,H-CH+4,CW-8,CH-8);
+    ctx.strokeStyle='#5b3716';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(finish.x-6,finish.y+24);ctx.lineTo(finish.x-6,finish.y-26);ctx.stroke();
+    ctx.fillStyle='#ff4f9a';ctx.beginPath();ctx.moveTo(finish.x-4,finish.y-26);ctx.lineTo(finish.x+22,finish.y-16+Math.sin(ts*.006)*3);ctx.lineTo(finish.x-4,finish.y-6);ctx.fill();
+    // field ring
+    if(mag.inside){ctx.strokeStyle=mag.on?'rgba(224,68,58,.18)':'rgba(0,0,0,.08)';ctx.setLineDash([6,8]);ctx.lineWidth=2;ctx.beginPath();ctx.arc(mag.x,mag.y,RANGE,0,7);ctx.stroke();ctx.beginPath();ctx.arc(mag.x,mag.y,RANGE*.5,0,7);ctx.stroke();ctx.setLineDash([])}
+    // stars
+    stars.forEach(s=>{if(s.got)return;ctx.fillStyle='#ffc53d';ctx.strokeStyle='#b07200';ctx.lineWidth=2;drawStar(s.x,s.y+Math.sin(ts*.004+s.x)*2,13);ctx.fill();ctx.stroke()});
+    // walls
+    ctx.fillStyle='#2b2f4a';for(const w of walls){ctx.beginPath();ctx.roundRect?ctx.roundRect(w.x,w.y,w.w,w.h,6):ctx.rect(w.x,w.y,w.w,w.h);ctx.fill()}
+    // pull line
+    if(mag.on&&!won){const d=Math.hypot(mag.x-ball.x,mag.y-ball.y);if(d<RANGE){ctx.strokeStyle=`rgba(224,68,58,${.5*(1-d/RANGE)})`;ctx.lineWidth=3;ctx.setLineDash([4,6]);ctx.beginPath();ctx.moveTo(ball.x,ball.y);ctx.lineTo(mag.x,mag.y);ctx.stroke();ctx.setLineDash([])}}
+    // ball
+    ctx.fillStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.ellipse(ball.x+3,ball.y+5,BR,BR*.6,0,0,7);ctx.fill();
+    const g=ctx.createRadialGradient(ball.x-5,ball.y-6,2,ball.x,ball.y,BR);g.addColorStop(0,'#ffffff');g.addColorStop(.35,'#c7d0dc');g.addColorStop(1,'#56606e');ctx.fillStyle=g;ctx.beginPath();ctx.arc(ball.x,ball.y,BR,0,7);ctx.fill();
+    // confetti
+    for(const p of confetti){p.life-=dt;p.vy+=380*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;ctx.fillStyle=p.c;ctx.globalAlpha=Math.max(0,Math.min(1,p.life));ctx.fillRect(p.x,p.y,p.r,p.r*1.6)}ctx.globalAlpha=1;confetti=confetti.filter(p=>p.life>0);
+    // magnet cursor
+    if(mag.inside){ctx.save();ctx.translate(mag.x,mag.y);ctx.rotate(Math.atan2(ball.y-mag.y,ball.x-mag.x)-Math.PI/2);
+      ctx.lineWidth=11;ctx.strokeStyle='#e0443a';ctx.beginPath();ctx.arc(0,-4,13,Math.PI,0,true);ctx.stroke();
+      ctx.fillStyle='#e0443a';ctx.fillRect(-18.5,-4,11,10);ctx.fillRect(7.5,-4,11,10);ctx.fillStyle='#d9dde3';ctx.fillRect(-18.5,6,11,8);ctx.fillRect(7.5,6,11,8);ctx.restore()}
+    raf=requestAnimationFrame(frame);
+  }
+  $('resetBall').onclick=reset;$('newMaze').onclick=()=>{seed++;build()};
+  build();
+  return{start(){if(!raf){last=0;raf=requestAnimationFrame(frame)}},stop(){cancelAnimationFrame(raf);raf=0},get state(){return{ball,won,stars,finish,walls}},debug:{setMag(x,y,on){mag.x=x;mag.y=y;mag.on=on;mag.inside=on}}};
+})();
+
+/* ---------- boot ---------- */
+$('tileBf').innerHTML=`<div style="width:min(220px,100%);height:120px;padding:6px 0">${bfly({color:'Purple',pattern:'Spots',size:'Large',antenna:'Long'})}</div>`;
+paintShelf();paintBeakerList();paintFound();paintSalts();paintParents();paintProgress();
+show(location.hash.slice(1)||'hub');
+window.__sr={Beaker,Sky,Maze,matchRule,RULES,P};
+</script>
+</body>
+</html>
