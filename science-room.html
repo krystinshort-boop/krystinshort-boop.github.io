@@ -160,9 +160,13 @@ nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding-top:8px}
 @media (max-width:820px){.fwgrid{grid-template-columns:minmax(0,1fr)}}
 .salts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .salt{min-height:76px;border-radius:16px;border:3px solid var(--line);background:var(--card);text-align:left;padding:8px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;font-weight:800;font-size:17px;line-height:1.15}
-.salt .orb{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 15%,var(--c) 55%);box-shadow:0 0 12px var(--c)}
+.salt .orb{position:relative;width:30px;height:38px;border-radius:6px 6px 9px 9px;background:linear-gradient(180deg,#fff 0 30%,#eef1f6 30% 100%);border:3px solid #1b2140;flex:none}
+.salt .orb::before{content:"";position:absolute;left:-3px;right:-3px;top:-9px;height:8px;border-radius:3px;background:#8d9bb0;border:3px solid #1b2140}
+.salt .orb::after{content:"";position:absolute;left:3px;right:3px;bottom:3px;height:45%;border-radius:2px 2px 5px 5px;background:radial-gradient(circle at 30% 40%,#fff 0 18%,transparent 20%),radial-gradient(circle at 70% 60%,#fff 0 15%,transparent 17%),#dfe3ea}
 .salt small{display:block;font:400 13px "Mooli",Verdana,serif;color:var(--soft)}
-.salt[aria-pressed="true"]{border-color:var(--c);box-shadow:0 0 0 3px var(--c),0 0 18px var(--c)}
+.salt{position:relative}
+.salt[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 3px var(--ink)}
+.salt[aria-pressed="true"]::after{content:"✓";position:absolute;top:-10px;right:-8px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font:800 16px "Atkinson Hyperlegible Next",Verdana,serif}
 #sky{width:100%;aspect-ratio:720/440;display:block;border-radius:18px;background:#05061a;touch-action:manipulation}
 
 /* butterflies */
@@ -290,7 +294,7 @@ nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding-top:8px}
               </g>
               <g stroke="#7a4a1d" stroke-width="3" fill="none"><path d="M73 20q4-10 -2-16M115 36q5-8 0-14M157 28q-5-8 2-14M199 42q4-8 -1-14"/></g>
               <!-- salt jars -->
-              <g font-family="Verdana" font-weight="700" font-size="12" text-anchor="middle"><rect x="226" y="54" width="36" height="52" rx="6" fill="#fff" stroke="#1b2140" stroke-width="3"/><text x="244" y="80" fill="#ff2a3d" font-size="15">Sr</text><rect x="18" y="58" width="36" height="48" rx="6" fill="#fff" stroke="#1b2140" stroke-width="3"/><text x="36" y="84" fill="#2f8bff" font-size="15">Cu</text></g>
+              <g font-family="Verdana" font-weight="700" font-size="12" text-anchor="middle"><rect x="226" y="54" width="36" height="52" rx="6" fill="#fff" stroke="#1b2140" stroke-width="3"/><text x="244" y="80" fill="#1b2140" font-size="15">Sr</text><rect x="18" y="58" width="36" height="48" rx="6" fill="#fff" stroke="#1b2140" stroke-width="3"/><text x="36" y="84" fill="#1b2140" font-size="15">Cu</text></g>
               <!-- red crate -->
               <path d="M14 108h272l-12 114H26z" fill="#d8343f" stroke="#6b0f17" stroke-width="5" stroke-linejoin="round"/>
               <rect x="10" y="100" width="280" height="14" rx="4" fill="#b52430" stroke="#6b0f17" stroke-width="4"/>
@@ -773,7 +777,7 @@ const SALTS=[
 const SALTBY=Object.fromEntries(SALTS.map(s=>[s.id,s]));
 let picked=[];
 function paintSalts(){
-  $('salts').innerHTML=SALTS.map(s=>`<button class="salt" data-salt="${s.id}" style="--c:${s.c}" aria-pressed="${picked.includes(s.id)}"><span class="orb"></span><span>${s.name}<small>${s.chem}</small></span></button>`).join('');
+  $('salts').innerHTML=SALTS.map(s=>`<button class="salt" data-salt="${s.id}" aria-pressed="${picked.includes(s.id)}"><span class="orb"></span><span>${s.name}<small>${s.chem}</small></span></button>`).join('');
   $('launchBtn').disabled=!picked.length;$('clearSalts').disabled=!picked.length;
 }
 $('salts').addEventListener('click',e=>{const b=e.target.closest('[data-salt]');if(!b)return;const id=b.dataset.salt;
