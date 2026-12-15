@@ -196,6 +196,10 @@ nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding-top:8px}
 .mazebar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:10px}
 .stars{font:800 20px "Atkinson Hyperlegible Next",Verdana,serif}
 .stars b{color:#d18a00}
+.lock{font-size:16px;color:var(--soft);margin-left:8px}
+.levels{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.lvl{min-height:46px;border-radius:14px;border:3px solid var(--line);background:transparent;color:var(--ink);font-weight:800;font-size:16px;padding:2px 14px}
+.lvl[aria-pressed="true"]{background:#8be22a;border-color:#5aa815;color:#173300}
 .frame{padding:14px;border-radius:24px;background:linear-gradient(135deg,#8a5a2b,#5b3716);box-shadow:0 8px 0 rgba(0,0,0,.3),inset 0 0 0 4px #b98247}
 </style>
 </head>
@@ -332,9 +336,10 @@ nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding-top:8px}
     <div class="circuit" id="cMz"></div>
     <div class="panel">
       <div class="mazebar">
-        <div class="stars">⭐ Stars: <b id="starN">0</b> / <span id="starT">3</span></div>
+        <div class="stars">⭐ Stars: <b id="starN">0</b> / <span id="starT">3</span> <span class="lock" id="lockMsg"></span></div>
         <div class="row"><button class="btn ghost" id="resetBall">Back to start</button><button class="btn" id="newMaze">New maze</button></div>
       </div>
+      <div class="levels" id="levels" role="group" aria-label="Maze level"></div>
       <div class="frame"><div class="mazewrap"><canvas id="maze" width="720" height="450" aria-label="Magnet maze. Move the mouse or your finger near the ball to pull it."></canvas></div></div>
       <p class="note">On a touchscreen, put your finger near the ball and slide. Lift your finger to turn the magnet off.</p>
     </div>
@@ -812,7 +817,11 @@ $('newFam').onclick=()=>{const pick=a=>a[Math.floor(Math.random()*a.length)][0];
    ===================================================================== */
 const Maze=(()=>{
   const cv=$('maze'),ctx=cv.getContext('2d');const W=720,H=450,dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;ctx.scale(dpr,dpr);
-  const COLS=8,ROWS=5,CW=W/COLS,CH=H/ROWS,T=12,BR=14,RANGE=220;
+  const LEVELS=[{name:'Warm-up',c:8,r:5,stars:3,lock:false},{name:'Twisty',c:12,r:7,stars:4,lock:true},{name:'Tricky',c:15,r:9,stars:5,lock:true},{name:'Expert',c:18,r:11,stars:6,lock:true}];
+  const RANGE=220;let COLS,ROWS,CW,CH,T,BR,SR,MAX,LV=Math.min(3,Math.max(0,P.mzLevel??1)),lockNote=0;
+  function setLevel(i){LV=i;const L=LEVELS[i];COLS=L.c;ROWS=L.r;CW=W/COLS;CH=H/ROWS;const m=Math.min(CW,CH);T=Math.max(6,Math.round(m*.13));BR=Math.min(14,m*.22);SR=Math.min(13,m*.24);MAX=260+m*3.4;
+    P.mzLevel=i;save();$('levels').innerHTML=LEVELS.map((l,j)=>`<button class="lvl" data-lvl="${j}" aria-pressed="${j===i}">${j+1}. ${l.name}</button>`).join('')}
+  $('levels').addEventListener('click',e=>{const b=e.target.closest('[data-lvl]');if(!b)return;setLevel(+b.dataset.lvl);seed++;build()});
   let walls=[],stars=[],ball,mag={x:0,y:0,on:false,inside:false},raf=0,last=0,won=false,seed=Date.now()%100000,confetti=[],finish;
   function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
   function build(){
@@ -829,11 +838,16 @@ const Maze=(()=>{
     while(q.length){const [r,c]=q.shift();if(r===ROWS-1&&c===COLS-1)break;const k=cell[r][c];
       [[!k.n,r-1,c],[!k.s,r+1,c],[!k.w,r,c-1],[!k.e,r,c+1]].forEach(([open,y,x])=>{if(open&&!(key(y,x) in prev)){prev[key(y,x)]=[r,c];q.push([y,x])}})}
     const path=[];let cur=[ROWS-1,COLS-1];while(cur){path.unshift(cur);cur=prev[key(cur[0],cur[1])]}
-    stars=[.28,.55,.8].map(f=>{const [r,c]=path[Math.min(path.length-2,Math.max(1,Math.round(path.length*f)))];return{x:(c+.5)*CW,y:(r+.5)*CH,got:false}});
+    const n=LEVELS[LV].stars,onPath=new Set(path.map(([r,c])=>key(r,c))),pick=[];
+    const dead=[];for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const k=cell[r][c];if(k.n+k.e+k.s+k.w===3&&!onPath.has(key(r,c)))dead.push([r,c])}
+    for(let i=dead.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[dead[i],dead[j]]=[dead[j],dead[i]]}
+    const nDead=LV===0?0:Math.min(dead.length,Math.floor(n/2));for(let i=0;i<nDead;i++)pick.push(dead[i]);
+    const nPath=n-pick.length;for(let i=1;i<=nPath;i++){pick.push(path[Math.min(path.length-2,Math.max(1,Math.round(path.length*i/(nPath+1))))])}
+    stars=pick.map(([r,c])=>({x:(c+.5)*CW,y:(r+.5)*CH,got:false}));
     finish={x:(COLS-.5)*CW,y:(ROWS-.5)*CH};
     reset();
   }
-  function reset(){ball={x:CW/2,y:CH/2,vx:0,vy:0};stars.forEach(s=>s.got=false);won=false;confetti=[];$('starN').textContent=0;$('starT').textContent=stars.length;$('mzCard').hidden=true}
+  function reset(){ball={x:CW/2,y:CH/2,vx:0,vy:0};stars.forEach(s=>s.got=false);won=false;confetti=[];$('starN').textContent=0;$('starT').textContent=stars.length;$('mzCard').hidden=true;$('lockMsg').textContent=LEVELS[LV].lock?'🔒 Grab every star to unlock the flag.':''}
   function toCanvas(e){const b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)/b.width*W,y:(e.clientY-b.top)/b.height*H}}
   cv.addEventListener('pointermove',e=>{const p=toCanvas(e);mag.x=p.x;mag.y=p.y;mag.inside=true;if(e.pointerType==='mouse')mag.on=true});
   cv.addEventListener('pointerdown',e=>{const p=toCanvas(e);mag.x=p.x;mag.y=p.y;mag.on=true;mag.inside=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}});
@@ -850,18 +864,19 @@ const Maze=(()=>{
     if(mag.on&&!won){const dx=mag.x-ball.x,dy=mag.y-ball.y,d=Math.hypot(dx,dy);
       if(d<RANGE&&d>2){const a=Math.min(1700,3.6e6/Math.max(d*d,400))*(d<BR+4?d/(BR+4):1);ball.vx+=dx/d*a*dt;ball.vy+=dy/d*a*dt}}
     const fr=Math.exp(-2.2*dt);ball.vx*=fr;ball.vy*=fr;
-    const sp=Math.hypot(ball.vx,ball.vy),MAX=560;if(sp>MAX){ball.vx*=MAX/sp;ball.vy*=MAX/sp}
+    const sp=Math.hypot(ball.vx,ball.vy);if(sp>MAX){ball.vx*=MAX/sp;ball.vy*=MAX/sp}
     ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;collide();
-    stars.forEach(s=>{if(!s.got&&Math.hypot(s.x-ball.x,s.y-ball.y)<BR+14){s.got=true;$('starN').textContent=stars.filter(x=>x.got).length;burst(s.x,s.y,['#ffc53d','#fff3a0'],24)}});
-    if(!won&&Math.hypot(finish.x-ball.x,finish.y-ball.y)<30)win();
+    stars.forEach(s=>{if(!s.got&&Math.hypot(s.x-ball.x,s.y-ball.y)<BR+SR){s.got=true;const g=stars.filter(x=>x.got).length;$('starN').textContent=g;burst(s.x,s.y,['#ffc53d','#fff3a0'],24);if(LEVELS[LV].lock&&g===stars.length)$('lockMsg').textContent='🔓 The flag is open. Go!'}});
+    const locked=LEVELS[LV].lock&&stars.some(s=>!s.got);
+    if(!won&&Math.hypot(finish.x-ball.x,finish.y-ball.y)<Math.min(CW,CH)*.33){if(!locked)win();else if(performance.now()-lockNote>1500){lockNote=performance.now();const left=stars.filter(s=>!s.got).length;$('lockMsg').textContent=`🔒 Still locked. ${left} star${left>1?'s':''} to go. Some hide in dead ends!`}}
   }
   function burst(x,y,cols,n){for(let i=0;i<n;i++){const a=rnd(0,7),s=rnd(80,260);confetti.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-80,c:cols[i%cols.length],life:rnd(.8,1.6),r:rnd(3,6)})}}
   function win(){won=true;ball.vx=ball.vy=0;burst(finish.x,finish.y,['#ff4f9a','#16c4d6','#ffc53d','#8be22a','#7b4dff'],reduce?30:120);
     const got=stars.filter(s=>s.got).length;P.mz=(P.mz||0)+1;save();zap('cMz');
-    const head=got===stars.length?'You made it, and grabbed every star!':`You made it! You grabbed ${got} of ${stars.length} stars.`;
+    const head=(got===stars.length?'You made it, and grabbed every star!':`You made it! You grabbed ${got} of ${stars.length} stars.`)+(LV<3?` Ready for level ${LV+2}?`:' That was the Expert maze. Show-off.');
     const sci='Magnets pull on metals like iron and steel, and that pull can go right through things, like the wall of this picture. The pull gets weaker the farther away the magnet is, which is why you had to keep the magnet close to the ball.';
-    const c=$('mzCard');c.className='explain';c.innerHTML=`<h3>${esc(head)}</h3><span class="tag">Magnetism</span><p>${esc(sci)}</p><div class="row" style="margin-top:10px"><button class="btn" id="again">Try a new maze</button></div>`+sayBtn(head+' '+sci);c.hidden=false;
-    $('again').onclick=()=>{seed++;build()};
+    const c=$('mzCard');c.className='explain';c.innerHTML=`<h3>${esc(head)}</h3><span class="tag">Magnetism</span><p>${esc(sci)}</p><div class="row" style="margin-top:10px">${LV<3?`<button class="btn go" id="nextLv">Next level: ${LEVELS[LV+1].name}</button>`:''}<button class="btn" id="again">Another ${LEVELS[LV].name} maze</button></div>`+sayBtn(head+' '+sci);c.hidden=false;
+    $('again').onclick=()=>{seed++;build()};if($('nextLv'))$('nextLv').onclick=()=>{setLevel(LV+1);seed++;build()};
     setTimeout(()=>c.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'}),300);
   }
   function drawStar(x,y,r){ctx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;ctx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}ctx.closePath()}
@@ -871,21 +886,25 @@ const Maze=(()=>{
     ctx.fillStyle='#f7f1e3';ctx.fillRect(0,0,W,H);
     ctx.strokeStyle='rgba(138,90,43,.08)';ctx.lineWidth=1;for(let x=0;x<W;x+=CW){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
     // start + finish
-    ctx.fillStyle='rgba(22,196,214,.18)';ctx.fillRect(4,4,CW-8,CH-8);ctx.fillStyle='#0b7e8a';ctx.font='800 15px "Atkinson Hyperlegible Next",Verdana';ctx.fillText('START',14,CH-14);
-    ctx.fillStyle='rgba(255,79,154,.18)';ctx.fillRect(W-CW+4,H-CH+4,CW-8,CH-8);
-    ctx.strokeStyle='#5b3716';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(finish.x-6,finish.y+24);ctx.lineTo(finish.x-6,finish.y-26);ctx.stroke();
-    ctx.fillStyle='#ff4f9a';ctx.beginPath();ctx.moveTo(finish.x-4,finish.y-26);ctx.lineTo(finish.x+22,finish.y-16+Math.sin(ts*.006)*3);ctx.lineTo(finish.x-4,finish.y-6);ctx.fill();
+    ctx.fillStyle='rgba(22,196,214,.25)';ctx.fillRect(3,3,CW-6,CH-6);if(CW>=55){ctx.fillStyle='#0b7e8a';ctx.font='800 15px "Atkinson Hyperlegible Next",Verdana';ctx.fillText('START',14,CH-14)}
+    const locked=LEVELS[LV].lock&&stars.some(s=>!s.got),fk=Math.min(CW,CH)/90;
+    ctx.fillStyle=locked?'rgba(120,120,140,.2)':'rgba(255,79,154,.22)';ctx.fillRect(W-CW+3,H-CH+3,CW-6,CH-6);
+    ctx.save();ctx.translate(finish.x,finish.y);ctx.scale(fk,fk);
+    ctx.strokeStyle='#5b3716';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-6,24);ctx.lineTo(-6,-26);ctx.stroke();
+    ctx.fillStyle=locked?'#9a98ad':'#ff4f9a';ctx.beginPath();ctx.moveTo(-4,-26);ctx.lineTo(22,-16+Math.sin(ts*.006)*3);ctx.lineTo(-4,-6);ctx.fill();
+    if(locked){ctx.fillStyle='#4a4660';ctx.fillRect(4,4,20,16);ctx.strokeStyle='#4a4660';ctx.lineWidth=4;ctx.beginPath();ctx.arc(14,4,6,Math.PI,0);ctx.stroke()}
+    ctx.restore();
     // field ring
     if(mag.inside){ctx.strokeStyle=mag.on?'rgba(224,68,58,.18)':'rgba(0,0,0,.08)';ctx.setLineDash([6,8]);ctx.lineWidth=2;ctx.beginPath();ctx.arc(mag.x,mag.y,RANGE,0,7);ctx.stroke();ctx.beginPath();ctx.arc(mag.x,mag.y,RANGE*.5,0,7);ctx.stroke();ctx.setLineDash([])}
     // stars
-    stars.forEach(s=>{if(s.got)return;ctx.fillStyle='#ffc53d';ctx.strokeStyle='#b07200';ctx.lineWidth=2;drawStar(s.x,s.y+Math.sin(ts*.004+s.x)*2,13);ctx.fill();ctx.stroke()});
+    stars.forEach(s=>{if(s.got)return;ctx.fillStyle='#ffc53d';ctx.strokeStyle='#b07200';ctx.lineWidth=2;drawStar(s.x,s.y+Math.sin(ts*.004+s.x)*2,SR);ctx.fill();ctx.stroke()});
     // walls
-    ctx.fillStyle='#2b2f4a';for(const w of walls){ctx.beginPath();ctx.roundRect?ctx.roundRect(w.x,w.y,w.w,w.h,6):ctx.rect(w.x,w.y,w.w,w.h);ctx.fill()}
+    ctx.fillStyle='#2b2f4a';for(const w of walls){ctx.beginPath();ctx.roundRect?ctx.roundRect(w.x,w.y,w.w,w.h,Math.min(6,T/2)):ctx.rect(w.x,w.y,w.w,w.h);ctx.fill()}
     // pull line
     if(mag.on&&!won){const d=Math.hypot(mag.x-ball.x,mag.y-ball.y);if(d<RANGE){ctx.strokeStyle=`rgba(224,68,58,${.5*(1-d/RANGE)})`;ctx.lineWidth=3;ctx.setLineDash([4,6]);ctx.beginPath();ctx.moveTo(ball.x,ball.y);ctx.lineTo(mag.x,mag.y);ctx.stroke();ctx.setLineDash([])}}
     // ball
     ctx.fillStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.ellipse(ball.x+3,ball.y+5,BR,BR*.6,0,0,7);ctx.fill();
-    const g=ctx.createRadialGradient(ball.x-5,ball.y-6,2,ball.x,ball.y,BR);g.addColorStop(0,'#ffffff');g.addColorStop(.35,'#c7d0dc');g.addColorStop(1,'#56606e');ctx.fillStyle=g;ctx.beginPath();ctx.arc(ball.x,ball.y,BR,0,7);ctx.fill();
+    const g=ctx.createRadialGradient(ball.x-BR*.35,ball.y-BR*.4,1,ball.x,ball.y,BR);g.addColorStop(0,'#ffffff');g.addColorStop(.35,'#c7d0dc');g.addColorStop(1,'#56606e');ctx.fillStyle=g;ctx.beginPath();ctx.arc(ball.x,ball.y,BR,0,7);ctx.fill();
     // confetti
     for(const p of confetti){p.life-=dt;p.vy+=380*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;ctx.fillStyle=p.c;ctx.globalAlpha=Math.max(0,Math.min(1,p.life));ctx.fillRect(p.x,p.y,p.r,p.r*1.6)}ctx.globalAlpha=1;confetti=confetti.filter(p=>p.life>0);
     // magnet cursor
@@ -895,8 +914,8 @@ const Maze=(()=>{
     raf=requestAnimationFrame(frame);
   }
   $('resetBall').onclick=reset;$('newMaze').onclick=()=>{seed++;build()};
-  build();
-  return{start(){if(!raf){last=0;raf=requestAnimationFrame(frame)}},stop(){cancelAnimationFrame(raf);raf=0},get state(){return{ball,won,stars,finish,walls}},debug:{setMag(x,y,on){mag.x=x;mag.y=y;mag.on=on;mag.inside=on}}};
+  setLevel(LV);build();
+  return{start(){if(!raf){last=0;raf=requestAnimationFrame(frame)}},stop(){cancelAnimationFrame(raf);raf=0},get state(){return{ball,won,stars,finish,walls,LV,CW,CH,COLS,ROWS}},setLevel(i){setLevel(i);seed++;build()},debug:{setMag(x,y,on){mag.x=x;mag.y=y;mag.on=on;mag.inside=on}}};
 })();
 
 /* ---------- boot ---------- */
