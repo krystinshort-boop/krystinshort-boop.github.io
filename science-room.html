@@ -150,6 +150,15 @@ nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding-top:8px}
 .inbeaker span{background:#eef3fb;color:#1b2140;border-radius:999px;padding:3px 12px;font:700 15px "Atkinson Hyperlegible Next",Verdana,serif}
 .inbeaker em{color:var(--soft);font-style:normal}
 .found{margin-top:16px}
+.coin{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;padding:10px 14px;border-radius:14px;background:#fff4cf;color:#4a3500;border:2px dashed #e0a800;font-size:17px}
+.coin span:first-child{font-size:24px;line-height:1}
+.guess{margin-top:14px;width:100%;border-radius:16px;padding:12px 14px;background:#f1ecff;color:#2a1d5c;border:2px solid #cbbdff}
+.guess .gq{font:800 18px/1.3 "Atkinson Hyperlegible Next",Verdana,serif;margin:0 0 8px}
+.guess .gq small{display:block;font:400 15px "Mooli",Verdana,serif;color:#5b4f8a}
+.gopts{display:flex;flex-wrap:wrap;gap:8px}
+.gopt{min-height:46px;border-radius:12px;border:3px solid #cbbdff;background:#fff;color:#2a1d5c;font-weight:800;font-size:16px;padding:4px 12px}
+.gopt[aria-pressed="true"]{background:#7b4dff;border-color:#7b4dff;color:#fff}
+.guessres{margin:0 0 6px;padding:8px 12px;border-radius:12px;background:#f1ecff;color:#2a1d5c;font-size:18px}
 .found h2{font-size:19px}
 .foundlist{display:flex;flex-wrap:wrap;gap:6px}
 .foundlist span{border-radius:999px;padding:3px 10px;font:700 14px "Atkinson Hyperlegible Next",Verdana,serif;background:#eef3fb;color:#8a93ad;border:2px dashed #c8d0e2}
@@ -367,7 +376,7 @@ nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding-top:8px}
 <!-- ================= MIXING ================= -->
 <section id="mix" class="station g" hidden>
   <div class="w">
-    <div class="sthead"><div><h1>Mixing Station</h1><p>Add up to four things to the beaker, then hit <b>Mix it!</b> Everything here is real kitchen and classroom stuff, so what happens on screen is what really happens.</p></div></div>
+    <div class="sthead"><div><h1>Mixing Station</h1><p>Add up to four things to the beaker, then hit <b>Mix it!</b> Everything on the shelf is real kitchen and classroom stuff. The beaker is a <b>simulation</b>: it shows what really happens when you mix these things, just simplified for a screen.</p></div></div>
     <div class="circuit" id="cMix"></div>
     <div class="mixgrid">
       <div class="panel">
@@ -382,6 +391,7 @@ nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding-top:8px}
           <button class="btn go" id="mixBtn" disabled>Mix it!</button>
           <button class="btn ghost" id="emptyBtn" disabled>Empty beaker</button>
         </div>
+        <div class="guess" id="guessBox" hidden></div>
       </div>
     </div>
     <div id="mixCard" hidden></div>
@@ -424,6 +434,7 @@ nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding-top:8px}
       <h2>The family</h2>
       <div class="family" id="family"></div>
       <div class="traitrows" id="traitRows"></div>
+      <p class="coin"><span aria-hidden="true">🪙</span><span><b>In this game, each trait is like a coin flip:</b> the baby gets Mom's or Dad's, 50/50. Real traits are often more complicated. Some blend together, and some skip a generation.</span></p>
       <h2 style="margin-top:16px">Brothers and sisters <span style="font-weight:400;color:var(--soft);font-size:16px">(tap one to compare)</span></h2>
       <div class="sibs" id="sibs"></div>
     </div>
@@ -723,8 +734,43 @@ const Beaker=(()=>{
 function paintShelf(){
   $('shelf').innerHTML=ING.map(i=>`<button class="ing" data-ing="${i.id}"><span class="sw${i.pow?' pow':''}" style="--c:${i.c}"></span><span>${i.name}<small>${i.sub}</small></span></button>`).join('');
 }
-let mixed=false;
+let mixed=false,guess=null,guessFor='';
+const COLORNAME={'#ff8a1c':'Orange','#2fbf4a':'Green','#8a3ffc':'Purple','#7a4a24':'Brown'};
+function guessQ(items){
+  const uniq=[...new Set(items)];const r=matchRule(uniq);const nm=i=>INGBY[i].name.toLowerCase();
+  const pw=uniq.find(i=>['salt','sugar'].includes(i));
+  const Q={
+    fizz:['What will happen when they meet?',['Fizz and bubble','Freeze solid','Nothing at all']],
+    rainbowfizz:['What will happen?',['Turn pink, then fizz and change color','Stay purple the whole time','Turn black']],
+    volcano:['What will this mix do?',['Puff up into a pile of foam','Just sit there','Turn into a solid']],
+    curds:['What will happen to the milk?',['Get lumpy','Turn pink','Fizz like soda']],
+    swirl:['What will the colors do?',['Zoom into swirls','Sink and sit still','Disappear']],
+    acidpink:['What color will the cabbage juice turn?',['Pink','Green','Stay purple']],
+    basegreen:['What color will the cabbage juice turn?',['Green or blue','Pink','Stay purple']],
+    emulsion:['What will the soap do to the oil and water?',['Help them mix into a cloudy liquid','Nothing','Make them fizz']],
+    layers:['Will the oil and water mix?',['No, the oil floats on top','Yes, they mix together','The oil sinks to the bottom']],
+    oobleck:['What will you get?',['A thick goo that acts weird','A fizzy drink','Clear water']],
+    saltwater:['Will the salt disappear, sink, or float?',['Disappear (dissolve)','Sink and stay on the bottom','Float on top']],
+    sugarwater:['Will the sugar disappear, sink, or float?',['Disappear (dissolve)','Sink and stay on the bottom','Float on top']],
+    sodawater:['Will baking soda fizz in this?',['No, it just dissolves','Yes, a big fizz','It turns pink']],
+    twoacids:['Two acids together. Will they fizz?',['No fizz','Big fizz','They turn green']],
+    oilsoap:['Will the oil and soap mix?',['Yes, into a slippery mix','No, they split into layers','They fizz']],
+    powders:['Will these dry powders react?',['No, they just sit together','Yes, they fizz','They melt']],
+  };
+  if(r&&['brown','purple','green','orange'].includes(r.id)){const right=COLORNAME[r.col];const others=Object.values(COLORNAME).filter(c=>c!==right).sort(()=>Math.random()-.5).slice(0,2);return{q:'What color will you get?',opts:[right,...others],right}}
+  if(r&&Q[r.id]){const [q,o]=Q[r.id];return{q:r.id.endsWith('water')&&pw?q.replace(/the (salt|sugar)/,'the '+nm(pw)):q,opts:o.slice(),right:o[0]}}
+  return{q:'What do you think will happen?',opts:['Something big','Not much at all','It will change color'],right:'Not much at all'};
+}
+function paintGuess(){
+  const it=Beaker.items,box=$('guessBox');const key=it.slice().sort().join('+');
+  if(mixed||it.length<2){box.hidden=true;return}
+  if(key!==guessFor){guessFor=key;guess=null;const g=guessQ(it);g.opts.sort(()=>Math.random()-.5);box._g=g}
+  const g=box._g;box.hidden=false;
+  box.innerHTML=`<p class="gq">🤔 ${esc(g.q)}<small>Make a guess if you want (totally optional), then hit Mix it! to find out.</small></p><div class="gopts">${g.opts.map(o=>`<button class="gopt" data-guess="${esc(o)}" aria-pressed="${guess===o}">${esc(o)}</button>`).join('')}</div>`;
+}
+$('guessBox').addEventListener('click',e=>{const b=e.target.closest('[data-guess]');if(!b)return;guess=guess===b.dataset.guess?null:b.dataset.guess;paintGuess()});
 function paintBeakerList(){
+  paintGuess();
   const it=Beaker.items;
   $('inBeaker').innerHTML=it.length?it.map(i=>`<span>${INGBY[i].name}</span>`).join(''):'<em>The beaker is empty.</em>';
   $('mixBtn').disabled=!it.length;$('emptyBtn').disabled=!it.length;
@@ -758,8 +804,10 @@ $('mixBtn').onclick=()=>{
     html=`<h3>${single?'Just one thing in there':'No big reaction this time'}</h3><span class="tag phys">${single?'Add something else to mix':PHYS}</span><p>${esc(single?'You only have '+names[0]+' in the beaker. '+hint:'You mixed '+list+'. '+hint)}</p><p><b>Try this:</b> mix an acid with a base, two colors together, or something with water. Experimenting is the whole point!</p>`;
     speech=(single?'You only have '+names[0]+'. '+hint:'You mixed '+list+'. '+hint)+' Try mixing an acid with a base, or two colors together.';
   }
+  let gl='';const gb=$('guessBox')._g;
+  if(guess&&gb){const right=guess===gb.right;gl=`<p class="guessres">🤔 <b>Your guess:</b> ${esc(guess)}. ${right?'You called it! 🎯':'Not this time, and that\'s great. Scientists learn the most when a guess surprises them.'}</p>`;speech=(right?'You guessed right! ':'Your guess was different from what happened. ')+speech}
   Beaker.react(rule);mixed=true;paintBeakerList();
-  const c=$('mixCard');c.className='explain';c.innerHTML=html+sayBtn(speech);c.hidden=false;
+  const c=$('mixCard');c.className='explain';c.innerHTML=gl+html+sayBtn(speech);c.hidden=false;
   setTimeout(()=>c.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'}),400);
 };
 
@@ -904,9 +952,9 @@ function paintFamily(){
   if(fm.length)txt+=`From Mom, this baby got the ${j(fm)}. `;
   if(fd.length)txt+=`From Dad, it got the ${j(fd)}. `;
   if(sm.length)txt+=`Mom and Dad both had the same ${j(sm)}, so the baby got that either way. `;
-  const why='Every baby gets a set of instructions, called genes, from Mom and another set from Dad. That is why babies have a mix of traits from both parents. Which parent\'s trait shows up is a little like flipping a coin for each trait, so brothers and sisters look alike but are not all exactly the same.';
+  const why='Every baby gets a set of instructions, called genes, from Mom and another set from Dad. That is why babies have a mix of traits from both parents. In this game, which parent\'s trait shows up is like flipping a coin for each trait, so brothers and sisters look alike but are not all exactly the same.';
   const sibNote=babies.length>1?`You have made ${babies.length} babies with these parents. Tap them below and compare. Notice how they are similar, but not all twins?`:'Make a few more babies with the same parents and see if they all come out the same.';
-  const real='In real life, traits can be more complicated (some traits blend, and some hide for a generation), but every baby still gets traits from both parents.';
+  const real='Real traits are often more complicated than a coin flip (some blend, and some skip a generation), but every baby still gets traits from both parents.';
   const c=$('bfCard');c.className='explain';
   c.innerHTML=`<h3>Baby #${babyI+1} is a mix of both parents</h3><span class="tag">Inherited traits</span><p>${esc(txt)}</p><p><b>Why:</b> ${esc(why)}</p><p>${esc(sibNote)}</p><p class="note">${esc(real)}</p>`+sayBtn(txt+' '+why+' '+sibNote);
   c.hidden=false;
@@ -921,9 +969,9 @@ $('newFam').onclick=()=>{const pick=a=>a[Math.floor(Math.random()*a.length)][0];
 const Maze=(()=>{
   const cv=$('maze'),ctx=cv.getContext('2d');const W=720,H=450,dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;ctx.scale(dpr,dpr);
   const LEVELS=[{name:'Warm-up',c:8,r:5,stars:3,lock:false},{name:'Twisty',c:12,r:7,stars:4,lock:true},{name:'Tricky',c:15,r:9,stars:5,lock:true},{name:'Expert',c:18,r:11,stars:6,lock:true}];
-  const RANGE=220;let COLS,ROWS,CW,CH,T,BR,SR,MAX,LV=Math.min(3,Math.max(0,P.mzLevel??1)),lockNote=0;
+  const RANGE=220;let COLS,ROWS,CW,CH,T,BR,SR,MAX,LV=0,lockNote=0;
   function setLevel(i){LV=i;const L=LEVELS[i];COLS=L.c;ROWS=L.r;CW=W/COLS;CH=H/ROWS;const m=Math.min(CW,CH);T=Math.max(6,Math.round(m*.13));BR=Math.min(14,m*.22);SR=Math.min(13,m*.24);MAX=260+m*3.4;
-    P.mzLevel=i;save();$('levels').innerHTML=LEVELS.map((l,j)=>`<button class="lvl" data-lvl="${j}" aria-pressed="${j===i}">${j+1}. ${l.name}</button>`).join('')}
+    $('levels').innerHTML=LEVELS.map((l,j)=>`<button class="lvl" data-lvl="${j}" aria-pressed="${j===i}">${j+1}. ${l.name}</button>`).join('')}
   $('levels').addEventListener('click',e=>{const b=e.target.closest('[data-lvl]');if(!b)return;setLevel(+b.dataset.lvl);seed++;build()});
   let walls=[],stars=[],ball,mag={x:0,y:0,on:false,inside:false},raf=0,last=0,won=false,seed=Date.now()%100000,confetti=[],finish;
   function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
