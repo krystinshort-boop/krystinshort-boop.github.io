@@ -45,13 +45,26 @@ h1,h2,h3{margin:0;line-height:1.1}
 .tempo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800}
 .tempo input{width:150px;accent-color:var(--sun)}
 .tempo b{color:var(--sun);font-size:22px;min-width:3ch;font-variant-numeric:tabular-nums}
-#eq{height:52px;flex:1 1 160px;min-width:120px;display:block}
+#eq{height:52px;flex:1 1 100px;min-width:80px;display:block}
 .chords{display:flex;gap:6px}
 .chords span{min-width:44px;text-align:center;border-radius:10px;padding:4px 8px;font-weight:800;color:#cfc6ff;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.15)}
 .chords span.now{background:var(--lit);color:#3a2a00;border-color:var(--lit)}
 
 /* sections */
-section.part{margin-top:28px}
+section.part{margin-top:28px;scroll-margin-top:calc(var(--tbh,90px) + 14px)}
+.quick{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.qbtn{flex:1 1 200px;min-height:76px;border:0;border-radius:22px;font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 6px 0 rgba(0,0,0,.35);transition:transform .08s}
+.qbtn span{font-size:34px}
+.qbtn:hover{transform:translateY(-3px)}
+.qbtn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.qbeat{background:linear-gradient(180deg,#ff7ab8,#ff4fa3);color:#fff}
+.qpiano{background:linear-gradient(180deg,#b88bff,#9b5cff);color:#fff}
+.qmix{background:linear-gradient(180deg,#ffe45c,#ffb21f);color:#3a2a00}
+.mixmsg{color:#fff;font-size:18px;margin:12px 0 0;min-height:1.5em}
+.mixmsg:empty{min-height:0;margin:0}
+.jumps{display:flex;gap:8px}
+.jump{min-height:48px;border-radius:14px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font-weight:800;font-size:16px;padding:2px 12px;white-space:nowrap}
+.jump:hover{border-color:var(--lit)}
 .ph{display:flex;align-items:center;gap:12px;color:#fff;margin-bottom:12px}
 .ph .n{width:44px;height:44px;border-radius:50%;background:var(--sun);color:#3a2a00;display:grid;place-items:center;font-weight:800;font-size:22px;flex:none}
 .ph h2{font-size:clamp(24px,3.4vw,32px)}
@@ -129,7 +142,7 @@ section.part{margin-top:28px}
 .key.hint::after{content:"";position:absolute;inset:6px 6px auto;height:18px;border-radius:9px;background:var(--sun);box-shadow:0 0 14px var(--sun);animation:glowk 1s ease-in-out infinite}
 @keyframes glowk{50%{opacity:.4}}
 @media (max-width:700px){.key.hi{display:none}.tempo input{width:110px}}
-@media (max-width:640px){.chords{display:none}.big{min-height:50px;font-size:18px;padding:4px 14px}#eq{flex-basis:90px;height:40px}.tbar{gap:8px 10px}}
+@media (max-width:640px){.qbtn{min-height:62px;font-size:20px;flex-basis:140px}.jump{min-height:44px;font-size:15px;padding:2px 8px}.chords{display:none}.big{min-height:50px;font-size:18px;padding:4px 14px}#eq{flex-basis:90px;height:40px}.tbar{gap:8px 10px}}
 .foot{color:#d8d0ff;font-size:16px;margin:22px 0 110px}
 .start{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(20,10,50,.82);backdrop-filter:blur(4px)}
 .start button{min-height:120px;border-radius:32px;border:0;padding:20px 40px;font-size:clamp(26px,5vw,40px);font-weight:800;background:linear-gradient(180deg,#ffe45c,#ffb21f);color:#3a2a00;box-shadow:0 10px 0 #a86a00,0 0 60px rgba(255,228,92,.6);animation:breathe 1.8s ease-in-out infinite;display:grid;gap:4px;justify-items:center}
@@ -147,6 +160,12 @@ section.part{margin-top:28px}
     <div><h1><span>Sound</span> <span>Station</span></h1>
     <p>No score, no timer, no wrong answers. Pick a beat, pile on some instruments, and make something that sounds like you.</p></div>
   </div>
+  <div class="quick">
+    <button class="qbtn qbeat" data-jump="beatSec"><span aria-hidden="true">🥁</span>Make a Beat</button>
+    <button class="qbtn qpiano" data-jump="pianoSec"><span aria-hidden="true">🎹</span>Play Piano</button>
+    <button class="qbtn qmix" id="tryMix"><span aria-hidden="true">✨</span>Try a Mix</button>
+  </div>
+  <p class="mixmsg" id="mixMsg" aria-live="polite"></p>
 </div></div>
 
 <div class="transport g"><div class="w tbar">
@@ -154,22 +173,23 @@ section.part{margin-top:28px}
   <div class="tempo"><label for="tempo">Speed</label><input type="range" id="tempo" min="70" max="150" value="100"><b id="tempoN">100</b></div>
   <div class="chords" id="chords" aria-hidden="true"><span>C</span><span>Am</span><span>F</span><span>G</span></div>
   <canvas id="eq" width="300" height="52" aria-hidden="true"></canvas>
+  <div class="jumps"><button class="jump" data-jump="beatSec" aria-label="Go to beats">🥁 Beats</button><button class="jump" data-jump="pianoSec" aria-label="Go to piano">🎹 Piano</button></div>
   <button class="big over" id="overBtn">↺ Start over</button>
 </div></div>
 
 <main class="g"><div class="w">
-  <section class="part">
+  <section class="part" id="beatSec">
     <div class="ph"><span class="n">1</span><div><h2>Pick a beat</h2><p>This is the floor everything else stands on. Change it any time.</p></div></div>
     <div class="beats" id="beats"></div>
     <div class="drumvol"><label for="drumVol">Drum volume</label><input type="range" id="drumVol" min="0" max="100" value="80"></div>
   </section>
 
-  <section class="part">
+  <section class="part" id="instSec">
     <div class="ph"><span class="n">2</span><div><h2>Add instruments</h2><p>Turn one on and it jumps right into the song. Pick a pattern, slide the volume, or tap the letter pads to play along yourself.</p></div></div>
     <div class="insts" id="insts"></div>
   </section>
 
-  <section class="part">
+  <section class="part" id="pianoSec">
     <div class="ph"><span class="n">3</span><div><h2>Play the piano</h2><p>Click or tap the keys, or use your keyboard. The letter on the key is the note you play.</p></div></div>
     <div class="pianowrap">
       <div class="lid">
@@ -362,7 +382,19 @@ function floatNote(id){if(reduce)return;const now=performance.now();if(now-(last
 function paintTransport(){const b=$('playBtn');b.classList.toggle('on',S.playing);b.setAttribute('aria-pressed',S.playing);b.textContent=S.playing?'■ Stop':'▶ Play'}
 $('playBtn').onclick=()=>{initAudio();if(S.playing)stop();else{if(!S.beat&&!INSTS.some(i=>S.layers[i.id].on)){S.beat='rock';S.bpm=110;$('tempo').value=110;$('tempoN').textContent=110;paintBeats()}play()}};
 $('overBtn').onclick=()=>{stop();S.beat=null;S.bpm=100;$('tempo').value=100;$('tempoN').textContent=100;S.drumVol=.8;$('drumVol').value=80;
-  INSTS.forEach(i=>{S.layers[i.id]={on:false,pat:i.pats[0].id,vol:i.vol};if(ctx)layerOut[i.id].gain.value=i.vol});if(ctx)layerOut.drums.gain.value=.8;paintBeats();paintInsts();closeSong()};
+  INSTS.forEach(i=>{S.layers[i.id]={on:false,pat:i.pats[0].id,vol:i.vol};if(ctx)layerOut[i.id].gain.value=i.vol});if(ctx)layerOut.drums.gain.value=.8;paintBeats();paintInsts();closeSong();$('mixMsg').textContent=''};
+/* ---------------- shortcuts & starter mix ---------------- */
+function setTbh(){document.documentElement.style.setProperty('--tbh',document.querySelector('.transport').offsetHeight+'px')}
+setTbh();addEventListener('resize',setTbh);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;setTbh();const t=$(b.dataset.jump);t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  if(b.dataset.jump==='pianoSec'){const k=document.querySelector('.key');if(k)setTimeout(()=>k.focus({preventScroll:true}),reduce?0:500)}});
+$('tryMix').onclick=()=>{initAudio();
+  INSTS.forEach(i=>{S.layers[i.id]={on:false,pat:i.pats[0].id,vol:i.vol}});
+  S.layers.piano={on:true,pat:'chords',vol:.5};S.layers.bass={on:true,pat:'steady',vol:.75};
+  S.beat='chill';S.bpm=BEATBY.chill.bpm;$('tempo').value=S.bpm;$('tempoN').textContent=S.bpm;
+  if(ctx){INSTS.forEach(i=>layerOut[i.id].gain.setTargetAtTime(S.layers[i.id].vol,ctx.currentTime,.02));layerOut.drums.gain.setTargetAtTime(S.drumVol,ctx.currentTime,.02)}
+  paintBeats();paintInsts();ensurePlaying();
+  $('mixMsg').textContent='🎶 Now playing: Chill drums + soft piano + bass. Change the beat, add a horn, turn something off. It\'s your song now.'};
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest('button,input,a')){e.preventDefault();$('playBtn').click()}});
 
 /* ---------------- visuals loop ---------------- */
