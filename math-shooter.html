@@ -44,6 +44,21 @@ header.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:c
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:22px 0 0}
 .how div{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-size:16px}
 .how b{display:block;color:var(--sun);font-size:17px}
+.grw{display:grid;justify-items:center;align-content:start;gap:8px;width:122px}
+.gsk{font:700 14px/1.25 "Atkinson Hyperlegible Next",Verdana,serif;color:var(--soft);text-align:center}
+.skills{display:flex;flex-wrap:wrap;gap:8px}
+.sk{min-height:44px;border-radius:999px;border:3px solid var(--line);background:transparent;color:inherit;font:800 16px "Atkinson Hyperlegible Next",Verdana,serif;padding:2px 16px;cursor:pointer}
+.sk[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:#2a1d00}
+.btn.train{background:var(--cyan);color:#06203a;box-shadow:0 5px 0 #1a7fa0}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.modehint{margin:10px 0 0;max-width:56ch}
+.card.wide{width:min(700px,100%)}
+.review{list-style:none;padding:0;margin:12px 0 0;text-align:left;display:grid;gap:10px}
+.review li{background:rgba(255,255,255,.06);border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+.rq{font-weight:800;font-size:18px}
+.rwhy{margin-top:4px;font-size:16px}.rwhy.wrong{color:#ffb3b3}.rwhy.landed{color:#ffd98a}
+.rans{margin-top:4px;color:var(--lime);font-weight:800;font-size:17px}
+.rex{margin-top:2px;color:var(--soft);font-size:16px}
 .startrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
 .boardbox{margin-top:26px;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px 18px}
 .boardbox h3{margin:0 0 8px;font:400 22px "ABeeZee",Verdana,serif;color:var(--cyan)}
@@ -106,7 +121,9 @@ header.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:c
       <h1>Space Math<span>Blasters</span></h1>
       <p>The aliens brought answers. Most of them are wrong. Shoot the right one before it lands, and try not to waste lasers on the asteroids.</p>
       <div class="pick"><h2 id="gl">Pick your grade</h2><div class="grades" role="group" aria-labelledby="gl" id="grades"></div></div>
-      <div class="startrow"><button class="btn" id="startBtn" disabled>Launch</button><label class="muted"><input type="checkbox" id="autoRead"> Read each question out loud</label></div>
+      <div class="pick" id="skillPick" hidden><h2 id="sl">What do you want to practice?</h2><div class="skills" role="group" aria-labelledby="sl" id="skills"></div></div>
+      <div class="startrow"><button class="btn" id="startBtn" disabled>🚀 Launch</button><button class="btn train" id="trainBtn" disabled>🛰️ Training Flight</button><label class="muted"><input type="checkbox" id="autoRead"> Read each question out loud</label></div>
+      <p class="muted modehint"><b>Launch</b> is the arcade game with today's board. <b>Training Flight</b> has no falling and no shields: take your time, then tap an answer or press 1, 2, 3 or 4.</p>
     </div>
     <div class="art" id="art"></div>
   </section>
@@ -115,6 +132,7 @@ header.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:c
     <div><b>Shoot</b>Space bar, or click or tap.</div>
     <div><b>Shields</b>You have 3. A wrong hit or a right answer that lands costs one.</div>
     <div><b>Asteroids</b>They just get in the way. Blast through them, no penalty.</div>
+    <div><b>Training Flight</b>Answers float and wait. Tap one or press 1–4. Nothing lands, nothing breaks.</div>
   </div>
   <section class="boardbox" aria-live="polite"><h3 id="boardTitle">Today's top pilots</h3><div id="boardArea"><p class="muted">Pick a grade to see today's board.</p></div><p class="muted" style="margin:8px 0 0">The board clears every night at midnight.</p></section>
 </div></main>
@@ -125,8 +143,8 @@ header.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:c
     <div class="qbox"><button class="small" id="readBtn" aria-label="Read the question out loud">🔊 Read</button><div class="q" id="qText" aria-live="polite"></div></div>
     <div class="stats">
       <div class="stat"><b id="hQ">1/15</b><span>question</span></div>
-      <div class="stat"><b id="hScore">0</b><span>score</span></div>
-      <div class="stat"><b class="shields" id="hShield">🛡🛡🛡</b><span>shields</span></div>
+      <div class="stat"><b id="hScore">0</b><span id="hScoreL">score</span></div>
+      <div class="stat"><b class="shields" id="hShield">🛡🛡🛡</b><span id="hShieldL">shields</span></div>
       <button class="small" id="pauseBtn">Pause</button>
     </div>
   </div>
@@ -541,10 +559,22 @@ const BANK={"3":`[Multiplication meaning|3.OA.A.1] What does 4 × 6 mean?~4 grou
 const GRADES=['3','4','5','6'];
 const BQ={};GRADES.forEach(g=>BQ[g]=BANK[g].trim().split('\n').map(l=>{let topic;l=l.replace(/^\[(.+?)\]\s*/,(m,t)=>{topic=t.split('|')[0];return ''});const [q,a,w1,w2,w3,ex]=l.split('~');return {q,a,w:[w1,w2,w3],ex,topic}}));
 const FIT=it=>it.w.length===3&&[it.a,...it.w].every(s=>String(s).length<=13)&&it.q.length<=130;
-function buildRound(g,n){
-  const bank=shuffle(BQ[g].filter(FIT)).slice(0,4),gens=GEN[g],out=[],seen=new Set(bank.map(x=>x.q));let order=[],t=0;
-  while(out.length<n-bank.length&&t<800){t++;if(!order.length)order=shuffle(gens.slice());const it=order.pop()();if(it.q==='skip'||seen.has(it.q)||!FIT(it))continue;seen.add(it.q);out.push(it)}
-  return shuffle([...bank.map(x=>({...x})),...out]);
+const GCAP={3:'× and ÷, fractions, area, time',4:'Big × and ÷, fractions, decimals, angles',5:'Decimals, fraction × and ÷, volume',6:'Ratios, percent, equations, integers'};
+const SKILLS={
+ 3:[['muldiv','Multiply and divide',['Multiplication meaning','Division meaning','Fluency','Missing factor','Properties','Division as unknown factor','Multiplying by tens','Patterns']],['word','Word problems',['Word problems','Two-step problems']],['addsub','Add, subtract, round',['Rounding','Adding and subtracting']],['frac','Fractions',['Fractions','Fractions on a number line','Equivalent fractions','Comparing fractions']],['meas','Time, measuring, graphs',['Time','Mass and volume','Graphs','Measuring']],['geo','Area, perimeter, shapes',['Area','Perimeter','Shapes','Partitioning']]],
+ 4:[['muldiv','Multiply and divide',['Multiplicative comparison','Multiplying','Dividing','Factors and multiples','Patterns','Multi-step problems']],['place','Place value and rounding',['Place value','Comparing','Rounding','Adding and subtracting']],['frac','Fractions',['Equivalent fractions','Comparing fractions','Adding fractions','Mixed numbers','Fraction times whole']],['dec','Decimals',['Decimals']],['meas','Measurement',['Measurement units','Measurement problems','Area and perimeter','Line plots']],['geo','Angles and shapes',['Angles','Lines','Classifying shapes','Symmetry']]],
+ 5:[['dec','Decimals and place value',['Place value','Powers of ten','Decimals','Comparing decimals','Rounding decimals','Decimal operations']],['muldiv','Multiply and divide',['Multiplying','Dividing']],['frac','Fractions',['Adding fractions','Subtracting fractions','Fraction word problems','Fractions as division','Multiplying fractions','Scaling','Dividing fractions']],['expr','Expressions and patterns',['Expressions','Patterns']],['meas','Volume and units',['Converting units','Line plots','Volume']],['geo','Graphs and shapes',['Coordinate plane','Classifying shapes']]],
+ 6:[['ratio','Ratios, rates, percent',['Ratios','Unit rate','Ratio tables','Percent','Unit conversion']],['num','Number skills',['Dividing fractions','Long division','Decimals','GCF and LCM']],['int','Integers and coordinates',['Integers','Coordinate plane','Comparing integers','Absolute value','Distance on a grid']],['expr','Expressions and equations',['Exponents','Expressions','Equivalent expressions','Equations','Variables','Inequalities','Dependent variables']],['geo','Area and volume',['Area','Volume','Surface area']],['stats','Statistics',['Statistics','Center and spread','Displays','Outliers']]]};
+const GTOPIC={};GRADES.forEach(g=>GTOPIC[g]=GEN[g].map(f=>{for(let k=0;k<40;k++){try{const o=f();if(o&&o.q!=='skip'&&o.topic)return o.topic}catch(e){}}return ''}));
+// a few answers are too long for a pod; shorten them so those questions can still be used
+const SHORTEN=it=>{const f=v=>String(v).replace(/^They are equal$/,'Equal').replace(/^They are the same$/,'Same').replace(/ cubic units$/,' units³').replace(/ square units$/,' units²');it.a=f(it.a);it.w=it.w.map(f);return it};
+function buildRound(g,n,skill){
+  const sk=skill&&(SKILLS[g]||[]).find(x=>x[0]===skill);const inSk=t=>!sk||sk[2].includes(t);
+  const bankAll=shuffle(BQ[g].map(x=>SHORTEN({...x,w:x.w.slice()})).filter(FIT).filter(x=>inSk(x.topic)));const gens=GEN[g].filter((f,i)=>inSk(GTOPIC[g][i]));
+  const bank=bankAll.slice(0,Math.min(sk?5:4,n)),out=[],seen=new Set(bank.map(x=>x.q));let order=[],t=0;
+  while(gens.length&&out.length<n-bank.length&&t<800){t++;if(!order.length)order=shuffle(gens.slice());const it=order.pop()();if(it.q==='skip')continue;SHORTEN(it);if(seen.has(it.q)||!FIT(it))continue;seen.add(it.q);out.push(it)}
+  for(const x of bankAll.slice(bank.length)){if(bank.length+out.length>=n)break;bank.push(x)}
+  return shuffle([...bank,...out]);
 }
 
 /* ===== setup ===== */
@@ -569,12 +599,17 @@ $('art').innerHTML=`<svg viewBox="0 0 360 300" aria-hidden="true">
 </svg>`;
 
 function renderGrades(){
-  $('grades').innerHTML=GRADES.map(g=>`<button class="gr" style="--c:${GCOL[g]}" data-g="${g}" aria-pressed="${S.grade===g}">${g}<small>GRADE</small></button>`).join('');
-  $('startBtn').disabled=!S.grade;$('autoRead').checked=!!S.auto;
+  $('grades').innerHTML=GRADES.map(g=>`<div class="grw"><button class="gr" style="--c:${GCOL[g]}" data-g="${g}" aria-pressed="${S.grade===g}" aria-describedby="gsk${g}">${g}<small>GRADE</small></button><span class="gsk" id="gsk${g}">${GCAP[g]}</span></div>`).join('');
+  $('startBtn').disabled=!S.grade;$('trainBtn').disabled=!S.grade;$('autoRead').checked=!!S.auto;
+  const sp=$('skillPick');sp.hidden=!S.grade;
+  if(S.grade){if(S.skill&&!SKILLS[S.grade].some(x=>x[0]===S.skill))S.skill='';
+    $('skills').innerHTML=`<button class="sk" data-sk="" aria-pressed="${!S.skill}">Everything</button>`+SKILLS[S.grade].map(([id,nm])=>`<button class="sk" data-sk="${id}" aria-pressed="${S.skill===id}">${nm}</button>`).join('')}
 }
-$('grades').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;S.grade=b.dataset.g;save();renderGrades();loadBoard()};
+$('grades').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;if(S.grade!==b.dataset.g)S.skill='';S.grade=b.dataset.g;save();renderGrades();loadBoard()};
+$('skills').onclick=e=>{const b=e.target.closest('[data-sk]');if(!b)return;S.skill=b.dataset.sk;save();renderGrades()};
 $('autoRead').onchange=e=>{S.auto=e.target.checked;save()};
-$('startBtn').onclick=()=>startGame();
+$('startBtn').onclick=()=>startGame('arcade');
+$('trainBtn').onclick=()=>startGame('train');
 
 /* ===== scoreboard (Google Sheet via Apps Script) ===== */
 async function api(params){const u=URL_();if(!u)throw new Error('nourl');const r=await fetch(u+'?'+new URLSearchParams(params));if(!r.ok)throw new Error('http');return r.json()}
@@ -610,11 +645,14 @@ addEventListener('resize',()=>{if(!$('game').hidden)resize()});
 const stars=Array.from({length:120},()=>({x:Math.random(),y:Math.random(),z:Math.random()*0.8+0.2}));
 let G=null,raf=0,last=0;
 const keys={};
-function startGame(){
+function skillName(){const x=S.skill&&(SKILLS[S.grade]||[]).find(k=>k[0]===S.skill);return x?x[1]:''}
+function startGame(mode='arcade',retryQs=null){
   if(!S.grade)return;
   $('titleScreen').hidden=true;$('game').hidden=false;document.body.style.overflow='hidden';
   resize();
-  G={grade:S.grade,qs:buildRound(S.grade,ROUND),qi:-1,score:0,shields:3,streak:0,correct:0,missed:[],ship:{x:W/2,t:0},bolts:[],pods:[],ufos:[],rocks:[],parts:[],paused:false,over:false,cool:0,qStart:0,lock:0,mouseX:null,firing:false};
+  const qs=retryQs?shuffle(retryQs.map(q=>{const c={...q};delete c._missed;delete c._why;delete c._picked;return c})):buildRound(S.grade,S.skill?10:ROUND,S.skill);
+  G={mode,train:mode==='train',retry:!!retryQs,skill:S.skill||'',grade:S.grade,qs,qi:-1,score:0,shields:3,streak:0,correct:0,missed:[],ship:{x:W/2,t:0},bolts:[],pods:[],ufos:[],rocks:[],parts:[],paused:false,over:false,cool:0,qStart:0,lock:0,mouseX:null,firing:false};
+  $('hScoreL').textContent=G.train?'right':'score';$('hShieldL').textContent=G.train?'mode':'shields';hud();
   nextQ();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
 }
 function speed(){const secs=(24-(+G.grade-3)*2)*(1-G.qi*0.012);return Math.max(200,H-130)/secs} // fall speed: about 24s for 3rd grade down to 18s for 6th, speeding up a little each question
@@ -622,10 +660,10 @@ function nextQ(){
   G.qi++;G.pods=[];G.ufos=[];G.lock=0;
   if(G.qi>=G.qs.length||G.shields<=0){endGame();return}
   const it=G.qs[G.qi];const opts=shuffle([it.a,...it.w]);
-  $('qText').textContent=it.q;$('hQ').textContent=`${G.qi+1}/${G.qs.length}`;
+  $('qText').textContent=it.q;$('hQ').textContent=`${G.retry?'Retry ':''}${G.qi+1}/${G.qs.length}`;
   const lanes=[.14,.38,.62,.86];const lo=shuffle(lanes.slice());
-  opts.forEach((o,i)=>{const x=lo[i]*W;G.ufos.push({x,y:-40-i*30,ty:48+(i%2)*26,txt:o,dropAt:0.6+i*0.55,dropped:false,col:['#7d5cff','#ff5fa2','#3fa9ff','#ff9a3f'][i],t:Math.random()*6})});
-  const nr=Math.random()<.55?(Math.random()<.5?2:1):(Math.random()<.4?1:0);
+  opts.forEach((o,i)=>{const x=lo[i]*W;G.ufos.push({x,num:lanes.indexOf(lo[i])+1,y:-40-i*30,ty:48+(i%2)*26,txt:o,dropAt:G.train?0.3+i*0.25:0.6+i*0.55,dropped:false,col:['#7d5cff','#ff5fa2','#3fa9ff','#ff9a3f'][i],t:Math.random()*6})});
+  const nr=G.train?0:Math.random()<.55?(Math.random()<.5?2:1):(Math.random()<.4?1:0);
   G.rocks=[];for(let i=0;i<nr;i++)G.rocks.push({x:Math.random()<.5?-30:W+30,y:H*(0.32+Math.random()*0.3),vx:0,vy:(Math.random()-.5)*12,r:18+Math.random()*10,hp:2,rot:0,delay:1+Math.random()*4});
   G.rocks.forEach(r=>r.vx=(r.x<0?1:-1)*(28+Math.random()*30));
   G.qStart=performance.now();
@@ -636,8 +674,15 @@ $('readBtn').onclick=readQ;
 function fire(){if(!G||G.paused||G.over||G.cool>0)return;G.bolts.push({x:G.ship.x,y:H-58,vy:-560});G.cool=0.22}
 function toast(t,c){const d=document.createElement('div');d.className='toast';d.style.color=c;d.textContent=t;$('toastHost').appendChild(d);setTimeout(()=>d.remove(),1000)}
 function burst(x,y,col,n=18){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=60+Math.random()*180;G.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.7+Math.random()*.4,col})}}
-function hud(){$('hScore').textContent=G.score.toLocaleString();$('hShield').textContent='🛡'.repeat(Math.max(0,G.shields))+'▫'.repeat(Math.max(0,3-G.shields))}
+function hud(){if(G.train){$('hScore').textContent=G.correct;$('hShield').textContent='🛰️';return}$('hScore').textContent=G.score.toLocaleString();$('hShield').textContent='🛡'.repeat(Math.max(0,G.shields))+'▫'.repeat(Math.max(0,3-G.shields))}
 function loseShield(){G.shields--;hud();cv.animate?.([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:240})}
+function wrongPick(p){
+  G.streak=0;const q=G.qs[G.qi];if(!q._missed){q._missed=1;q._why='wrong';q._picked=p.txt;G.missed.push(q)}
+  burst(p.x,p.y,G.train?'#ffb35c':'#ff6b6b',22);
+  if(G.train){toast('Not that one. Try again!','#ffb35c');return}
+  loseShield();toast('Wrong pod!','#ff6b6b');if(G.shields<=0){G.lock=1;setTimeout(nextQ,800)}
+}
+function choosePod(p){if(!G||G.paused||G.over||G.lock||!p||p.dead)return;p.dead=true;if(p.ok)correctHit(p);else wrongPick(p)}
 function correctHit(p){
   const secs=(performance.now()-G.qStart)/1000;const bonus=Math.max(0,Math.round(100-secs*6));G.streak++;
   const clean=!G.qs[G.qi]._missed;const pts=clean?100+bonus+Math.min(G.streak-1,5)*20:50;G.score+=pts;if(clean)G.correct++;else G.streak=0;hud();
@@ -658,19 +703,17 @@ function step(dt){
   for(const s of stars){s.y+=dt*0.02*s.z;if(s.y>1)s.y=0}
   const el=(performance.now()-G.qStart)/1000;
   for(const u of G.ufos){u.t+=dt;u.y+=(u.ty-u.y)*Math.min(1,dt*3);u.x+=Math.sin(u.t*1.5)*12*dt;
-    if(!u.dropped&&el>u.dropAt){u.dropped=true;G.pods.push({x:u.x,y:u.y+24,r:Math.max(30,Math.min(44,W*0.045)),txt:u.txt,col:u.col,ok:u.txt===G.qs[G.qi].a,sway:Math.random()*6,dead:false})}}
-  const v=speed();
-  for(const p of G.pods){if(p.dead)continue;p.y+=v*dt;p.sway+=dt;p.x+=Math.sin(p.sway*1.3)*14*dt;
-    if(p.y>H-40){p.dead=true;if(p.ok&&!G.lock){G.lock=1;G.streak=0;if(!G.qs[G.qi]._missed){G.qs[G.qi]._missed=1;G.missed.push(G.qs[G.qi])}loseShield();burst(p.x,H-40,'#ff6b6b',20);toast('It landed!','#ff6b6b');setTimeout(nextQ,850)}}}
+    if(!u.dropped&&el>u.dropAt){u.dropped=true;G.pods.push({x:u.x,num:u.num,rest:Math.min(H-120,H*0.55),y:u.y+24,r:Math.max(30,Math.min(44,W*0.045)),txt:u.txt,col:u.col,ok:u.txt===G.qs[G.qi].a,sway:Math.random()*6,dead:false})}}
+  const v=G.train?240:speed();
+  for(const p of G.pods){if(p.dead)continue;p.sway+=dt;if(G.train){p.y=Math.min(p.rest,p.y+v*dt);p.x+=Math.sin(p.sway*1.3)*6*dt;continue}p.y+=v*dt;p.x+=Math.sin(p.sway*1.3)*14*dt;
+    if(p.y>H-40){p.dead=true;if(p.ok&&!G.lock){G.lock=1;G.streak=0;if(!G.qs[G.qi]._missed){G.qs[G.qi]._missed=1;G.qs[G.qi]._why='landed';G.missed.push(G.qs[G.qi])}loseShield();burst(p.x,H-40,'#ff6b6b',20);toast('It landed!','#ff6b6b');setTimeout(nextQ,850)}}}
   for(const r of G.rocks){if(r.delay>0){r.delay-=dt;continue}r.x+=r.vx*dt;r.y+=r.vy*dt;r.rot+=dt;if(r.x<-60||r.x>W+60){r.hp=0}}
   G.rocks=G.rocks.filter(r=>r.hp>0);
   for(const b of G.bolts){b.y+=b.vy*dt;
     for(const r of G.rocks){if(r.delay>0)continue;if(Math.hypot(b.x-r.x,b.y-r.y)<r.r+4){b.y=-99;r.hp--;burst(b.x,b.y,'#c8b8d8',8);if(r.hp<=0)burst(r.x,r.y,'#a99abb',22)}}
     if(b.y<-50||G.lock)continue;
     for(const p of G.pods){if(p.dead)continue;if(Math.hypot(b.x-p.x,b.y-p.y)<p.r+4){b.y=-99;p.dead=true;
-      if(p.ok){correctHit(p)}else{G.streak=0;loseShield();burst(p.x,p.y,'#ff6b6b',22);toast('Wrong pod!','#ff6b6b');
-        if(!G.qs[G.qi]._missed){G.qs[G.qi]._missed=1;G.missed.push(G.qs[G.qi])}
-        if(G.shields<=0){G.lock=1;setTimeout(nextQ,800)}}
+      if(p.ok){correctHit(p)}else{wrongPick(p)}
       break}}
   }
   G.bolts=G.bolts.filter(b=>b.y>-40);
@@ -704,7 +747,9 @@ function drawPod(p){ctx.save();ctx.translate(p.x,p.y);
   ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.arc(-p.r*.35,-p.r*.4,p.r*.22,0,7);ctx.fill();
   ctx.fillStyle='#fff';let fs=Math.round(p.r*0.62);ctx.font=`${fs}px ABeeZee, Verdana, sans-serif`;
   while(ctx.measureText(p.txt).width>p.r*1.75&&fs>11){fs--;ctx.font=`${fs}px ABeeZee, Verdana, sans-serif`}
-  ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.35)';ctx.strokeText(p.txt,0,1);ctx.fillText(p.txt,0,1);ctx.restore()}
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.35)';ctx.strokeText(p.txt,0,1);ctx.fillText(p.txt,0,1);
+  if(G&&G.train&&p.num){const bx=-p.r*.78,by=-p.r*.78;ctx.fillStyle='#ffd23f';ctx.beginPath();ctx.arc(bx,by,13,0,7);ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#140f3a';ctx.stroke();ctx.fillStyle='#140f3a';ctx.font='800 15px Verdana, sans-serif';ctx.fillText(String(p.num),bx,by+1)}
+  ctx.restore()}
 function drawShip(x,y,t){ctx.save();ctx.translate(x,y);
   ctx.fillStyle='#ffd23f';ctx.beginPath();ctx.moveTo(-8,12);ctx.lineTo(0,22+Math.sin(t*30)*4);ctx.lineTo(8,12);ctx.fill();
   ctx.fillStyle='#e8ecff';ctx.beginPath();ctx.moveTo(0,-30);ctx.lineTo(16,6);ctx.lineTo(-16,6);ctx.closePath();ctx.fill();
@@ -714,10 +759,13 @@ function drawShip(x,y,t){ctx.save();ctx.translate(x,y);
 /* controls */
 addEventListener('keydown',e=>{if($('game').hidden)return;if(['ArrowLeft','ArrowRight',' ','ArrowUp'].includes(e.key))e.preventDefault();
   if(e.key==='Escape'||e.key==='p'){togglePause();return}
+  if(G&&G.train&&/^[1-4]$/.test(e.key)){choosePod(G.pods.find(p=>!p.dead&&p.num===+e.key));return}
   keys[e.key.length===1?e.key.toLowerCase():e.key]=true;if(e.key==='ArrowUp')fire()});
 addEventListener('keyup',e=>{keys[e.key.length===1?e.key.toLowerCase():e.key]=false});
 cv.addEventListener('pointermove',e=>{if(!G)return;const r=cv.getBoundingClientRect();G.mouseX=e.clientX-r.left});
-cv.addEventListener('pointerdown',e=>{if(!G)return;const r=cv.getBoundingClientRect();G.mouseX=e.clientX-r.left;G.firing=true;fire()});
+cv.addEventListener('pointerdown',e=>{if(!G)return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  if(G.train){const p=G.pods.find(p=>!p.dead&&Math.hypot(p.x-x,p.y-y)<p.r+10);if(p){choosePod(p);return}}
+  G.mouseX=x;G.firing=true;fire()});
 addEventListener('pointerup',()=>{if(G)G.firing=false});
 cv.addEventListener('pointerleave',e=>{if(G&&e.pointerType==='mouse')G.mouseX=null});
 $('fireBtn').addEventListener('pointerdown',e=>{e.stopPropagation();if(G){G.firing=true;fire()}});
@@ -725,7 +773,7 @@ $('pauseBtn').onclick=togglePause;
 addEventListener('blur',()=>{if(G&&!G.over&&!G.paused)togglePause()});
 function togglePause(){if(!G||G.over)return;G.paused=!G.paused;$('pauseBtn').textContent=G.paused?'Resume':'Pause';
   if(G.paused){showCard(`<h2>Paused</h2><p>The aliens are waiting. Politely, for once.</p><div class="row"><button class="btn" id="resume">Keep playing</button><button class="btn alt" id="quit">Quit to title</button></div>`);$('resume').onclick=togglePause;$('quit').onclick=quit}else hideCard()}
-function showCard(h){$('ovCard').innerHTML=h;$('ov').hidden=false}
+function showCard(h,wide){$('ovCard').innerHTML=h;$('ovCard').classList.toggle('wide',!!wide);$('ov').hidden=false;$('ovCard').scrollTop=0}
 function hideCard(){$('ov').hidden=true}
 function quit(){if(window.QQVoice)QQVoice.stop();cancelAnimationFrame(raf);G=null;$('game').hidden=true;$('titleScreen').hidden=false;document.body.style.overflow='';hideCard();$('credits').hidden=true;loadBoard()}
 
@@ -733,29 +781,45 @@ function quit(){if(window.QQVoice)QQVoice.stop();cancelAnimationFrame(raf);G=nul
 function endGame(){
   if(G.over)return;G.over=true;if(window.QQVoice)QQVoice.stop();
   $('qText').textContent='Round over';
+  if(G.train){
+    const all=G.correct===G.qs.length;
+    showCard(`<h2>${G.retry?(all?'All fixed!':'Retry done'):'Training complete!'}</h2><div class="big">${G.correct}/${G.qs.length}</div><p>right on the first try${all?'. Clean flight. 🎉':'.'}</p><div class="row">${G.missed.length?'<button class="btn" id="toReview">See what tripped you up</button>':'<button class="btn" id="again">Another training flight</button><button class="btn alt" id="toTitle">Title screen</button>'}</div>`);
+    if(G.missed.length)$('toReview').onclick=()=>showReview(null);else{$('again').onclick=()=>{hideCard();startGame('train')};$('toTitle').onclick=quit}
+    return}
   const won=G.shields>0;
   showCard(`<h2>${won?'Mission complete!':'Shields down!'}</h2><div class="big">${G.score.toLocaleString()}</div><p>${G.correct} of ${G.qs.length} right${won?'':` before the shields gave out`}.</p><div class="row"><button class="btn" id="toCredits">${G.missed.length?'Roll the credits':'Continue'}</button></div>`);
   $('toCredits').onclick=()=>{hideCard();rollCredits()};
 }
 function rollCredits(){
   const m=G.missed;
-  const items=m.length?m.map(q=>`<div class="item">${esc(q.q)}<span class="ans">Answer: ${esc(q.a)}</span></div>`).join(''):'<div class="item">No missed problems.<span class="ans">The credits are just you. Take a bow.</span></div>';
+  const items=m.length?m.map(q=>`<div class="item">${esc(q.q)}<span class="ans">Answer: ${esc(q.a)}</span>${q._why==='landed'?'<span class="ans" style="color:#ffd98a">(It landed before you fired)</span>':q._picked!=null?`<span class="ans" style="color:#ffb3b3">(You picked ${esc(q._picked)})</span>`:''}</div>`).join(''):'<div class="item">No missed problems.<span class="ans">The credits are just you. Take a bow.</span></div>';
   $('crawlInner').innerHTML=`<h2>Starring the ones that got away</h2>${items}<div class="item">THE END<span class="ans">(of these problems, anyway)</span></div>`;
   $('crawlInner').style.setProperty('--dur',Math.max(14,8+m.length*5)+'s');
   $('credits').hidden=false;
-  const done=()=>{$('credits').hidden=true;askName()};
+  const done=()=>{$('credits').hidden=true;if(G.missed.length)showReview(askName);else askName()};
   $('skipBtn').onclick=done;
   $('crawlInner').onanimationend=done;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){$('skipBtn').textContent='Next ▶'}
 }
+function showReview(next){
+  const m=G.missed;
+  const items=m.map(q=>`<li><div class="rq">${esc(q.q)}</div>${q._why==='landed'?'<div class="rwhy landed">⏬ It landed before you could fire. You might have known this one. Training Flight gives you all the time you need.</div>':`<div class="rwhy wrong">❌ You picked <b>${esc(q._picked)}</b>.</div>`}<div class="rans">✅ Answer: ${esc(q.a)}</div>${q.ex?`<div class="rex">${esc(q.ex)}</div>`:''}</li>`).join('');
+  const nextBtn=next?'<button class="btn alt" id="revNext">Sign the board ▶</button>':'<button class="btn alt" id="revTitle">Title screen</button>';
+  showCard(`<h2>What tripped you up</h2><p class="muted">${m.length} problem${m.length>1?'s':''}. Here's what happened and how to get it next time.</p><ol class="review">${items}</ol><div class="row"><button class="btn" id="retry">🔁 Try these again</button>${nextBtn}</div><p class="muted" style="margin-top:10px">Try these again runs as a Training Flight, so nothing falls.</p>`,true);
+  const missed=m.slice();
+  $('retry').onclick=()=>{hideCard();startGame('train',missed)};
+  if(next)$('revNext').onclick=()=>{hideCard();next()};else $('revTitle').onclick=quit;
+}
 function askName(){
   const g=G.grade,sc=G.score;
+  if(G.skill||G.retry){showCard(`<h2>Nice flying</h2><div class="big">${sc.toLocaleString()}</div><p>${esc(skillName()||'Skill')} practice rounds don't go on the daily board. Pick <b>Everything</b> to play for the board.</p><div class="row"><button class="btn" id="again">Play again</button><button class="btn alt" id="toTitle">Title screen</button></div>`);
+    $('again').onclick=()=>{hideCard();startGame('arcade')};$('toTitle').onclick=quit;return}
   if(!S.best[g]||sc>S.best[g])S.best[g]=sc;save();
   showCard(`<h2>Sign the board</h2><div class="big">${sc.toLocaleString()}</div><p>Type your name for today's Grade ${g} board.</p>
    <form class="namebox" id="nameForm"><input id="nameIn" maxlength="16" autocomplete="off" value="${esc(S.name||'')}" aria-label="Your name" placeholder="First name"><button class="btn" type="submit">Save score</button></form>
    <div class="err" id="nameErr" role="alert"></div><div id="endBoard"></div>
    <div class="row"><button class="btn" id="again">Play again</button><button class="btn alt" id="toTitle">Title screen</button></div>`);
-  $('again').onclick=()=>{hideCard();startGame()};$('toTitle').onclick=quit;
+  $('again').onclick=()=>{hideCard();startGame('arcade')};$('toTitle').onclick=quit;
   if(!URL_()){$('nameForm').hidden=true;$('nameErr').textContent='';$('endBoard').innerHTML='<p class="muted">The class scoreboard isn\'t switched on yet, so this score is saved on this computer only.</p>';return}
   loadBoard('endBoard');
   $('nameForm').onsubmit=async e=>{e.preventDefault();const n=$('nameIn').value.trim().replace(/\s+/g,' ');const pr=nameProblem(n);if(pr){$('nameErr').textContent=pr;return}
@@ -767,7 +831,7 @@ function askName(){
 
 renderGrades();if(S.grade)loadBoard();
 Object.defineProperty(window,'__G',{get:()=>G});
-window.__shooter={buildRound,GEN,BQ,nameProblem};
+window.__shooter={buildRound,GEN,BQ,nameProblem,SKILLS,startGame,choosePod};
 </script>
 </body>
 </html>
