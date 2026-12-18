@@ -90,6 +90,16 @@ nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
 .note b{color:var(--ink)}
 .toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:6px 16px;font-weight:800;font-size:16px;pointer-events:none;opacity:0;transition:opacity .2s;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
 .toast.on{opacity:1}
+#cb .cbCol{position:sticky;top:var(--cbTop,8px);z-index:6;align-self:start}
+#cbStage{margin:0 auto}
+#cb .cbViewRow{flex-wrap:nowrap;gap:6px}#cb .cbViewRow .b{flex:1 1 0;padding:2px 6px;min-width:0}#cb .cbViewRow #cbUndo{flex-grow:1.8}
+.cbCoach{margin:8px 0 0;background:var(--card);border:3px solid #ff4f8b;border-radius:14px;padding:8px 12px;font-weight:800;font-size:16px;line-height:1.35}
+.cbCoach.ready{border-color:#21b573}
+.b.cbPulse{border-color:#ff4f8b;box-shadow:0 0 0 4px rgba(255,79,139,.35);animation:cbPulse 1.1s ease-in-out infinite}
+.b.cbPulse.go{border-color:#21b573;box-shadow:0 0 0 4px rgba(33,181,115,.4)}
+@keyframes cbPulse{50%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.b.cbPulse{animation:none}}
+@media (max-width:860px){#cb .layout{display:flex;flex-direction:column;align-items:stretch}#cb .cbCol{order:1;align-self:stretch;background:var(--wall);padding:6px 0 8px;box-shadow:0 12px 12px -12px rgba(0,0,0,.3)}#cb .layout>.panel{order:2}}
 .hint{font-size:15px;color:var(--soft);margin:8px 0 0}
 </style>
 </head>
@@ -160,11 +170,12 @@ nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
       <div class="btns" style="margin-top:6px"><button class="b" id="cbCopy">Copy piece</button><button class="b" id="cbRecut">Recut</button><button class="b" id="cbDel">🗑 Remove</button></div>
       <h3>Build area</h3>
       <div class="btns"><button class="b" id="cbBox">Start with a box</button><button class="b" id="cbClear">Clear all</button></div>
-    </div>
-    <div>
-      <div class="stage" id="cbStage"><canvas id="cbView" width="1000" height="720" aria-label="3D build area"></canvas><div class="toast" id="cbToast"></div></div>
-      <div class="btns" style="margin-top:8px"><button class="b" id="cbSpinL">⟲ Spin view</button><button class="b" id="cbSpinR">Spin view ⟳</button><button class="b" id="cbTilt">Tilt view</button><button class="b sq" id="cbZoomIn" aria-label="Zoom in">＋</button><button class="b sq" id="cbZoomOut" aria-label="Zoom out">－</button></div>
       <p class="note"><b>Notice:</b> a flat sheet of cardboard can't stand on its own. Clip two pieces at an angle and suddenly they hold each other up. That's how boxes, houses and bridges work.</p>
+    </div>
+    <div class="cbCol">
+      <div class="stage" id="cbStage"><canvas id="cbView" width="1000" height="720" aria-label="3D build area"></canvas><div class="toast" id="cbToast"></div></div>
+      <p class="cbCoach" id="cbCoach" role="status" hidden></p>
+      <div class="btns cbViewRow" style="margin-top:8px"><button class="b" id="cbUndo">↶ Undo</button><button class="b sq" id="cbSpinL" aria-label="Spin view left">⟲</button><button class="b sq" id="cbSpinR" aria-label="Spin view right">⟳</button><button class="b" id="cbTilt">Tilt</button><button class="b sq" id="cbZoomIn" aria-label="Zoom in">＋</button><button class="b sq" id="cbZoomOut" aria-label="Zoom out">－</button></div>
     </div>
   </div>
 </div></section>
@@ -289,6 +300,7 @@ nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
     </div>
     <div>
       <div class="stage" id="coStage"><svg id="coSvg" viewBox="0 0 1000 680" aria-label="Collage table"></svg><div class="toast" id="coToast"></div></div>
+      <div class="btns" style="margin-top:8px"><button class="b" id="coUndo">↶ Undo</button></div>
       <p class="note"><b>Notice:</b> a cut edge is clean and sharp. A torn edge is fuzzy, and on paper you can see a white strip where the inside of the paper shows. Fabric frays into threads instead.</p>
     </div>
   </div>
@@ -347,7 +359,15 @@ const W=1000,H=720,MW=520,MH=400,PX=50,TH=.14;
 const cv=$('cbView'),ctx=hiDPI(cv,W,H),mat=$('cbMat'),mctx=hiDPI(mat,MW,MH);
 cv.style.touchAction='none';mat.style.touchAction='none';
 const CLIPS=['#ff4f8b','#2fa8ff','#ffaa1d','#21b573','#8a5cff'];
-let pieces=[],links=[],nid=1,sel=null,tpl='rect',drawPts=[],recut=null,holeFlash=0;
+let pieces=[],links=[],nid=1,sel=null,tpl='rect',drawPts=[],recut=null,holeFlash=0,guide=null;
+/* ---------- undo: a snapshot of the build before each change ---------- */
+const hist=[];
+const state=()=>JSON.stringify({pieces,links,nid,sel:sel?sel.id:null});
+function snap(){hist.push(state());if(hist.length>40)hist.shift()}
+$('cbUndo').onclick=()=>{const s=hist.pop();if(!s){toast('cbToast','Nothing to undo yet.');return}const o=JSON.parse(s);
+  pieces=o.pieces;links=o.links;nid=o.nid;sel=pieces.find(p=>p.id===o.sel)||null;drag=null;
+  if(recut){recut=null;resetSliders();drawMat()}
+  if(guide)updateGuide();render();keepInView();toast('cbToast','Undone.')};
 
 /* ---------- vector + matrix helpers ---------- */
 const V=(x,y,z)=>[x,y,z],add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
@@ -408,16 +428,17 @@ function cut(pts){
   if(recut){const[ow,oh]=recut.size;if(bw>ow+.01||bh>oh+.01){toast('cbToast',`Too big! The old piece was only ${ow} wide and ${+oh.toFixed(1)} tall.`);return}
     const p=recut.piece;p.pts=pts;pieces.push(p);sel=p;recut=null;resetSliders();toast('cbToast','Recut! Same spot, new shape.')}
   else{if(pieces.length>=40){toast('cbToast','That\'s 40 pieces! Remove a few before cutting more.');return}
-    const n=pieces.length;const spot=freeSpot(bw/2);const p={id:nid++,pts,pos:spot,yaw:0,pitch:0,roll:0};pieces.push(p);sel=p;
+    snap();const n=pieces.length;const spot=freeSpot(bw/2);const p={id:nid++,pts,pos:spot,yaw:0,pitch:0,roll:0};pieces.push(p);sel=p;
     toast('cbToast',n?'Cut! Use the arrows to slide it next to another piece.':'Cut! It stands on its edge. Cut another one and clip them together.')}
-  lastCut=[bw,bh,pts];holeFlash=performance.now()+900;drawMat();setTimeout(drawMat,950);render()}
-function freeSpot(half=1.5){const g=.4+half;const boxes=pieces.map(p=>{const w=worldOutline(p,0);return[Math.min(...w.map(q=>q[0]))-g,Math.max(...w.map(q=>q[0]))+g,Math.min(...w.map(q=>q[2]))-.6,Math.max(...w.map(q=>q[2]))+.6]});
-  const free=(x,z)=>!boxes.some(b=>x>b[0]&&x<b[1]&&z>b[2]&&z<b[3]);if(free(0,0))return[0,0,0];
-  for(let r=2;r<=8;r+=1.5)for(let k=0;k<12;k++){const a=k/12*Math.PI*2,x=Math.round(Math.cos(a)*r*2)/2,z=Math.round(Math.sin(a)*r*2)/2;if(free(x,z))return[x,0,z]}return[0,0,0]}
+  lastCut=[bw,bh,pts];holeFlash=performance.now()+900;drawMat();setTimeout(drawMat,950);if(guide)updateGuide();render();keepInView()}
+function freeSpot(half=1.5){const g=.5+half;const boxes=pieces.map(p=>{const w=worldOutline(p,0);return[Math.min(...w.map(q=>q[0]))-g,Math.max(...w.map(q=>q[0]))+g,Math.min(...w.map(q=>q[2]))-.6,Math.max(...w.map(q=>q[2]))+.6]});
+  const free=(x,z)=>!boxes.some(b=>x>b[0]&&x<b[1]&&z>b[2]&&z<b[3]);
+  // side by side in a row first (easy to slide together), then rows further back
+  for(const z of [0,-3.5,3.5,-7])for(let k=0;k<=16;k++)for(const x of k?[k*.5,-k*.5]:[0])if(free(x,z))return[x,0,z];return[0,0,0]}
 function resetSliders(){['cbW','cbH'].forEach(id=>{$(id).max=6})}
-$('cbRecut').onclick=()=>{if(!sel){toast('cbToast','Tap a piece first.');return}const p=sel;const[ow,oh]=bbox(p.pts);unlink(p);pieces=pieces.filter(q=>q!==p);
+$('cbRecut').onclick=()=>{if(!sel){toast('cbToast','Tap a piece first.');return}if(recut){toast('cbToast','Finish this recut first.');return}snap();const p=sel;const[ow,oh]=bbox(p.pts);unlink(p);pieces=pieces.filter(q=>q!==p);
   recut={piece:p,size:[ow,oh]};$('cbW').max=Math.max(1,Math.floor(ow*2)/2);$('cbH').max=Math.max(1,Math.floor(oh*2)/2);
-  ['cbW','cbH'].forEach(id=>{$(id).value=Math.min(+$(id).value,+$(id).max);$(id+'n').textContent=$(id).value});sel=null;drawMat();render();toast('cbToast','Back on the mat. Pick a new shape and cut.');
+  ['cbW','cbH'].forEach(id=>{$(id).value=Math.min(+$(id).value,+$(id).max);$(id+'n').textContent=$(id).value});sel=null;endGuide();drawMat();render();toast('cbToast','Back on the mat. Pick a new shape and cut.');
   $('cbMat').scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})};
 
 /* ---------- groups via clips ---------- */
@@ -429,39 +450,112 @@ function camAxes(){const a=Math.round(cam.yaw/90)*90;const r=rad(a);return{right
 $('cbMove').onclick=e=>{const b=e.target.closest('[data-mv]');if(!b)return;if(!sel){toast('cbToast','Tap a piece first.');return}
   const g=groupOf(sel),{right,fwd}=camAxes(),s=.5;const d={left:mul(right,-s),right:mul(right,s),back:mul(fwd,s),front:mul(fwd,-s),up:[0,s,0],down:[0,-s,0]}[b.dataset.mv];
   if(b.dataset.mv==='down'&&minY(g)<=.001){toast('cbToast','It\'s already on the table.');return}
-  g.forEach(p=>p.pos=add(p.pos,d));if(b.dataset.mv==='down'){const m=minY(g);if(m<0)g.forEach(p=>p.pos[1]-=m)}render()};
+  snap();g.forEach(p=>p.pos=add(p.pos,d));if(b.dataset.mv==='down'){const m=minY(g);if(m<0)g.forEach(p=>p.pos[1]-=m)}if(guide)updateGuide();render();keepInView()};
 $('cbRot').onclick=e=>{const b=e.target.closest('[data-rt]');if(!b)return;if(!sel){toast('cbToast','Tap a piece first.');return}
   const k=b.dataset.rt,g=groupOf(sel);
-  if(k==='yawL'||k==='yawR'){const dl=k==='yawL'?15:-15,c=Math.cos(rad(dl)),s=Math.sin(rad(dl)),pv=sel.pos;
-    g.forEach(p=>{const r=sub(p.pos,pv);p.pos=add(pv,[c*r[0]+s*r[2],r[1],-s*r[0]+c*r[2]]);p.yaw=(p.yaw+dl)%360});render();return}
+  if(k==='yawL'||k==='yawR'){snap();const dl=k==='yawL'?15:-15,c=Math.cos(rad(dl)),s=Math.sin(rad(dl)),pv=sel.pos;
+    g.forEach(p=>{const r=sub(p.pos,pv);p.pos=add(pv,[c*r[0]+s*r[2],r[1],-s*r[0]+c*r[2]]);p.yaw=(p.yaw+dl)%360});if(guide)updateGuide();render();keepInView();return}
   if(g.length>1){toast('cbToast','It\'s clipped to other pieces. Take it apart first to tip it.');return}
-  const onFloor=minY([sel])<.05;
+  snap();const onFloor=minY([sel])<.05;
   if(k==='stand')sel.pitch=0;if(k==='flat')sel.pitch=-90;if(k==='lean')sel.pitch=sel.pitch===-30?30:-30;if(k==='roll')sel.roll=(sel.roll+90)%360;
-  settle([sel],onFloor);render()};
-$('cbConnect').onclick=()=>{if(!sel){toast('cbToast','Tap a piece first.');return}
+  settle([sel],onFloor);if(guide)updateGuide();render();keepInView()};
+const samp=p=>{const w=worldOutline(p,0),out=[];w.forEach((a,i)=>{const b=w[(i+1)%w.length];const n=Math.max(1,Math.ceil(Math.hypot(...sub(b,a))/.2));for(let k=0;k<n;k++)out.push(add(a,mul(sub(b,a),k/n)))});return out};
+// dry=true only checks whether clipping would work right now
+function connectCore(dry){
   const g=groupOf(sel),gs=new Set(g);const samp=p=>{const w=worldOutline(p,0),out=[];w.forEach((a,i)=>{const b=w[(i+1)%w.length];const n=Math.max(1,Math.ceil(Math.hypot(...sub(b,a))/.2));for(let k=0;k<n;k++)out.push(add(a,mul(sub(b,a),k/n)))});return out};
   let made=0;
-  g.forEach(a=>{const A=samp(a);pieces.forEach(b=>{if(gs.has(b)&&links.some(l=>(l.a===a.id&&l.b===b.id)||(l.a===b.id&&l.b===a.id)))return;if(b===a)return;
+  g.forEach(a=>{if(dry&&made)return;const A=samp(a);pieces.forEach(b=>{if(gs.has(b)&&links.some(l=>(l.a===a.id&&l.b===b.id)||(l.a===b.id&&l.b===a.id)))return;if(b===a)return;
     const B=samp(b);const hits=A.filter(pa=>B.some(pb=>Math.hypot(...sub(pa,pb))<.32)).concat(B.filter(pb=>A.some(pa=>Math.hypot(...sub(pa,pb))<.32)));
     const surf=A.filter(pa=>Math.abs(dot(sub(pa,b.pos),apply(rotM(b),[0,0,1])))<.25&&insideFace(b,pa));
-    const all=hits.length?hits:surf;if(all.length<2)return;
+    const all=hits.length?hits:surf;if(all.length<2)return;if(dry){made++;return}
     // pick two well-spread points
     let best=[all[0],all[0]],bd=-1;for(let i=0;i<all.length;i+=2)for(let j=i+1;j<all.length;j+=2){const d=Math.hypot(...sub(all[i],all[j]));if(d>bd){bd=d;best=[all[i],all[j]]}}
     const spots=bd>.8?[add(best[0],mul(sub(best[1],best[0]),.2)),add(best[0],mul(sub(best[1],best[0]),.8))]:[mul(add(best[0],best[1]),.5)];
     spots.forEach(s=>links.push({a:a.id,b:b.id,l:toLocal(a,s),c:CLIPS[(links.length)%CLIPS.length]}));made++;gs.add(b)})});
-  if(made){toast('cbToast',`📎 Clipped! ${made>1?made+' pieces':'They'} are holding each other now.`)}else toast('cbToast','Nothing is touching this piece. Slide it right up against another piece, then clip.');render()};
+  return made}
+$('cbConnect').onclick=()=>{if(!sel){toast('cbToast','Tap a piece first.');return}
+  if(pieces.length<2){toast('cbToast','Cut a second piece first, then clip them together.');return}
+  const before=state();const made=connectCore(false);
+  if(made){hist.push(before);if(hist.length>40)hist.shift();endGuide();toast('cbToast',`📎 Clipped! ${made>1?made+' pieces':'They'} are holding each other now.`)}
+  else{guide={};updateGuide();toast('cbToast','Not touching yet. Follow the arrow.')}
+  render()};
 function insideFace(p,w){const l=toLocal(p,w);let ins=false;const P=p.pts;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xi,yi]=P[i],[xj,yj]=P[j];if((yi>l[1])!==(yj>l[1])&&l[0]<(xj-xi)*(l[1]-yi)/(yj-yi)+xi)ins=!ins}return ins}
-$('cbApart').onclick=()=>{if(!sel){toast('cbToast','Tap a piece first.');return}const had=links.some(l=>l.a===sel.id||l.b===sel.id);unlink(sel);
-  if(had){const M=rotM(sel);sel.pos=add(sel.pos,mul(apply(M,[0,0,1]),.35));settle([sel],false);toast('cbToast','Unclipped. The pieces are loose again.')}else toast('cbToast','This piece isn\'t clipped to anything.');render()};
-$('cbCopy').onclick=()=>{if(!sel){toast('cbToast','Tap a piece first.');return}if(pieces.length>=40){toast('cbToast','That\'s 40 pieces already!');return}const{right}=camAxes();
-  const p={...sel,id:nid++,pts:sel.pts.map(q=>q.slice()),pos:add(sel.pos,mul(right,bbox(sel.pts)[0]+.5))};pieces.push(p);sel=p;render();toast('cbToast','Copied! Same shape, ready to use.')};
-$('cbDel').onclick=()=>{if(!sel){toast('cbToast','Tap a piece first.');return}unlink(sel);pieces=pieces.filter(p=>p!==sel);sel=null;render()};
-$('cbClear').onclick=()=>{pieces=[];links=[];sel=null;recut=null;resetSliders();drawMat();render()};
-$('cbBox').onclick=()=>{if(pieces.length>34){toast('cbToast','Not enough room. Clear a few pieces first.');return}
+$('cbApart').onclick=()=>{if(!sel){toast('cbToast','Tap a piece first.');return}const had=links.some(l=>l.a===sel.id||l.b===sel.id);if(had)snap();unlink(sel);
+  if(had){const M=rotM(sel);sel.pos=add(sel.pos,mul(apply(M,[0,0,1]),.35));settle([sel],false);toast('cbToast','Unclipped. The pieces are loose again.')}else toast('cbToast','This piece isn\'t clipped to anything.');if(guide)updateGuide();render()};
+$('cbCopy').onclick=()=>{if(!sel){toast('cbToast','Tap a piece first.');return}if(pieces.length>=40){toast('cbToast','That\'s 40 pieces already!');return}snap();const{right}=camAxes();
+  const p={...sel,id:nid++,pts:sel.pts.map(q=>q.slice()),pos:add(sel.pos,mul(right,bbox(sel.pts)[0]+.5))};pieces.push(p);sel=p;if(guide)updateGuide();render();keepInView();toast('cbToast','Copied! Same shape, ready to use.')};
+$('cbDel').onclick=()=>{if(!sel){toast('cbToast','Tap a piece first.');return}snap();unlink(sel);pieces=pieces.filter(p=>p!==sel);sel=null;endGuide();render()};
+$('cbClear').onclick=()=>{if(pieces.length)snap();pieces=[];links=[];sel=null;recut=null;endGuide();resetSliders();drawMat();render();if(hist.length)toast('cbToast','Cleared. ↶ Undo brings it back.')};
+$('cbBox').onclick=()=>{if(pieces.length>34){toast('cbToast','Not enough room. Clear a few pieces first.');return}snap();endGuide();
   const sq=(w,h)=>[[-w/2,0],[w/2,0],[w/2,h],[-w/2,h]];const fs=pieces.length?freeSpot(2.2):[0,0,0],ox=fs[0],oz=fs[2];
   const mk=(pts,pos,yaw,pitch)=>{const p={id:nid++,pts,pos:add(pos,[ox,0,oz]),yaw,pitch,roll:0};pieces.push(p);return p};
   const base=mk(sq(3,3),[0,0,1.5],0,-90),f=mk(sq(3,2),[0,0,1.5],0,0),bk=mk(sq(3,2),[0,0,-1.5],0,0),l=mk(sq(3,2),[-1.5,0,0],90,0),r=mk(sq(3,2),[1.5,0,0],90,0);
-  sel=f;$('cbConnect').click();sel=bk;$('cbConnect').click();sel=base;render();toast('cbToast','A box with no lid. Clip on a roof, or take a wall off and make a door.')};
+  sel=f;connectCore(false);sel=bk;connectCore(false);sel=base;frame([base,f,bk,l,r]);render();toast('cbToast','A box with no lid. Clip on a roof, or take a wall off and make a door.')};
+
+/* ---------- clip helper: closest edges + which way to slide ---------- */
+const coach=$('cbCoach'),MOVEBTN={left:'⬅',right:'➡',back:'⬆',front:'⬇',up:'Up',down:'Down'};
+function edgeSamples(p){const w=worldOutline(p,0),out=[];w.forEach((a,i)=>{const b=w[(i+1)%w.length];const n=Math.max(1,Math.ceil(Math.hypot(...sub(b,a))/.2));for(let k=0;k<n;k++)out.push({w:add(a,mul(sub(b,a),k/n)),i,p})});return out}
+// best pair of edges: close together, and lined up (so the arrow points to a real join, not a stray corner)
+function edgesOf(p){const w=worldOutline(p,0);return w.map((a,i)=>({p,i,a,b:w[(i+1)%w.length]}))}
+function nearest(){const g=groupOf(sel),gs=new Set(g);const A=g.flatMap(edgesOf);let best=null;
+  const pts=e=>[0,.25,.5,.75,1].map(t=>add(e.a,mul(sub(e.b,e.a),t)));
+  pieces.forEach(q=>{if(gs.has(q))return;edgesOf(q).forEach(eb=>{const PB=pts(eb);A.forEach(ea=>{const PA=pts(ea);let m=1e9,pa,pb;
+    PA.forEach(x=>PB.forEach(y=>{const d=Math.hypot(...sub(x,y));if(d<m){m=d;pa=x;pb=y}}));
+    const mid=Math.hypot(...sub(PA[2],PB[2])),score=m+.35*mid;if(!best||score<best.score)best={score,d:m,a:{p:ea.p,i:ea.i,w:pa,m:PA[2]},b:{p:eb.p,i:eb.i,w:pb,m:PB[2]}}})})});return best}
+function clearPulse(){document.querySelectorAll('#cb .cbPulse').forEach(b=>b.classList.remove('cbPulse','go'))}
+function setCoach(html,ready){coach.innerHTML=html;coach.hidden=false;coach.classList.toggle('ready',!!ready);fitStage()}
+function endGuide(){guide=null;coach.hidden=true;clearPulse();fitStage()}
+function updateGuide(){if(!guide)return;clearPulse();
+  if(!sel){endGuide();return}
+  if(pieces.length<2){guide.n=null;setCoach('Cut a second piece, then clip them together.');return}
+  if(connectCore(true)){guide.n=nearest();guide.ready=true;$('cbConnect').classList.add('cbPulse','go');
+    setCoach('✅ They\'re touching! Tap <b>📎 Clip together</b> when you\'re ready.',true);return}
+  const n=nearest();guide.n=n;guide.ready=false;if(!n){endGuide();return}
+  const dm=sub(n.b.m,n.a.m),d=[dm[0],n.b.w[1]-n.a.w[1],dm[2]];guide.d=d;const{right,fwd}=camAxes(),steps=[];
+  const axis=(c,pos,neg)=>{if(Math.abs(c)<.15)return;const k=c>0?pos:neg,t=Math.max(1,Math.round(Math.abs(c)/.5));steps.push([k,t])};
+  axis(dot(d,right),'right','left');axis(dot(d,fwd),'back','front');axis(d[1],'up','down');
+  steps.forEach(([k])=>{const b=$('cbMove').querySelector(`[data-mv="${k}"]`);if(b)b.classList.add('cbPulse')});
+  const say=steps.map(([k,t])=>`<b>${MOVEBTN[k]}</b>${t>1?' '+t+' times':''}`).join(', then ');
+  setCoach(steps.length?`Slide the picked piece ${say} so its <span style="color:#ff4f8b">pink edge</span> meets the <span style="color:#2fa8ff">blue edge</span>. Or drag it there.`:'Almost touching. Nudge it a tiny bit closer.')}
+function drawGuide(){if(!guide||!guide.n||!sel)return;const n=guide.n,ok=guide.ready;
+  const edge=(s,col)=>{const w=worldOutline(s.p,0),len=w.length;const segLen=i=>Math.hypot(...sub(w[(i+1)%len],w[i]));
+    let idx=[s.i];if(segLen(s.i)<.8)idx=[-2,-1,0,1,2].map(k=>(s.i+k+len)%len);
+    ctx.save();ctx.lineCap='round';idx.forEach(i=>{const A=proj(w[i]),B=proj(w[(i+1)%len]);if(!A||!B)return;
+      ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=14;ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.stroke();
+      ctx.strokeStyle=col;ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.stroke()});ctx.restore()};
+  edge(n.a,ok?'#21b573':'#ff4f8b');edge(n.b,ok?'#21b573':'#2fa8ff');
+  const ok2=ok;const A=proj(ok2?n.a.w:n.a.m),B=proj(ok2?n.b.w:add(n.a.m,guide.d||sub(n.b.m,n.a.m)));if(!A||!B)return;
+  if(ok){ctx.save();ctx.fillStyle='#21b573';ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.beginPath();ctx.arc((A[0]+B[0])/2,(A[1]+B[1])/2,16,0,7);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#fff';ctx.font='800 20px Verdana,serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('✓',(A[0]+B[0])/2,(A[1]+B[1])/2+1);ctx.restore();return}
+  let dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy);if(l<1)return;const L2=Math.max(l,90);dx/=l;dy/=l;
+  const sx=A[0],sy=A[1],ex=sx+dx*L2,ey=sy+dy*L2,hx=-dy,hy=dx;
+  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+  for(const[c,w]of[['#fff',13],['#ff4f8b',7]]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(ex-dx*14,ey-dy*14);ctx.stroke();
+    ctx.fillStyle=c;ctx.beginPath();const s=c==='#fff'?28:22;ctx.moveTo(ex+dx*(c==='#fff'?4:0),ey+dy*(c==='#fff'?4:0));ctx.lineTo(ex-dx*s+hx*s*.6,ey-dy*s+hy*s*.6);ctx.lineTo(ex-dx*s-hx*s*.6,ey-dy*s-hy*s*.6);ctx.closePath();ctx.fill()}
+  ctx.restore()}
+
+/* ---------- keep the build in view ---------- */
+function allPts(ps){return ps.flatMap(p=>worldOutline(p,TH/2).concat(worldOutline(p,-TH/2)))}
+function fits(pts){return pts.every(P=>{const q=proj(P);return q&&q[0]>60&&q[0]<W-60&&q[1]>70&&q[1]<H-50})}
+let camAnim=0;
+function frame(ps=pieces){if(!ps.length)return;const pts=allPts(ps);let lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];pts.forEach(P=>{for(let k=0;k<3;k++){lo[k]=Math.min(lo[k],P[k]);hi[k]=Math.max(hi[k],P[k])}});
+  const from={t:cam.t.slice(),dist:cam.dist},t=[(lo[0]+hi[0])/2,Math.max(.6,(lo[1]+hi[1])/2),(lo[2]+hi[2])/2];let dist=30;
+  cam.t=t;for(let d=9;d<=30;d+=.5){cam.dist=d;CAM=rotCam();if(fits(pts)){dist=d;break}}
+  cam.t=from.t;cam.dist=from.dist;CAM=rotCam();
+  if(reduce){cam.t=t;cam.dist=dist;render();return}
+  const t0=performance.now(),id=++camAnim;const step=now=>{if(id!==camAnim)return;const k=Math.min(1,(now-t0)/380),e=1-(1-k)**3;
+    cam.t=from.t.map((v,i)=>v+(t[i]-v)*e);cam.dist=from.dist+(dist-from.dist)*e;render();if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function keepInView(){if(!pieces.length)return;CAM=rotCam();if(!fits(allPts(pieces)))frame()}
+const sec=$('cb');
+function fitStage(){const col=cv.closest('.cbCol'),st=$('cbStage');if(!col||!col.clientWidth)return;
+  const hb=document.querySelector('header.bar'),top=hb&&getComputedStyle(hb).position==='sticky'?hb.getBoundingClientRect().height:0;
+  const phone0=innerWidth<=860;sec.style.setProperty('--cbTop',(top+(phone0?0:6))+'px');
+  const other=col.offsetHeight-st.offsetHeight,phone=innerWidth<=860,lay=col.parentElement;
+  // what sits under the build area on the page; the sticky column has to fit above it even at the bottom of the page
+  const below=phone?0:document.documentElement.scrollHeight-(lay.getBoundingClientRect().bottom+scrollY);
+  const room=(phone?innerHeight*.55-top:innerHeight-top-12-below)-other;
+  const w=Math.min(col.clientWidth,Math.max(phone?200:280,room)*W/H+8);st.style.width=Math.floor(w)+'px'}
+addEventListener('resize',()=>{if(!sec.hidden)fitStage()});
 
 /* ---------- camera ---------- */
 const cam={yaw:30,pitch:30,dist:12,f:900,t:[0,.8,0]};
@@ -510,6 +604,7 @@ function draw(){raf=0;CAM=rotCam();
       ctx.strokeStyle=rgb(CB,lit*.62);ctx.lineWidth=1.5;ctx.stroke(path)}
     else{ctx.fillStyle=rgb([222,184,135],lit*.9);ctx.fill(path);ctx.strokeStyle=rgb(CB,.55);ctx.lineWidth=1;ctx.stroke(path)}
     if(f.p===sel&&f.kind==='face'){ctx.save();ctx.strokeStyle='#ff4f8b';ctx.lineWidth=4;ctx.setLineDash([12,8]);ctx.stroke(path);ctx.restore()}});
+  drawGuide();
   if(!pieces.length){ctx.fillStyle='rgba(43,33,64,.75)';ctx.font='600 30px "Shantell Sans",Verdana,serif';ctx.textAlign='center';ctx.fillText('Cut a piece of cardboard to start',W/2,H*.3);ctx.font='22px "Shantell Sans",Verdana,serif';ctx.fillText('or tap “Start with a box”',W/2,H*.3+38);ctx.textAlign='left'}
 }
 
@@ -518,17 +613,18 @@ let drag=null;
 function rayY(x,y,Y){const d=norm(add(add(mul(CAM.F,cam.f),mul(CAM.R,x-W/2)),mul(CAM.U,-(y-H*.56))));if(Math.abs(d[1])<1e-4)return null;const t=(Y-CAM.C[1])/d[1];if(t<0)return null;return add(CAM.C,mul(d,t))}
 function pick(x,y){const k=cv.width/W;for(let i=faces.length-1;i>=0;i--){const f=faces[i];if(f.path&&ctx.isPointInPath(f.path,x*k,y*k))return f.p}return null}
 cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);const p=ptr(cv,e,W,H);const hit=pick(p.x,p.y);
-  if(hit){sel=hit;const g=groupOf(hit);const Y=hit.pos[1];const s=rayY(p.x,p.y,Y);drag={mode:'move',g,Y,s,start:g.map(q=>q.pos.slice()),moved:false,x:p.x,y:p.y}}
+  if(hit){const was=sel;sel=hit;if(guide&&was!==hit)updateGuide();const g=groupOf(hit);const Y=hit.pos[1];const s=rayY(p.x,p.y,Y);drag={mode:'move',g,Y,s,start:g.map(q=>q.pos.slice()),moved:false,x:p.x,y:p.y}}
   else drag={mode:'orbit',x:p.x,y:p.y,yaw:cam.yaw,pitch:cam.pitch,moved:false};render()});
 cv.addEventListener('pointermove',e=>{if(!drag)return;const p=ptr(cv,e,W,H);if(Math.hypot(p.x-drag.x,p.y-drag.y)>5)drag.moved=true;if(!drag.moved)return;
   if(drag.mode==='orbit'){cam.yaw=drag.yaw-(p.x-drag.x)*.35;cam.pitch=clamp(drag.pitch+(p.y-drag.y)*.25,6,80);render();return}
   const s=rayY(p.x,p.y,drag.Y);if(!s||!drag.s)return;const dx=Math.round((s[0]-drag.s[0])*4)/4,dz=Math.round((s[2]-drag.s[2])*4)/4;
-  drag.g.forEach((q,i)=>{q.pos=[clamp(drag.start[i][0]+dx,-8,8),drag.start[i][1],clamp(drag.start[i][2]+dz,-8,8)]});render()});
-['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>{if(drag&&drag.mode==='orbit'&&!drag.moved){sel=null;render()}drag=null}));
+  if(!drag.snapped){if(!dx&&!dz)return;snap();drag.snapped=true}
+  drag.g.forEach((q,i)=>{q.pos=[clamp(drag.start[i][0]+dx,-8,8),drag.start[i][1],clamp(drag.start[i][2]+dz,-8,8)]});if(guide)updateGuide();render()});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>{if(drag&&drag.mode==='orbit'&&!drag.moved){sel=null;endGuide();render()}if(drag&&drag.snapped)keepInView();drag=null}));
 
 drawMat();
-STATIONS.cb={start(){drawMat();render()}};
-window.__cb={get pieces(){return pieces},get links(){return links},get sel(){return sel},set sel(v){sel=v},cam,render};
+STATIONS.cb={start(){drawMat();fitStage();render();requestAnimationFrame(fitStage)}};
+window.__cb={get pieces(){return pieces},get links(){return links},get sel(){return sel},set sel(v){sel=v},get guide(){return guide},get hist(){return hist.length},cam,render,proj:P=>{CAM=rotCam();return proj(P)},allPts,fitStage};
 })();
 
 /* ================= 2. PAINT STATION ================= */
@@ -1143,7 +1239,11 @@ svg.innerHTML=defs+`<rect id="coBg" width="1000" height="680" fill="#fbfaf6"/><g
 const layer=svg.querySelector('#coPieces'),draft=svg.querySelector('#coDraft');
 
 /* ---- panel ---- */
-let mat='red',shape='rect',edge='cut',sel=null,pieces=[],nid=1;
+let mat='red',shape='rect',edge='cut',sel=null,pieces=[],nid=1,bgKey='paper';
+/* ---- undo: a snapshot of the table before each change ---- */
+const hist=[];
+function snap(){hist.push(JSON.stringify({pieces,sel:sel?sel.id:null,bgKey}));if(hist.length>40)hist.shift()}
+function setBg(k){bgKey=k;pressOnly($('coBgs'),$('coBgs').querySelector(`[data-bg="${k}"]`),'data-bg');svg.querySelector('#coBg').setAttribute('fill',BGS.find(x=>x[0]===k)[2])}
 const sw=m=>`<svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true"><rect width="40" height="40" rx="6" fill="${m.fill}"/></svg>`;
 $('coMats').innerHTML=MATS.map(m=>`<button class="sw" style="--s:${m.base};overflow:hidden;padding:0" data-mat="${m.id}" aria-label="${esc(m.label)}" title="${esc(m.label)}" aria-pressed="${m.id===mat}">${sw(m)}</button>`).join('');
 $('coMats').onclick=e=>{const b=e.target.closest('[data-mat]');if(!b)return;mat=b.dataset.mat;pressOnly($('coMats'),b,'data-mat');toast('coToast',MAT[mat].label+(MAT[mat].fabric?' — fabric frays when you tear it':''))};
@@ -1152,7 +1252,7 @@ $('coShapes').innerHTML=SHAPES.map(([k,l])=>`<button class="b" data-shape="${k}"
 $('coShapes').onclick=e=>{const b=e.target.closest('[data-shape]');if(!b)return;shape=b.dataset.shape;pressOnly($('coShapes'),b,'data-shape');$('coDrawHint').hidden=shape!=='draw';$('coMake').hidden=shape==='draw';drawing=null;draft.innerHTML=''};
 $('coEdge').onclick=e=>{const b=e.target.closest('[data-edge]');if(!b)return;edge=b.dataset.edge;pressOnly($('coEdge'),b,'data-edge')};
 $('coBgs').innerHTML=BGS.map(([k,l],i)=>`<button class="b" data-bg="${k}" aria-pressed="${i===0}">${l}</button>`).join('');
-$('coBgs').onclick=e=>{const b=e.target.closest('[data-bg]');if(!b)return;pressOnly($('coBgs'),b,'data-bg');svg.querySelector('#coBg').setAttribute('fill',BGS.find(x=>x[0]===b.dataset.bg)[2])};
+$('coBgs').onclick=e=>{const b=e.target.closest('[data-bg]');if(!b||b.dataset.bg===bgKey)return;snap();setBg(b.dataset.bg)};
 
 /* ---- shapes as point lists around (0,0) ---- */
 function densify(pts,step=6){const out=[];for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length];const n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/step));for(let k=0;k<n;k++)out.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}return out}
@@ -1224,7 +1324,7 @@ $('coStickers').innerHTML=Object.entries(STK).map(([k,[l,b]])=>`<button class="b
 $('coStickers').onclick=e=>{const b=e.target.closest('[data-stk]');if(!b)return;add({kind:'sticker',stk:b.dataset.stk,x:rnd(250,750),y:rnd(180,500),rot:rnd(-20,20),scale:1});toast('coToast','Sticker on! Drag it where you want.')};
 
 /* ---- pieces ---- */
-function add(p){if(pieces.length>=90){toast('coToast','The table is full. Remove a few pieces first.');return null}p.id=nid++;p.glued=false;pieces.push(p);select(p);render();return p}
+function add(p){if(pieces.length>=90){toast('coToast','The table is full. Remove a few pieces first.');return null}snap();p.id=nid++;p.glued=false;pieces.push(p);select(p);render();return p}
 function makePiece(pts){const m=MAT[mat];const p={kind:'piece',mat,edge,x:rnd(320,680),y:rnd(220,460),rot:Math.round(rnd(-12,12)),scale:1};
   if(edge==='tear')Object.assign(p,tear(pts));else p.inner=pts;add(p);
   toast('coToast',edge==='tear'?(m.fabric?'Torn! See the threads fraying at the edge?':'Torn! See the white fuzzy edge? That\'s the inside of the paper.'):'Snip snip. A neat, clean edge.')}
@@ -1247,20 +1347,23 @@ function syncPanel(){const on=!!sel;['coRot','coScale','coUp','coDown','coGlue',
   if(sel){$('coRot').value=sel.rot;$('coScale').value=Math.round(sel.scale*100);$('coGlue').textContent=sel.glued?'Glued ✓':'🧴 Glue down'}}
 function select(p){sel=p}
 const posOnly=p=>{const g=layer.querySelector(`[data-id="${p.id}"]`);if(g)g.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${p.rot}) scale(${p.scale})`);const s=layer.querySelector('#coSel');if(s)s.innerHTML=selBox()};
-$('coRot').oninput=e=>{if(!sel||sel.glued)return;sel.rot=+e.target.value;posOnly(sel)};
-$('coScale').oninput=e=>{if(!sel||sel.glued)return;sel.scale=+e.target.value/100;posOnly(sel)};
-$('coUp').onclick=()=>{if(!sel)return;pieces=pieces.filter(p=>p!==sel).concat(sel);render()};
-$('coDown').onclick=()=>{if(!sel)return;pieces=[sel].concat(pieces.filter(p=>p!==sel));render()};
-$('coGlue').onclick=()=>{if(!sel||sel.glued)return;sel.glued=true;render();toast('coToast','Glued down. That one stays put now.')};
-function removeSel(){if(!sel)return;pieces=pieces.filter(p=>p!==sel);sel=null;render();toast('coToast','Removed. Everything else stays put.')}
+let sliding=false;['coRot','coScale'].forEach(id=>$(id).addEventListener('change',()=>sliding=false));
+$('coRot').oninput=e=>{if(!sel||sel.glued)return;if(!sliding){snap();sliding=true}sel.rot=+e.target.value;posOnly(sel)};
+$('coScale').oninput=e=>{if(!sel||sel.glued)return;if(!sliding){snap();sliding=true}sel.scale=+e.target.value/100;posOnly(sel)};
+$('coUp').onclick=()=>{if(!sel)return;snap();pieces=pieces.filter(p=>p!==sel).concat(sel);render()};
+$('coDown').onclick=()=>{if(!sel)return;snap();pieces=[sel].concat(pieces.filter(p=>p!==sel));render()};
+$('coGlue').onclick=()=>{if(!sel||sel.glued)return;snap();sel.glued=true;render();toast('coToast','Glued down. Changed your mind? ↶ Undo peels it back up.')};
+function removeSel(){if(!sel)return;snap();pieces=pieces.filter(p=>p!==sel);sel=null;render();toast('coToast','Removed. Everything else stays put.')}
 $('coDel').onclick=removeSel;
 document.addEventListener('keydown',e=>{if(location.hash!=='#collage'||!sel||/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.type!=='range')return;if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();removeSel()}});
-$('coGlueAll').onclick=()=>{if(!pieces.length){toast('coToast','Nothing to glue yet.');return}pieces.forEach(p=>p.glued=true);render();toast('coToast','Everything is glued. Nice collage!')};
-$('coClear').onclick=()=>{pieces=[];sel=null;render()};
+$('coGlueAll').onclick=()=>{if(!pieces.length){toast('coToast','Nothing to glue yet.');return}snap();pieces.forEach(p=>p.glued=true);render();toast('coToast','Everything is glued. Nice collage!')};
+$('coClear').onclick=()=>{if(!pieces.length)return;snap();pieces=[];sel=null;render();toast('coToast','Table cleared. ↶ Undo brings it all back.')};
+$('coUndo').onclick=()=>{const s=hist.pop();if(!s){toast('coToast','Nothing to undo yet.');return}const o=JSON.parse(s);
+  pieces=o.pieces;sel=pieces.find(p=>p.id===o.sel)||null;dragging=null;if(o.bgKey!==bgKey)setBg(o.bgKey);render();toast('coToast','Undone.')};
 
 /* ---- pointer: drag pieces, draw shapes ---- */
 function svgPt(e){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const m=svg.getScreenCTM();return m?pt.matrixTransform(m.inverse()):{x:0,y:0}}
-let dragging=null,off=null,drawing=null;
+let dragging=null,off=null,drawing=null,dragSnapped=false;
 svg.addEventListener('pointerdown',e=>{const p=svgPt(e);
   if(e.target.closest('[data-del]')){e.preventDefault();removeSel();return}
   const g=e.target.closest('[data-id]');
@@ -1268,10 +1371,10 @@ svg.addEventListener('pointerdown',e=>{const p=svgPt(e);
   if(!g){sel=null;render();return}
   e.preventDefault();const pc=pieces.find(q=>q.id==g.dataset.id);sel=pc;
   if(pc.glued){render();toast('coToast','That piece is glued down.');return}
-  svg.setPointerCapture(e.pointerId);dragging=pc;off=[p.x-pc.x,p.y-pc.y];render()});
+  svg.setPointerCapture(e.pointerId);dragging=pc;dragSnapped=false;off=[p.x-pc.x,p.y-pc.y];render()});
 svg.addEventListener('pointermove',e=>{const p=svgPt(e);
   if(drawing){const l=drawing[drawing.length-1];if(Math.hypot(p.x-l[0],p.y-l[1])>5){drawing.push([p.x,p.y]);draft.innerHTML=`<path d="M${drawing.map(q=>q.join(' ')).join('L')}" fill="none" stroke="#333" stroke-width="3" stroke-dasharray="8 6" stroke-linecap="round"/>`}return}
-  if(dragging){dragging.x=clamp(p.x-off[0],0,1000);dragging.y=clamp(p.y-off[1],0,680);posOnly(dragging)}});
+  if(dragging){const nx=clamp(p.x-off[0],0,1000),ny=clamp(p.y-off[1],0,680);if(!dragSnapped){if(Math.hypot(nx-dragging.x,ny-dragging.y)<4)return;snap();dragSnapped=true}dragging.x=nx;dragging.y=ny;posOnly(dragging)}});
 function up(){if(drawing){const pts=drawing;drawing=null;draft.innerHTML='';
     if(pts.length<6){toast('coToast','Draw a bigger shape, all the way around.');return}
     let cx=0,cy=0;pts.forEach(q=>{cx+=q[0];cy+=q[1]});cx/=pts.length;cy/=pts.length;let a=0;for(let i=0;i<pts.length;i++){const q=pts[i],r=pts[(i+1)%pts.length];a+=q[0]*r[1]-r[0]*q[1]}
