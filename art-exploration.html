@@ -277,9 +277,10 @@ nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
       <div class="btns" style="margin-top:8px"><button class="b main" id="coMake">Make this piece</button></div>
       <p class="hint" id="coDrawHint" hidden>Draw your own shape right on the table.</p>
       <h3>Picked piece</h3>
+      <p class="hint">Tap a piece to pick it. The red ✕ takes just that one off the table.</p>
       <div class="range"><label for="coRot">Turn</label><input type="range" id="coRot" min="-180" max="180" value="0"></div>
       <div class="range"><label for="coScale">Size</label><input type="range" id="coScale" min="30" max="260" value="100"></div>
-      <div class="btns"><button class="b" id="coUp">Bring to top</button><button class="b" id="coDown">Send under</button><button class="b main" id="coGlue">🧴 Glue down</button><button class="b" id="coDel">🗑 Remove</button></div>
+      <div class="btns"><button class="b" id="coUp">Bring to top</button><button class="b" id="coDown">Send under</button><button class="b main" id="coGlue">🧴 Glue down</button><button class="b" id="coDel">🗑 Remove this piece</button></div>
       <h3>Stickers</h3>
       <div class="btns" id="coStickers"></div>
       <h3>Table</h3>
@@ -1161,10 +1162,10 @@ const FIGS={
   boy(c){E(c,0,-100,30,22);C(c,0,-82,26);R(c,-7,-60,14,14);RR(c,-32,-50,64,66,12);
     P(c,[[-30,-46],[-18,-40],[-40,12],[-54,8]]);P(c,[[30,-46],[18,-40],[40,12],[54,8]]);C(c,-47,12,8);C(c,47,12,8);
     R(c,-26,12,22,74);R(c,4,12,22,74);E(c,-19,88,16,7);E(c,19,88,16,7)},
-  girl(c){E(c,0,-74,32,36);C(c,-34,-70,11);C(c,34,-70,11);C(c,0,-80,26);R(c,-6,-58,12,12);
-    P(c,[[-20,-50],[20,-50],[48,34],[-48,34]]);
-    P(c,[[-20,-48],[-10,-42],[-36,8],[-48,4]]);P(c,[[20,-48],[10,-42],[36,8],[48,4]]);C(c,-42,8,7);C(c,42,8,7);
-    R(c,-18,30,11,56);R(c,7,30,11,56);E(c,-14,88,13,6);E(c,14,88,13,6)},
+  girl(c){C(c,0,-82,24);E(c,0,-92,27,18);C(c,-32,-80,13);C(c,32,-80,13);E(c,-38,-64,8,13,.3);E(c,38,-64,8,13,-.3);
+    R(c,-5,-62,10,10);RR(c,-17,-55,34,28,6);P(c,[[-17,-32],[17,-32],[54,26],[-54,26]]);
+    P(c,[[-16,-52],[-7,-46],[-40,-8],[-50,-14]]);P(c,[[16,-52],[7,-46],[40,-8],[50,-14]]);C(c,-46,-9,7);C(c,46,-9,7);
+    R(c,-21,24,10,56);R(c,11,24,10,56);E(c,-18,82,13,6);E(c,18,82,13,6)},
   dog(c){E(c,-10,6,62,28);C(c,56,-26,26);E(c,82,-18,22,13);C(c,100,-20,6);
     E(c,40,-34,10,22,.5);R(c,-60,18,15,52);R(c,-38,18,15,52);R(c,18,18,15,52);R(c,38,18,15,52);
     E(c,-52,70,11,5);E(c,-30,70,11,5);E(c,26,70,11,5);E(c,46,70,11,5);
@@ -1240,7 +1241,7 @@ function pieceSVG(p){
   if(p.glued)s+=`<path d="${d(p.inner)}" fill="#fff" opacity=".07"/>`;
   return s+`</g>`}
 function selBox(){if(!sel)return'';const g=layer.querySelector(`[data-id="${sel.id}"]`);if(!g)return'';const b=g.getBBox();const sc=sel.scale;
-  return `<g transform="translate(${sel.x} ${sel.y}) rotate(${sel.rot}) scale(${sc})" pointer-events="none"><rect x="${b.x-8}" y="${b.y-8}" width="${b.width+16}" height="${b.height+16}" rx="10" fill="none" stroke="${sel.glued?'#888':'#21b573'}" stroke-width="${3/sc}" stroke-dasharray="${10/sc} ${7/sc}"/></g>`}
+  return `<g transform="translate(${sel.x} ${sel.y}) rotate(${sel.rot}) scale(${sc})" pointer-events="none"><rect x="${b.x-8}" y="${b.y-8}" width="${b.width+16}" height="${b.height+16}" rx="10" fill="none" stroke="${sel.glued?'#888':'#21b573'}" stroke-width="${3/sc}" stroke-dasharray="${10/sc} ${7/sc}"/><g data-del="1" pointer-events="all" style="cursor:pointer" transform="translate(${b.x+b.width+8} ${b.y-8}) scale(${1/sc})" aria-label="Remove this piece"><circle r="20" fill="#e2433b" stroke="#fff" stroke-width="4"/><path d="M-7-7L7 7M7-7L-7 7" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></g></g>`}
 function render(){layer.innerHTML=pieces.map(pieceSVG).join('');let s=layer.querySelector('#coSel');layer.insertAdjacentHTML('beforeend',`<g id="coSel">${selBox()}</g>`);syncPanel()}
 function syncPanel(){const on=!!sel;['coRot','coScale','coUp','coDown','coGlue','coDel'].forEach(id=>$(id).disabled=!on||(sel.glued&&['coRot','coScale','coGlue'].includes(id)));
   if(sel){$('coRot').value=sel.rot;$('coScale').value=Math.round(sel.scale*100);$('coGlue').textContent=sel.glued?'Glued ✓':'🧴 Glue down'}}
@@ -1251,7 +1252,9 @@ $('coScale').oninput=e=>{if(!sel||sel.glued)return;sel.scale=+e.target.value/100
 $('coUp').onclick=()=>{if(!sel)return;pieces=pieces.filter(p=>p!==sel).concat(sel);render()};
 $('coDown').onclick=()=>{if(!sel)return;pieces=[sel].concat(pieces.filter(p=>p!==sel));render()};
 $('coGlue').onclick=()=>{if(!sel||sel.glued)return;sel.glued=true;render();toast('coToast','Glued down. That one stays put now.')};
-$('coDel').onclick=()=>{if(!sel)return;pieces=pieces.filter(p=>p!==sel);sel=null;render()};
+function removeSel(){if(!sel)return;pieces=pieces.filter(p=>p!==sel);sel=null;render();toast('coToast','Removed. Everything else stays put.')}
+$('coDel').onclick=removeSel;
+document.addEventListener('keydown',e=>{if(location.hash!=='#collage'||!sel||/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.type!=='range')return;if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();removeSel()}});
 $('coGlueAll').onclick=()=>{if(!pieces.length){toast('coToast','Nothing to glue yet.');return}pieces.forEach(p=>p.glued=true);render();toast('coToast','Everything is glued. Nice collage!')};
 $('coClear').onclick=()=>{pieces=[];sel=null;render()};
 
@@ -1259,6 +1262,7 @@ $('coClear').onclick=()=>{pieces=[];sel=null;render()};
 function svgPt(e){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const m=svg.getScreenCTM();return m?pt.matrixTransform(m.inverse()):{x:0,y:0}}
 let dragging=null,off=null,drawing=null;
 svg.addEventListener('pointerdown',e=>{const p=svgPt(e);
+  if(e.target.closest('[data-del]')){e.preventDefault();removeSel();return}
   const g=e.target.closest('[data-id]');
   if(shape==='draw'&&!g){e.preventDefault();svg.setPointerCapture(e.pointerId);drawing=[[p.x,p.y]];return}
   if(!g){sel=null;render();return}
