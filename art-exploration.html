@@ -1146,7 +1146,7 @@ let mat='red',shape='rect',edge='cut',sel=null,pieces=[],nid=1;
 const sw=m=>`<svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true"><rect width="40" height="40" rx="6" fill="${m.fill}"/></svg>`;
 $('coMats').innerHTML=MATS.map(m=>`<button class="sw" style="--s:${m.base};overflow:hidden;padding:0" data-mat="${m.id}" aria-label="${esc(m.label)}" title="${esc(m.label)}" aria-pressed="${m.id===mat}">${sw(m)}</button>`).join('');
 $('coMats').onclick=e=>{const b=e.target.closest('[data-mat]');if(!b)return;mat=b.dataset.mat;pressOnly($('coMats'),b,'data-mat');toast('coToast',MAT[mat].label+(MAT[mat].fabric?' — fabric frays when you tear it':''))};
-const SHAPES=[['rect','Rectangle'],['square','Square'],['circle','Circle'],['tri','Triangle'],['heart','Heart'],['star','Star'],['strip','Wavy strip'],['leaf','Leaf'],['draw','✏️ Draw my own']];
+const SHAPES=[['rect','Rectangle'],['square','Square'],['circle','Circle'],['tri','Triangle'],['heart','Heart'],['star','Star'],['strip','Wavy strip'],['leaf','Leaf'],['boy','👦 Boy'],['girl','👧 Girl'],['dog','🐶 Dog'],['cat','🐱 Cat'],['draw','✏️ Draw my own']];
 $('coShapes').innerHTML=SHAPES.map(([k,l])=>`<button class="b" data-shape="${k}" aria-pressed="${k===shape}">${l}</button>`).join('');
 $('coShapes').onclick=e=>{const b=e.target.closest('[data-shape]');if(!b)return;shape=b.dataset.shape;pressOnly($('coShapes'),b,'data-shape');$('coDrawHint').hidden=shape!=='draw';$('coMake').hidden=shape==='draw';drawing=null;draft.innerHTML=''};
 $('coEdge').onclick=e=>{const b=e.target.closest('[data-edge]');if(!b)return;edge=b.dataset.edge;pressOnly($('coEdge'),b,'data-edge')};
@@ -1155,7 +1155,39 @@ $('coBgs').onclick=e=>{const b=e.target.closest('[data-bg]');if(!b)return;pressO
 
 /* ---- shapes as point lists around (0,0) ---- */
 function densify(pts,step=6){const out=[];for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length];const n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/step));for(let k=0;k<n;k++)out.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}return out}
-function makeShape(k){const P=[];
+
+/* ---- people and animal cut-outs: drawn as simple shapes, then traced into one outline ---- */
+const FIGS={
+  boy(c){E(c,0,-100,30,22);C(c,0,-82,26);R(c,-7,-60,14,14);RR(c,-32,-50,64,66,12);
+    P(c,[[-30,-46],[-18,-40],[-40,12],[-54,8]]);P(c,[[30,-46],[18,-40],[40,12],[54,8]]);C(c,-47,12,8);C(c,47,12,8);
+    R(c,-26,12,22,74);R(c,4,12,22,74);E(c,-19,88,16,7);E(c,19,88,16,7)},
+  girl(c){E(c,0,-74,32,36);C(c,-34,-70,11);C(c,34,-70,11);C(c,0,-80,26);R(c,-6,-58,12,12);
+    P(c,[[-20,-50],[20,-50],[48,34],[-48,34]]);
+    P(c,[[-20,-48],[-10,-42],[-36,8],[-48,4]]);P(c,[[20,-48],[10,-42],[36,8],[48,4]]);C(c,-42,8,7);C(c,42,8,7);
+    R(c,-18,30,11,56);R(c,7,30,11,56);E(c,-14,88,13,6);E(c,14,88,13,6)},
+  dog(c){E(c,-10,6,62,28);C(c,56,-26,26);E(c,82,-18,22,13);C(c,100,-20,6);
+    E(c,40,-34,10,22,.5);R(c,-60,18,15,52);R(c,-38,18,15,52);R(c,18,18,15,52);R(c,38,18,15,52);
+    E(c,-52,70,11,5);E(c,-30,70,11,5);E(c,26,70,11,5);E(c,46,70,11,5);
+    P(c,[[-66,-4],[-60,-14],[-88,-52],[-96,-46]])},
+  cat(c){E(c,0,26,40,52);C(c,0,-44,32);P(c,[[-30,-56],[-26,-98],[-4,-72]]);P(c,[[30,-56],[26,-98],[4,-72]]);
+    E(c,-20,76,16,9);E(c,20,76,16,9);
+    for(let i=0;i<=16;i++){const t=i/16,a=-.2+t*2.4;C(c,40+Math.sin(a)*30,70-t*70-Math.cos(a)*6,8)}}};
+function C(c,x,y,r){c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+function E(c,x,y,rx,ry,rot=0){c.beginPath();c.ellipse(x,y,rx,ry,rot,0,7);c.fill()}
+function R(c,x,y,w,h){c.fillRect(x,y,w,h)}
+function RR(c,x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h);c.fill()}
+function P(c,pts){c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill()}
+const figCache={};
+function figure(k){if(figCache[k])return figCache[k].map(p=>p.slice());
+  const S=260,cv=document.createElement('canvas');cv.width=cv.height=S;const c=cv.getContext('2d');c.fillStyle='#000';c.translate(S/2,S/2);FIGS[k](c);
+  const d=c.getImageData(0,0,S,S).data,on=(x,y)=>x>=0&&y>=0&&x<S&&y<S&&d[(y*S+x)*4+3]>127;
+  let sx=-1,sy=-1;outer:for(let y=0;y<S;y++)for(let x=0;x<S;x++)if(on(x,y)){sx=x;sy=y;break outer}
+  const D=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];let x=sx,y=sy,back=4,pts=[[x,y]];
+  for(let n=0;n<20000;n++){let moved=false;for(let k2=0;k2<8;k2++){const di=(back+1+k2)%8,nx=x+D[di][0],ny=y+D[di][1];if(on(nx,ny)){x=nx;y=ny;back=(di+5)%8;moved=true;break}}
+    if(!moved||(x===sx&&y===sy))break;pts.push([x,y])}
+  let p=pts.filter((_,i)=>i%3===0);for(let pass=0;pass<2;pass++)p=p.map((q,i)=>{const a=p[(i-1+p.length)%p.length],b=p[(i+1)%p.length];return[(a[0]+q[0]+b[0])/3,(a[1]+q[1]+b[1])/3]});
+  figCache[k]=p.map(([a,b])=>[a-S/2,b-S/2]);return figure(k)}
+function makeShape(k){if(FIGS[k])return figure(k);const P=[];
   if(k==='rect')return densify([[-95,-62],[95,-62],[95,62],[-95,62]]);
   if(k==='square')return densify([[-70,-70],[70,-70],[70,70],[-70,70]]);
   if(k==='tri')return densify([[0,-80],[85,65],[-85,65]]);
