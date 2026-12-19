@@ -1,0 +1,1296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Story Workshop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Shantell+Sans:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wall:#e9f6ff; --wall2:#d5ecfb; --pine:#f0cf96; --pine2:#e2b46f; --pineEdge:#c9924c; --dark:#5b3a24; --dark2:#3e2615;
+  --ink:#24203d; --soft:#5b5676; --card:#ffffff; --paper:#fffaf0; --line:#e6dcc8; --page:#f6efe2;
+  --red:#ef4444; --orange:#ff8a1f; --yellow:#ffc928; --green:#22b45a; --blue:#2f80ed; --purple:#8b5cf6; --pink:#ff4fa3; --teal:#14b8a6;
+  --focus:#ff4fa3; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--page:#1d1a2e;--card:#2a2640;--ink:#f3f0ff;--soft:#c6c0e0;--line:#423c63;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#1d1a2e;--card:#2a2640;--ink:#f3f0ff;--soft:#c6c0e0;--line:#423c63;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font:18px/1.5 "Shantell Sans",Verdana,serif;overflow-x:clip;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+.g{padding-left:max(16px,3vw,env(safe-area-inset-left,0px));padding-right:max(16px,3vw,env(safe-area-inset-right,0px))}
+.w{max-width:1240px;margin:0 auto}
+a.home{color:var(--ink);text-decoration:none;font-weight:800;font-size:16px;display:inline-flex;align-items:center;min-height:44px;padding-top:calc(4px + env(safe-area-inset-top,0px))}
+a.home:hover{text-decoration:underline}
+h1,h2,h3{margin:0;line-height:1.1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:8px 18px;border-radius:16px;border:3px solid var(--ink);background:var(--card);font-weight:800;font-size:18px;box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.go{background:var(--green);color:#fff}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.yellow{background:var(--yellow);color:#24203d}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.sm{min-height:44px;font-size:16px;padding:6px 12px;border-radius:12px}
+
+/* ============ THE ROOM ============ */
+.room{position:relative;margin-top:6px;border-radius:26px;overflow:hidden;border:4px solid var(--dark2);background:linear-gradient(var(--wall),var(--wall2))}
+.room::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,var(--red) 0 40px,var(--yellow) 40px 80px,var(--green) 80px 120px,var(--blue) 120px 160px,var(--purple) 160px 200px)}
+.roomGrid{display:grid;grid-template-columns:1fr minmax(320px,1.05fr) 1fr;gap:18px;padding:26px 18px 0;align-items:end}
+.shelfCol{align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end}
+.shelfCol .shelf{flex:1;display:flex;flex-direction:column}.shelfCol .shelf>h2{margin-bottom:auto}.shelfCol .row{margin-top:auto}.shelfCol .shelf>h2{margin-bottom:10px}
+/* bookshelves */
+.shelf{background:var(--pine);border:5px solid var(--pineEdge);border-radius:12px 12px 4px 4px;padding:10px 10px 0;position:relative;
+  background-image:repeating-linear-gradient(90deg,rgba(201,146,76,.08) 0 3px,transparent 3px 22px)}
+.shelf>h2{font-size:20px;text-align:center;background:var(--dark);color:#fff;border-radius:10px;padding:6px 8px;margin:0 0 6px;letter-spacing:.02em}
+.row{position:relative;padding:8px 6px 0;margin-bottom:12px}
+.row::after{content:"";position:absolute;left:-10px;right:-10px;bottom:-12px;height:14px;background:var(--pine2);border-top:3px solid var(--pineEdge);border-bottom:3px solid var(--pineEdge)}
+.plaque{display:inline-block;font-size:17px;font-weight:800;color:#fff;padding:3px 14px;border-radius:999px;border:3px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.25);margin:0 0 6px 2px}
+.books{display:flex;align-items:flex-end;gap:5px}
+.bk{flex:1 1 0;background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative;z-index:1}
+.bk .cv{width:100%;aspect-ratio:3/4;border-radius:3px 6px 6px 3px;overflow:hidden;box-shadow:2px 3px 0 rgba(0,0,0,.25);border:2px solid rgba(0,0,0,.35);transition:transform .15s;background:#fff}
+.bk .cv svg{display:block;width:100%;height:100%}
+.bk .tt{overflow-wrap:anywhere;hyphens:auto;font:800 11.5px/1.15 Nunito,Verdana,serif;color:#3e2615;text-align:center;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:3.45em}
+.bk:hover .cv,.bk:focus-visible .cv{transform:translateY(-6px) rotate(-2deg)}
+.deco{flex:0 0 auto;width:38px;height:46px;align-self:flex-end;margin-bottom:38px}
+.deco svg{width:100%;height:100%;display:block}
+/* centre wall */
+.center{display:flex;flex-direction:column;align-items:center;gap:12px}
+.wallTop{display:flex;align-items:center;justify-content:center;gap:16px;width:100%}
+.win{width:118px;height:132px;border:8px solid #fff;outline:4px solid var(--pineEdge);border-radius:60px 60px 6px 6px;overflow:hidden;position:relative;background:linear-gradient(#8fd3ff,#dff3ff)}
+.win svg{position:absolute;inset:0;width:100%;height:100%}
+.clock{width:118px;height:118px;flex:0 0 auto}
+.tv{width:100%;max-width:420px;background:#2b2b38;border-radius:18px;padding:12px;border:4px solid #15151d;position:relative}
+.tv .screen{background:radial-gradient(circle at 30% 30%,#3a6df0,#1d2b8f);border-radius:10px;aspect-ratio:16/8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:10px;overflow:hidden;position:relative}
+.tv .screen b{font-size:clamp(22px,2.6vw,32px);line-height:1.1;text-shadow:0 3px 0 rgba(0,0,0,.3)}
+.tv .screen small{font:800 15px Nunito,Verdana,serif;opacity:.9;margin-top:6px}
+.tv .spark{position:absolute;font-size:18px;animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2;transform:scale(.6)}}
+.stand{width:100%;max-width:460px;background:var(--pine);border:5px solid var(--pineEdge);border-radius:8px;padding:10px 10px 0;position:relative}
+.stand h2{font-size:18px;text-align:center;margin-bottom:6px}
+.bskRow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-bottom:12px;margin-bottom:12px;position:relative}
+.bskRow::after{content:"";position:absolute;left:-10px;right:-10px;bottom:-12px;height:14px;background:var(--pine2);border-top:3px solid var(--pineEdge);border-bottom:3px solid var(--pineEdge)}
+.bsk{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative;z-index:1}
+.bsk svg{width:100%;max-width:120px;display:block;transition:transform .15s}
+.bsk:hover svg,.bsk:focus-visible svg{transform:translateY(-4px)}
+.bsk .lab{font:900 14px/1.1 Nunito,Verdana,serif;background:#fff;border:3px solid var(--dark);border-radius:8px;padding:3px 8px;margin-top:-6px;text-align:center}
+.bsk.soon .lab{background:#f3f0e8;color:#6b6280;border-style:dashed}
+/* floor */
+.floor{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:0;padding:26px 10px 22px;min-height:170px;border-top:12px solid #c98a4b;background:repeating-linear-gradient(90deg,#e6bb7f 0 70px,#ddb072 70px 72px,#ebc48c 72px 140px,#ddb072 140px 142px)}
+.rug{width:min(560px,70%)}
+.rug svg{display:block;width:100%}
+.chair{width:150px;margin-right:-12px;transform-origin:50% 92%;flex:0 0 auto;background:none;border:0;padding:0}
+.chair.rock{animation:rock 1.2s ease-in-out 3}
+@keyframes rock{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.plant{width:70px;flex:0 0 auto}
+.hello{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:var(--card);border:3px solid var(--ink);border-radius:14px;padding:4px 12px;font-size:15px;font-weight:800;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none}
+.hello.on{opacity:1}
+.intro{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:6px 20px;margin-top:4px}
+.intro h1{font-size:clamp(34px,6vw,60px);font-weight:800}
+.intro h1 span:nth-child(1){color:var(--orange)}.intro h1 span:nth-child(2){color:var(--blue)}
+.intro p{margin:0;color:var(--soft);max-width:54ch;font-size:17px}
+
+@media (max-width:1060px){.roomGrid{grid-template-columns:1fr 1fr;padding:22px 14px 0}.center{grid-column:1/-1;order:-1}}
+@media (max-width:640px){.roomGrid{grid-template-columns:1fr}.win{width:84px;height:100px}.clock{width:92px;height:92px}.chair{width:104px}.plant{display:none}.rug{width:80%}
+  .bk .tt{font-size:11px}.deco{width:30px;height:38px}}
+
+/* ============ READER ============ */
+.view{min-height:100vh}
+.rTop{position:sticky;top:0;z-index:30;background:var(--page);border-bottom:3px solid var(--line);padding-top:calc(6px + env(safe-area-inset-top,0px));padding-bottom:8px}
+.rTop .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.rTop h2{font-size:clamp(18px,2.4vw,24px);flex:1 1 220px}
+.gradeTag{display:inline-block;font:900 13px Nunito,Verdana,serif;color:#fff;border-radius:999px;padding:2px 10px;margin-right:6px;vertical-align:middle}
+.ra{display:flex;gap:8px;flex-wrap:wrap}
+.book{max-width:1000px;margin:18px auto 0;background:var(--paper);color:#2a2340;border-radius:8px 18px 18px 8px;border:4px solid #2a2340;box-shadow:8px 8px 0 rgba(0,0,0,.18);overflow:hidden}
+.pg{display:grid;gap:0}
+.pg.withPic{grid-template-columns:1.1fr 1fr}
+.pg .pic{background:#fff;border-right:3px dashed #e3d5bb;aspect-ratio:400/260;align-self:start}
+.pg .pic svg{display:block;width:100%;height:100%}
+.pg .txt{padding:22px 26px;font-family:Nunito,Verdana,serif;font-weight:700}
+.pg .txt h3{font:900 1.1em Nunito,Verdana,serif;color:#7a2f1f;margin:0 0 .5em}
+.pg .txt p{margin:0 0 .8em}
+.g-K .txt,.g-1 .txt{font-size:clamp(24px,3vw,32px);line-height:1.45}
+.g-2 .txt,.g-3 .txt{font-size:clamp(20px,2.3vw,24px);line-height:1.55}
+.g-4 .txt,.g-5 .txt,.g-6 .txt{font-size:clamp(18px,1.9vw,21px);line-height:1.65;max-width:66ch;margin:0 auto}
+.eq{display:inline-block;margin-top:6px;font:900 1.1em Nunito,Verdana,serif;background:#fff3c4;border:3px solid #2a2340;border-radius:12px;padding:2px 14px}
+.s.now{background:#fff07a;border-radius:6px;box-shadow:0 0 0 3px #fff07a}
+.coverPg{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:26px;padding:26px;align-items:center}
+.coverPg .cv{border-radius:6px 14px 14px 6px;overflow:hidden;border:3px solid #2a2340;box-shadow:6px 6px 0 rgba(0,0,0,.2)}
+.coverPg .cv svg{display:block;width:100%}
+.coverPg h3{font:900 clamp(26px,4vw,40px)/1.1 Nunito,Verdana,serif;margin:0 0 10px}
+.coverPg p{font:700 18px Nunito,Verdana,serif;margin:0 0 16px;color:#5b5676}
+.endPg{padding:40px 26px;text-align:center;font-family:Nunito,Verdana,serif}
+.endPg h3{font:900 44px Nunito,Verdana,serif;margin-bottom:16px}
+.endPg .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:1000px;margin:14px auto 30px}
+.nav .cnt{font:800 16px Nunito,Verdana,serif;color:var(--soft);text-align:center}
+.nav .btn{min-width:130px}
+@media (max-width:760px){.pg.withPic{grid-template-columns:1fr}.pg .pic{border-right:0;border-bottom:3px dashed #e3d5bb}.coverPg{grid-template-columns:1fr;justify-items:center;text-align:center}.coverPg .cv{max-width:260px;width:100%}.nav .btn{min-width:0}}
+
+/* ============ BASKET ============ */
+.bWrap{max-width:1100px;margin:16px auto 40px;display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:start}
+.bBook{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:14px;text-align:center}
+.bBook button.cv{border:0;padding:0;background:none;width:100%;border-radius:6px 12px 12px 6px;overflow:hidden;box-shadow:5px 5px 0 rgba(0,0,0,.2);display:block}
+.bBook button.cv svg{display:block;width:100%}
+.bBook h3{font:900 18px/1.2 Nunito,Verdana,serif;margin:10px 0}
+.step{font:900 14px Nunito,Verdana,serif;color:#fff;background:var(--purple);border-radius:999px;padding:2px 12px;display:inline-block;margin-bottom:8px}
+.game{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:14px}
+.game h3{font-size:22px;margin-bottom:4px}
+.game .how{margin:0 0 10px;color:var(--soft);font-size:16px}
+.gArea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:14px;align-items:start}
+.field svg{display:block;width:100%;height:auto;border-radius:14px;border:3px solid #1f5c2e;touch-action:manipulation}
+.arrows{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,64px);gap:6px;justify-content:center;margin:4px 0 10px}
+.arrows .btn{min-height:0;height:64px;padding:0;font-size:28px;border-radius:14px}
+.arrows .up{grid-column:2}.arrows .lf{grid-column:1;grid-row:2}.arrows .dn{grid-column:2;grid-row:2}.arrows .rt{grid-column:3;grid-row:2}
+.code{min-height:94px;background:#f4f1ff;border:3px dashed #a99be6;border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;color:#2a2340}
+.code:empty::before{content:"Your code goes here. Tap the arrows to add steps.";color:#6b6280;font-size:15px}
+.chip{display:inline-flex;align-items:center;gap:3px;font:900 15px Nunito,Verdana,serif;background:#fff;border:2px solid #2a2340;border-radius:10px;padding:2px 7px}
+.chip i{font-style:normal;color:#8a83a8;font-size:11px}
+.chip.on{background:#ffd21f;transform:scale(1.12)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.msg{margin-top:10px;font:800 18px Nunito,Verdana,serif;min-height:1.5em;border-radius:12px;padding:8px 12px;background:var(--page)}
+.msg.good{background:#d9f7e4;color:#0f5d2c}
+.msg.oops{background:#ffe8d6;color:#8a3b00}
+.soonBox{background:var(--card);border:3px dashed var(--ink);border-radius:18px;padding:30px;text-align:center;max-width:640px;margin:30px auto}
+@media (max-width:860px){.bWrap{grid-template-columns:1fr}.bBook{display:grid;grid-template-columns:120px 1fr;gap:12px;text-align:left;align-items:center}.gArea{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#24203d;color:#fff;font-weight:800;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:95;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="room" class="view">
+ <div class="g"><div class="w">
+  <a class="home" href="quiz-quarters/" aria-label="Back to Quiz Quarters">‹ Quiz Quarters</a>
+  <div class="intro"><h1><span>Story</span> <span>Workshop</span></h1>
+   <p>Find your grade&rsquo;s shelf and tap a book, or open a makerspace basket. Every book can read itself to you.</p></div>
+  <div class="room">
+   <div class="roomGrid">
+    <div class="shelfCol"><div class="shelf" id="shelfA"><h2>Kindergarten &ndash; 2nd Grade</h2></div></div>
+    <div class="center">
+     <div class="wallTop">
+      <div class="win" aria-hidden="true"><svg viewBox="0 0 100 120" preserveAspectRatio="xMidYMid slice"><circle cx="72" cy="28" r="12" fill="#ffd21f"/><ellipse cx="30" cy="34" rx="18" ry="8" fill="#fff"/><path d="M0 92 Q30 70 60 88 T100 84 V120 H0Z" fill="#7bcf5a"/><rect x="20" y="70" width="6" height="26" fill="#7a4a20"/><circle cx="23" cy="64" r="14" fill="#2f9e44"/><line x1="50" y1="0" x2="50" y2="120" stroke="#fff" stroke-width="5"/><line x1="0" y1="58" x2="100" y2="58" stroke="#fff" stroke-width="5"/></svg></div>
+      <div class="clock" id="clock" role="img" aria-label="Wall clock"></div>
+      <div class="win" aria-hidden="true"><svg viewBox="0 0 100 120" preserveAspectRatio="xMidYMid slice"><ellipse cx="66" cy="26" rx="20" ry="9" fill="#fff"/><ellipse cx="28" cy="44" rx="14" ry="6" fill="#fff"/><path d="M0 96 Q40 76 100 92 V120 H0Z" fill="#7bcf5a"/><rect x="68" y="78" width="16" height="18" fill="#ff8fa8"/><path d="M64 80 L76 68 L88 80Z" fill="#e2433b"/><line x1="50" y1="0" x2="50" y2="120" stroke="#fff" stroke-width="5"/><line x1="0" y1="58" x2="100" y2="58" stroke="#fff" stroke-width="5"/></svg></div>
+     </div>
+     <div class="tv" role="img" aria-label="TV that says Welcome to the Story Workshop">
+      <div class="screen"><span class="spark" style="left:8%;top:12%">✦</span><span class="spark" style="right:9%;top:18%;animation-delay:.8s">✦</span><span class="spark" style="left:16%;bottom:14%;animation-delay:1.4s">✦</span>
+       <b>Welcome to the<br>Story Workshop</b><small>Read a book &middot; Open a basket &middot; Make something</small></div>
+     </div>
+     <div class="stand"><h2>Makerspace Baskets</h2><div class="bskRow" id="bskTop"></div><div class="bskRow" id="bskBot"></div></div>
+    </div>
+    <div class="shelfCol"><div class="shelf" id="shelfB"><h2>3rd &ndash; 6th Grade</h2></div></div>
+   </div>
+   <div class="floor">
+    <button class="chair" id="chair" aria-label="Rocking chair"></button>
+    <div class="rug" id="rug" aria-hidden="true"></div>
+    <div class="plant" id="plant" aria-hidden="true"></div>
+    <div class="hello" id="hello">Story time! Find a sitting dot.</div>
+   </div>
+  </div>
+  <p style="text-align:center;color:var(--soft);font-size:15px;margin:14px 0 90px">Every book in the Story Workshop is an original story written for this room.</p>
+ </div></div>
+</main>
+
+<section id="reader" class="view" hidden>
+  <div class="rTop g"><div class="w bar">
+    <button class="btn sm" id="rBack">‹ Back to the library</button>
+    <h2 id="rTitle"></h2>
+    <div class="ra" role="group" aria-label="Read aloud">
+      <button class="btn sm blue" id="raPlay">🔊 Read to me</button>
+      <button class="btn sm" id="raPause" hidden>⏸ Pause</button>
+      <button class="btn sm" id="raStop" hidden>⏹ Stop</button>
+    </div>
+  </div></div>
+  <div class="g"><div class="book" id="rBook" aria-live="polite"></div>
+  <div class="nav"><button class="btn" id="rPrev">◀ Back</button><div class="cnt" id="rCnt"></div><button class="btn go" id="rNext">Next ▶</button></div></div>
+</section>
+<section id="basket" class="view" hidden>
+  <div class="rTop g"><div class="w bar"><button class="btn sm" id="bBack">‹ Back to the library</button><h2 id="bTitle"></h2></div></div>
+  <div class="g" id="bBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+<script src="voice.js"></script>
+<script>
+/* ================= PICTURE KIT =================
+   Every picture is plain SVG built from small parts.
+   A part is drawn around its own (0,0) = bottom-centre, then placed with g(x,y,s).
+   pic(spec,W,H) draws a scene; cover(book) draws a full-page front cover. */
+const ART=(()=>{
+const g=(x,y,s,inner,flip)=>`<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})">${inner}</g>`;
+const C=(cx,cy,r,f,ex='')=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${f}" ${ex}/>`;
+const E=(cx,cy,rx,ry,f,ex='')=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${f}" ${ex}/>`;
+const R=(x,y,w,h,f,ex='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${ex}/>`;
+const P=(d,f,ex='')=>`<path d="${d}" fill="${f}" ${ex}/>`;
+const L=(d,s,w=3,ex='')=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${ex}/>`;
+const T=(x,y,t,sz,f,ex='')=>`<text x="${x}" y="${y}" font-size="${sz}" fill="${f}" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="800" ${ex}>${t}</text>`;
+const eyes=(x1,x2,y,r=2.6)=>C(x1,y,r,'#222')+C(x2,y,r,'#222')+C(x1+.8,y-.9,.8,'#fff')+C(x2+.8,y-.9,.8,'#fff');
+const smile=(x,y,w=6)=>L(`M${x-w} ${y}q${w} ${w*.8} ${w*2} 0`,'#222',2);
+const OL='stroke="#2b2140" stroke-width="2"';
+
+/* ---------- people ---------- */
+function kid(o={}){const sk=o.skin||'#f1c27d',hr=o.hair||'#3b2414',sh=o.shirt||'#2f86d6',pa=o.pants||'#33415c',st=o.style||'short';
+  let s='';
+  // legs / dress
+  if(o.dress)s+=P('M-15 -46 L15 -46 L22 -14 L-22 -14Z',o.dress,OL)+R(-10,-14,6,14,sk)+R(4,-14,6,14,sk);
+  else s+=R(-11,-26,9,26,pa,OL)+R(2,-26,9,26,pa,OL);
+  s+=E(-7,0,8,4,'#2b2140')+E(7,0,8,4,'#2b2140');
+  // body + arms
+  if(!o.dress)s+=P('M-15 -56 Q0 -62 15 -56 L13 -24 L-13 -24Z',sh,OL);
+  else s+=P('M-13 -58 Q0 -62 13 -58 L14 -44 L-14 -44Z',o.dress,OL);
+  const up=o.pose==='wave'||o.pose==='cheer';
+  s+=L(up?'M-14 -54 L-26 -78':'M-14 -54 L-22 -30',sk,7)+L(o.pose==='cheer'?'M14 -54 L26 -78':(o.pose==='wave'?'M14 -54 L22 -30':'M14 -54 L22 -30'),sk,7);
+  if(o.hold)s+=g(26,o.pose==='cheer'?-80:-30,.55,PART[o.hold]?PART[o.hold]():'');
+  // head
+  s+=R(-4,-64,8,8,sk)+C(0,-78,16,sk,OL);
+  if(st==='long')s+=P('M-17 -80 Q-18 -98 0 -97 Q18 -98 17 -80 L19 -58 L12 -62 L12 -84 Q0 -90 -12 -84 L-12 -62 L-19 -58Z',hr);
+  else if(st==='puffs')s+=C(-17,-90,8,hr)+C(17,-90,8,hr)+P('M-16 -80 Q-16 -96 0 -95 Q16 -96 16 -80 Q8 -90 0 -88 Q-8 -90 -16 -80Z',hr);
+  else if(st==='pony')s+=P('M-16 -80 Q-16 -96 0 -95 Q16 -96 16 -80 Q8 -89 0 -88 Q-8 -89 -16 -80Z',hr)+E(19,-84,6,11,hr);
+  else if(st==='curly')s+=[-12,-4,4,12,-14,14].map((x,i)=>C(x,i>3?-84:-93,7,hr)).join('');
+  else s+=P('M-16 -80 Q-16 -96 0 -95 Q16 -96 16 -80 Q6 -88 -16 -80Z',hr);
+  if(o.cap)s+=P('M-16 -86 Q0 -102 16 -86Z',o.cap)+R(-2,-88,24,4,o.cap,'rx="2"');
+  s+=eyes(-6,6,-79,2.2)+(o.face==='sad'?L('M-5 -69q5 -4 10 0','#222',2):o.face==='wow'?C(0,-69,3,'#222'):smile(-5,-71,5));
+  s+=C(-10,-73,3,'#ff9aa8','opacity=".5"')+C(10,-73,3,'#ff9aa8','opacity=".5"');
+  return s}
+function adult(o={}){return `<g transform="scale(1.25)">${kid(o)}</g>`}
+const KIDS=[{skin:'#f1c27d',hair:'#3b2414',shirt:'#ff4f8b',style:'pony'},{skin:'#8d5524',hair:'#1b1b1b',shirt:'#2fa8ff',style:'curly'},{skin:'#ffdbac',hair:'#d9a441',shirt:'#21b573',style:'short'},
+  {skin:'#c68642',hair:'#2a1a10',shirt:'#ffaa1d',style:'puffs',dress:'#8a5cff'},{skin:'#e0ac69',hair:'#111',shirt:'#e2433b',style:'short'},{skin:'#ffdbac',hair:'#a0522d',shirt:'#8a5cff',style:'long'}];
+
+/* ---------- animals ---------- */
+const A={
+ cow:()=>E(0,-34,30,18,'#fff',OL)+E(-8,-38,8,6,'#222')+E(10,-30,6,5,'#222')+R(-24,-20,6,20,'#fff',OL)+R(16,-20,6,20,'#fff',OL)+E(32,-44,12,11,'#fff',OL)+E(36,-38,9,6,'#ffb3c1')+C(31,-48,2,'#222')+L('M26 -54l-4 -7M36 -54l4 -7','#c9a36b',3),
+ pig:()=>E(0,-28,26,17,'#ffb3c1',OL)+R(-18,-14,6,14,'#ffb3c1',OL)+R(12,-14,6,14,'#ffb3c1',OL)+C(26,-34,12,'#ffb3c1',OL)+E(34,-32,5,4,'#ff8fa8')+C(24,-38,2,'#222')+P('M20 -44l4 -8 4 6z','#ff8fa8')+L('M-26 -30q-8 -4 -4 -10','#ff8fa8',2),
+ hen:()=>E(0,-20,16,14,'#fff',OL)+C(12,-34,8,'#fff',OL)+P('M19 -34l7 2-7 3z','#ffaa1d')+P('M8 -42q4 -6 8 0z','#e2433b')+C(14,-36,1.6,'#222')+L('M-3 -6v6M4 -6v6','#ffaa1d',2)+P('M-16 -24q-8 -10 -2 -14 4 6 2 14z','#eee'),
+ sheep:()=>[-14,-4,6,16].map(x=>C(x,-30,11,'#fff',OL)).join('')+C(0,-38,11,'#fff',OL)+R(-12,-16,5,16,'#333')+R(8,-16,5,16,'#333')+E(24,-34,8,10,'#333')+C(26,-36,1.6,'#fff'),
+ horse:()=>E(0,-40,30,14,'#a0632d',OL)+R(-24,-28,6,28,'#a0632d',OL)+R(18,-28,6,28,'#a0632d',OL)+P('M22 -48 L36 -76 L48 -70 L36 -44Z','#a0632d',OL)+E(46,-68,8,6,'#a0632d',OL)+C(42,-72,1.8,'#222')+L('M26 -50 L36 -74','#4a2a10',5)+L('M-30 -40q-10 6 -6 18','#4a2a10',5),
+ duck:()=>E(0,-14,16,11,'#ffd93b',OL)+C(12,-28,8,'#ffd93b',OL)+P('M19 -28l9 2-9 3z','#ff8c1a')+C(14,-30,1.6,'#222')+P('M-6 -16q6 -8 12 0z','#f2c200'),
+ goat:()=>E(0,-34,24,13,'#e8e1d5',OL)+R(-18,-22,5,22,'#e8e1d5',OL)+R(12,-22,5,22,'#e8e1d5',OL)+E(28,-46,9,8,'#e8e1d5',OL)+L('M24 -52q-2 -10 -8 -10M30 -52q2 -10 8 -12','#8a7a5a',3)+C(30,-48,1.6,'#222')+P('M32 -38l2 8 -5 -6z','#ccc'),
+ turkey:()=>[0,1,2,3,4].map(i=>E(-10+i*5,-36,6,18,['#e2433b','#ffaa1d','#a0632d','#ffaa1d','#e2433b'][i],`transform="rotate(${-40+i*20} ${-10+i*5} -24)"`)).join('')+E(0,-20,15,14,'#8b5a2b',OL)+C(12,-32,7,'#8b5a2b',OL)+P('M18 -32l6 2-6 3z','#ffaa1d')+P('M14 -28q2 6 -2 8z','#e2433b')+C(13,-34,1.5,'#222'),
+ dog:()=>E(0,-26,24,13,'#c98d4e',OL)+R(-18,-16,6,16,'#c98d4e',OL)+R(12,-16,6,16,'#c98d4e',OL)+C(26,-38,12,'#c98d4e',OL)+E(20,-40,5,10,'#8a5726','transform="rotate(20 20 -40)"')+E(36,-35,4,3,'#222')+C(28,-41,1.8,'#222')+L('M-24 -28q-10 -8 -6 -16','#c98d4e',5),
+ cat:()=>E(0,-22,20,12,'#9aa0a6',OL)+R(-14,-12,5,12,'#9aa0a6',OL)+R(9,-12,5,12,'#9aa0a6',OL)+C(22,-32,10,'#9aa0a6',OL)+P('M14 -38l2 -10 6 6zM24 -40l6 -8 2 10z','#9aa0a6',OL)+C(20,-33,1.5,'#222')+C(26,-33,1.5,'#222')+L('M-20 -24q-14 -2 -12 -20','#9aa0a6',4),
+ bunny:()=>E(0,-16,15,13,'#f5f5f5',OL)+C(12,-28,9,'#f5f5f5',OL)+E(9,-46,3.5,11,'#f5f5f5',OL)+E(16,-45,3.5,11,'#f5f5f5',OL)+C(15,-29,1.5,'#222')+C(-14,-16,4,'#fff',OL),
+ frog:()=>E(0,-12,18,12,'#4cbb4a',OL)+C(-8,-24,6,'#4cbb4a',OL)+C(8,-24,6,'#4cbb4a',OL)+C(-8,-25,2.4,'#222')+C(8,-25,2.4,'#222')+smile(-6,-12,6),
+ owl:()=>E(0,-22,15,20,'#a0632d',OL)+E(0,-18,9,12,'#e8c99b')+C(-6,-32,6,'#fff',OL)+C(6,-32,6,'#fff',OL)+C(-6,-32,2.6,'#222')+C(6,-32,2.6,'#222')+P('M-2 -27l2 4 2 -4z','#ffaa1d')+P('M-14 -40l4 -8 4 5zM14 -40l-4 -8 -4 5z','#a0632d'),
+ fish:()=>E(0,-12,16,9,'#ff8c1a',OL)+P('M14 -12l12 -8v16z','#ff8c1a',OL)+C(-8,-14,2,'#222'),
+ turtle:()=>E(0,-12,20,12,'#3d8b37',OL)+E(24,-10,7,5,'#9bd770',OL)+R(-14,-4,6,5,'#9bd770')+R(8,-4,6,5,'#9bd770')+L('M-12 -16l8 -6 8 6 8 -6','#2a6326',2)+C(26,-11,1.3,'#222'),
+ crab:()=>E(0,-10,16,10,'#e2433b',OL)+L('M-14 -10l-8 -6M14 -10l8 -6M-12 -4l-8 4M12 -4l8 4','#e2433b',3)+C(-22,-18,5,'#e2433b')+C(22,-18,5,'#e2433b')+C(-5,-20,2.5,'#222')+C(5,-20,2.5,'#222'),
+ camel:()=>E(0,-40,28,14,'#d9a85b',OL)+C(-8,-52,10,'#d9a85b')+C(10,-52,10,'#d9a85b')+R(-22,-30,6,30,'#d9a85b',OL)+R(16,-30,6,30,'#d9a85b',OL)+P('M24 -44 Q40 -60 36 -74 L46 -72 Q50 -54 30 -38Z','#d9a85b',OL)+C(42,-72,1.6,'#222'),
+ lizard:()=>E(0,-6,16,6,'#7bdc3a',OL)+C(16,-8,5,'#7bdc3a',OL)+L('M-14 -6q-12 2 -18 -6','#7bdc3a',4)+C(18,-9,1.2,'#222'),
+ deer:()=>E(0,-40,24,12,'#b0703a',OL)+R(-18,-30,5,30,'#b0703a',OL)+R(13,-30,5,30,'#b0703a',OL)+P('M18 -46 L28 -66 L38 -62 L28 -42Z','#b0703a',OL)+E(36,-62,7,5,'#b0703a',OL)+L('M28 -68l-4 -12M28 -74l-6 -2M32 -68l6 -10M35 -74l5 -2','#6b4423',2)+C(32,-64,1.4,'#222'),
+ fox:()=>E(0,-18,20,11,'#ff7a1a',OL)+C(20,-26,9,'#ff7a1a',OL)+P('M14 -32l2 -10 5 7zM22 -34l6 -8 1 10z','#ff7a1a')+P('M24 -24l8 2-8 3z','#fff')+C(21,-28,1.5,'#222')+P('M-18 -20q-20 -6 -16 6 6 4 14 0z','#ff7a1a',OL)+C(-32,-16,3,'#fff'),
+ squirrel:()=>P('M-6 -8q-22 -10 -10 -34 14 -4 10 18z','#a0632d',OL)+E(4,-12,9,10,'#c98d4e',OL)+C(9,-24,6,'#c98d4e',OL)+C(11,-25,1.2,'#222'),
+ bird:()=>E(0,-8,9,7,'#2fa8ff',OL)+C(7,-12,5,'#2fa8ff',OL)+P('M11 -12l5 1-5 2z','#ffaa1d')+C(8,-13,1,'#222')+P('M-4 -10q-6 -8 2 -6z','#1d7ac4'),
+ elephant:()=>E(0,-40,30,22,'#9aa5b1',OL)+R(-22,-24,8,24,'#9aa5b1',OL)+R(14,-24,8,24,'#9aa5b1',OL)+C(30,-46,14,'#9aa5b1',OL)+E(22,-46,9,13,'#b9c3cd',OL)+L('M40 -40q8 14 0 26','#9aa5b1',7)+C(34,-50,1.8,'#222'),
+ lion:()=>C(22,-40,16,'#d97a1a')+E(0,-30,24,14,'#e8b04a',OL)+R(-18,-18,6,18,'#e8b04a',OL)+R(12,-18,6,18,'#e8b04a',OL)+C(22,-40,10,'#e8b04a',OL)+C(19,-42,1.5,'#222')+C(26,-42,1.5,'#222')+L('M-24 -30q-10 -2 -10 -14','#e8b04a',3),
+ giraffe:()=>E(0,-46,20,12,'#f2c14e',OL)+R(-14,-36,5,36,'#f2c14e',OL)+R(9,-36,5,36,'#f2c14e',OL)+P('M10 -52 L22 -104 L30 -102 L20 -48Z','#f2c14e',OL)+E(30,-104,10,6,'#f2c14e',OL)+C(32,-106,1.5,'#222')+[[-6,-48],[6,-44],[16,-70],[20,-88]].map(([x,y])=>C(x,y,3.5,'#b5651d')).join(''),
+ monkey:()=>C(0,-26,12,'#8b5a2b',OL)+C(0,-46,11,'#8b5a2b',OL)+E(0,-43,7,6,'#e8c99b')+C(-12,-48,4,'#e8c99b')+C(12,-48,4,'#e8c99b')+C(-3,-48,1.5,'#222')+C(3,-48,1.5,'#222')+L('M10 -22q16 4 10 -14','#8b5a2b',4)+L('M-6 -14v14M6 -14v14','#8b5a2b',5),
+ zebra:()=>E(0,-40,26,13,'#fff',OL)+[-14,-6,2,10].map(x=>L(`M${x} -52v24`,'#222',3)).join('')+R(-20,-28,5,28,'#fff',OL)+R(14,-28,5,28,'#fff',OL)+P('M20 -46 L30 -68 L40 -64 L30 -42Z','#fff',OL)+E(38,-64,7,5,'#fff',OL)+C(34,-66,1.4,'#222'),
+ bee:()=>E(0,-10,9,7,'#ffd21f',OL)+L('M-3 -16v12M3 -16v12','#222',2)+E(-2,-18,5,4,'#dff3ff')+E(4,-18,5,4,'#dff3ff'),
+ butterfly:()=>E(-6,-12,7,9,'#ff8fd0')+E(6,-12,7,9,'#8a5cff')+R(-1,-18,2,14,'#222'),
+ bear:(o={})=>{const m=o.mood||'happy';let face=m==='sad'?L('M-6 -52q6 -5 12 0','#222',2.5)+P('M-10 -58q1 5 2 0','#5bc0ff'):m==='mad'?L('M-12 -64l7 3M12 -64l-7 3','#222',2.5)+L('M-6 -50h12','#222',2.5):m==='scared'?E(0,-51,4,5,'#222')+L('M-12 -66l6 -2M12 -66l-6 -2','#222',2):m==='calm'?L('M-9 -60q3 2 6 0M3 -60q3 2 6 0','#222',2)+smile(-5,-53,5):smile(-6,-54,6);
+   return E(0,-22,24,24,'#a0632d',OL)+E(0,-20,14,15,'#d9a77a')+C(0,-58,20,'#a0632d',OL)+C(-15,-74,7,'#a0632d',OL)+C(15,-74,7,'#a0632d',OL)+E(0,-52,9,7,'#d9a77a')+E(0,-56,4,3,'#222')+(m==='calm'?'':eyes(-7,7,-62,2.4))+face+(o.hold?g(18,-30,.5,PART[o.hold]()):'')}
+};
+
+/* ---------- things ---------- */
+const PART={
+ tree:(o={})=>R(-6,-40,12,40,'#8b5a2b')+C(0,-58,26,o.c||'#3fa34d')+C(-16,-48,16,o.c||'#3fa34d')+C(16,-48,16,o.c||'#3fa34d'),
+ pine:()=>R(-4,-14,8,14,'#7a4a20')+P('M0 -80 L22 -14 L-22 -14Z','#2e7d4f')+P('M0 -90 L16 -44 L-16 -44Z','#36915c'),
+ appleTree:(o={})=>{const s=o.season||'summer';const leaf={spring:'#7bcf5a',summer:'#2f9e44',fall:'#e8891c',winter:'none'}[s];
+   let t=R(-8,-60,16,60,'#7a4a20')+L('M0 -50l-26 -26M0 -56l24 -28M0 -62v-30','#7a4a20',7);
+   if(s!=='winter')t+=C(0,-88,38,leaf)+C(-30,-72,24,leaf)+C(30,-72,24,leaf);
+   if(s==='spring')t+=[[-24,-90],[10,-104],[28,-80],[-8,-70],[-34,-64],[16,-66],[0,-94]].map(([x,y])=>C(x,y,5,'#ffc2d6')+C(x,y,2,'#ffe066')).join('');
+   if(s==='summer')t+=[[-20,-84],[14,-98],[26,-72],[-2,-70],[-32,-66]].map(([x,y])=>C(x,y,4,'#9bd770')).join('');
+   if(s==='fall')t+=[[-20,-80],[12,-96],[26,-70],[0,-68],[-34,-64],[-6,-100]].map(([x,y])=>C(x,y,6,'#e2433b')).join('')+[[-40,-2],[30,-3],[46,-1]].map(([x,y])=>E(x,y,6,3,'#e8891c')).join('');
+   if(s==='winter')t+=L('M-26 -76l-10 -8M24 -84l12 -6M0 -92l-6 -12','#7a4a20',4)+E(0,-104,10,4,'#fff')+E(-30,-80,10,3,'#fff')+E(30,-88,10,3,'#fff');
+   return t},
+ sun:()=>C(0,0,22,'#ffd21f')+[0,45,90,135,180,225,270,315].map(a=>L(`M${Math.cos(a*Math.PI/180)*28} ${Math.sin(a*Math.PI/180)*28}l${Math.cos(a*Math.PI/180)*10} ${Math.sin(a*Math.PI/180)*10}`,'#ffd21f',4)).join(''),
+ cloud:(o={})=>C(-18,0,14,o.c||'#fff')+C(0,-8,18,o.c||'#fff')+C(20,0,14,o.c||'#fff')+R(-18,0,38,14,o.c||'#fff','rx="7"'),
+ storm:()=>C(-22,0,18,'#5b6475')+C(0,-12,24,'#4a5263')+C(24,0,18,'#5b6475')+R(-24,0,50,18,'#5b6475','rx="9"')+P('M2 18l-10 22h10l-6 22 20 -30h-10l8 -14z','#ffe24a'),
+ rain:()=>[-20,-6,8,22,-13,15].map((x,i)=>L(`M${x} ${i>3?14:0}l-4 10`,'#5bc0ff',3)).join(''),
+ barn:()=>R(-40,-60,80,60,'#c0392b',OL)+P('M-46 -58 L0 -92 L46 -58Z','#8e2a20',OL)+R(-14,-34,28,34,'#fff')+L('M-14 -34l28 34M14 -34l-28 34','#c0392b',3)+R(-8,-74,16,12,'#fff'),
+ fence:(o={})=>{const w=o.w||120;let s=L(`M${-w/2} -14h${w}M${-w/2} -26h${w}`,'#c9a36b',4);for(let x=-w/2;x<=w/2;x+=20)s+=R(x-3,-34,6,34,'#c9a36b');return s},
+ house:(o={})=>R(-30,-46,60,46,o.c||'#ffd166',OL)+P('M-36 -44 L0 -74 L36 -44Z',o.roof||'#e2433b',OL)+R(-8,-24,16,24,'#8b5a2b')+R(-24,-38,12,12,'#bde0ff',OL)+R(12,-38,12,12,'#bde0ff',OL),
+ shop:(o={})=>R(-40,-60,80,60,o.c||'#ffd6e6',OL)+P('M-44 -62h88l-6 14h-76z',o.awn||'#ff4f8b')+R(-12,-30,24,30,'#8b5a2b')+R(-34,-40,18,16,'#bde0ff',OL)+R(16,-40,18,16,'#bde0ff',OL)+(o.sign?R(-32,-80,64,16,'#fff',OL+' rx="4"')+T(0,-68,o.sign,11,'#2b2140'):''),
+ school:()=>R(-60,-60,120,60,'#e2433b',OL)+P('M-66 -58 L0 -90 L66 -58Z','#8e2a20',OL)+R(-10,-28,20,28,'#8b5a2b')+[-44,-26,18,36].map(x=>R(x,-46,12,12,'#bde0ff',OL)).join('')+R(-1,-110,2,22,'#555')+R(1,-110,14,9,'#2fa8ff'),
+ road:(o={})=>R(-(o.w||200)/2,-14,o.w||200,14,'#555')+L(`M${-(o.w||200)/2+8} -7h${(o.w||200)-16}`,'#ffd21f',2,'stroke-dasharray="10 8"'),
+ car:(o={})=>P('M-30 -10 L-30 -24 Q-26 -30 -18 -30 L-12 -42 L14 -42 L22 -30 L30 -26 L30 -10Z',o.c||'#2fa8ff',OL)+R(-8,-39,10,9,'#dff3ff')+R(5,-39,8,9,'#dff3ff')+C(-18,-8,7,'#333')+C(18,-8,7,'#333')+C(-18,-8,3,'#ccc')+C(18,-8,3,'#ccc'),
+ bus:()=>R(-50,-44,100,36,'#ffc21f',OL+' rx="6"')+[-40,-22,-4,14].map(x=>R(x,-38,14,12,'#dff3ff')).join('')+R(32,-38,12,26,'#dff3ff')+C(-30,-8,8,'#333')+C(30,-8,8,'#333')+R(-50,-20,100,3,'#222'),
+ firetruck:()=>R(-50,-40,70,30,'#e2433b',OL)+R(20,-46,30,36,'#e2433b',OL)+R(28,-42,16,12,'#dff3ff')+L('M-46 -50l60 -8','#ccc',4)+C(-30,-8,8,'#333')+C(32,-8,8,'#333')+R(-20,-50,10,6,'#2fa8ff'),
+ hydrant:()=>R(-6,-22,12,22,'#e2433b')+C(0,-22,6,'#e2433b')+R(-10,-16,20,5,'#e2433b'),
+ cupcake:(o={})=>P('M-12 -2 L-15 -16 L15 -16 L12 -2Z','#d98c4a',OL)+C(-8,-20,7,o.c||'#ff8fd0')+C(8,-20,7,o.c||'#ff8fd0')+C(0,-26,9,o.c||'#ff8fd0')+C(0,-36,3,'#e2433b'),
+ table:(o={})=>R(-(o.w||120)/2,-40,o.w||120,8,'#c98d4e',OL)+R(-(o.w||120)/2+8,-32,6,32,'#a0632d')+R((o.w||120)/2-14,-32,6,32,'#a0632d'),
+ seed:()=>E(0,-4,5,4,'#8b5a2b'),
+ sprout:(o={})=>{const h=o.h||20;return L(`M0 0v-${h}`,'#3fa34d',3)+E(-7,-h+2,7,4,'#7bcf5a','transform="rotate(-20 -7 '+(-h+2)+')"')+E(7,-h+4,7,4,'#7bcf5a','transform="rotate(20 7 '+(-h+4)+')"')},
+ sunflower:(o={})=>{const h=o.h||110;let s=L(`M0 0v-${h}`,'#3fa34d',5)+E(-12,-h*.45,12,6,'#4cbb4a')+E(12,-h*.6,12,6,'#4cbb4a');if(o.bud)return s+C(0,-h,10,'#4cbb4a');for(let i=0;i<14;i++){const a=i/14*Math.PI*2;s+=E(Math.cos(a)*18,-h+Math.sin(a)*18,9,4,'#ffd21f',`transform="rotate(${a*180/Math.PI} ${Math.cos(a)*18} ${-h+Math.sin(a)*18})"`)}return s+C(0,-h,12,'#6b3e1f')},
+ flower:(o={})=>L('M0 0v-20','#3fa34d',3)+[0,72,144,216,288].map(a=>C(Math.cos(a*Math.PI/180)*6,-22+Math.sin(a*Math.PI/180)*6,5,o.c||'#ff4f8b')).join('')+C(0,-22,3.5,'#ffd21f'),
+ pot:()=>P('M-14 -20h28l-4 20h-20z','#c8643b',OL),
+ star:(o={})=>P('M0 -12l3.5 7.5 8 .9-6 5.5 1.7 8-7.2-4-7.2 4 1.7-8-6-5.5 8-.9z',o.c||'#ffd21f'),
+ moon:()=>C(0,0,26,'#f4f1de')+C(-8,-6,5,'#dcd7bd')+C(8,8,4,'#dcd7bd')+C(10,-10,3,'#dcd7bd'),
+ earth:()=>C(0,0,26,'#2f74d0')+P('M-14 -12q8 -8 14 0 -2 8 -10 10zM4 6q10 -4 14 6 -8 8 -14 0z','#3fa34d')+E(-6,14,8,3,'#fff','opacity=".7"'),
+ rocket:()=>P('M0 -70 Q16 -50 14 -10 L-14 -10 Q-16 -50 0 -70Z','#eef2f7',OL)+C(0,-44,7,'#2fa8ff',OL)+P('M-14 -24 L-26 -2 L-12 -10Z','#e2433b')+P('M14 -24 L26 -2 L12 -10Z','#e2433b')+P('M-8 -10 L0 8 L8 -10Z','#ffaa1d'),
+ lander:()=>P('M-20 -30h40l6 18h-52z','#d9b44a',OL)+R(-14,-50,28,20,'#eef2f7',OL)+R(-6,-46,12,8,'#2b2140')+L('M-24 -12l-10 12M24 -12l10 12','#888',3),
+ astronaut:()=>R(-12,-44,24,28,'#f4f4f4',OL+' rx="6"')+C(0,-54,13,'#f4f4f4',OL)+E(0,-54,9,7,'#ffcf5a')+R(-11,-16,9,16,'#f4f4f4',OL)+R(2,-16,9,16,'#f4f4f4',OL)+R(-18,-42,8,6,'#2fa8ff'),
+ flag:(o={})=>R(-2,-90,4,90,'#777')+(o.us?usFlag(2,-90,52,34):R(2,-90,40,24,o.c||'#e2433b')),
+ coin:(o={})=>C(0,0,o.r||10,o.c||'#c0c0c0',OL)+T(0,4,o.t||'',o.r?o.r*.9:9,'#555'),
+ dollar:()=>R(-24,-12,48,24,'#7bc47f',OL+' rx="3"')+C(0,0,7,'#5aa35e')+T(0,4,'$1',9,'#1d5c21'),
+ lemonade:()=>R(-50,-50,100,10,'#ffd21f',OL)+R(-46,-40,92,40,'#fff8c4',OL)+T(0,-16,'LEMONADE',12,'#e2433b')+L('M-46 -50v-40M46 -50v-40','#c98d4e',4)+P('M-52 -92h104l-6 14h-92z','#ff4f8b')+R(-30,-66,14,16,'#ffe766',OL)+R(14,-66,14,16,'#ffe766',OL),
+ pitcher:()=>P('M-12 0h24l-2 -30h-20z','#fff36b',OL)+L('M12 -24q10 4 0 16','#2b2140',2),
+ treehouse:()=>R(-10,-100,20,100,'#7a4a20')+C(0,-150,60,'#2f9e44')+C(-50,-120,34,'#2f9e44')+C(50,-120,34,'#2f9e44')+R(-44,-118,88,8,'#c98d4e',OL)+R(-36,-160,72,42,'#e8b97a',OL)+P('M-44 -158 L0 -192 L44 -158Z','#c0392b',OL)+R(-8,-146,16,28,'#8b5a2b')+L('M30 -110 v110 M44 -110 v110','#c98d4e',3)+[0,1,2,3,4,5].map(i=>L(`M30 ${-100+i*18}h14`,'#c98d4e',3)).join(''),
+ ruler:()=>R(-40,-6,80,12,'#ffd21f',OL)+[...Array(9)].map((_,i)=>L(`M${-36+i*9} -6v${i%2?4:7}`,'#2b2140',1.5)).join(''),
+ hammer:()=>R(-2,-30,5,30,'#a0632d')+R(-10,-34,20,8,'#888'),
+ pumpkin:(o={})=>{const s=o.big?1.9:1;return `<g transform="scale(${s})">`+E(-12,-16,12,16,'#ff8c1a',OL)+E(12,-16,12,16,'#ff8c1a',OL)+E(0,-16,13,17,'#ffa53a',OL)+R(-2,-38,5,8,'#3fa34d')+'</g>'},
+ ribbon:(o={})=>C(0,0,12,o.c||'#2fa8ff')+P('M-6 8l-4 16 6-4 4 6 0-18z',o.c||'#2fa8ff')+C(0,0,6,'#fff')+T(0,3,o.t||'1',8,'#2b2140'),
+ corn:()=>L('M0 0v-60','#3fa34d',4)+E(4,-40,4,10,'#ffd21f',OL)+P('M0 -20q-14 -10 -16 -26 8 6 16 14z','#4cbb4a')+P('M0 -36q14 -8 16 -24 -8 4 -16 14z','#4cbb4a'),
+ crate:(o={})=>R(-26,-22,52,22,'#c98d4e',OL)+[...Array((o.n||3)*(o.r||2))].map((_,i)=>C(-18+(i%(o.n||3))*(36/Math.max(1,(o.n||3)-1)),-16+Math.floor(i/(o.n||3))*10,4,o.c||'#fff8e7','stroke="#d9c7a0"')).join(''),
+ egg:()=>E(0,-6,5,7,'#fff8e7','stroke="#d9c7a0"'),
+ river:(o={})=>P(`M${-(o.w||400)/2} -30 Q-60 -48 0 -30 T${(o.w||400)/2} -26 L${(o.w||400)/2} 0 L${-(o.w||400)/2} 0Z`,'#4aa3df')+L('M-120 -18q20 -6 40 0M40 -14q20 -6 40 0','#bde4ff',2),
+ boat:(o={})=>P('M-34 -10 L34 -10 L24 4 L-24 4Z',o.c||'#e2433b',OL)+R(-2,-50,4,40,'#7a4a20')+P('M2 -48 L30 -16 L2 -16Z','#fff',OL),
+ raft:()=>[...Array(6)].map((_,i)=>R(-30+i*10,-8,9,8,'#c98d4e',OL)).join(''),
+ mountain:(o={})=>P(`M${-(o.w||160)/2} 0 L0 ${-(o.h||90)} L${(o.w||160)/2} 0Z`,o.c||'#6b8f71')+P(`M${-(o.w||160)*.12} ${-(o.h||90)*.76} L0 ${-(o.h||90)} L${(o.w||160)*.12} ${-(o.h||90)*.76}Z`,'#fff'),
+ capitol:()=>R(-60,-40,120,40,'#e8e4da',OL)+R(-20,-70,40,30,'#e8e4da',OL)+E(0,-74,22,20,'#d9d2c0',OL)+R(-2,-108,4,14,'#999')+[-50,-34,-18,18,34,50].map(x=>R(x-3,-36,6,32,'#fff')).join(''),
+ bridge:()=>L('M-120 -30h240','#888',8)+P('M-120 -30 Q-60 -80 0 -30 Q60 -80 120 -30','none','stroke="#aaa" stroke-width="6"')+[-90,-60,-30,30,60,90].map(x=>L(`M${x} -30v30`,'#777',5)).join(''),
+ gear:(o={})=>{let s='';for(let i=0;i<8;i++){const a=i*Math.PI/4;s+=R(-4,-22,8,8,o.c||'#9aa5b1',`transform="rotate(${a*180/Math.PI})"`)}return s+C(0,0,16,o.c||'#9aa5b1',OL)+C(0,0,5,'#fff')},
+ lever:()=>P('M-6 0 L0 -12 L6 0Z','#555')+L('M-50 -4 L50 -20','#c98d4e',6),
+ ramp:()=>P('M-50 0 L50 0 L50 -40Z','#c98d4e',OL)+C(10,-20,7,'#e2433b'),
+ pulley:()=>C(0,-60,10,'#9aa5b1',OL)+L('M0 -80v10','#555',3)+L('M-10 -60v50M10 -60v30','#8b5a2b',2)+R(-18,-10,16,10,'#e2433b')+R(4,-34,12,12,'#ffd21f'),
+ bowl:()=>P('M-20 -12h40q-4 12 -20 12t-20 -12z','#2fa8ff',OL)+E(0,-12,18,4,'#8b5a2b'),
+ book:(o={})=>R(-14,-36,28,36,o.c||'#2f74d0',OL+' rx="2"')+R(-10,-32,20,6,'#fff','opacity=".7"'),
+ magnifier:()=>C(0,-20,12,'#dff3ff','stroke="#2b2140" stroke-width="4"')+L('M8 -12l12 12','#2b2140',5),
+ footprint:()=>E(0,0,5,8,'#5a3d2b','opacity=".6"')+C(-3,-10,2,'#5a3d2b','opacity=".6"')+C(2,-11,2,'#5a3d2b','opacity=".6"'),
+ pizza:(o={})=>{const n=o.n||8,eat=o.eat||0;let s=C(0,0,40,'#e8b04a',OL);for(let i=0;i<n;i++){const a0=i/n*Math.PI*2,a1=(i+1)/n*Math.PI*2;if(i<eat){s+=P(`M0 0L${Math.cos(a0)*41} ${Math.sin(a0)*41}A41 41 0 0 1 ${Math.cos(a1)*41} ${Math.sin(a1)*41}Z`,'#fff');continue}s+=L(`M0 0L${Math.cos(a0)*40} ${Math.sin(a0)*40}`,'#b5651d',2);const am=(a0+a1)/2;s+=C(Math.cos(am)*24,Math.sin(am)*24,5,'#c0392b')}return s+C(0,0,34,'none','stroke="#ffcf5a" stroke-width="2"')},
+ robot:()=>R(-20,-60,40,36,'#9aa5b1',OL+' rx="6"')+R(-14,-52,28,14,'#2b2140',' rx="4"')+C(-6,-45,3,'#7bdc3a')+C(6,-45,3,'#7bdc3a')+L('M0 -60v-10','#555',3)+C(0,-72,4,'#e2433b')+R(-16,-24,32,16,'#7a8591',OL)+C(-10,-6,6,'#333')+C(10,-6,6,'#333'),
+ pond:()=>E(0,0,90,22,'#4aa3df')+E(-30,-2,12,4,'#7bcf5a')+E(30,4,10,3,'#7bcf5a'),
+ cattail:()=>L('M0 0v-50','#3fa34d',3)+R(-3,-56,6,16,'#7a4a20','rx="3"'),
+ algae:()=>E(0,0,80,18,'#7bbf3a','opacity=".8"')+E(-20,-2,30,8,'#5fa52e'),
+ tent:()=>P('M-40 0 L0 -56 L40 0Z','#ff8c1a',OL)+P('M-8 0 L0 -40 L8 0Z','#7a3d00'),
+ campfire:()=>L('M-14 0l28 -8M-14 -8l28 8','#7a4a20',5)+P('M0 -36q-14 18 -6 30h12q8 -12 -6 -30z','#ff8c1a')+P('M0 -24q-6 10 -2 18h4q4 -8 -2 -18z','#ffd21f'),
+ flashlight:()=>R(-16,-5,24,10,'#555','rx="3"')+P('M8 -7h8v14h-8z','#777')+P('M16 -7 L80 -30 L80 30 L16 7Z','#fff7b0','opacity=".6"'),
+ cabin:()=>R(-40,-44,80,44,'#8b5a2b',OL)+P('M-46 -42 L0 -72 L46 -42Z','#5a3d2b',OL)+R(-8,-26,16,26,'#4a2a10')+R(-30,-34,12,10,'#ffe766')+R(18,-34,12,10,'#ffe766'),
+ ship:()=>P('M-70 -10 L70 -10 L56 14 L-56 14Z','#5a3d2b',OL)+R(-60,-22,120,12,'#7a4a20')+[-30,10].map(x=>R(x-2,-110,4,90,'#4a2a10')+P(`M${x+2} -104 L${x+34} -70 L${x+2} -40Z`,'#f4ecd8',OL)).join('')+[-50,-34,-18,-2,14,30,46].map(x=>R(x,-18,6,5,'#ffe766')).join(''),
+ fort:()=>P('M-90 0 L-70 -40 L70 -40 L90 0Z','#a5694f',OL)+P('M-70 -40 L-60 -52 L60 -52 L70 -40Z','#8a5540')+R(-2,-140,4,90,'#555')+usFlag(2,-140,70,46),
+ rocketsglare:()=>[[-60,-10,-20,-80],[0,-10,30,-90],[50,-10,80,-70]].map(([a,b,c,d])=>L(`M${a} ${b}Q${(a+c)/2} ${d-30} ${c} ${d}`,'#ff6a3d',3,'stroke-dasharray="6 4"')+C(c,d,9,'#ffd21f')+C(c,d,5,'#fff')).join(''),
+ drum:()=>R(-16,-22,32,22,'#e2433b',OL)+E(0,-22,16,5,'#f4ecd8',OL)+L('M-16 -18l32 14M16 -18l-32 14','#ffd21f',2)+L('M-10 -30l-10 -14M10 -30l10 -14','#a0632d',3),
+ raindrop:(o={})=>P('M0 -40 Q20 -10 14 2 Q0 14 -14 2 Q-20 -10 0 -40Z','#5bc0ff',OL)+eyes(-5,5,-10,2.4)+smile(-4,-3,4),
+ cloudFace:()=>PART.cloud()+eyes(-6,6,-6,2.2)+smile(-4,2,4),
+ store:()=>R(-70,-70,140,70,'#fff4d6',OL)+[0,1].map(r=>R(-64,-60+r*28,128,4,'#c98d4e')).join('')+[[-56,-60],[-34,-60],[-12,-60],[16,-60],[40,-60],[-50,-32],[-26,-32],[0,-32],[26,-32],[48,-32]].map(([x,y],i)=>R(x,y-14,12,14,['#e2433b','#2fa8ff','#ffd21f','#21b573','#8a5cff'][i%5],' rx="2"')).join('')+R(-70,-86,140,16,'#2f74d0')+T(0,-74,'SCHOOL STORE',11,'#fff'),
+ tub:()=>P('M-50 -30h100l-8 30h-84z','#9aa5b1',OL)+[-40,-24,-6,12,30,42,-30,20].map((x,i)=>C(x,-34-(i%3)*8,6+(i%2)*3,'#e8f6ff','stroke="#9cc9e6"')).join(''),
+ hose:()=>L('M0 0q20 -40 50 -20t40 -10','#21b573',5)+P('M90 -30l10 -4v10z','#555'),
+ track:()=>E(0,0,190,44,'#c8643b')+E(0,0,166,32,'#3fa34d')+E(0,0,178,38,'none','stroke="#fff" stroke-width="1.5"'),
+ stopwatch:()=>C(0,0,22,'#fff',OL)+R(-4,-30,8,6,'#555')+L('M0 0v-14M0 0l9 5','#e2433b',3),
+ pyramid:()=>P('M-70 0 L0 -70 L70 0Z','#e8c47a',OL)+L('M0 -70 L20 0','#c9a25a',2),
+ dig:()=>R(-80,-20,160,20,'#c8975a')+L('M-80 -20h160M-40 -20v20M0 -20v20M40 -20v20','#fff',1.5,'stroke-dasharray="4 3"')+E(10,-6,10,4,'#d9663b')+E(-30,-8,7,3,'#e8e4da'),
+ trowel:()=>L('M0 0l-14 -14','#8b5a2b',4)+P('M0 0 L14 4 L18 18 L4 14Z','#9aa5b1',OL),
+ jar:()=>P('M-14 0 Q-20 -24 -8 -34 L8 -34 Q20 -24 14 0Z','#d9663b',OL)+L('M-12 -16h24','#8a3a1b',2)+R(-10,-40,20,6,'#d9663b',OL),
+ rbc:()=>E(0,0,16,10,'#e2433b',OL)+E(0,0,8,4,'#b52a20'),
+ wbc:()=>C(0,0,14,'#f4f1ff',OL)+C(-3,-2,6,'#c3b5ff'),
+ heart:()=>P('M0 14 Q-30 -6 -16 -20 Q-6 -28 0 -16 Q6 -28 16 -20 Q30 -6 0 14Z','#e2433b',OL),
+ lungs:()=>E(-14,0,12,22,'#ff9aa8',OL)+E(14,0,12,22,'#ff9aa8',OL)+L('M0 -30v14M0 -16l-8 8M0 -16l8 8','#c0392b',3),
+ submarine:()=>E(0,0,40,16,'#ffd21f',OL)+R(-8,-26,18,12,'#ffd21f',OL)+[-20,-4,12].map(x=>C(x,0,5,'#bde4ff',OL)).join('')+P('M40 0 l10 -8v16z','#ffaa1d'),
+ locker:(o={})=>R(-14,-80,28,80,o.c||'#2fa8ff',OL)+[-60,-56,-52].map(y=>L(`M-8 ${y}h16`,'#1d6fb0',2)).join('')+R(8,-40,4,8,'#ddd'),
+ bat:()=>L('M0 0 L40 -40','#c98d4e',6)+L('M30 -30 L44 -44','#c98d4e',9),
+ baseball:()=>C(0,0,9,'#fff',OL)+L('M-5 -7q4 7 0 14M5 -7q-4 7 0 14','#e2433b',1.5),
+ glove:()=>P('M-14 0 Q-18 -24 -8 -28 Q0 -32 8 -28 Q18 -22 14 0Z','#a0632d',OL),
+ diamond:()=>P('M0 -60 L60 0 L0 60 L-60 0Z','#c8975a')+P('M0 -48 L48 0 L0 48 L-48 0Z','#3fa34d')+[[0,-60],[60,0],[-60,0]].map(([x,y])=>R(x-6,y-6,12,12,'#fff','transform="rotate(45 '+x+' '+y+')"')).join('')+P('M-6 54h12v6l-6 5-6-5z','#fff'),
+ stadium:()=>P('M-140 0 L-120 -60 L120 -60 L140 0Z','#5a6b7d',OL)+[...Array(12)].map((_,i)=>L(`M${-110+i*20} -56v40`,'#43505e',2)).join('')+R(-140,-70,280,10,'#3b4754'),
+ cap:(o={})=>P('M-14 0 Q-14 -18 0 -18 Q14 -18 14 0Z',o.c||'#1d2b5c')+R(0,-4,22,4,o.c||'#1d2b5c',' rx="2"'),
+ pennant:(o={})=>P('M0 0 L46 10 L0 20Z',o.c||'#1d2b5c')+R(-2,-2,3,40,'#7a4a20'),
+ shapeCircle:()=>C(0,-20,20,'none','stroke="#ff4f8b" stroke-width="5" stroke-dasharray="7 5"'),
+ bench:()=>R(-40,-24,80,8,'#c98d4e',OL)+R(-36,-16,6,16,'#555')+R(30,-16,6,16,'#555'),
+ slide:()=>L('M-40 0 L-40 -60','#2fa8ff',5)+L('M-30 0 L-30 -60','#2fa8ff',5)+L('M-40 -60 L40 0','#ff4f8b',10)+[...Array(5)].map((_,i)=>L(`M-40 ${-12-i*11}h10`,'#2fa8ff',3)).join(''),
+ swing:()=>L('M-40 0 L-30 -80 L30 -80 L40 0','#e2433b',5)+L('M-8 -80v50M8 -80v50','#555',2)+R(-12,-30,24,5,'#ffd21f'),
+ ball:(o={})=>C(0,-10,10,o.c||'#e2433b',OL)+L('M-10 -10h20','#fff',2),
+ window:()=>R(-30,-50,60,50,'#bde0ff',OL)+L('M0 -50v50M-30 -25h60','#fff',4),
+ sign:(o={})=>R(-2,-60,4,60,'#888')+R(-30,-78,60,22,o.c||'#21b573',OL+' rx="4"')+T(0,-62,o.t||'',12,'#fff'),
+ arrow:(o={})=>L('M-30 0h56','#e2433b',6)+P('M26 -10 L40 0 L26 10Z','#e2433b')
+};
+
+function usFlag(x,y,w,h){let s=`<g transform="translate(${x} ${y})">`;for(let i=0;i<15;i++)s+=R(0,i*h/15,w,h/15,i%2?'#fff':'#c8102e');s+=R(0,0,w*.42,h*8/15,'#1d2b5c');
+  for(let r=0;r<5;r++)for(let c=0;c<3;c++)s+=C(w*.07+c*w*.14,h*.07+r*h*.105,1.4,'#fff');return s+'</g>'}
+Object.keys(A).forEach(k=>PART[k]=A[k]);
+PART.kid=kid;PART.adult=adult;
+
+/* ---------- backgrounds ---------- */
+let UID=0;
+function bg(type,W,H){const hz=H*.68;
+  const id='sk'+(++UID);const sky=(c1,c2)=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>`+R(0,0,W,H,`url(#${id})`);
+  const grass=(c='#7bcf5a',y=hz)=>P(`M0 ${y} Q${W*.25} ${y-14} ${W*.5} ${y} T${W} ${y} V${H} H0Z`,c);
+  switch(type){
+   case 'farm':return sky('#8fd3ff','#dff3ff')+P(`M0 ${hz-30} Q${W*.3} ${hz-70} ${W*.6} ${hz-30} T${W} ${hz-40} V${H} H0Z`,'#a8dc7b')+grass();
+   case 'town':return sky('#9bd7ff','#e6f6ff')+grass('#9bd770',hz+10)+R(0,hz+4,W,24,'#666')+L(`M0 ${hz+16}H${W}`,'#ffd21f',2,'stroke-dasharray="12 10"');
+   case 'night':return sky('#14194a','#3b2f7a')+[...Array(30)].map((_,i)=>C((i*137)%W,(i*71)%(hz-20),1+(i%3)*.6,'#fff')).join('')+grass('#2b4a3a');
+   case 'space':return R(0,0,W,H,'#0b0f2b')+[...Array(50)].map((_,i)=>C((i*157)%W,(i*89)%H,.8+(i%3)*.7,'#fff')).join('');
+   case 'ocean':return sky('#7fd0ff','#c8f0ff')+R(0,hz-30,W,H,'#2f86d6')+L(`M0 ${hz-20}q20 -8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0`,'#bde4ff',3)+P(`M0 ${H-20} Q${W/2} ${H-40} ${W} ${H-20}V${H}H0Z`,'#f2d58a');
+   case 'under':return R(0,0,W,H,'#1d6fb0')+R(0,0,W,H*.3,'#3f97d8')+P(`M0 ${H-24} Q${W/2} ${H-40} ${W} ${H-24}V${H}H0Z`,'#e8cf8f');
+   case 'desert':return sky('#ffd59a','#fff1d6')+P(`M0 ${hz} Q${W*.3} ${hz-30} ${W*.6} ${hz} T${W} ${hz-10} V${H}H0Z`,'#f2c26b')+P(`M0 ${hz+30} Q${W*.4} ${hz+10} ${W} ${hz+30}V${H}H0Z`,'#e8a94a');
+   case 'forest':return sky('#bfe6c4','#eaf7ea')+grass('#5aa04a');
+   case 'garden':return sky('#a8ddff','#effaff')+grass('#7bcf5a')+R(0,hz+20,W,H,'#8b5a2b','opacity=".55"');
+   case 'fair':return sky('#ffd6a8','#fff4e0')+grass('#8fd36b')+[...Array(8)].map((_,i)=>P(`M${i*W/7} 18 l${W/14} 12 l${W/14} -12`,'none',`stroke="${['#e2433b','#2fa8ff','#ffd21f','#21b573'][i%4]}" stroke-width="4"`)).join('');
+   case 'river':return sky('#9bd7ff','#eaf7ff')+P(`M0 ${hz-40} Q${W*.25} ${hz-90} ${W*.5} ${hz-50} T${W} ${hz-60}V${H}H0Z`,'#6b9f5e')+grass('#8fcf6b')+P(`M0 ${hz+30} Q${W*.3} ${hz+10} ${W*.6} ${hz+30} T${W} ${hz+26} V${hz+60} Q${W*.6} ${hz+70} 0 ${hz+60}Z`,'#4aa3df');
+   case 'lake':return sky('#9bd7ff','#eaf7ff')+P(`M0 ${hz-50} Q${W*.2} ${hz-100} ${W*.45} ${hz-60} T${W} ${hz-70}V${hz}H0Z`,'#4f7d4a')+R(0,hz-12,W,H,'#3b8ed0')+P(`M0 ${H-30} Q${W*.4} ${H-50} ${W} ${H-34}V${H}H0Z`,'#8fcf6b');
+   case 'pond':return sky('#bfe8ff','#f0fbff')+grass('#8fcf6b',hz-30);
+   case 'storm':return sky('#46506a','#8a93a8')+grass('#4f8a45');
+   case 'indoor':return R(0,0,W,H,'#fff3dc')+R(0,hz+20,W,H,'#d9a66b')+L(`M0 ${hz+20}H${W}`,'#b98550',4);
+   case 'classroom':return R(0,0,W,H,'#e6f3ff')+R(0,hz+20,W,H,'#c9d6e3')+R(W*.2,H*.12,W*.6,H*.3,'#2b5c43',OL)+L(`M${W*.28} ${H*.2}h${W*.2}M${W*.28} ${H*.28}h${W*.3}`,'#fff',2,'opacity=".7"');
+   case 'kitchen':return R(0,0,W,H,'#fff0f5')+R(0,hz+20,W,H,'#f4d7e1')+[...Array(10)].map((_,i)=>R(i*W/10,hz+20,W/20,H,'#f8e4ec')).join('');
+   case 'body':return R(0,0,W,H,'#ffd6dc')+[...Array(9)].map((_,i)=>C((i*97)%W,(i*53)%H,30+(i%3)*12,'#ffc2cc','opacity=".6"')).join('');
+   case 'dig':return sky('#ffe0a8','#fff6e0')+R(0,hz,W,H,'#d8a96a')+R(0,hz+40,W,H,'#c28b4f')+R(0,hz+80,W,H,'#a9733e');
+   case 'stadium':return sky('#8fd3ff','#e6f6ff')+R(0,hz-20,W,H,'#3fa34d');
+   case 'harbor':return sky('#ffb37a','#ffe2c4')+R(0,hz-10,W,H,'#2f6fa8');
+   case 'harborNight':return sky('#1a1440','#4a2a5a')+R(0,hz-10,W,H,'#1b3a5c');
+   case 'road':return sky('#bfe6ff','#f0fbff')+grass('#8fcf6b')+P(`M${W*.4} ${H} L${W*.48} ${hz} L${W*.52} ${hz} L${W*.6} ${H}Z`,'#c8b08a');
+   default:return R(0,0,W,H,type||'#fff6e6');
+  }}
+
+/* ---------- render ---------- */
+// spec: {bg:'farm', items:[['cow',x,y,scale,opts,flip]], label:[[text,x,y,size,color]]}
+function pic(spec,W=400,H=260){if(!spec)return'';let s=bg(spec.bg,W,H);
+  (spec.items||[]).forEach(it=>{const[k,x,y,sc=1,o={},flip]=it;const f=PART[k];if(!f)return;s+=g(x,y,sc,f(o),flip)});
+  (spec.label||[]).forEach(([t,x,y,sz=18,c='#2b2140'])=>{s+=`<text x="${x}" y="${y}" font-size="${sz}" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" fill="${c}" stroke="#fff" stroke-width="4" paint-order="stroke">${t}</text>`});
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${spec.alt||'Picture'}" preserveAspectRatio="xMidYMid slice">${s}</svg>`}
+function wrap(t,max){const w=t.split(' '),out=[];let l='';w.forEach(x=>{if((l+' '+x).trim().length>max){out.push(l.trim());l=x}else l+=' '+x});if(l.trim())out.push(l.trim());return out}
+function cover(b,small){const W=300,H=400,c=b.coverSpec;let s=bg(c.bg,W,H);
+  (c.items||[]).forEach(it=>{const[k,x,y,sc=1,o={},flip]=it;const f=PART[k];if(f)s+=g(x,y,sc,f(o),flip)});
+  const lines=wrap(b.title,b.title.length>26?16:14),sz=lines.length>2?30:36,band=lines.length*sz*1.05+26;
+  s+=R(14,14,W-28,band,b.color||'#2f74d0','rx="16" stroke="#fff" stroke-width="5"');
+  lines.forEach((l,i)=>s+=`<text x="${W/2}" y="${14+20+sz*.82+i*sz*1.05}" font-size="${sz}" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" fill="#fff">${l}</text>`);
+  s+=R(0,0,14,H,'rgba(0,0,0,.18)');
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cover of ${b.title}" preserveAspectRatio="xMidYMid slice">${s}</svg>`}
+return{pic,cover,PART,kid,KIDS}})();
+
+/* ================= BOOK HELPERS ================= */
+const BOOKS=[];
+const BK=(()=>{const P=ART.PART;
+  const OL='stroke="#2b2140" stroke-width="2"';
+  // dashed "found it!" outlines for the shape hunt
+  P.hlCircle=(o={})=>`<circle cx="0" cy="0" r="${o.r||16}" fill="none" stroke="#ff2e88" stroke-width="5" stroke-dasharray="8 5"/>`;
+  P.hlSquare=(o={})=>`<rect x="${-(o.w||20)/2}" y="${-(o.h||o.w||20)/2}" width="${o.w||20}" height="${o.h||o.w||20}" fill="none" stroke="#ff2e88" stroke-width="5" stroke-dasharray="8 5"/>`;
+  P.hlTri=(o={})=>`<path d="M0 ${-(o.h||30)} L${(o.w||40)/2} 0 L${-(o.w||40)/2} 0Z" fill="none" stroke="#ff2e88" stroke-width="5" stroke-dasharray="8 5" stroke-linejoin="round"/>`;
+  P.numTag=(o={})=>`<circle cx="0" cy="0" r="10" fill="${o.c||'#fff'}" ${OL}/><text x="0" y="4.5" font-size="12" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" fill="#2b2140">${o.t}</text>`;
+  P.pairBox=(o={})=>`<rect x="${-(o.w||70)/2}" y="-58" width="${o.w||70}" height="66" rx="12" fill="#fff" fill-opacity=".35" stroke="${o.c||'#ff2e88'}" stroke-width="4"/>`;
+  P.radar=()=>`<path d="M-150 -80 L60 -90 L150 -60 L140 80 L-140 90Z" fill="#2c3e50" stroke="#7f8c8d" stroke-width="2"/>`+
+    `<ellipse cx="-50" cy="0" rx="70" ry="30" fill="#2ecc71" opacity=".8" transform="rotate(-30 -50 0)"/><ellipse cx="-50" cy="0" rx="44" ry="16" fill="#f1c40f" transform="rotate(-30 -50 0)"/><ellipse cx="-50" cy="0" rx="20" ry="8" fill="#e74c3c" transform="rotate(-30 -50 0)"/>`+
+    `<circle cx="70" cy="20" r="6" fill="#fff"/><text x="70" y="44" font-size="14" fill="#fff" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="800">Conway</text><text x="-120" y="-50" font-size="13" fill="#fff" font-family="Nunito,Verdana,serif">Russellville</text><path d="M10 0 l30 10" stroke="#fff" stroke-width="3" marker-end=""/>`;
+  // counting farm: 20 animals in pairs
+  const FARM=['cow','pig','hen','sheep','duck','goat','horse','bunny','turkey','cat'];
+  const spot=i=>{const r=Math.floor(i/4),c=i%4;return[46+c*72+(c>1?12:0),142+r*25]};
+  function countPic(n,mode){const items=[['barn',356,128,.6],['fence',160,116,.75,{w:420}]];
+    for(let i=0;i<n;i++){const[x,y]=spot(i);const k=FARM[Math.floor(i/2)];const s=['horse','cow'].includes(k)?.42:['hen','duck','bunny','cat'].includes(k)?.72:.52;
+      if(mode==='pairs'&&i%2===0){const[x2]=spot(i+1);items.push(['pairBox',(x+x2)/2-6,y+6,.4,{w:340,c:['#ff2e88','#2f86d6','#ffaa1d','#21b573','#8a5cff'][(i/2)%5]}])}
+      items.push([k,x-14,y,s]);
+      if(mode==='pairs'){if(i%2)items.push(['numTag',x+20,y-20,.95,{t:i+1,c:'#ffd21f'}])}
+      else items.push(['numTag',x+20,y-20,.85,{t:i+1,c:i>=n-2?'#ffd21f':'#fff'}])}
+    return{bg:'farm',items}}
+  // bakery: a row of cupcakes
+  function cakes(n,gone=0,extra=[]){const items=[['table',200,250,3.1,{w:120}]];for(let i=0;i<n;i++){const x=60+(i%6)*56,y=i<6?132:186;items.push(['cupcake',x,y,1.5,{c:i>=n-gone?'#ddd':['#ff8fd0','#8fd0ff','#ffe066','#b7f08a'][i%4]}])}
+    return{bg:'kitchen',items:items.concat(extra)}}
+  // neighbourhood map seen from above
+  function map(k){const S='stroke="#2b2140" stroke-width="2"';let s=`<rect width="400" height="260" fill="#bfe8a8"/>`+
+    `<rect x="0" y="118" width="400" height="26" fill="#777"/><rect x="186" y="0" width="26" height="260" fill="#777"/>`+
+    `<path d="M0 131h400M199 0v260" stroke="#ffd21f" stroke-width="2" stroke-dasharray="10 8"/>`;
+    const place=(x,y,w,h,c,t)=>s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${c}" ${S}/><text x="${x+w/2}" y="${y+h/2+5}" font-size="13" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" fill="#2b2140">${t}</text>`;
+    place(20,20,140,80,'#ffd166','Maya\u2019s House');place(236,20,140,80,'#ff9aa8','Bakery');place(20,162,140,80,'#7bcf5a','Park');place(236,162,140,80,'#8fd0ff','School');
+    s+=`<circle cx="${k[0]}" cy="${k[1]}" r="12" fill="#ff2e88" ${S}/><text x="${k[0]}" y="${k[1]+5}" font-size="13" text-anchor="middle" fill="#fff" font-weight="900" font-family="Nunito,Verdana,serif">M</text>`;
+    if(k[2])s+=`<path d="${k[2]}" fill="none" stroke="#ff2e88" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round"/>`;
+    return{raw:`<svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map of Maya's neighborhood">${s}</svg>`}}
+  const kidsRow=(y=230,list=[0,1,2],x0=120,dx=80,o={})=>list.map((k,i)=>['kid',x0+i*dx,y,o.s||1,Object.assign({},ART.KIDS[k],o.each&&o.each[i]||{})]);
+  return{countPic,cakes,map,kidsRow,FARM}})();
+const K=ART.KIDS;
+
+/* ================= KINDERGARTEN ================= */
+BOOKS.push({id:'k-farm',grade:'K',title:'Twenty on the Farm',color:'#c0392b',
+ coverSpec:{bg:'farm',items:[['barn',150,250,1.2],['cow',70,330,1],['pig',220,340,1],['hen',140,350,1.2],['duck',250,380,1],['sheep',70,390,.9]]},
+ pages:[
+  {t:'Farmer Jo opens the big red gate. "Come on in, everybody!" Let\u2019s count the animals as they come.',pic:countPic0()},
+  {t:'One cow walks in. Moo! Two cows. Moo, moo!',pic:BK.countPic(2)},
+  {t:'Three. Here comes a pig. Four. Another pig! Oink, oink.',pic:BK.countPic(4)},
+  {t:'Five. A hen hops in. Six. One more hen. Cluck, cluck!',pic:BK.countPic(6)},
+  {t:'Seven. A fluffy sheep. Eight. Another sheep. Baa!',pic:BK.countPic(8)},
+  {t:'Nine. A duck waddles in. Ten. A second duck. Quack!',pic:BK.countPic(10)},
+  {t:'Eleven. A goat. Twelve. Another goat. Maa!',pic:BK.countPic(12)},
+  {t:'Thirteen. A horse trots in. Fourteen. One more horse. Neigh!',pic:BK.countPic(14)},
+  {t:'Fifteen. A bunny. Sixteen. Another bunny. Hop, hop!',pic:BK.countPic(16)},
+  {t:'Seventeen. A turkey. Eighteen. A second turkey. Gobble!',pic:BK.countPic(18)},
+  {t:'Nineteen. A cat. Twenty. One more cat. Meow! Twenty animals on the farm.',pic:BK.countPic(20)},
+  {t:'Look! The animals came in pairs. Let\u2019s count by twos. Two cows. Two, four, six, eight, ten!',pic:BK.countPic(10,'pairs')},
+  {t:'Keep going by twos. Twelve, fourteen, sixteen, eighteen, twenty! Counting by twos is fast.',pic:BK.countPic(20,'pairs')},
+  {t:'"Good night, twenty friends," says Farmer Jo. Can you count them again, all by yourself?',pic:{bg:'night',items:[['barn',200,236,1.3],['moon',330,50,1],['kid',90,240,1,Object.assign({},K[3],{pose:'wave'})]]}}]});
+function countPic0(){return{bg:'farm',items:[['barn',300,200,1.3],['fence',150,210,1,{w:160}],['adult',90,232,1,Object.assign({},K[4],{cap:'#3fa34d',pose:'wave'})]]}}
+
+BOOKS.push({id:'k-bear',grade:'K',title:'Little Bear\u2019s Big-Feelings Day',color:'#a0632d',
+ coverSpec:{bg:'forest',items:[['tree',50,300,1.4],['tree',260,290,1.2],['bear',150,360,2.2,{mood:'happy'}],['flower',60,380,1.4,{c:'#ffd21f'}],['flower',250,390,1.4]]},
+ pages:[
+  {t:'Little Bear wakes up. The sun is warm. He feels happy! His smile is big.',pic:{bg:'forest',items:[['sun',330,50],['bear',200,240,1.6,{mood:'happy'}],['tree',70,230,1.2]]}},
+  {t:'Oh no! Little Bear spills his honey. Drip, drop. Now he feels sad.',pic:{bg:'indoor',items:[['table',200,240,2],['bear',200,250,1.5,{mood:'sad'}]]}},
+  {t:'Sad is okay. Little Bear gives himself a hug. Mama Bear hugs him too.',pic:{bg:'indoor',items:[['bear',150,250,2,{mood:'calm'}],['bear',260,250,1.4,{mood:'sad'}]]}},
+  {t:'Little Bear builds a tall block tower. Crash! It falls down. Grrr! Now he feels mad.',pic:{bg:'indoor',items:[['bear',150,250,1.5,{mood:'mad'}],['crate',280,250,1],['crate',300,226,.8]]}},
+  {t:'When he is mad, Little Bear stomps three times. Then he takes a big, slow breath.',pic:{bg:'indoor',items:[['bear',200,250,1.6,{mood:'calm'}]],label:[['Breathe in... breathe out...',200,40,20]]}},
+  {t:'Boom! Thunder rolls. Little Bear feels scared. His heart goes thump, thump.',pic:{bg:'storm',items:[['storm',200,60,1.4],['bear',200,250,1.5,{mood:'scared'}]]}},
+  {t:'Mama Bear says, "The storm is loud, but we are safe inside." Little Bear feels calm.',pic:{bg:'indoor',items:[['window',300,110,1.4],['bear',150,250,2,{mood:'calm'}],['bear',230,250,1.3,{mood:'calm'}]]}},
+  {t:'The storm goes away. Little Bear feels happy again. Feelings come, and feelings go.',pic:{bg:'forest',items:[['sun',330,50],['bear',200,240,1.6,{mood:'happy'}],['flower',90,240,1.5],['flower',310,240,1.5,{c:'#ffd21f'}]]}},
+  {t:'How do YOU feel today? Happy, sad, mad, scared, or calm? All your feelings are okay.',pic:{bg:'#fff6e6',items:[['bear',60,180,.9,{mood:'happy'}],['bear',130,180,.9,{mood:'sad'}],['bear',200,180,.9,{mood:'mad'}],['bear',270,180,.9,{mood:'scared'}],['bear',340,180,.9,{mood:'calm'}]],label:[['happy',60,210,14],['sad',130,210,14],['mad',200,210,14],['scared',270,210,14],['calm',340,210,14]]}}]});
+
+BOOKS.push({id:'k-apple',grade:'K',title:'One Apple Tree, All Year Long',color:'#2f9e44',
+ coverSpec:{bg:'farm',items:[['appleTree',150,380,2.6,{season:'fall'}],['kid',260,390,1,K[1]]]},
+ pages:[
+  {t:'Here is an apple tree. Let\u2019s watch it all year long.',pic:{bg:'farm',items:[['appleTree',200,240,1.7,{season:'summer'}]]}},
+  {t:'In spring, the tree grows tiny pink flowers. Bees buzz from flower to flower.',pic:{bg:'farm',items:[['appleTree',200,240,1.7,{season:'spring'}],['bee',290,90,1.4],['bee',110,110,1.4]]}},
+  {t:'In summer, the leaves are big and green. Little green apples start to grow.',pic:{bg:'farm',items:[['sun',340,50],['appleTree',200,240,1.7,{season:'summer'}]]}},
+  {t:'In fall, the apples turn red. The leaves turn orange. Time to pick apples!',pic:{bg:'farm',items:[['appleTree',180,240,1.7,{season:'fall'}],['kid',310,240,1,Object.assign({},K[1],{pose:'cheer'})]]}},
+  {t:'In winter, the leaves are gone. Snow sits on the branches. The tree rests.',pic:{bg:'#dff1ff',items:[['appleTree',200,240,1.7,{season:'winter'}],['kid',320,240,1,Object.assign({},K[0],{shirt:'#e2433b'})]],label:[['❄',60,60,30,'#fff'],['❄',330,40,26,'#fff']]}},
+  {t:'Then spring comes back! Pink flowers again. Spring, summer, fall, winter. Around and around.',pic:{bg:'farm',items:[['appleTree',200,240,1.7,{season:'spring'}]],label:[['spring → summer → fall → winter',200,40,18]]}},
+  {t:'Which season do you like best?',pic:{bg:'#fff6e6',items:[['appleTree',60,230,.8,{season:'spring'}],['appleTree',150,230,.8,{season:'summer'}],['appleTree',250,230,.8,{season:'fall'}],['appleTree',340,230,.8,{season:'winter'}]],label:[['spring',60,250,14],['summer',150,250,14],['fall',250,250,14],['winter',340,250,14]]}}]});
+
+BOOKS.push({id:'k-helpers',grade:'K',title:'Helpers All Around Town',color:'#2f74d0',
+ coverSpec:{bg:'town',items:[['firetruck',150,300,1.6],['school',60,250,.7],['house',250,250,.9],['adult',90,370,1,{skin:'#8d5524',hair:'#111',shirt:'#e2433b',cap:'#e2433b'}],['adult',220,380,1,{skin:'#ffdbac',hair:'#d9a441',shirt:'#2f74d0',style:'long'}]]},
+ pages:[
+  {t:'Our town is full of helpers. Let\u2019s go meet them!',pic:{bg:'town',items:[['house',70,200,1],['shop',200,200,1,{sign:'TOWN'}],['school',330,200,.8]]}},
+  {t:'Firefighters keep us safe from fires. Their big red truck goes fast. Woo-woo!',pic:{bg:'town',items:[['firetruck',220,226,1.6],['adult',80,236,1,{skin:'#8d5524',hair:'#111',shirt:'#e2433b',cap:'#e2433b'}],['hydrant',340,230,1.4]]}},
+  {t:'The mail carrier brings letters and boxes to every house on the street.',pic:{bg:'town',items:[['house',280,200,1.2],['adult',140,236,1,{skin:'#e0ac69',hair:'#111',shirt:'#5b8fd6',cap:'#2b4a8a',hold:'book'}]]}},
+  {t:'Doctors and nurses help us when we are sick or hurt. They help us feel better.',pic:{bg:'#eaf7ff',items:[['adult',150,236,1,{skin:'#c68642',hair:'#2a1a10',shirt:'#fff',style:'puffs'}],['kid',260,236,1,K[2]]],label:[['➕',150,60,40,'#e2433b']]}},
+  {t:'The bus driver takes kids to school. Buckle up and wave hello!',pic:{bg:'town',items:[['bus',200,226,1.7],['kid',350,236,.9,Object.assign({},K[5],{pose:'wave'})]]}},
+  {t:'Teachers help us learn to read, count, and be kind.',pic:{bg:'classroom',items:[['adult',110,240,1,{skin:'#ffdbac',hair:'#a0522d',shirt:'#21b573',style:'long'}],['kid',230,240,.85,K[0]],['kid',310,240,.85,K[1]]]}},
+  {t:'Farmers grow the food we eat. Thank you, farmers!',pic:{bg:'farm',items:[['barn',300,200,1],['corn',80,232,1.2],['corn',120,232,1.2],['adult',190,236,1,{skin:'#e0ac69',hair:'#3b2414',shirt:'#e2433b',cap:'#3fa34d'}]]}},
+  {t:'You can be a helper too. Who will you help today?',pic:{bg:'town',items:BK.kidsRow(236,[0,1,2,3],80,80,{each:[{pose:'wave'},{pose:'cheer'},{},{pose:'wave'}]})}}]});
+
+BOOKS.push({id:'k-shapes',grade:'K',title:'Shape Hunt Around Town',color:'#ff2e88',
+ coverSpec:{bg:'town',items:[['house',90,280,1.6],['car',220,330,1.6],['hlTri',90,165,1.6,{w:76,h:48}],['hlCircle',192,318,1.6,{r:11}],['sign',240,250,1.2,{t:'GO!',c:'#21b573'}]]},
+ pages:[
+  {t:'Grab your magnifying glass. We are going on a shape hunt!',pic:{bg:'town',items:[['kid',200,240,1.2,Object.assign({},K[3],{hold:'magnifier'})],['house',70,200,.9],['shop',330,200,.9,{sign:'SHAPES'}]]}},
+  {t:'I spy a circle! A wheel is a circle. It goes round and round.',pic:{bg:'town',items:[['car',200,228,3],['hlCircle',146,204,3,{r:10}]]}},
+  {t:'I spy a square! This window is a square. It has four sides the same.',pic:{bg:'town',items:[['house',200,236,2.6],['hlSquare',150,155,2.6,{w:16}]]}},
+  {t:'I spy a triangle! The roof is a triangle. It has three sides.',pic:{bg:'town',items:[['house',200,236,2.6],['hlTri',200,123,2.6,{w:76,h:32}]]}},
+  {t:'I spy a rectangle! The door is a rectangle. Two long sides, two short sides.',pic:{bg:'town',items:[['house',200,236,2.6],['hlSquare',200,205,2.6,{w:18,h:26}]]}},
+  {t:'The sun in the sky is a circle too!',pic:{bg:'town',items:[['sun',200,90,2],['hlCircle',200,90,2,{r:26}],['tree',60,236,1],['tree',340,236,1]]}},
+  {t:'A slice of pizza is a triangle. Yum!',pic:{bg:'kitchen',items:[['pizza',200,140,2.2,{n:8,eat:7}]]}},
+  {t:'Shapes are everywhere! What shapes can you spy right now?',pic:{bg:'#fff6e6',label:[['●  ■  ▲  ▬',200,150,60,'#ff2e88']]}}]});
+
+/* ================= FIRST GRADE ================= */
+BOOKS.push({id:'g1-parade',grade:'1',title:'The Great Animal Parade',color:'#ff8c1a',
+ coverSpec:{bg:'town',items:[['elephant',90,320,1.8],['giraffe',220,330,1.6],['monkey',40,380,1.4],['duck',260,390,1.4],['drum',150,390,1.4]]},
+ pages:[
+  {t:'Bang the drum and toot the horn! The animal parade starts this morn.',pic:{bg:'town',items:[['drum',200,236,2.2],['kid',80,240,1,Object.assign({},K[1],{pose:'cheer'})],['kid',320,240,1,Object.assign({},K[0],{pose:'wave'})]]}},
+  {t:'First comes Lion, proud and loud, roaring hello to all the crowd.',pic:{bg:'town',items:[['lion',200,230,2.2]]}},
+  {t:'Next comes Elephant, big and gray, spraying water on the way.',pic:{bg:'town',items:[['elephant',190,232,2],['rain',290,140,1.4]]}},
+  {t:'Here comes Giraffe, so very tall, she waves at kids on the top floor wall.',pic:{bg:'town',items:[['giraffe',180,236,1.9],['house',320,236,1.2]]}},
+  {t:'Monkey swings and Monkey sings, Monkey does the silliest things!',pic:{bg:'town',items:[['monkey',200,232,2.4],['tree',70,236,1.2]]}},
+  {t:'Zebra trots in black and white, his stripes are such a stripy sight.',pic:{bg:'town',items:[['zebra',190,232,2]]}},
+  {t:'Duck and Frog march side by side. Quack and croak, they hop and glide.',pic:{bg:'town',items:[['duck',150,232,2.4],['frog',260,232,2.4]]}},
+  {t:'Pig in a hat goes oink, oink, oink. She gives the crowd a happy wink.',pic:{bg:'town',items:[['pig',190,232,2.2],['cap',215,152,1.4,{c:'#8a5cff'}]]}},
+  {t:'The parade is done, the sun is low. Goodnight, animals! Off you go!',pic:{bg:'night',items:[['moon',330,50],['lion',80,236,.9],['elephant',170,236,.9],['giraffe',260,236,.8],['monkey',340,236,.9]]}}]});
+
+BOOKS.push({id:'g1-bakery',grade:'1',title:'Cupcakes Come and Go',color:'#e84393',
+ coverSpec:{bg:'kitchen',items:[['shop',150,230,2,{sign:'BAKERY',c:'#ffe0ec'}],['cupcake',70,350,2.4,{c:'#8fd0ff'}],['cupcake',150,360,2.4],['cupcake',230,350,2.4,{c:'#ffe066'}]]},
+ pages:[
+  {t:'Baker Rosa makes 5 cupcakes. She puts them on the table. 5 cupcakes!',pic:BK.cakes(5,0,[]),eq:'5'},
+  {t:'Rosa bakes 3 more. 5 + 3 = 8. Now there are 8 cupcakes.',pic:BK.cakes(8),eq:'5 + 3 = 8'},
+  {t:'Ding-ding! Max comes in. He buys 2 cupcakes. 8 − 2 = 6. Now there are 6.',pic:BK.cakes(8,2,[['kid',360,250,.9,K[2]]]),eq:'8 − 2 = 6'},
+  {t:'Rosa bakes 4 more cupcakes. 6 + 4 = 10. That is a lot of cupcakes!',pic:BK.cakes(10),eq:'6 + 4 = 10'},
+  {t:'Grandma Lou buys 5 for a party. 10 − 5 = 5. Five cupcakes are left.',pic:BK.cakes(10,5,[['adult',360,250,.8,{skin:'#c68642',hair:'#ddd',shirt:'#8a5cff',style:'puffs'}]]),eq:'10 − 5 = 5'},
+  {t:'Rosa adds 2 more with sprinkles. 5 + 2 = 7.',pic:BK.cakes(7),eq:'5 + 2 = 7'},
+  {t:'The soccer team comes in. They buy 7 cupcakes. 7 − 7 = 0. All gone!',pic:BK.cakes(7,7,[['kid',340,250,.8,K[4]],['kid',380,250,.8,K[1]]]),eq:'7 − 7 = 0'},
+  {t:'Zero cupcakes left? Rosa smiles. "Time to bake some more!" How many should she make?',pic:{bg:'kitchen',items:[['adult',200,250,1,{skin:'#e0ac69',hair:'#3b2414',shirt:'#fff',style:'long'}],['table',200,250,3,{w:120}]]}}]});
+
+BOOKS.push({id:'g1-sunflower',grade:'1',title:'From a Tiny Seed',color:'#e8a010',
+ coverSpec:{bg:'garden',items:[['sunflower',150,390,2.6,{h:110}],['kid',60,380,1,K[3]],['bee',220,140,1.6]]},
+ pages:[
+  {t:'Ava holds a tiny striped seed. It is a sunflower seed. Can something so small grow big?',pic:{bg:'garden',items:[['kid',200,240,1.3,Object.assign({},K[3],{hold:'seed'})]]}},
+  {t:'She pokes a hole in the soil and drops the seed in. Pat, pat. She gives it water.',pic:{bg:'garden',items:[['seed',200,214,3],['kid',300,236,1,K[3]]]}},
+  {t:'Under the ground, a root grows down. The root drinks water from the soil.',pic:{bg:'garden',items:[['seed',200,200,3]],label:[['root',230,240,16]]}},
+  {t:'Up comes a little sprout! It pokes out of the dirt and finds the sun.',pic:{bg:'garden',items:[['sun',330,50],['sprout',200,212,2.2,{h:24}]]}},
+  {t:'Every day, Ava waters it. The stem grows taller. The leaves grow bigger.',pic:{bg:'garden',items:[['sprout',200,212,2.4,{h:50}],['kid',320,236,1,K[3]]]}},
+  {t:'Now the plant is taller than Ava! At the top there is a fat green bud.',pic:{bg:'garden',items:[['sunflower',180,236,1.8,{h:120,bud:true}],['kid',300,236,1,K[3]]]}},
+  {t:'One morning, the bud opens. Hello, sunflower! Its yellow petals face the sun.',pic:{bg:'garden',items:[['sun',340,50],['sunflower',180,236,1.8,{h:120}],['bee',240,60,1.5]]}},
+  {t:'In the middle are lots of new seeds. Ava saves some to plant next spring. Seed, sprout, flower, seed again!',pic:{bg:'garden',items:[['sunflower',120,236,1.5,{h:120}],['sunflower',280,236,1.2,{h:120}],['kid',200,240,1,Object.assign({},K[3],{pose:'cheer'})]]}}]});
+
+BOOKS.push({id:'g1-map',grade:'1',title:'Maya\u2019s Neighborhood Map',color:'#21b573',
+ coverSpec:{bg:'town',items:[['house',70,280,1.2],['shop',230,280,1,{sign:'BAKERY'}],['kid',150,380,1.3,Object.assign({},K[5],{hold:'book'})],['tree',260,380,.9]]},
+ pages:[
+  {t:'Maya draws a map of her neighborhood. A map shows places from above, like a bird would see them.',pic:BK.map([90,60])},
+  {t:'Maya stands in front of her house. The park is near. It is just across the street.',pic:BK.map([90,112,'M90 112 V160'])},
+  {t:'To get to the bakery, Maya walks out to the sidewalk and turns left. She crosses the street. Then she turns left again!',pic:BK.map([230,112,'M90 100 V112 H230 V100'])},
+  {t:'Hold up both hands. Your left thumb and finger make an L. L is for left! Your other hand is your right.',pic:{bg:'#fff6e6',items:[['kid',200,236,1.5,Object.assign({},K[5],{pose:'cheer'})],['arrow',90,120,1.2,{},true],['arrow',310,120,1.2]],label:[['LEFT',90,90,22],['RIGHT',310,90,22]]}},
+  {t:'From the bakery, Maya crosses the big road to the school. The school is far from her house. It is the farthest place on the map.',pic:BK.map([300,150,'M300 100 V162'])},
+  {t:'To go home, Maya walks to the road and turns left. At her house, she turns right. Home again!',pic:BK.map([100,112,'M300 162 V131 H90 V100'])},
+  {t:'Near is close by. Far is a long way away. Right and left help us know which way to turn.',pic:{bg:'town',items:[['kid',80,236,1,K[5]],['tree',140,236,1],['house',340,200,.55]],label:[['near',140,60,20],['far',340,60,20]]}},
+  {t:'Can you draw a map of YOUR neighborhood? What is near you? What is far?',pic:BK.map([90,60])}]});
+
+BOOKS.push({id:'g1-recess',grade:'1',title:'A Spot for Sam',color:'#8a5cff',
+ coverSpec:{bg:'town',items:[['slide',70,300,1.6],['swing',230,300,1.3],['kid',110,390,1.2,Object.assign({},K[1],{pose:'wave'})],['kid',200,390,1.2,K[4]]]},
+ pages:[
+  {t:'Sam is new at school. At recess, he stands by the fence. He does not know anyone yet.',pic:{bg:'town',items:[['fence',260,236,1.2,{w:200}],['kid',300,236,1,Object.assign({},K[4],{face:'sad'})],['slide',80,236,1]]}},
+  {t:'Lena sees Sam. She remembers her first day. She felt lonely too.',pic:{bg:'town',items:[['kid',120,236,1,K[1]],['kid',300,236,1,Object.assign({},K[4],{face:'sad'})]]}},
+  {t:'Lena walks over. "Hi! I\u2019m Lena. Do you want to play tag with us?"',pic:{bg:'town',items:[['kid',170,236,1,Object.assign({},K[1],{pose:'wave'})],['kid',250,236,1,Object.assign({},K[4],{face:'wow'})]]}},
+  {t:'Sam smiles. "I don\u2019t know the rules here." Lena says, "That\u2019s okay. We\u2019ll show you!"',pic:{bg:'town',items:[['kid',170,236,1,K[1]],['kid',250,236,1,K[4]]]}},
+  {t:'Sam is fast! He tags Jay. Then Jay tags Mia. Everyone is laughing.',pic:{bg:'town',items:BK.kidsRow(236,[4,2,0,1],60,90,{each:[{pose:'cheer'},{},{pose:'wave'},{pose:'cheer'}]})}},
+  {t:'The next day, Sam sees a girl alone on the bench. Sam knows just what to do.',pic:{bg:'town',items:[['bench',280,236,1.2],['kid',280,226,.9,Object.assign({},K[3],{face:'sad'})],['kid',120,236,1,K[4]]]}},
+  {t:'"Hi! I\u2019m Sam. Do you want to play with us?" One kind question can make a new friend.',pic:{bg:'town',items:[['kid',180,236,1,Object.assign({},K[4],{pose:'wave'})],['kid',260,236,1,K[3]]]}},
+  {t:'Now there is a spot for everyone. Who could YOU invite to play?',pic:{bg:'town',items:BK.kidsRow(236,[0,1,2,3,4],50,75,{each:[{pose:'cheer'},{},{pose:'cheer'},{},{pose:'wave'}]})}}]});
+
+/* ================= SECOND GRADE ================= */
+BOOKS.push({id:'g2-garden',grade:'2',title:'The Mystery of the Missing Tomatoes',color:'#c0392b',
+ coverSpec:{bg:'garden',items:[['fence',150,300,1.4,{w:200}],['kid',90,390,1.3,Object.assign({},K[2],{hold:'magnifier'})],['kid',210,390,1.3,K[3]],['footprint',150,370,1.4],['footprint',170,350,1.4],['bunny',260,330,1]]},
+ pages:[
+  {t:'Room 12 planted a garden behind the school. They grew lettuce, carrots, and big red tomatoes. Every morning, Nico and Priya checked on the plants.',pic:{bg:'garden',items:[['school',300,180,.8],['kid',100,236,1,K[2]],['kid',170,236,1,K[3]],['flower',240,232,1.2,{c:'#e2433b'}]]}},
+  {t:'One Monday, Priya gasped. "The tomatoes are gone!" Three of the biggest tomatoes had disappeared over the weekend. Only the green stems were left.'},
+  {t:'"This is a mystery," said Nico. "Detectives look for clues." He took out his magnifying glass. Priya grabbed a notebook to write down everything they found.',pic:{bg:'garden',items:[['kid',140,236,1.2,Object.assign({},K[2],{hold:'magnifier'})],['kid',260,236,1.2,Object.assign({},K[3],{hold:'book'})]]}},
+  {t:'Clue number one: tiny tracks in the dirt. Each track had four little toes, and two long marks behind them. "These are not shoe prints," said Priya. "They are too small."'},
+  {t:'Clue number two: the lettuce leaves had round bites in them. The bites were at the very bottom of the plants, close to the ground. Whoever took the food was short.',pic:{bg:'garden',items:[['footprint',150,220,1.6],['footprint',180,200,1.6],['footprint',210,215,1.6],['footprint',240,195,1.6],['flower',300,232,1.4,{c:'#7bcf5a'}]],label:[['Clue!',120,60,24]]}},
+  {t:'Clue number three: a hole under the fence, just the size of a soccer ball. Some soft gray fur was stuck on the wire.'},
+  {t:'Priya read the notebook out loud. "Small tracks with long back feet. Bites close to the ground. A small hole and gray fur." Nico\u2019s eyes got wide. "I know who did it!"'},
+  {t:'The next morning, they hid behind the shed and waited very quietly. Sure enough, a gray rabbit wiggled under the fence and hopped straight to the tomatoes!',pic:{bg:'garden',items:[['fence',200,230,1.2,{w:300}],['bunny',220,236,2],['kid',350,236,.9,Object.assign({},K[2],{face:'wow'})]]}},
+  {t:'"Mystery solved," whispered Priya. The class did not want to hurt the rabbit. They fixed the fence with chicken wire and planted a row of clover outside it, just for the bunny.'},
+  {t:'Now the tomatoes are safe, and the rabbit has its own snack bar. Nico and Priya keep their detective notebook ready. You never know when the next mystery will pop up!',pic:{bg:'garden',items:[['bunny',80,236,1.4],['flower',140,232,1,{c:'#fff'}],['fence',240,236,1,{w:120}],['kid',300,236,1,Object.assign({},K[2],{pose:'cheer'})],['kid',360,236,1,K[3]]]}}]});
+
+BOOKS.push({id:'g2-lemonade',grade:'2',title:'Change at the Lemonade Stand',color:'#e8b010',
+ coverSpec:{bg:'town',items:[['lemonade',150,320,2],['kid',150,390,1.2,Object.assign({},K[0],{pose:'wave'})],['coin',60,370,2,{c:'#c0c0c0',t:'25¢'}],['coin',250,370,2,{c:'#c0c0c0',t:'10¢'}]]},
+ pages:[
+  {t:'It was the hottest day of summer. Jada and her little brother Leo set up a lemonade stand. Their sign said: LEMONADE 50¢ A CUP.',pic:{bg:'town',items:[['lemonade',200,236,1.8],['kid',80,236,1,K[3]],['kid',330,236,.85,K[2]],['sun',350,40]]}},
+  {t:'Their first customer was Mr. Patel. He bought one cup and gave them two quarters. "Two quarters make 50 cents," said Jada. "That\u2019s exactly right. No change!"'},
+  {t:'Next came Ms. Garcia. She gave Jada a one-dollar bill. "A dollar is 100 cents," Jada said. "The lemonade costs 50 cents. So we owe her 50 cents back."',pic:{bg:'#fff6e6',items:[['dollar',120,120,2.6],['coin',260,110,2.4,{t:'25¢'}],['coin',320,110,2.4,{t:'25¢'}]],label:[['$1.00 − 50¢ = 50¢',200,220,24]]}},
+  {t:'Leo looked in the money box. "How do we make 50 cents?" Jada showed him. "Two quarters is 25, 50." Ms. Garcia got her two quarters and a cold cup of lemonade.'},
+  {t:'Then the soccer team ran over, all sweaty. Coach Kim bought three cups. "Three cups is 50, 100, 150 cents. That\u2019s $1.50," said Jada. Coach paid with two dollars.'},
+  {t:'"Count up to find the change," said Jada. She started at $1.50. "Add a quarter, that makes $1.75. Add another quarter, $2.00!" So the change was two quarters, or 50 cents.',pic:{bg:'#fff6e6',items:[['coin',140,120,2.4,{t:'25¢'}],['coin',260,120,2.4,{t:'25¢'}]],label:[['$1.50 … $1.75 … $2.00',200,210,24]]}},
+  {t:'Leo wanted to try the next one. Mrs. Lee bought one cup and paid with three quarters. Leo counted up: "50 cents, plus 25 cents, makes 75." He handed back one quarter. "You got it!" said Jada.'},
+  {t:'But then a girl paid with a dollar, and they were out of quarters! "Use dimes and nickels," said Jada. "A dime is 10 cents and a nickel is 5." Leo counted: 10, 20, 30, 40, and one nickel makes 45... and one more nickel makes 50!',pic:{bg:'#fff6e6',items:[[ 'coin',90,120,1.8,{t:'10¢'}],['coin',140,120,1.8,{t:'10¢'}],['coin',190,120,1.8,{t:'10¢'}],['coin',240,120,1.8,{t:'10¢'}],['coin',290,120,1.6,{t:'5¢',c:'#d0d0d0'}],['coin',330,120,1.6,{t:'5¢',c:'#d0d0d0'}]],label:[['10 + 10 + 10 + 10 + 5 + 5 = 50¢',200,210,22]]}},
+  {t:'At the end of the day, they counted all their money. They had $9.00! They had sold 18 cups of lemonade.'},
+  {t:'"Making change is like a puzzle," said Leo. "You just count up!" They used some of their money to buy more lemons. Tomorrow, they would be back in business.',pic:{bg:'town',items:[['lemonade',200,236,1.6],['kid',90,236,1,Object.assign({},K[3],{pose:'cheer'})],['kid',320,236,.85,Object.assign({},K[2],{pose:'cheer'})]]}}]});
+
+BOOKS.push({id:'g2-habitats',grade:'2',title:'Postcards from Three Habitats',color:'#16a085',
+ coverSpec:{bg:'desert',items:[['camel',80,320,1.2],['lizard',200,340,1.4],['fish',230,250,1.6],['turtle',90,380,1.4],['owl',230,390,1.4]]},
+ pages:[
+  {t:'Aunt Rae is a wildlife photographer. This year she traveled to three different habitats. A habitat is the home where an animal finds food, water, and shelter. She mailed a postcard from each one to her niece, Mila.',pic:{bg:'#fff6e6',items:[['kid',200,236,1.3,Object.assign({},K[5],{hold:'book'})]]}},
+  {t:'Postcard one: "Dear Mila, I am in the DESERT. It is very hot in the day and chilly at night. It hardly ever rains here. Plants like the cactus store water inside their thick stems."',pic:{bg:'desert',items:[['sun',340,50],['camel',150,232,1.5],['lizard',300,236,1.6]]}},
+  {t:'"Desert animals have clever tricks. Lizards hide under rocks when it gets too hot. Camels can go a long time without a drink. Many animals sleep all day and come out at night when it is cool."'},
+  {t:'Postcard two: "Dear Mila, now I am at the OCEAN! The ocean is salty and very deep. Fish have gills so they can breathe underwater. Crabs have hard shells to protect them."',pic:{bg:'under',items:[['fish',120,120,2],['fish',260,90,1.5],['crab',200,240,2],['turtle',320,180,1.6]]}},
+  {t:'"Sea turtles swim thousands of miles across the ocean. Some ocean animals live near the sunny top. Others live down deep where it is dark and cold."'},
+  {t:'Postcard three: "Dear Mila, I am in the FOREST. Tall trees make lots of shade. The ground is covered with leaves that make the soil rich. There are animals everywhere if you look closely!"',pic:{bg:'forest',items:[['pine',60,232,1.4],['tree',180,232,1.4],['pine',330,232,1.5],['deer',250,236,1.3],['squirrel',120,236,1.5],['owl',180,160,1]]}},
+  {t:'"Squirrels bury nuts to eat in winter. Owls hunt at night with their big eyes. Deer have brown fur that helps them blend in with the trees."'},
+  {t:'Mila hung the three postcards on her wall. She noticed something. Every animal had a body that helped it live in its own habitat. A fish could not live in the desert. A camel could not live in the ocean!'},
+  {t:'Then Mila looked out her window. There were birds in the tree, ants on the sidewalk, and a squirrel on the fence. "My backyard is a habitat too!" she said.',pic:{bg:'town',items:[['tree',100,232,1.3],['bird',100,160,1.4],['fence',280,236,1,{w:160}],['squirrel',300,206,1.2],['kid',200,236,1,K[5]]]}},
+  {t:'Mila wrote a postcard back to Aunt Rae. "Dear Aunt Rae, I found a habitat right here at home! Come visit and take its picture." What habitat is outside YOUR window?'}]});
+
+BOOKS.push({id:'g2-treehouse',grade:'2',title:'Theo Measures Twice',color:'#8b5a2b',
+ coverSpec:{bg:'forest',items:[['treehouse',150,400,1.1],['kid',60,390,1.1,Object.assign({},K[4],{hold:'hammer'})],['ruler',230,390,1.2]]},
+ pages:[
+  {t:'Theo wanted a treehouse more than anything. Grandpa Joe had an old oak tree in the backyard. "We can build one together," said Grandpa. "But first, we make a plan."',pic:{bg:'forest',items:[['tree',200,236,2],['kid',100,236,1,K[4]],['adult',310,236,1,{skin:'#e0ac69',hair:'#ccc',shirt:'#3fa34d'}]]}},
+  {t:'Theo drew a picture. He wanted a floor, four walls, a roof, a window, and a ladder. Grandpa nodded. "Now we need numbers. How big should it be?"'},
+  {t:'They used a tape measure. "We measure in feet and inches," said Grandpa. "Twelve inches make one foot." Theo stretched out his arms. "I want it big enough for me and my dog, Biscuit!"'},
+  {t:'They decided the floor would be a square, 6 feet long on each side. Theo measured the branches. "The branches are strong right here, 8 feet up from the ground."',pic:{bg:'#fff6e6',items:[['ruler',200,120,3]],label:[['6 ft',200,200,30],['12 inches = 1 foot',200,60,22]]}},
+  {t:'"How much wood goes around the edge of the floor?" asked Grandpa. Theo added the four sides: 6 + 6 + 6 + 6. "Twenty-four feet!" That number is called the perimeter.'},
+  {t:'Grandpa marked a board with a pencil. "We have a rule," he said. "Measure twice, cut once." Theo measured again. The mark was right. Zzzzt! went the saw.'},
+  {t:'One board came out too short. Theo had read the tape wrong: he saw 4 feet when it said 5 feet. "That\u2019s okay," said Grandpa. "Builders make mistakes. We use the short board for a shelf."',pic:{bg:'forest',items:[['ruler',140,180,2],['hammer',260,180,2],['kid',330,236,1,Object.assign({},K[4],{face:'wow'})]]}},
+  {t:'Each day they built a little more. First the floor. Then the walls, each 4 feet tall. The ladder needed rungs every 1 foot so Biscuit could climb with help.'},
+  {t:'Last came the roof and a square window, 2 feet wide and 2 feet tall. Theo painted a sign: THEO\u2019S CLUBHOUSE. NO GROWN-UPS (EXCEPT GRANDPA).',pic:{bg:'forest',items:[['treehouse',200,250,1],['dog',90,236,1.2],['kid',320,236,1,Object.assign({},K[4],{pose:'cheer'})]]}},
+  {t:'That night, Theo and Biscuit sat in the treehouse and watched the stars come out. Every board fit just right, because they had measured twice.'}]});
+
+BOOKS.push({id:'g2-pumpkin',grade:'2',title:'The Pumpkin That Grew Too Big',color:'#e67e22',
+ coverSpec:{bg:'fair',items:[['pumpkin',150,380,4.2,{big:true}],['kid',40,390,1,Object.assign({},K[0],{face:'wow'})],['ribbon',250,140,1.8,{t:'1st'}]]},
+ pages:[
+  {t:'Everybody in Pickett County knew Hattie Mae Jones could grow anything. She grew tomatoes as big as basketballs and carrots as long as baseball bats. But this year, she was growing a pumpkin for the county fair.',pic:{bg:'farm',items:[['kid',140,236,1.1,Object.assign({},K[0],{cap:'#3fa34d'})],['pumpkin',260,236,1.6]]}},
+  {t:'Hattie Mae planted one seed in the sunniest spot on the farm. She sang to it every morning. She watered it with a fire hose. By June, the pumpkin was as big as a beach ball.'},
+  {t:'By July, the pumpkin was as big as a car. The neighbors\u2019 cows came to stare at it. The mail carrier had to drive around it.',pic:{bg:'farm',items:[['pumpkin',180,236,3.6,{big:true}],['cow',340,236,1],['car',60,236,.9]]}},
+  {t:'By August, the pumpkin was as big as the barn! Its shadow was so wide that the chickens thought night had come early and went to bed at lunchtime.'},
+  {t:'Fair day came. "How will we get it there?" asked her dad. Hattie Mae thought hard. She tied ropes to forty-two mules, three tractors, and one very strong goat named Earl.',pic:{bg:'road',items:[['pumpkin',220,236,3.2,{big:true}],['goat',80,236,1.3],['horse',120,236,.8]]}},
+  {t:'They pulled and they puffed. The pumpkin rolled down the road so slowly that it took two whole days. Folks set up lawn chairs to watch it go by, and a band played music.'},
+  {t:'At the fair, the judges climbed a ladder to measure it. They needed three tape measures tied together. "This pumpkin," said the head judge, "is bigger than the fairgrounds!"',pic:{bg:'fair',items:[['pumpkin',200,236,3.8,{big:true}],['adult',70,236,.8,{skin:'#ffdbac',hair:'#555',shirt:'#2f74d0'}],['ribbon',330,80,2,{t:'1st'}]]}},
+  {t:'Hattie Mae won the blue ribbon, of course. But what do you do with a pumpkin that big?'},
+  {t:'The whole county had a party. They baked 3,000 pumpkin pies. They carved the shell into a giant playhouse with a door and windows. And they toasted the seeds for a week.',pic:{bg:'fair',items:[['pumpkin',200,236,3.4,{big:true}],['kid',100,236,.8,Object.assign({},K[1],{pose:'cheer'})],['kid',300,236,.8,Object.assign({},K[5],{pose:'cheer'})]]}},
+  {t:'Next year, Hattie Mae is planting a watermelon. Folks say they are already building a bigger fair. This is a tall tale, so some of it might be stretched just a little!'}]});
+
+/* ================= THIRD GRADE ================= */
+BOOKS.push({id:'g3-market',grade:'3',title:'Rows and Crates at the Farmers Market',color:'#2f9e44',
+ coverSpec:{bg:'farm',items:[['shop',150,250,1.8,{sign:'MARKET',c:'#fff4d6',awn:'#21b573'}],['crate',80,340,1.8,{n:3,r:2}],['crate',220,340,1.8,{n:3,r:2,c:'#e2433b'}],['corn',150,400,1.3]]},
+ pages:[
+  {t:'Every Saturday, Ruby helps her uncle Marcus at his stand at the farmers market. Uncle Marcus likes to say, "A good farmer counts fast." Ruby is about to learn his secret.',pic:{bg:'town',items:[['shop',200,226,1.6,{sign:'MARCUS FARM',c:'#fff4d6',awn:'#21b573'}],['kid',90,236,1,K[3]],['adult',320,236,1,{skin:'#8d5524',hair:'#111',shirt:'#e2433b'}]]}},
+  {t:'First they unloaded the corn. Uncle Marcus laid the ears on the table in neat rows. There were 4 rows, and each row had 6 ears of corn.'},
+  {t:'"How many ears?" asked Uncle Marcus. Ruby started to count by ones, but he stopped her. "Look at the rows. That shape is called an array. Four rows of six is 4 \u00d7 6." Ruby skip counted: 6, 12, 18, 24. "Twenty-four ears!"',pic:{bg:'#fff6e6',items:[...[0,1,2,3].flatMap(r=>[0,1,2,3,4,5].map(c=>['corn',70+c*52,80+r*55,.6]))],label:[['4 rows × 6 = 24',200,250,22]]}},
+  {t:'Next came the eggs. Each egg carton had 2 rows of 6 eggs. "2 \u00d7 6 is 12," said Ruby. "That\u2019s why a carton holds a dozen!"'},
+  {t:'They stacked 5 cartons on the table. "How many eggs now?" Ruby thought. Each carton was 12. She counted by twelves: 12, 24, 36, 48, 60. "Sixty eggs! That\u2019s 5 \u00d7 12."'},
+  {t:'Then they set out baskets of strawberries in 3 rows of 5. Ruby saw the array right away. "3 \u00d7 5 = 15 baskets." Uncle Marcus grinned. "Now turn it sideways." Five rows of three. "Still 15!" Ruby said. "The order doesn\u2019t change the answer."',pic:{bg:'#fff6e6',items:[...[0,1,2].flatMap(r=>[0,1,2,3,4].map(c=>['crate',80+c*60,90+r*60,.8,{n:3,r:1,c:'#e2433b'}]))],label:[['3 × 5 = 15   and   5 × 3 = 15',200,250,20]]}},
+  {t:'A customer asked for enough tomatoes for a big family dinner. Ruby lined up the tomatoes in 3 rows of 4. "That\u2019s 12 tomatoes," she said, without counting each one.'},
+  {t:'At noon, Mrs. Okafor bought 2 crates of peaches. Each crate had 4 rows of 4 peaches. Ruby did it in two steps. "4 \u00d7 4 is 16 in one crate. Two crates is 16 + 16. That\u2019s 32 peaches!"'},
+  {t:'Uncle Marcus was impressed. "You found my secret. When things are in rows, you multiply instead of counting one by one. Arrays are everywhere."'},
+  {t:'On the way home, Ruby saw arrays all over: windows on a building, seats on the bus, and cans on the grocery store shelf. She counted them all, fast like a farmer.',pic:{bg:'town',items:[['bus',200,226,1.8],['kid',350,236,.9,Object.assign({},K[3],{pose:'cheer'})]]}}]});
+
+BOOKS.push({id:'g3-river',grade:'3',title:'Down the Arkansas River',color:'#2f74d0',
+ coverSpec:{bg:'river',items:[['boat',150,330,2],['mountain',60,250,1,{c:'#6b8f71'}],['capitol',230,250,.8]]},
+ pages:[
+  {t:'Eli\u2019s grandpa had a small boat and a big map of Arkansas. "This summer," Grandpa said, "we\u2019re going to follow the Arkansas River across our whole state." Eli traced the long blue line with his finger.',pic:{bg:'river',items:[['boat',200,206,1.6],['kid',300,190,.7,K[2]]]}},
+  {t:'They started at Fort Smith, on the western edge of Arkansas, right next to Oklahoma. "The Arkansas River begins way out in the Rocky Mountains of Colorado," Grandpa said. "It travels through Kansas and Oklahoma before it gets to us."'},
+  {t:'As they headed east, Eli saw mountains on both sides. "Look north," Grandpa said. "Those are the Ozark Mountains. Now look south. Those are the Ouachita Mountains." The river runs through the valley between them.',pic:{bg:'river',items:[['mountain',90,170,1.2,{c:'#5f8a5f'}],['mountain',310,170,1.1,{c:'#7a9a6a'}],['boat',200,220,1.2]],label:[['Ozarks',90,60,18],['Ouachitas',310,60,18]]}},
+  {t:'The boat came to a lock and dam. A lock is like a water elevator. The gates closed, and the water slowly lowered the boat down to the next part of the river. "Locks help big barges travel up and down the river," said Grandpa.'},
+  {t:'Near Morrilton, they passed Petit Jean Mountain, tall and green above the water. Grandpa pointed to a hawk circling the cliffs. They had a picnic at a riverside park and skipped stones.'},
+  {t:'Next came Little Rock, the capital of Arkansas. Eli saw the shining dome of the State Capitol. They walked across the Big Dam Bridge, one of the longest bridges in the country built just for walkers and bikers.',pic:{bg:'river',items:[['bridge',200,200,1.4],['capitol',320,150,.8]]}},
+  {t:'"Little Rock got its name from a small rock on the riverbank," said Grandpa. "Long ago, a French explorer named it La Petite Roche, which means the little rock. Travelers used it as a landmark."'},
+  {t:'Past Little Rock, the land got flat. They floated by Pine Bluff and into the Delta. Fields of cotton, rice, and soybeans stretched as far as Eli could see. "The Delta has some of the richest soil anywhere," Grandpa said.',pic:{bg:'farm',items:[['corn',60,232,1],['corn',100,232,1],['corn',140,232,1],['river',200,260,1],['boat',300,230,1]]}},
+  {t:'They stopped at Arkansas Post, the first European settlement in the lower Mississippi River valley. It was started way back in 1686. Eli stood where traders and travelers had stood more than 300 years ago.'},
+  {t:'At last, the Arkansas River flowed into a river so wide Eli could barely see the other side. "The mighty Mississippi," said Grandpa. "It makes the eastern border of Arkansas and carries the water all the way to the Gulf of Mexico."'},
+  {t:'Back home, Eli drew their trip on the map: Fort Smith, the mountains, the locks, Little Rock, the Delta, Arkansas Post, and the Mississippi. "One river," he said, "and it showed me the whole state."',pic:{bg:'#fff6e6',items:[['kid',120,236,1.2,Object.assign({},K[2],{hold:'book'})],['adult',260,236,1,{skin:'#ffdbac',hair:'#ccc',shirt:'#2f74d0',cap:'#e2433b'}]]}}]});
+
+BOOKS.push({id:'g3-machine',grade:'3',title:'Rosie\u2019s Dog-Feeding Contraption',color:'#8a5cff',
+ coverSpec:{bg:'indoor',items:[['ramp',90,320,1.2],['pulley',230,330,1.4],['gear',150,200,1.4],['dog',190,390,1.3],['bowl',90,390,1.4]]},
+ pages:[
+  {t:'Every morning at 7:00, Rosie\u2019s dog, Pickles, barked for breakfast. And every morning, Rosie was still asleep. "I need a machine that feeds Pickles for me," she decided.',pic:{bg:'indoor',items:[['dog',140,236,1.6],['bowl',240,236,1.6],['kid',340,236,.9,Object.assign({},K[0],{face:'wow'})]]}},
+  {t:'Rosie read a library book about simple machines. "There are six of them," she read. "The lever, the wheel and axle, the pulley, the inclined plane, the wedge, and the screw." Simple machines help us push and pull with less effort.'},
+  {t:'First she needed something to start the machine. She tied a string to her alarm clock. When it rang, it would jiggle and pull the string. "That\u2019s my trigger," she said.'},
+  {t:'Step one: the string pulled a small block off a shelf. The block landed on one end of a ruler balanced on a pencil. That made a LEVER. One end went down, and the other end flipped up.',pic:{bg:'indoor',items:[['lever',200,180,2]],label:[['LEVER',200,60,28]]}},
+  {t:'Step two: the lever flipped a marble onto a slanted board. A ramp is an INCLINED PLANE. It lets something move from high to low smoothly. The marble rolled faster and faster.',pic:{bg:'indoor',items:[['ramp',200,200,2.2]],label:[['INCLINED PLANE',200,60,26]]}},
+  {t:'Step three: the marble rolled into a toy truck. The truck\u2019s WHEELS AND AXLES let it roll across the floor easily. It bumped into a string hanging from the ceiling.'},
+  {t:'Step four: the string went up and over a spool tied to a hook. That made a PULLEY. When the truck pulled the string, the cup of dog food on the other end rose up... and tipped!',pic:{bg:'indoor',items:[['pulley',200,240,2.2]],label:[['PULLEY',200,50,28]]}},
+  {t:'The first test was a disaster. The marble missed the truck, and Pickles ate the marble chase instead of breakfast. Rosie wrote in her notebook: "Make the ramp walls taller."'},
+  {t:'The second test, the food cup tipped too early and fed the carpet. Rosie moved the cup closer to the bowl. Real inventors test, fix, and test again.'},
+  {t:'The third test worked! Ring went the alarm. Flip went the lever. Roll went the marble. Zoom went the truck. Up went the cup, and crunch went the kibble right into the bowl.',pic:{bg:'indoor',items:[['ramp',90,200,1.2],['gear',200,90,1.2],['pulley',300,200,1.2],['dog',170,236,1.3],['bowl',250,236,1.3]]}},
+  {t:'The next morning, Rosie slept until 7:30. Pickles was full and happy. "Six simple machines," said Rosie, "and I only needed four of them to make one great invention."'}]});
+
+BOOKS.push({id:'g3-library',grade:'3',title:'The Case of the Missing Library Book',color:'#2f74d0',
+ coverSpec:{bg:'indoor',items:[['book',150,300,3,{c:'#e2433b'}],['magnifier',220,360,2.4],['kid',70,390,1.1,K[1]]]},
+ pages:[
+  {h:'Chapter 1: Gone!',t:'Mrs. Holloway, the librarian at Maple Street Elementary, always said that every book had a home. So when "The Dragon Who Ate Thunder" was missing from its shelf, she was worried. It was the most popular book in the whole library.',pic:{bg:'indoor',items:[['adult',200,236,1,{skin:'#c68642',hair:'#ccc',shirt:'#8a5cff',style:'puffs'}],['book',90,200,1.4,{c:'#2fa8ff'}],['book',120,200,1.4,{c:'#21b573'}],['book',310,200,1.4,{c:'#ffaa1d'}]]}},
+  {t:'"The computer says it was returned on Friday," Mrs. Holloway told the third graders. "But it\u2019s not on the shelf." Jamal raised his hand. "My cousin and I could find it," he said. "We\u2019re very good at finding things." Mrs. Holloway smiled. "Then the case is yours."'},
+  {h:'Chapter 2: The Clues',t:'Jamal and his cousin Bea started at the return cart. Clue number one: a bookmark on the floor. It was a dragon bookmark, the kind the library gave out with the dragon book. "It must have fallen out," said Bea.'},
+  {t:'Clue number two: Mrs. Holloway\u2019s helper, a fifth grader named Oscar, had shelved books on Friday afternoon. "I put every book back where its number said," Oscar told them. Library books have call numbers on their spines, like addresses.',pic:{bg:'indoor',items:[['kid',140,236,1,Object.assign({},K[1],{hold:'magnifier'})],['kid',260,236,1,Object.assign({},K[5],{hold:'book'})]]}},
+  {t:'Clue number three: a little pile of glitter on the reading rug. "The first graders made glitter dragons on Friday," Bea remembered. "In this very room."'},
+  {h:'Chapter 3: Thinking It Through',t:'Jamal opened his notebook. "Let\u2019s list what we know. The book was returned. The bookmark fell out near the cart. Oscar shelved books. First graders made glitter dragons here." Bea tapped the page. "What if the book got shelved in the wrong place?"'},
+  {t:'They checked the call number. The dragon book was a story book, so it should be with the fiction books, filed by the author\u2019s last name. The author was Rena Fitch, so it belonged with the F books.'},
+  {t:'They searched the whole F shelf. Not there. They searched the E and G shelves in case it slipped over. Not there either. "Maybe someone borrowed it to look at during class," said Bea. "Who would want a dragon book on glitter-dragon day?"',pic:{bg:'classroom',items:[['book',200,180,2,{c:'#e2433b'}]],label:[['?',300,120,60,'#e2433b']]}},
+  {h:'Chapter 4: Case Closed',t:'They hurried to the first-grade classroom. On the art table sat a stack of drawings, and right underneath them was "The Dragon Who Ate Thunder"! The teacher, Mr. Ruiz, gasped. "We used it to look at the pictures while we made our dragons. I forgot to send it back!"'},
+  {t:'The cousins carried the book back to Mrs. Holloway. She put it right where it belonged, between two other F books. "You used clues, you made a list, and you checked your ideas," she said. "That\u2019s what real detectives do."',pic:{bg:'indoor',items:[['adult',140,236,1,{skin:'#c68642',hair:'#ccc',shirt:'#8a5cff',style:'puffs'}],['kid',240,236,1,Object.assign({},K[1],{pose:'cheer'})],['kid',320,236,1,Object.assign({},K[5],{pose:'cheer'})]]}},
+  {t:'As a reward, Jamal and Bea got to be the first to check out the dragon book. And this time, they made sure to bring it back on time.'}]});
+
+BOOKS.push({id:'g3-storm',grade:'3',title:'Storm Over Central Arkansas',color:'#4a5263',
+ coverSpec:{bg:'storm',items:[['storm',150,150,2.4],['rain',150,240,2],['house',90,330,1.2],['kid',220,390,1.2,Object.assign({},K[5],{face:'wow'})]]},
+ pages:[
+  {t:'It was a hot, sticky afternoon in Conway. Maddie was on the porch when she noticed something. Out to the west, big puffy clouds were growing taller and taller, like giant heads of cauliflower.',pic:{bg:'town',items:[['house',300,200,1.2],['kid',120,236,1,K[5]],['cloud',120,60,1.6],['cloud',260,50,2]]}},
+  {t:'Maddie\u2019s mom was a weather spotter. "Those are cumulonimbus clouds," Mom said. "Thunderstorm clouds. Warm, wet air is rising fast, and it\u2019s building a storm." She opened the weather radar on her phone.'},
+  {t:'On the radar, a band of green, yellow, and red was moving across the map. "Green means light rain," said Mom. "Yellow is heavier. Red means very heavy rain. The storm is near Russellville and heading our way."',pic:{bg:'#1d2b3a',items:[['radar',200,140,1]],label:[['RADAR',200,34,20,'#fff']]}},
+  {t:'Maddie made a storm log in her notebook. 3:15 PM: Wind getting stronger. Trees swaying. 3:25 PM: Sky turning dark gray. The air smells like rain.'},
+  {t:'FLASH! Lightning lit up the sky. Maddie started counting. "One, two, three, four, five..." BOOM! The thunder came. "Sound travels about one mile in five seconds," said Mom. "So that lightning was about one mile away."',pic:{bg:'storm',items:[['storm',200,70,2],['house',200,236,1.2]],label:[['1, 2, 3, 4, 5... BOOM!',200,190,20,'#2b2140']]}},
+  {t:'"When thunder roars, go indoors," said Mom. They went inside. Lightning is electricity jumping from the cloud. It heats the air so fast that the air explodes with sound. That sound is thunder.'},
+  {t:'Rain pounded the roof. Then small balls of ice bounced on the porch: hail! Mom\u2019s phone buzzed with an alert. "Severe Thunderstorm Warning for Faulkner County," it said.',pic:{bg:'storm',items:[['storm',200,60,2],['rain',150,150,1.6],['rain',260,150,1.6],['window',200,236,1.8]]}},
+  {t:'"What\u2019s the difference between a watch and a warning?" asked Maddie. "A watch means the weather could turn dangerous, so get ready," said Mom. "A warning means danger is happening now, so take action." They kept their flashlight and weather radio close.'},
+  {t:'By 4:30, the storm rolled east toward Little Rock. The rain slowed to a sprinkle. Maddie added to her log: 4:40 PM: Storm passing. Temperature dropped from 94 degrees to 76 degrees!'},
+  {t:'When they went back outside, the air felt cool and fresh. A rainbow stretched over the trees. Maddie looked at her storm log and smiled. "I tracked a whole thunderstorm," she said. "Maybe I\u2019ll be a meteorologist someday."',pic:{bg:'town',items:[['sun',340,50],['house',300,200,1.2],['kid',120,236,1,Object.assign({},K[5],{pose:'cheer'})]],label:[['🌈',200,90,70]]}}]});
+
+/* ===== Basket 1 book (3rd grade) ===== */
+const BABE_BOOK={id:'b-babe',grade:'3',basket:1,title:'Babe Ruth: The Kid Who Swung for the Fences',color:'#1d2b5c',
+ coverSpec:{bg:'stadium',items:[['stadium',150,250,1],['diamond',150,350,1.4],['adult',150,370,1.3,{skin:'#ffdbac',hair:'#3b2414',shirt:'#f4f4f4',pants:'#f4f4f4',cap:'#1d2b5c',hold:'bat'}]]},
+ pages:[
+  {h:'A Boy in Baltimore',t:'George Herman Ruth was born in Baltimore, Maryland, in 1895. His family lived above a busy saloon near the docks. George was full of energy and often got into trouble. When he was seven years old, his parents sent him to St. Mary\u2019s Industrial School for Boys.',pic:{bg:'town',items:[['shop',150,200,1.4,{sign:'BALTIMORE'}],['kid',290,236,1.1,Object.assign({},K[2],{cap:'#555'})]]}},
+  {t:'At St. Mary\u2019s, a teacher named Brother Matthias noticed George. Brother Matthias was tall and calm, and he could hit a baseball a mile. He taught George how to play the game. George practiced every chance he got.'},
+  {t:'George could do it all. He could catch, he could pitch, and he could hit the ball harder than anyone at school. People started coming to watch the big kid from St. Mary\u2019s play.',pic:{bg:'stadium',items:[['diamond',200,190,1.4],['kid',200,236,1.1,Object.assign({},K[2],{cap:'#555',hold:'bat'})]]}},
+  {h:'Becoming "Babe"',t:'In 1914, when George was 19, the owner of the Baltimore Orioles, Jack Dunn, signed him to play baseball. George was so young that the other players joked he was Jack Dunn\u2019s new "babe." The nickname stuck. From then on, everyone called him Babe Ruth.'},
+  {t:'That same year, Babe joined the Boston Red Sox. At first, he was a pitcher, and a great one. He helped the Red Sox win the World Series. But Babe loved to hit, and when he hit, the ball went farther than anybody had ever seen.',pic:{bg:'stadium',items:[['stadium',200,150,1.2],['baseball',300,60,2],['adult',140,236,1,{skin:'#ffdbac',hair:'#3b2414',shirt:'#f4f4f4',pants:'#f4f4f4',cap:'#c0392b',hold:'bat'}]]}},
+  {h:'The Sultan of Swat',t:'In 1920, Babe was sold to the New York Yankees. The Yankees let him play every day so he could hit. That year he hit 54 home runs. No one had ever hit that many in one season. Fans packed the ballpark just to see him swing.'},
+  {t:'Babe was so popular that the Yankees built a giant new stadium. It opened in 1923, and Babe hit a home run in the very first game there. People called Yankee Stadium "The House That Ruth Built."',pic:{bg:'stadium',items:[['stadium',200,170,1.4],['pennant',60,80,1.2],['pennant',300,80,1.2,{c:'#c0392b'}]]}},
+  {t:'In 1927, Babe hit 60 home runs in one season, a record that lasted for 34 years. Over his whole career, he hit 714 home runs. He had nicknames like "The Bambino" and "The Sultan of Swat."'},
+  {h:'Running the Bases',t:'Hitting a home run is only half the job. After the ball flies over the fence, the batter must run around the bases in order: first base, second base, third base, and then home plate. If a runner misses a base, he can be called out! Babe made sure to touch every single one.',pic:{bg:'stadium',items:[['diamond',200,150,1.6]],label:[['1st',305,155,16],['2nd',200,50,16],['3rd',95,155,16],['HOME',200,250,16]]}},
+  {t:'Babe never forgot where he came from. He visited children in hospitals and orphanages, signed autographs, and gave away baseballs. He knew how it felt to be a kid who needed someone to believe in him.'},
+  {h:'A Legend',t:'In 1936, Babe Ruth was one of the first five players chosen for the brand-new Baseball Hall of Fame. He died in 1948, but people still talk about him today. When someone hits a huge home run, fans still say it was a "Ruthian" blast.',pic:{bg:'stadium',items:[['stadium',200,150,1.2],['adult',200,236,1,{skin:'#ffdbac',hair:'#3b2414',shirt:'#f4f4f4',pants:'#f4f4f4',cap:'#1d2b5c',pose:'wave'}]]}},
+  {t:'Now it\u2019s your turn to run the bases like Babe. In the basket, you will write code to send a runner to first, second, and third base, and then home. Plan every step. Then press play and see if you hit a home run!'}]};
+
+/* ================= FOURTH GRADE (chapter books, cover picture only) ================= */
+BOOKS.push({id:'g4-pizza',grade:'4',title:'Fraction Trouble at Tony\u2019s Pizza',color:'#c0392b',
+ coverSpec:{bg:'kitchen',items:[['pizza',150,250,2.2,{n:8,eat:3}],['shop',150,400,1.4,{sign:'TONY\u2019S',c:'#fff4d6',awn:'#c0392b'}],['kid',260,400,1,Object.assign({},K[1],{cap:'#c0392b'})]]},
+ chapters:[
+  {h:'Chapter 1: Help Wanted',p:[
+   'Tony\u2019s Pizza had the best crust in town and the worst order-taker in history. His name was Uncle Tony, and he could toss dough higher than the ceiling fan, but he could not keep track of a single order. Pepperoni went to the people who wanted mushrooms. Large pizzas went to tables of two. And whenever somebody asked for "half cheese, half sausage," Uncle Tony looked like he had swallowed an anchovy.',
+   'So when Marco\u2019s summer vacation started, his mom had an idea. "Your uncle needs help," she said. "And you just finished fourth grade. You know fractions." Marco wasn\u2019t sure that fractions and pizza had anything to do with each other. By lunchtime on his first day, he found out they had everything to do with each other.']},
+  {h:'Chapter 2: Halves, Fourths, and Eighths',p:[
+   'The first order came from a family of four. "We want one large pizza," said the dad. "Half cheese and half pepperoni." Uncle Tony started spreading pepperoni across the entire pizza. "Stop!" said Marco. "Half means one of two equal parts. Draw a line straight across the middle. Pepperoni goes on one side only."',
+   'Uncle Tony squinted at the pizza. "So if I cut each half into two pieces, how many slices do I have?" "Four equal slices," said Marco. "Each one is one-fourth. And two of them make one-half. One-half and two-fourths are the same amount of pizza. They\u2019re equivalent fractions."',
+   'Next, a soccer team ordered three large pizzas, each cut into eight slices. "Each slice is one-eighth of a pizza," Marco explained. "Eight-eighths makes one whole pizza. So three pizzas is twenty-four eighths." The coach looked impressed. "Can you come coach my team?"',
+   'The worst mix-up came at dinner. A woman ordered "one-third mushroom." Uncle Tony cut the pizza into four slices and put mushrooms on one. "That\u2019s one-fourth," Marco whispered. "For thirds, you need three equal parts." Uncle Tony groaned and started over. The second pizza was perfect.']},
+  {h:'Chapter 3: Who Ate More?',p:[
+   'On Saturday, twin sisters came in arguing. Ana had eaten three slices of a pizza cut into six. Bella had eaten four slices of the same-size pizza cut into eight. "I ate more because I had four slices!" said Bella. "No, I ate more!" said Ana.',
+   'Marco grabbed a napkin and a pencil. "Ana ate three-sixths. Bella ate four-eighths. Let\u2019s compare." He drew two circles the same size and shaded them in. Both drawings showed exactly half a pizza. "Three-sixths is one-half. Four-eighths is one-half. You ate the same amount!"',
+   'The twins stared at the napkin. Then they started laughing. "Fine," said Bella. "But I\u2019m getting the last breadstick." Uncle Tony took the napkin and taped it on the wall behind the counter. "This," he said, "is the most important drawing in this whole restaurant."']},
+  {h:'Chapter 4: The Fraction Menu',p:[
+   'By the end of the summer, Uncle Tony had a brand-new menu. Marco helped him draw a picture of every way to cut a pizza: halves, thirds, fourths, sixths, and eighths. Next to each picture was a little fact. Two-fourths equals one-half. Two-sixths equals one-third. Eight-eighths equals one whole.',
+   'Customers loved it. Little kids pointed at the pictures and learned to say "one-fourth." Grown-ups ordered pizzas like "two-thirds veggie, one-third ham" just to see if Uncle Tony could do it. He always could.',
+   'On Marco\u2019s last day, Uncle Tony handed him a pizza box. Inside was a pizza with eight slices, each with a different topping. "One-eighth of everything I know how to make," said Uncle Tony. "That\u2019s eight-eighths of thank-you." Marco grinned. It was the best fraction he had ever eaten.']}]});
+
+BOOKS.push({id:'g4-littlerock',grade:'4',title:'The Little Rock Time Machine',color:'#8e44ad',
+ coverSpec:{bg:'river',items:[['capitol',150,260,1.3],['bridge',150,320,.9],['kid',80,400,1.1,Object.assign({},K[4],{face:'wow'})]]},
+ chapters:[
+  {h:'Chapter 1: The Old Pocket Watch',p:[
+   'Caleb\u2019s class was on a field trip to the Old State House in Little Rock when he noticed a brass pocket watch in a glass case. The sign said it had belonged to a riverboat captain. While the guide talked, Caleb leaned close. The watch\u2019s hands began to spin backward. The room blurred, and Caleb grabbed the case to keep from falling.',
+   'When the world stopped spinning, Caleb was standing on a muddy riverbank. There were no buildings, no cars, and no field trip. Just tall trees, the wide brown Arkansas River, and a rocky ledge poking out of the south bank. A man in a long coat was writing in a journal. "La Petite Roche," the man said, pointing at the rock. "The little rock."',
+   'Caleb\u2019s heart pounded. It was the year 1722, and the man was Jean-Baptiste B\u00e9nard de La Harpe, a French explorer. The little rock was a landmark that told travelers on the river where they were. Upriver, on the north bank, rose a much bigger bluff. The little rock was going to give a city its name.']},
+  {h:'Chapter 2: A Capital Is Born',p:[
+   'The pocket watch in Caleb\u2019s hand clicked, and the world blurred again. This time Caleb stood on a dusty street with log cabins and wooden stores. A man was unloading a printing press from a boat. "William Woodruff," the man said, shaking Caleb\u2019s hand. "I\u2019m moving my newspaper, the Arkansas Gazette, here. Little Rock is going to be the new territorial capital." The year was 1821.',
+   'Click. Now it was 1836, and people were cheering in the streets. Arkansas had just become the 25th state in the United States. Caleb looked up at a handsome building with white columns. He recognized it right away. It was the Old State House, the same building his field trip had visited, but it looked brand new.',
+   'Click. Years jumped by. Caleb saw soldiers marching past the Little Rock Arsenal during the Civil War. Later, he saw workers building a grand new State Capitol on the hill west of downtown. Its dome would be finished in 1915. Little Rock was growing from a muddy river town into a real city.']},
+  {h:'Chapter 3: Nine Brave Students',p:[
+   'Click. Caleb stood across the street from a huge brick school. It was Central High School, and the year was 1957. Crowds of angry people lined the sidewalks. Soldiers stood in rows. Nine Black students walked toward the doors with their heads held high.',
+   'Caleb knew this story from school. In 1954, the United States Supreme Court had said that public schools could not keep students apart because of their race. Nine students, now known as the Little Rock Nine, volunteered to be the first Black students at Central High. Many people tried to stop them. The President sent soldiers to protect them so they could go to class.',
+   'Caleb watched one of the girls walk past. She looked scared, but she did not stop walking. "That took so much courage," Caleb whispered. The Little Rock Nine helped change schools across the whole country. Today, Central High is a National Historic Site, and their story is taught everywhere.']},
+  {h:'Chapter 4: Back to Today',p:[
+   'Click. Caleb found himself on a giant bridge high above the river, with joggers and bikers rolling past. It was the Big Dam Bridge, opened in 2006. Downtown, he could see the Clinton Presidential Library, the River Market, and the shining Capitol dome. Somewhere down there was the little rock, still sitting by the river after all these years.',
+   'Click. Caleb blinked. He was back in the Old State House, standing in front of the glass case. The pocket watch was ticking normally. "Caleb?" said his teacher. "You look like you saw a ghost." Caleb smiled. "More like three hundred years of them," he said.',
+   'On the bus ride home, Caleb wrote a list in his notebook: 1722, the little rock. 1821, the capital. 1836, statehood. 1915, the Capitol. 1957, the Little Rock Nine. 2006, the Big Dam Bridge. He looked out the window as the city went by. Every street, he thought, has a story under it.']}]});
+
+BOOKS.push({id:'g4-pond',grade:'4',title:'The Pond That Turned Green',color:'#27ae60',
+ coverSpec:{bg:'pond',items:[['algae',150,330,1.4],['cattail',40,340,1.4],['cattail',260,350,1.3],['frog',150,320,1.4],['fish',100,380,1.4],['kid',230,300,1,K[0]]]},
+ chapters:[
+  {h:'Chapter 1: Something Is Wrong',p:[
+   'Zoey had been visiting Grandma Nell\u2019s pond every summer since she was little. She knew every frog by its croak and every turtle by its shell. The water was usually clear enough to see minnows darting around the rocks. But this July, the pond looked like split-pea soup.',
+   'A thick green scum floated on top. The water smelled strange. Zoey counted only two frogs on the bank, and she didn\u2019t see a single fish jump. "Grandma," she said, "something is wrong with the pond." Grandma Nell frowned. "I noticed it too. Let\u2019s figure out why."',
+   'Zoey decided to think like a scientist. She got a notebook and wrote down everything she noticed. Green scum on the water. Bad smell. Fewer frogs. No jumping fish. Dead fish near the shore. Then she wrote a question at the top of the page: What changed?']},
+  {h:'Chapter 2: Everything Is Connected',p:[
+   'Grandma Nell explained that a pond is an ecosystem, a community of living things and nonliving things that work together. The sun, the water, the plants, the bugs, the fish, the frogs, and the birds are all connected. When one part changes, the others feel it.',
+   'They drew a food chain together. Sunlight helps tiny algae and pond plants grow. Insects and tadpoles eat the algae. Small fish eat the insects. Bigger fish and herons eat the small fish. "Everything has a job," said Grandma. "Even the algae." Pond plants also put oxygen into the water, and fish need that oxygen to breathe.',
+   '"But there\u2019s too much algae now," said Zoey. "Why would algae grow out of control?" Grandma pointed up the hill. "That\u2019s what we need to find out."']},
+  {h:'Chapter 3: The Clue on the Hill',p:[
+   'They followed a little ditch that drained rainwater into the pond. At the top of the hill, a new neighbor had planted a huge, bright green lawn. Bags of fertilizer were stacked by the shed. "Fertilizer helps plants grow," said Zoey slowly. "So when it rains, the fertilizer washes down the hill..."',
+   '"...and into the pond," said Grandma. "It feeds the algae, too." Zoey\u2019s eyes went wide. The extra fertilizer made the algae grow so fast that it covered the water. It blocked sunlight from the plants below. When the algae died, bacteria broke it down and used up the oxygen in the water. Without oxygen, the fish could not breathe.',
+   'Zoey drew the whole chain of events in her notebook, with arrows: fertilizer, rain, runoff, too much algae, less sunlight, less oxygen, fish die, fewer frogs. One change on the hill had knocked the whole ecosystem out of balance.']},
+  {h:'Chapter 4: Bringing Back the Balance',p:[
+   'Zoey and Grandma walked up the hill and knocked on the neighbor\u2019s door. Mr. Alvarez was surprised. "I had no idea," he said. "I just wanted a nice lawn." He agreed to use less fertilizer and never spread it before a rainstorm.',
+   'Then they made a plan to help the pond heal. They planted a strip of tall native grasses and wildflowers between the lawn and the ditch. The roots would soak up rain and catch extra fertilizer before it reached the water. Grandma raked out some of the algae, and they put it in the compost pile.',
+   'It took the rest of the summer, but the pond began to clear. One morning in August, Zoey heard a chorus of frogs. A heron stood in the shallows hunting for fish. "The fish are back," Zoey whispered. She wrote one last line in her notebook: In an ecosystem, everything is connected, including us.']}]});
+
+BOOKS.push({id:'g4-robot',grade:'4',title:'Bolt Has a Mind of Its Own',color:'#7f8c8d',
+ coverSpec:{bg:'classroom',items:[['robot',150,330,2.4],['gear',60,180,1.2],['gear',250,200,1],['kid',250,400,1,Object.assign({},K[5],{face:'wow'})],['ribbon',60,380,1.6,{t:'?'}]]},
+ chapters:[
+  {h:'Chapter 1: The Big Idea',p:[
+   'Nina had entered the Lincoln Elementary Science Fair three years in a row. She had made a volcano, a potato battery, and a model of the solar system. She had never won. This year, she was going to build a robot.',
+   'Her robot would sort recycling. It would roll along a table, use a color sensor to look at each item, and push plastic into the blue bin and paper into the green bin. She named it Bolt. Nina spent weeks building it out of a robotics kit, two motors, a color sensor, and an old lunch box.',
+   'Then came the hard part: the code. Nina wrote instructions step by step. Move forward. Check the color. If the color is blue, turn the arm left. If the color is green, turn the arm right. Repeat. She pressed RUN. Bolt rolled forward... and kept rolling right off the edge of the table.']},
+  {h:'Chapter 2: Bolt Does Whatever It Wants',p:[
+   'Over the next week, Bolt seemed to have a mind of its own. It spun in circles. It pushed a plastic bottle into the paper bin. Once, it drove across the kitchen and knocked over the dog\u2019s water bowl. "Your robot is a menace," said Nina\u2019s big brother.',
+   'Nina wanted to quit. Instead, she remembered what her teacher, Mr. Sato, always said: "Robots only do exactly what we tell them. When a robot does something weird, it\u2019s a clue." Nina got out a notebook and started testing one step at a time. Scientists call this debugging.',
+   'First clue: Bolt fell off the table because her code said "move forward" but never said when to stop. She added a sensor to look for the edge. Second clue: the color sensor got confused in dim light, so it thought blue was green. She added a little light next to the sensor. Bolt was getting better.']},
+  {h:'Chapter 3: Science Fair Disaster',p:[
+   'On the morning of the fair, Bolt worked perfectly at home, six times in a row. Then Nina set it up in the gym. She pressed RUN in front of the judges. Bolt rolled forward, stopped, and then began spinning in circles, beeping like a confused bird. Kids started to giggle.',
+   'Nina\u2019s face burned. But then she noticed something. The gym had big bright lights and a shiny floor. "The light is different here," she told the judges. "My color sensor is getting reflections from the shiny table. Can I try one fix?" The judges nodded.',
+   'Nina put a small cardboard shade over the sensor to block the glare. She explained her thinking out loud: what she observed, what she guessed, and how she would test it. Then she pressed RUN. Bolt rolled forward, looked at a plastic bottle, and pushed it into the blue bin. Then a newspaper went into the green bin. The kids watching started to cheer.']},
+  {h:'Chapter 4: What the Judges Saw',p:[
+   'When the ribbons were handed out, Nina didn\u2019t win first place. She won something she liked even better: the Judges\u2019 Award for Problem Solving. "Lots of projects work," said one judge. "Yours broke, and you fixed it right in front of us. That\u2019s what real engineers do."',
+   'Nina put the ribbon on Bolt\u2019s lunch-box head. At home, she made a list of upgrades for next year: a bigger arm, a sensor for metal cans, and maybe some wheels that didn\u2019t squeak. Her brother peeked at the list. "Can it clean my room?" he asked. "Maybe," said Nina. "But you\u2019d have to write very clear instructions."',
+   'That night, Bolt sat on Nina\u2019s desk with its blue ribbon. It didn\u2019t really have a mind of its own. It had Nina\u2019s mind, one line of code at a time.']}]});
+
+BOOKS.push({id:'g4-greers',grade:'4',title:'Lost and Found at Greers Ferry Lake',color:'#1f6fa8',
+ coverSpec:{bg:'lake',items:[['pine',40,330,1.6],['pine',270,320,1.4],['tent',150,360,1.2],['campfire',230,380,1],['kid',90,390,1,K[2]],['kid',180,400,1,K[3]]]},
+ chapters:[
+  {h:'Chapter 1: Camp at Dam Site',p:[
+   'Every June, the Harper family went camping at Greers Ferry Lake in Heber Springs. This year, they set up their tents at Dam Site Park, one of the Corps of Engineers parks right on the water. Cousins Wyatt and Kenzie, both ten, had their own tent for the very first time. They felt very grown-up.',
+   'The lake sparkled blue and green, with rocky bluffs and pine-covered hills all around. Uncle Ray pointed across the water at a tall, rounded hill. "That\u2019s Sugar Loaf Mountain," he said. "People hike to the top for the view." Boats zipped by, and an osprey dove into the water and came up with a fish.',
+   'Before the cousins went off to explore, Aunt Lisa handed each of them a whistle on a string and a water bottle. "Stay on the trail," she said. "Be back before supper. And if you ever get lost, remember: hug a tree and blow that whistle." Wyatt rolled his eyes. "We\u2019re not going to get lost."']},
+  {h:'Chapter 2: Off the Trail',p:[
+   'The trail wound through oak and pine trees above the lake. It was easy to follow for a while. Then Kenzie spotted a deer and a spotted fawn through the trees. "Let\u2019s get closer," she whispered. They followed the deer off the trail, down a slope, and around a big rock.',
+   'When the deer bounded away, the cousins looked around. Every tree looked the same. Every rock looked the same. They couldn\u2019t hear any boats or see the lake. "The trail is that way," said Wyatt, pointing. "No, it\u2019s that way," said Kenzie, pointing the opposite direction. The woods suddenly felt very big and very quiet.',
+   'Wyatt\u2019s stomach dropped. The sun was getting lower. They walked one direction, then another, and only got more confused. Kenzie\u2019s eyes filled with tears. "We\u2019re lost," she said. Wyatt took a deep breath. "Okay. What did Aunt Lisa say?"']},
+  {h:'Chapter 3: S.T.O.P.',p:[
+   'Kenzie wiped her eyes and remembered something from her scout meeting. "S.T.O.P.," she said. "Stop. Think. Observe. Plan." They stopped walking, because wandering around would only take them farther away. They sat down on a log and drank some water.',
+   'They thought. Their family knew which trail they took. People would come looking. The best plan was to stay in one place, where searchers could find them. They observed. They had two whistles, two water bottles, a granola bar, and jackets. There was a clearing nearby where they could be seen from above.',
+   'Then they made a plan. They moved to the edge of the clearing and sat next to a big oak tree. Every few minutes, they blew their whistles three times. Three blasts is a signal for help, and a whistle carries much farther than a voice and doesn\u2019t make you hoarse. Wyatt tied his bright orange jacket to a low branch so it could be spotted. They split the granola bar and kept blowing.']},
+  {h:'Chapter 4: Found',p:[
+   'The sun dipped behind the hills, and the woods turned gold, then gray. Kenzie was scared, but she kept blowing her whistle. Wyatt kept talking to her about funny things, like the time Uncle Ray fell out of the canoe. Staying calm, they discovered, was its own kind of job.',
+   'Then they heard it: three whistle blasts, far away. Then a voice. "Wyatt! Kenzie!" It was Uncle Ray, with a park ranger carrying a flashlight. The cousins jumped up and blew their whistles as hard as they could. In minutes, they were wrapped in hugs. "You did everything right," said the ranger. "You stayed put and you made noise. That made you easy to find."',
+   'Back at Dam Site Park, they ate hot dogs by the campfire and watched the stars come out over Greers Ferry Lake. Aunt Lisa didn\u2019t say "I told you so" even once. The next morning, Wyatt and Kenzie hiked to the top of Sugar Loaf Mountain. This time, they stayed on the trail the whole way, and the view of the lake was worth every step.']}]});
+
+/* ================= FIFTH GRADE ================= */
+BOOKS.push({id:'g5-store',grade:'5',title:'Decimals at the School Store',color:'#2f74d0',
+ coverSpec:{bg:'classroom',items:[['store',150,330,1.6],['coin',60,380,1.8,{t:'25¢'}],['dollar',230,380,1.6],['kid',150,400,.9,K[4]]]},
+ chapters:[
+  {h:'Chapter 1: The Store Manager',p:[
+   'When Principal Grant announced that a fifth grader would run the school store this year, Darius raised his hand so fast he nearly fell out of his chair. The school store was a tiny room by the gym with shelves full of pencils, erasers, folders, and glitter gel pens. It opened every Friday morning, and the money went toward the spring field trip.',
+   'Darius got the job. On his first day, Ms. Reyes, the math teacher, handed him a price list, a cash box, and a notebook. "Every penny has to be counted," she said. "Money is written in decimals. The number to the left of the decimal point is dollars. The numbers to the right are cents." Darius looked at the list. Pencil: $0.25. Eraser: $0.50. Folder: $0.75. Gel pen: $1.25. Notebook: $2.10.',
+   '"Easy," said Darius. Ms. Reyes smiled. "We\u2019ll see on Friday."']},
+  {h:'Chapter 2: The Friday Rush',p:[
+   'On Friday, the line went all the way down the hall. The first customer, a second grader, wanted a pencil and an eraser. Darius lined up the decimal points to add: $0.25 plus $0.50. "That\u2019s $0.75," he said. She paid with a dollar. Darius subtracted: $1.00 minus $0.75 is $0.25. He handed her a quarter.',
+   'Next, a fourth grader bought two gel pens and a notebook. Darius wrote it down: $1.25 + $1.25 + $2.10. He lined up the decimal points carefully, the way Ms. Reyes showed him. The cents added up to 60 cents, and the dollars added up to 4 dollars. "That\u2019s $4.60." The boy paid with a five-dollar bill, and Darius counted up from $4.60 to $5.00 to make 40 cents in change: a quarter, a dime, and a nickel.',
+   'The bell rang, and the line finally disappeared. Darius sank into his chair. He had sold 31 items. He was pretty sure he had been perfect.']},
+  {h:'Chapter 3: The Missing Dollar',p:[
+   'At the end of the day, Darius counted the cash box. He started with $10.00 in change that morning, and his notebook said he sold $27.85 worth of supplies. So the box should have $37.85. He counted twice. There was only $36.85. One whole dollar was missing!',
+   'His stomach dropped. Had someone taken it? Had he dropped it? He checked under the shelves and in his pockets. Nothing. Then Ms. Reyes sat down next to him. "Before you decide something was stolen," she said, "check your math. Mistakes with decimals are very common."',
+   'Darius went through every sale in his notebook. On the fourteenth line, he found it. A girl had bought a notebook for $2.10 and a pencil for $0.25. He had written the total as $3.35 instead of $2.35. He had lined up the 2 in the wrong place. The money was never missing. He had just written down a dollar that was never there.']},
+  {h:'Chapter 4: The Field Trip Fund',p:[
+   'After that, Darius made a rule for himself: always line up the decimal points, and always check with estimating. If a notebook is about $2 and a pencil is about 25 cents, the total should be a little more than $2, not more than $3. Estimating helped him catch mistakes before they happened.',
+   'By May, the school store had raised $412.50 for the field trip. Darius made a chart showing how much they earned each month, with the decimals lined up in perfect columns. Ms. Reyes hung it in the hallway.',
+   'On the bus to the science museum, Principal Grant stood up and thanked him in front of everyone. "Our store manager made every penny count," he said. Darius grinned. "Every penny," he said, "and every decimal point."']}]});
+
+BOOKS.push({id:'g5-raindrop',grade:'5',title:'The Long Trip of Drip',color:'#2980b9',
+ coverSpec:{bg:'ocean',items:[['raindrop',150,300,3],['sun',250,80,1.2],['cloud',70,140,1.4],['cloud',220,170,1]]},
+ chapters:[
+  {h:'Chapter 1: Lifted by the Sun',p:[
+   'Drip was a drop of water floating near the top of the ocean, warm and lazy in the afternoon sun. She had been in the ocean for what felt like forever, swirling with fish and bumping into seaweed. Then, one hot day, the sunlight felt different. Drip started to feel lighter and lighter, until she wasn\u2019t a drop at all.',
+   'She had turned into water vapor, an invisible gas. This is called evaporation. The sun\u2019s heat gives water molecules enough energy to break free from the liquid and rise into the air. Drip floated up past seagulls, past a sailboat, and high into the sky. Below her, the ocean looked like a giant blue blanket.',
+   'Drip wasn\u2019t alone. Millions of other water molecules were rising too. Some came from the ocean, some from lakes and rivers, and some even came from the leaves of trees. Plants release water vapor through tiny openings in their leaves. That\u2019s called transpiration. "We\u2019re all going on the same trip," said a vapor molecule from a palm tree.']},
+  {h:'Chapter 2: Cloud City',p:[
+   'The higher Drip rose, the colder the air became. Brrr. As she cooled, she slowed down and started sticking to a tiny speck of dust floating in the air. Other water molecules stuck to it too. Together, they became a tiny liquid droplet again. This is called condensation.',
+   'Drip looked around. She was surrounded by billions of tiny droplets, all crowded together. "Welcome to the cloud," said her neighbor. A cloud is made of countless little droplets or ice crystals, so small and light that they float. The wind pushed the cloud over the ocean, across a beach, and toward a long range of mountains.',
+   'As the cloud floated up the mountainside, it got colder and colder. Droplets bumped into each other and joined together, growing bigger and heavier. Drip joined three droplets, then ten, then a hundred. Soon she was so heavy that the air couldn\u2019t hold her up anymore.']},
+  {h:'Chapter 3: The Big Fall',p:[
+   'Whoosh! Drip fell out of the cloud as a raindrop. This is called precipitation: water falling from clouds as rain, snow, sleet, or hail. Higher up the mountain, where the air was below freezing, her friends were falling as snowflakes. Drip fell through the air and splashed onto a pine needle, then slid off onto the forest floor.',
+   'Some of the water around her soaked into the soil and became groundwater, moving slowly underground through rock and sand. Some of it was sucked up by tree roots. But Drip rolled downhill with a crowd of other raindrops, joining a trickle, then a creek, then a rushing mountain stream. This is called collection, or runoff.',
+   'The stream tumbled over rocks and waterfalls, and Drip giggled the whole way down. A trout swam past her. A deer bent down and took a drink, and Drip barely escaped being swallowed. The stream joined a river, and the river grew wider and slower as it flowed toward the sea.']},
+  {h:'Chapter 4: Around Again',p:[
+   'Weeks later, Drip floated past a city, under bridges, and through the gates of a dam. Finally, the river opened up into the ocean. The water tasted salty again. Drip was home. She floated near the surface, warm and lazy, right where her trip had started.',
+   'Drip realized something amazing. The water on Earth is used over and over. The same water that dinosaurs drank millions of years ago is still here today, moving through the water cycle: evaporation, condensation, precipitation, and collection. Nothing is wasted. The water just keeps going around and around.',
+   'The sun came out, hot and bright. Drip felt herself getting lighter. "Here we go again," she said with a smile, and up she floated, ready for her next adventure.']}]});
+
+BOOKS.push({id:'g5-banner',grade:'5',title:'By the Dawn\u2019s Early Light',color:'#1d2b5c',
+ coverSpec:{bg:'harborNight',items:[['fort',150,300,1.3],['rocketsglare',150,200,1.2],['ship',230,380,.8],['star',40,60,1.2,{c:'#fff'}],['star',270,90,1,{c:'#fff'}]]},
+ chapters:[
+  {h:'Chapter 1: Lost in 1814',p:[
+   'Owen was supposed to be writing a report about the War of 1812. Instead, he was spinning an old brass compass he had found at his grandmother\u2019s house in Baltimore. As the needle whirled, the room tilted, and Owen landed hard on a dirt road. Rows of men in mismatched coats marched past him carrying muskets. A drummer boy, about Owen\u2019s age, beat a steady rhythm.',
+   '"Fall in, boy!" shouted a sergeant, and before Owen could explain, he was marching with the Maryland militia. The drummer boy, whose name was Samuel, whispered the news. It was September 1814. The United States was at war with Great Britain. Just weeks before, British soldiers had marched into Washington, D.C., and burned the White House and the Capitol. Now the British were coming for Baltimore.',
+   'Owen marched for hours. His feet ached, and the dust made him cough. The soldiers were farmers, shopkeepers, and blacksmiths, not professional fighters. But they had dug miles of trenches around the city. "Baltimore will not burn," Samuel said firmly.']},
+  {h:'Chapter 2: A Lawyer on a Mission',p:[
+   'That night, a captain called for a runner to carry a letter to the harbor. Owen was picked. At the docks, he handed the letter to a serious man with tired eyes. "Francis Scott Key," the man said. Owen nearly dropped his jaw. He knew that name from music class.',
+   'Mr. Key was a lawyer from Georgetown. The British had arrested his friend, an elderly doctor named William Beanes. Mr. Key and another American, Colonel John Skinner, had sailed out to the British fleet under a flag of truce to ask for the doctor\u2019s release. The British agreed. But there was a problem: Mr. Key had seen the British battle plans, so they would not let him go until the attack on Baltimore was over.',
+   'Somehow, in the confusion of boats and orders, Owen ended up aboard the American truce ship with Mr. Key, Colonel Skinner, and Dr. Beanes. The ship was held behind the British warships, anchored in the river several miles from Fort McHenry, the star-shaped fort that guarded Baltimore\u2019s harbor.']},
+  {h:'Chapter 3: Rockets and Bombs',p:[
+   'On the morning of September 13, the British ships began firing at Fort McHenry. Owen pressed his face to the small window of the ship\u2019s cabin. Enormous bomb ships launched heavy shells that arced high across the sky and exploded with a roar. Some burst in the air like fireworks. Others crashed into the fort.',
+   'All day and all through the stormy night, the attack went on. The British also fired Congreve rockets, which streaked through the dark with fiery red tails. Owen watched the rockets\u2019 red glare light up the clouds. Each time a bomb burst, he could see the fort for just a second, and above it, a flag still flying.',
+   'Mr. Key paced the deck. He could not sleep. If the fort fell, Baltimore would be next. Owen thought about Samuel and the soldiers in the trenches. Rain poured down. Around one in the morning, the guns grew quieter. Then, before dawn, everything went silent. Owen\u2019s heart pounded. Silence could mean the fort had surrendered.']},
+  {h:'Chapter 4: The Flag Was Still There',p:[
+   'As the sky slowly turned gray, Mr. Key raised his spyglass toward the fort. Owen held his breath. Through the morning mist, they saw it: a gigantic American flag, with fifteen stars and fifteen stripes, rising over Fort McHenry. The fort had not fallen. Baltimore was safe!',
+   'Owen felt like cheering until his voice gave out. The flag was so big, more than forty feet long, that it could be seen for miles. It had been sewn by a Baltimore flag maker named Mary Pickersgill and the girls who worked with her. Mr. Key\u2019s eyes filled with tears. He pulled a letter from his pocket, turned it over, and began to write on the back.',
+   'Owen leaned close and read the words as they appeared. "O say can you see by the dawn\u2019s early light..." Mr. Key was writing a poem about everything they had just seen: the rockets\u2019 red glare, the bombs bursting in air, and the flag that was still there. Later, the poem was printed and set to music, and in 1931 it became the national anthem of the United States, "The Star-Spangled Banner."',
+   'The compass in Owen\u2019s pocket began to spin. When the world settled, he was back in his grandmother\u2019s kitchen. His report was still blank. But now he knew exactly what to write. The next time Owen sang the anthem at a ballgame, he closed his eyes and saw that flag rising through the morning mist.']}]});
+
+BOOKS.push({id:'g5-moon',grade:'5',title:'Mission to the Moon',color:'#34495e',
+ coverSpec:{bg:'space',items:[['moon',150,260,3.2],['earth',250,80,1.2],['rocket',80,170,1.4],['astronaut',150,400,1.4]]},
+ chapters:[
+  {h:'Chapter 1: Lift-Off',p:[
+   'Imani Brooks was twelve years old and strapped into a seat on the most powerful rocket ever built. She had won a national essay contest, and the prize was a spot as the student ambassador on a Moon mission with three astronauts. "T-minus ten," said Mission Control. Imani\u2019s heart beat faster than the countdown.',
+   'At zero, the engines roared. The whole rocket shook, and Imani was pressed back into her seat by a force three times stronger than gravity on Earth. In about eight minutes, the shaking stopped. Imani\u2019s pencil floated up in front of her face. They were in orbit, falling around Earth so fast that everything inside the spacecraft seemed weightless.',
+   'Commander Diaz smiled. "Next stop: the Moon. About 239,000 miles away." Imani looked out the window at Earth, glowing blue and white. "How long will it take?" she asked. "About three days," said the commander. "That\u2019s faster than you can drive across the United States."']},
+  {h:'Chapter 2: Halfway There',p:[
+   'Living in space was strange and wonderful. Imani ate tortillas instead of bread because crumbs could float into the equipment. She slept in a sleeping bag strapped to the wall. Water formed wobbly floating balls. Without gravity pulling on her spine, she even grew about an inch taller for a while.',
+   'On the second day, Imani looked back and gasped. Earth was a round ball she could cover with her thumb. "There\u2019s no air out here," explained Dr. Chen, the mission scientist, "so there\u2019s nothing to scatter sunlight. That\u2019s why space looks black, even in daytime." Imani wrote it in her journal for her class back home.',
+   'As they got closer, the Moon grew bigger and bigger in the window. It was gray and covered with craters, huge bowl-shaped holes made by space rocks crashing into it over billions of years. The Moon has no air and no weather, so nothing wipes the craters away. Some of them are older than the dinosaurs.']},
+  {h:'Chapter 3: Footprints',p:[
+   'The landing craft touched down with a gentle bump near the Moon\u2019s south pole. Imani stayed in the lander to talk with students on Earth while Commander Diaz and Dr. Chen stepped out in their spacesuits. "It\u2019s like walking on powdered sugar," the commander reported. The fine gray dust on the Moon is called regolith.',
+   'The astronauts bounced instead of walking. The Moon has only about one-sixth of Earth\u2019s gravity. A person who weighs 90 pounds on Earth would weigh only about 15 pounds on the Moon. Dr. Chen dropped a hammer and a feather at the same time. With no air to slow the feather down, they hit the ground at exactly the same moment.',
+   'Then came the most important part of the mission. Near the south pole are deep craters where sunlight never reaches. Scientists think water ice may be hiding there. Dr. Chen drilled a sample from the shadowed ground and sealed it in a container. "If there\u2019s water," she said, "future explorers could drink it, breathe it, and even turn it into rocket fuel."']},
+  {h:'Chapter 4: Earthrise',p:[
+   'On their last day orbiting the Moon, Imani watched something she would never forget. As the spacecraft came around the edge of the Moon, Earth rose over the gray horizon, bright blue and white against the black sky. Astronauts call it Earthrise.',
+   'Imani thought about the first astronauts who landed on the Moon in 1969. Neil Armstrong and Buzz Aldrin had left footprints there that are still there today, because there is no wind or rain to erase them. "Our footprints will last for millions of years too," Imani said. She felt tiny and huge at the same time.',
+   'Three days later, the capsule splashed down in the Pacific Ocean under three giant parachutes. When Imani visited her school the next week, she brought her journal and a photo of Earthrise. "Space is not just for astronauts," she told the class. "It needs scientists, engineers, writers, doctors, and dreamers. It needs you."']}]});
+
+BOOKS.push({id:'g5-dogwash',grade:'5',title:'Suds and Buds Dog Wash',color:'#16a085',
+ coverSpec:{bg:'town',items:[['tub',150,350,1.6],['dog',150,310,1.2],['kid',60,400,1,Object.assign({},K[0],{pose:'cheer'})],['kid',240,400,1,Object.assign({},K[1],{pose:'wave'})],['hose',200,400,.8]]},
+ chapters:[
+  {h:'Chapter 1: The Plan',p:[
+   'Kayla and Jordan had been best friends since kindergarten. They lived three houses apart, rode the same bus, and shared every secret. So when summer started and they both wanted money for new bikes, they decided to start a business together. "Dogs," said Kayla. "Everybody on our street has a dog, and every dog needs a bath."',
+   'They called it Suds and Buds Dog Wash. Jordan made bright flyers with paw prints. Kayla wrote a price list: Small dogs $8. Big dogs $12. Extra-muddy dogs $15. They set up two plastic tubs in Kayla\u2019s driveway with a hose, towels, and dog shampoo that smelled like coconuts.',
+   'Their first customer was Mrs. Kowalski\u2019s tiny poodle, Princess. Princess was easy. She stood perfectly still and looked like a fluffy cloud when they were done. "We\u2019re going to be rich," said Jordan.']},
+  {h:'Chapter 2: The Great Escape',p:[
+   'Their second customer was a huge, muddy Labrador named Moose. Moose did not like baths. As soon as the water touched him, he leaped out of the tub, shook suds all over both of them, and ran straight into Mr. Patel\u2019s flower garden. It took them forty-five minutes to catch him.',
+   'By the end of the first week, they had washed eleven dogs. But they also had a problem: they were arguing. Kayla thought Jordan spent too long making things look nice. Jordan thought Kayla was bossy about the schedule. On Saturday, Kayla said, "Fine, I\u2019ll just do it myself!" and Jordan went home and slammed the door.',
+   'That night, Jordan couldn\u2019t sleep. It wasn\u2019t about the bikes anymore. It felt awful to be mad at her best friend. Three houses down, Kayla was staring at the ceiling and feeling exactly the same way.']},
+  {h:'Chapter 3: Talking It Out',p:[
+   'On Monday, Kayla showed up at Jordan\u2019s door with two popsicles. "I\u2019m sorry I was bossy," she said. "I was worried we wouldn\u2019t have enough time for all the dogs." Jordan took a popsicle. "I\u2019m sorry I slammed the door. I just like doing things carefully."',
+   'They sat on the porch and figured it out. They were good at different things. Kayla was great at planning and talking to customers. Jordan was great at grooming and making the dogs look amazing. "What if we split the jobs?" said Jordan. Kayla would handle the schedule and the money. Jordan would be head groomer.',
+   'They also made a rule: if one of them got upset, they would take five minutes, then talk about it instead of walking away. They shook on it, then laughed, because both their hands were sticky from the popsicles.']},
+  {h:'Chapter 4: The Best Summer',p:[
+   'With the new plan, Suds and Buds ran like a machine. Kayla kept a calendar with every appointment. Jordan gave each dog a bandana and a photo for the customer. Word spread around the neighborhood. By July, they had a waiting list. Even Moose came back, and this time they put a leash on him first.',
+   'In August, they counted their money. After buying shampoo and towels, they had earned $384. That was enough for two new bikes. They rode them up and down the street with Princess the poodle trotting beside them.',
+   'On the last day of summer, they washed one final dog for free: Kayla\u2019s old beagle, Biscuit. As the sun set, the two friends sat on the curb, tired and soapy. "Same business next summer?" asked Jordan. "Same best friend next summer," said Kayla. "The business is just a bonus."']}]});
+
+/* ================= SIXTH GRADE ================= */
+BOOKS.push({id:'g6-5k',grade:'6',title:'Pace Yourself',color:'#d35400',
+ coverSpec:{bg:'town',items:[['track',150,330,.8],['stopwatch',240,150,1.8],['kid',150,380,1.3,Object.assign({},K[1],{pose:'cheer',shirt:'#ff7a1a'})]]},
+ chapters:[
+  {h:'Chapter 1: The Sign-Up Sheet',p:[
+   'The flyer on the cafeteria wall said: COMMUNITY 5K FUN RUN, OCTOBER 12. Ezra had never run more than one lap around the track without stopping to breathe like a broken accordion. But his older sister ran cross-country, and he was tired of hearing about it. He signed his name before he could change his mind.',
+   'That night, he looked it up. A 5K is five kilometers, which is about 3.1 miles. One lap around the school track is a quarter mile. Ezra did the math. "Twelve and a half laps?" he said out loud. His sister laughed from the other room. "Better start training."',
+   'His math teacher, Mr. Abara, also coached the running club. "Keep a training log," he told Ezra. "Write down your distance and your time every run. Numbers will tell you the truth, even when your legs are lying to you."']},
+  {h:'Chapter 2: Ratios on the Road',p:[
+   'Ezra\u2019s first run was rough. He ran one mile in 14 minutes, and he had to walk part of it. Mr. Abara showed him how to find his pace, which is a rate: minutes per mile. "Your pace is 14 minutes per mile," he said. "If you kept that pace for 3.1 miles, how long would the 5K take?" Ezra multiplied: 14 \u00d7 3.1 = 43.4 minutes.',
+   'The training plan was simple. Run three days a week. Use a run-walk ratio. In week one, Ezra ran for 2 minutes and walked for 1 minute, a ratio of 2 to 1. Every week, the ratio changed: 3 to 1, then 4 to 1, then 5 to 1. By week six, he could run for 10 minutes and walk for just 1.',
+   'Ezra noticed something about ratios. In week one, he was running 2 out of every 3 minutes. That was two-thirds of the time. In week six, he was running 10 out of every 11 minutes. His running fraction kept getting bigger, even though he was only adding one minute at a time.']},
+  {h:'Chapter 3: Percent Better',p:[
+   'After eight weeks, Ezra ran a full mile without stopping. He looked at his stopwatch: 11 minutes. He opened his log and compared it to his first mile. "I cut 3 minutes off," he told Mr. Abara. "How much better is that, as a percent?"',
+   'Mr. Abara wrote it on the whiteboard. "Change divided by the original, times 100. Your time went down by 3 minutes. Your original time was 14 minutes. Three divided by fourteen is about 0.21. That\u2019s a 21 percent improvement." Ezra felt like he had grown three inches.',
+   'But in week nine, Ezra caught a cold and missed four runs. When he came back, his mile time went up to 12 minutes. He felt like quitting. Mr. Abara pointed at the log. "Look at the whole chart, not just one week. You\u2019re still about 14 percent faster than when you started. Setbacks are part of the data."']},
+  {h:'Chapter 4: Race Day',p:[
+   'On October 12, Ezra lined up with three hundred other runners. His goal was to finish in under 36 minutes. At his training pace of about 11 and a half minutes per mile, he figured 3.1 miles would take about 35.7 minutes. It would be close.',
+   'The first mile went too fast. Excited, he ran it in 10 minutes. By the second mile, his legs burned. He remembered his log and slowed down to his steady pace. At mile three, his sister was standing on the sidewalk, shouting his name. Ezra sprinted the last tenth of a mile with everything he had.',
+   'The clock said 34:52. He had beaten his goal by over a minute. Later, Ezra figured out that his race pace was about 11 minutes and 15 seconds per mile, 20 percent faster than his very first training run. His sister gave him a high five. "Cross-country tryouts are in the spring," she said. Ezra grinned and opened his log to a fresh page.']}]});
+
+BOOKS.push({id:'g6-dig',grade:'6',title:'Secrets in the Sand',color:'#b9770e',
+ coverSpec:{bg:'dig',items:[['pyramid',150,250,1.6],['dig',150,330,1],['jar',230,370,1.6],['trowel',80,380,1.6],['kid',150,400,1,Object.assign({},K[3],{cap:'#e8c47a'})]]},
+ chapters:[
+  {h:'Chapter 1: The Grid',p:[
+   'Layla stepped off the jeep into blazing sunlight. In the distance, the pyramids of Giza shimmered in the heat. Her aunt, Dr. Samira Haddad, was an archaeologist, and this summer Layla was joining her team in Egypt. "This isn\u2019t a treasure hunt," Aunt Samira warned. "It\u2019s a careful science."',
+   'The dig site was divided into a grid of square pits, each two meters wide, marked with string and stakes. Every pit had a number. "Location is everything," said Aunt Samira. "If we find a piece of pottery, we write down exactly where it was and how deep. Once we dig something up, we can never put it back exactly the same. Our notes are the only record."',
+   'Layla\u2019s first tools were not shovels. They were a small trowel, a soft brush, a bucket, and a sieve. She learned to scrape the dirt away a few millimeters at a time, then sift every bucket through the screen so nothing small was missed.']},
+  {h:'Chapter 2: Layers of Time',p:[
+   'After a week, Layla\u2019s pit was a meter deep. Aunt Samira pointed at the wall of the pit. It had stripes: tan sand on top, then a dark gray layer, then reddish clay, then more sand. "Those layers are called strata," she said. "Usually, the deeper you go, the older the layer. Each one is like a page in a history book."',
+   'The dark gray layer had bits of charcoal in it. "This was a fire," said Aunt Samira. "Maybe a kitchen hearth." In the reddish clay, Layla found pieces of broken pottery, called sherds. She brushed one off carefully. It had a painted blue line on it.',
+   'The team cleaned each sherd, numbered it, and photographed it. A pottery expert looked at the blue paint and the shape of the rim. "This style was used about 4,500 years ago," she said. "During the Old Kingdom, when the pyramids of Giza were being built." Layla stared at the little piece of clay in her hand. Someone had made this pot while the Great Pyramid was still rising.']},
+  {h:'Chapter 3: The Workers\u2019 Village',p:[
+   'As the team uncovered more, they found mud-brick walls, a bread oven, fish bones, and grinding stones for making flour. "This wasn\u2019t a tomb," said Aunt Samira. "This was a neighborhood. People lived here." Archaeologists now know that the pyramids were not built by slaves, as people once believed. They were built by paid workers and skilled craftsmen, who lived in villages near the building sites.',
+   'Layla imagined it: families baking bread, kids running between houses, workers coming home tired and dusty from moving giant stones. Ancient Egyptians were farmers, bakers, builders, and artists. They depended on the Nile River, which flooded every year and left rich black soil for growing wheat and barley.',
+   'Near the bread oven, Layla\u2019s brush hit something smooth. She slowed down, brushing gently for an hour. It was a small clay jar, still whole, with a stopper made of mud. Aunt Samira knelt beside her. "Don\u2019t pull it out yet," she said. "First, we draw it, measure it, and photograph it exactly where it lies."']},
+  {h:'Chapter 4: Reading the Past',p:[
+   'Back at the lab, the team carefully opened the jar. Inside were dried seeds of barley and a tiny blue charm shaped like an eye. It was the Eye of Horus, an ancient Egyptian symbol of protection and good health. Nearby, the team found a sherd with a few painted hieroglyphs, the picture-writing of ancient Egypt.',
+   'An expert in hieroglyphs studied the sherd with a magnifying glass. "It\u2019s the name of a work crew," she said. "The builders were organized into teams, and the teams gave themselves names, like a sports team." Layla wondered who had tucked the little eye charm into the jar with the seeds. A mother? A farmer? A kid like her?',
+   'On her last day, Layla wrote a final entry in her field notebook: "Archaeology isn\u2019t about gold. It\u2019s about ordinary people. Every sherd and seed tells part of their story." Aunt Samira read it and smiled. "Spoken like a real archaeologist," she said. "Same time next summer?"']}]});
+
+BOOKS.push({id:'g6-body',grade:'6',title:'The Inside Story',color:'#c0392b',
+ coverSpec:{bg:'body',items:[['submarine',150,200,2.2],['rbc',60,320,2],['rbc',240,300,1.6],['wbc',150,350,1.6],['heart',240,380,1.4]]},
+ chapters:[
+  {h:'Chapter 1: Shrink!',p:[
+   'Theo\u2019s science class was on a field trip to the BioLab Museum, where the newest exhibit was a ride called "The Inside Story." Visitors sat in a tiny simulator pod and watched a movie about the human body. But when Theo pressed the big red button, the pod didn\u2019t just play a movie. It flashed, buzzed, and shrank. Theo and his lab partner, Grace, were suddenly smaller than a grain of salt.',
+   'A calm computer voice spoke. "Welcome aboard. Your submarine has been reduced to 0.01 millimeters. You are now entering the bloodstream of our volunteer, Mr. Hayes, through a blood vessel in his hand. Please keep your arms inside the vehicle." Theo and Grace looked at each other. "Mr. Hayes," said Grace. "Our science teacher."',
+   'The sub zoomed into a tunnel lined with red. All around them floated thousands of red discs, shaped like donuts without the holes all the way through. "Red blood cells," said the computer. "They carry oxygen from the lungs to every cell in the body. One drop of blood has millions of them."']},
+  {h:'Chapter 2: Cells Everywhere',p:[
+   'The submarine slowed beside the wall of a blood vessel. Through the window, they could see it was made of tiny building blocks. "Cells," said Grace. "Everything in the body is made of cells." The computer agreed. "The human body contains trillions of cells. Each one has a membrane around it, a nucleus with instructions inside, and mitochondria that turn food into energy."',
+   'Cells that do the same job group together to form tissues. Tissues form organs, like the heart and lungs. Organs work together in body systems. "It\u2019s like a school," said Theo. "Students make classes, classes make grades, and grades make the whole school." "Accurate," said the computer.',
+   'Suddenly, a big white blob rolled toward them, wobbling like a jellyfish. "White blood cell approaching," said the computer. "White blood cells defend the body against germs. It may think we are an invader." The white blood cell stretched around the sub. Theo yelled, and the sub fired its engines and slipped away just in time.']},
+  {h:'Chapter 3: The Pump and the Air',p:[
+   'The current grew stronger and stronger, pushing them toward a giant muscle that thumped like a drum. "The heart," said the computer. "It is a pump with four chambers. It beats about 100,000 times a day." The sub was pulled into the right side of the heart, squeezed, and pushed out toward the lungs. This is the circulatory system.',
+   'In the lungs, the blood vessels became tiny and thin. They wrapped around millions of little air sacs called alveoli, like grapes in a bunch. Theo watched as the red blood cells around them changed from dark red to bright red. "Oxygen is passing from the air into the blood," Grace said. "And carbon dioxide is going out, so Mr. Hayes can breathe it away." This is the respiratory system.',
+   'The sub rode the bright red blood back to the left side of the heart. With one powerful squeeze, the heart shot them out into the body\u2019s biggest artery, the aorta. "Whoa!" they both shouted. It was better than any roller coaster.']},
+  {h:'Chapter 4: Teamwork',p:[
+   'The sub traveled through the stomach, where acid and muscles were breaking down Mr. Hayes\u2019s lunch, and into the small intestine, where tiny fingerlike villi absorbed nutrients into the blood. "The digestive system," said Grace, taking notes. They even passed a nerve and watched electrical signals race along it. "The nervous system sends messages faster than a race car," said the computer.',
+   '"I get it now," said Theo. "None of these systems works alone. The digestive system gets the food, the respiratory system gets the oxygen, the circulatory system delivers both, and the nervous system tells everything what to do." "Correct," said the computer. "Now returning to normal size."',
+   'There was a flash and a buzz, and they were back in the museum, full size. Mr. Hayes was standing outside the pod. "How was the movie?" he asked. Theo and Grace looked at each other. "Mr. Hayes," said Grace, "you should really thank your white blood cells. They work very hard."']}]});
+
+BOOKS.push({id:'g6-camp',grade:'6',title:'The Lantern at Cabin Seven',color:'#2c3e50',
+ coverSpec:{bg:'night',items:[['cabin',150,320,1.6],['moon',240,80,1.2],['pine',40,330,1.5],['pine',270,340,1.4],['flashlight',70,390,1.2],['owl',250,190,1]]},
+ chapters:[
+  {h:'Chapter 1: The Legend',p:[
+   'Camp Whispering Pines sat at the edge of a dark lake, surrounded by forest so thick that the cabins disappeared after sunset. On the first night, the counselors gathered everyone around the campfire for the camp legend. Counselor Dee lowered her voice. "Fifty years ago, a camper named Hollis wandered out to Cabin Seven and was never seen again. Ever since, on foggy nights, a lantern glows in the window of Cabin Seven. Nobody has stayed there since."',
+   'Everyone shivered and laughed. Everyone except Ava. She was twelve and didn\u2019t believe in ghosts. But that night, when she walked back from the bathroom, she saw it: through the fog, across the lake, a pale yellow light flickering in the window of the old, boarded-up cabin.',
+   'Ava ran back to her bunk and shook her friend Marcus awake. "There\u2019s a light in Cabin Seven," she whispered. Marcus pulled his sleeping bag over his head. "Nope," he said. "Absolutely not. I am not part of this."']},
+  {h:'Chapter 2: Strange Things',p:[
+   'In the morning, Ava convinced Marcus and a quiet girl named Jun to walk to Cabin Seven in daylight. The path was overgrown. The door was locked with a rusty padlock, and the windows were covered with boards, except one. Underneath that window, in the soft mud, were fresh footprints.',
+   'Over the next three days, stranger things happened. Food went missing from the dining hall. Someone heard scratching on the outside wall of the boys\u2019 cabin. A camper\u2019s hat disappeared from the clothesline and turned up on the dock, chewed. And every foggy night, the light glowed in Cabin Seven again.',
+   'Jun studied the footprints and the chewed hat. "These things might not be connected," she said. "We\u2019re putting them together because of the story. That\u2019s what legends do. They make you see a ghost in everything." Marcus shook his head. "Or there\u2019s a ghost."']},
+  {h:'Chapter 3: The Night Watch',p:[
+   'On the fourth night, the fog rolled in thick. Ava, Marcus, and Jun snuck out with flashlights and hid behind a fallen log near Cabin Seven. Owls hooted. Something rustled in the leaves. Marcus gripped Ava\u2019s arm so hard she nearly yelped.',
+   'At exactly 10:00, the light in the window clicked on. Not a flicker. A click. Ava frowned. Ghost lanterns don\u2019t click. Then the light began to move, bobbing slowly away from the window. A shadow passed behind the boards. Then they heard a voice, low and muttering. Jun pointed her flashlight at the cabin. "Who\u2019s there?" she called.',
+   'The light stopped. The cabin door creaked open, even though they had seen the padlock. A tall figure stepped out holding a lantern. Marcus screamed, Ava screamed, and the figure screamed even louder.']},
+  {h:'Chapter 4: The Truth About Cabin Seven',p:[
+   'The figure was Mr. Pruitt, the camp\u2019s old caretaker, in his bathrobe. "You nearly gave me a heart attack!" he gasped. It turned out that Cabin Seven was where he kept his tools and his ham radio. The padlock only locked the front door. He used the back door. Every foggy night, he went there to talk on the radio with friends around the world, using a battery lantern with a clicking switch.',
+   'And the missing food and chewed hat? The next morning, the three friends set up a trail camera near the dining hall. That night, it caught the real thief: a fat, masked raccoon squeezing through a broken screen. The footprints under the window belonged to Mr. Pruitt, and the scratching belonged to the same raccoon.',
+   'As for Hollis, the camper from the legend, Mr. Pruitt laughed. "Hollis was my cousin. He didn\u2019t disappear. He got homesick and his parents picked him up early. The counselors have been stretching that story for fifty years." On the last night, Ava told the legend at the campfire herself, but she added a new ending about a raccoon. Everyone screamed anyway.']}]});
+
+BOOKS.push({id:'g6-middle',grade:'6',title:'The Jump to Middle School',color:'#8e44ad',
+ coverSpec:{bg:'classroom',items:[['locker',60,360,1.6],['locker',120,360,1.6,{c:'#ff8c1a'}],['locker',180,360,1.6,{c:'#21b573'}],['kid',240,400,1.2,Object.assign({},K[5],{hold:'book'})]]},
+ chapters:[
+  {h:'Chapter 1: Lost on Day One',p:[
+   'Maya had been at Lakeview Elementary for six years. She knew every hallway, every teacher, and every lunch lady by name. Lakeview Middle School was three times bigger. On the first day, she had seven classes, a locker with a combination lock, and a schedule that looked like a secret code.',
+   'Her locker would not open. She spun the dial right, left, right, but it stayed stuck. The bell rang, and the hallway emptied. She ran to what she thought was Room 214 and walked into an eighth-grade science class. Everyone stared. Maya\u2019s face turned the color of a stop sign.',
+   'At lunch, the cafeteria was a sea of strangers. Her best friend from elementary school, Sofia, had a different lunch period. Maya sat at the end of a table and pretended to read her schedule. She had never felt so small in such a big place.']},
+  {h:'Chapter 2: Learning the Ropes',p:[
+   'That night, Maya told her older cousin Andre about her terrible day. Andre was in ninth grade. "Everybody gets lost the first week," he said. "Even the teachers." He gave her some tips. Practice your locker combination at home on a lock. Write your room numbers on a sticky note on your binder. Ask the kid next to you where the class is. Most people like being asked.',
+   'The next day, Maya tried it. Before school, she practiced her lock until it popped open on the first try. In math, she asked the girl next to her, "Do you know where Room 108 is?" The girl, whose name was Priya, said, "I\u2019m going there next. Come with me."',
+   'Maya also learned that middle school had new freedoms. She could choose her own elective, so she picked art. Teachers expected her to keep track of her own assignments, so she started using a planner. It was harder than elementary school, but it also felt more grown-up.']},
+  {h:'Chapter 3: Finding Your People',p:[
+   'The hardest part was finding friends. Maya missed the easy way it worked in elementary school, when everyone in class just played together. In middle school, people seemed to already have groups. Then her art teacher, Ms. Bell, announced that the art club needed members to paint a mural in the hallway.',
+   'Maya almost didn\u2019t go. But on Thursday after school, she walked into the art room and found six other kids, including Priya and a quiet boy named Jamal who drew amazing dragons. Nobody cared that she had walked into the wrong classroom on day one. They just cared about colors and brushes.',
+   'Over the next weeks, the art club became Maya\u2019s place. She also found people in band and in her lunch period, once she started sitting closer to the middle of the table. "Your people aren\u2019t always the people you already know," Andre told her. "Sometimes you find them by trying something new."']},
+  {h:'Chapter 4: The Mural',p:[
+   'By December, the art club finished the hallway mural. It showed a giant tree with roots that spread across the wall, and in the branches were symbols for all the things kids at Lakeview loved: books, music notes, soccer balls, video game controllers, and one very fancy dragon.',
+   'On the day they unveiled it, Maya walked down the hallway and saw a sixth grader standing alone, staring at a schedule that looked like a secret code. Maya remembered that feeling exactly. She walked over. "Are you lost? Where are you trying to go?"',
+   'The new kid looked relieved. "Room 214?" Maya smiled. "Follow me. And watch out. The eighth-grade science room is right next door." As they walked, Maya realized the jump to middle school wasn\u2019t really about the building. It was about finding your footing, and then helping someone else find theirs.']}]});
+
+/* ================= STORY WORKSHOP APP ================= */
+(()=>{
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const GRADES=[['K','Kindergarten','#ef4444'],['1','1st Grade','#ff8a1f'],['2','2nd Grade','#e0a800'],['3','3rd Grade','#22b45a'],['4','4th Grade','#2f80ed'],['5','5th Grade','#8b5cf6'],['6','6th Grade','#ff4fa3']];
+const GNAME=Object.fromEntries(GRADES.map(g=>[g[0],g[1]])),GCOL=Object.fromEntries(GRADES.map(g=>[g[0],g[2]]));
+const ALL=BOOKS.concat([BABE_BOOK]),BYID=Object.fromEntries(ALL.map(b=>[b.id,b]));
+let toastT=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- shelf decorations / bookends ---------- */
+const DECO={
+ apple:'<svg viewBox="0 0 40 46"><path d="M20 14 Q8 6 4 20 Q2 40 14 44 Q20 42 26 44 Q38 40 36 20 Q32 6 20 14Z" fill="#e2433b" stroke="#7a1f16" stroke-width="2"/><path d="M20 14 Q20 6 24 2" stroke="#6b3e1f" stroke-width="3" fill="none"/><path d="M22 8 Q30 2 34 8 Q28 12 22 8Z" fill="#3fa34d"/><ellipse cx="12" cy="22" rx="3" ry="6" fill="#fff" opacity=".5"/></svg>',
+ globe:'<svg viewBox="0 0 40 46"><rect x="10" y="40" width="20" height="5" rx="2" fill="#8b5a2b"/><path d="M20 34v6" stroke="#8b5a2b" stroke-width="3"/><circle cx="20" cy="19" r="15" fill="#2f80ed" stroke="#1d4f99" stroke-width="2"/><path d="M10 12q6 -4 10 2 -2 6 -8 6zM22 20q8 -2 10 6 -6 4 -10 -2z" fill="#3fa34d"/><path d="M5 19 A15 15 0 0 0 35 19" fill="none" stroke="#c9924c" stroke-width="2"/></svg>',
+ owl:'<svg viewBox="0 0 40 46"><ellipse cx="20" cy="28" rx="15" ry="17" fill="#a0632d" stroke="#5b3a24" stroke-width="2"/><ellipse cx="20" cy="32" rx="9" ry="10" fill="#e8c99b"/><circle cx="13" cy="20" r="6" fill="#fff"/><circle cx="27" cy="20" r="6" fill="#fff"/><circle cx="13" cy="20" r="3" fill="#222"/><circle cx="27" cy="20" r="3" fill="#222"/><path d="M18 25l2 4 2-4z" fill="#ffaa1d"/><path d="M6 12l4-8 4 6zM34 12l-4-8-4 6z" fill="#a0632d"/></svg>',
+ plant:'<svg viewBox="0 0 40 46"><path d="M10 30h20l-3 15h-14z" fill="#c8643b" stroke="#7a3d1f" stroke-width="2"/><path d="M20 30 Q8 20 6 6 Q18 12 20 30Z" fill="#3fa34d"/><path d="M20 30 Q30 16 36 10 Q32 26 20 30Z" fill="#2f9e44"/><path d="M20 30 Q20 14 22 4 Q26 18 20 30Z" fill="#7bcf5a"/></svg>',
+ pencils:'<svg viewBox="0 0 40 46"><rect x="8" y="24" width="24" height="21" rx="3" fill="#2f80ed" stroke="#1d4f99" stroke-width="2"/><path d="M12 24V6l2-4 2 4v18" fill="#ffc928" stroke="#b58a00"/><path d="M19 24V9l2-4 2 4v15" fill="#ef4444" stroke="#8a1f16"/><path d="M26 24V4l2-3 2 3v20" fill="#22b45a" stroke="#0f6d34"/></svg>',
+ rocket:'<svg viewBox="0 0 40 46"><path d="M20 2 Q30 12 28 34 H12 Q10 12 20 2Z" fill="#eef2f7" stroke="#2b2140" stroke-width="2"/><circle cx="20" cy="18" r="5" fill="#2fa8ff"/><path d="M12 26 L4 38 L12 34Z M28 26 L36 38 L28 34Z" fill="#ef4444"/><path d="M15 34 L20 44 L25 34Z" fill="#ff8a1f"/></svg>',
+ star:'<svg viewBox="0 0 40 46"><rect x="12" y="38" width="16" height="7" rx="2" fill="#8b5a2b"/><path d="M20 4l5 10 11 1.6-8 7.8 2 11-10-5.3-10 5.3 2-11-8-7.8 11-1.6z" fill="#ffc928" stroke="#b58a00" stroke-width="2"/></svg>',
+ books:'<svg viewBox="0 0 40 46"><rect x="4" y="34" width="32" height="10" fill="#22b45a" stroke="#0f6d34" stroke-width="2"/><rect x="7" y="24" width="28" height="10" fill="#ff8a1f" stroke="#9a4b00" stroke-width="2"/><rect x="5" y="14" width="30" height="10" fill="#8b5cf6" stroke="#4c2a9a" stroke-width="2"/></svg>'};
+const ROWDECO={K:['apple','left'],1:['owl','right'],2:['pencils','left'],3:['globe','right'],4:['plant','left'],5:['rocket','right'],6:['star','left']};
+
+/* ---------- covers (cached) ---------- */
+const coverCache={};const coverSVG=b=>coverCache[b.id]||(coverCache[b.id]=ART.cover(b));
+
+/* ---------- build the room ---------- */
+function bookBtn(b){return `<button class="bk" data-book="${b.id}" aria-label="${esc(b.title)}, ${GNAME[b.grade]}"><span class="cv">${coverSVG(b)}</span><span class="tt">${esc(b.title)}</span></button>`}
+function shelfRows(grades){return grades.map(g=>{const list=BOOKS.filter(b=>b.grade===g);const[deco,side]=ROWDECO[g];
+  const d=`<span class="deco" aria-hidden="true">${DECO[deco]}</span>`;
+  return `<div class="row"><span class="plaque" style="background:${GCOL[g]}">${GNAME[g]}</span><div class="books">${side==='left'?d:''}${list.map(bookBtn).join('')}${side==='right'?d:''}</div></div>`}).join('')}
+$('shelfA').insertAdjacentHTML('beforeend',shelfRows(['K','1','2']));
+$('shelfB').insertAdjacentHTML('beforeend',shelfRows(['3','4','5','6']));
+
+function basketSVG(n,open){const c=['#d9a35f','#c98d4e'];
+  let s=`<svg viewBox="0 0 120 96" aria-hidden="true">`;
+  if(open){s+=`<rect x="34" y="6" width="30" height="40" rx="3" fill="#1d2b5c" stroke="#2b2140" stroke-width="2" transform="rotate(-10 49 26)"/><rect x="38" y="14" width="22" height="6" fill="#fff" opacity=".8" transform="rotate(-10 49 26)"/><circle cx="80" cy="30" r="12" fill="#fff" stroke="#2b2140" stroke-width="2"/><path d="M73 22q5 8 0 16M87 22q-5 8 0 16" stroke="#e2433b" stroke-width="2" fill="none"/>`}
+  else s+=`<path d="M18 40 Q30 18 60 24 Q90 18 102 40 Z" fill="#ffd9e8" stroke="#c9789f" stroke-width="2"/><path d="M30 34 l6 -6 6 6 6 -6 6 6 6 -6 6 6 6 -6 6 6 6 -6 6 6" fill="none" stroke="#fff" stroke-width="2"/>`;
+  s+=`<path d="M10 40 H110 L100 92 H20 Z" fill="${c[0]}" stroke="#8b5a2b" stroke-width="3"/>`;
+  for(let y=50;y<90;y+=10)s+=`<path d="M${12+(y-40)*.2} ${y} H${108-(y-40)*.2}" stroke="#a8743c" stroke-width="2"/>`;
+  for(let x=24;x<100;x+=12)s+=`<path d="M${x} 42 L${x+(x<60?-2:2)} 90" stroke="#b9854a" stroke-width="3"/>`;
+  s+=`<path d="M30 40 Q60 -4 90 40" fill="none" stroke="#8b5a2b" stroke-width="5"/></svg>`;return s}
+const BASKETS=[{n:1,name:'Babe Ruth Baseball Coding',open:true}].concat([2,3,4,5,6].map(n=>({n,name:'Coming Soon',open:false})));
+$('bskTop').innerHTML=BASKETS.slice(0,3).map(bk=>`<button class="bsk ${bk.open?'':'soon'}" data-basket="${bk.n}" aria-label="${bk.open?'Basket 1: '+bk.name:'Basket '+bk.n+': Coming soon'}">${basketSVG(bk.n,bk.open)}<span class="lab">${bk.open?'⚾ Baseball Coding':'Coming Soon'}</span></button>`).join('');
+$('bskBot').innerHTML=BASKETS.slice(3).map(bk=>`<button class="bsk soon" data-basket="${bk.n}" aria-label="Basket ${bk.n}: Coming soon">${basketSVG(bk.n,false)}<span class="lab">Coming Soon</span></button>`).join('');
+
+$('chair').innerHTML=`<svg viewBox="0 0 160 190" aria-hidden="true"><path d="M30 20 Q30 6 44 6 H96 Q110 6 110 20 V110 H30Z" fill="#5b3a24" stroke="#3e2615" stroke-width="4"/>
+ ${[46,62,78,94].map(x=>`<rect x="${x-4}" y="22" width="8" height="80" rx="3" fill="#7a4e30"/>`).join('')}
+ <rect x="22" y="104" width="100" height="16" rx="6" fill="#6b4329" stroke="#3e2615" stroke-width="4"/><path d="M30 104 L12 86 M114 104 L132 86" stroke="#5b3a24" stroke-width="8" stroke-linecap="round"/>
+ <path d="M34 120 L30 168 M110 120 L114 168" stroke="#5b3a24" stroke-width="9" stroke-linecap="round"/><path d="M4 162 Q72 196 156 160" fill="none" stroke="#3e2615" stroke-width="9" stroke-linecap="round"/>
+ <rect x="40" y="88" width="62" height="18" rx="8" fill="#ef4444"/><path d="M44 96h54" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"/></svg>`;
+$('rug').innerHTML=(()=>{const cols=['#ef4444','#ff8a1f','#ffc928','#22b45a','#2f80ed','#8b5cf6'];let s=`<svg viewBox="0 0 560 170"><rect x="6" y="6" width="548" height="158" rx="30" fill="#2f80ed" stroke="#1d4f99" stroke-width="4"/><rect x="20" y="20" width="520" height="130" rx="20" fill="#fff6dc"/>`;
+  for(let i=0;i<14;i++)s+=`<rect x="${26+i*37}" y="10" width="20" height="8" rx="3" fill="${cols[i%6]}"/><rect x="${26+i*37}" y="152" width="20" height="8" rx="3" fill="${cols[(i+3)%6]}"/>`;
+  for(let r=0;r<3;r++)for(let c=0;c<8;c++)s+=`<ellipse cx="${64+c*62+(r%2?16:0)}" cy="${48+r*38}" rx="20" ry="13" fill="${cols[(r*8+c)%6]}" stroke="rgba(0,0,0,.18)" stroke-width="2"/>`;
+  return s+'</svg>'})();
+$('plant').innerHTML=`<svg viewBox="0 0 70 120"><path d="M14 80h42l-6 38h-30z" fill="#ef4444" stroke="#8a1f16" stroke-width="3"/><path d="M35 80 Q10 60 8 24 Q30 40 35 80Z" fill="#2f9e44"/><path d="M35 80 Q56 54 64 26 Q58 64 35 80Z" fill="#3fa34d"/><path d="M35 80 Q32 40 38 6 Q46 46 35 80Z" fill="#7bcf5a"/></svg>`;
+$('chair').onclick=()=>{const c=$('chair');c.classList.remove('rock');void c.offsetWidth;c.classList.add('rock');const h=$('hello');h.classList.add('on');setTimeout(()=>h.classList.remove('on'),2600)};
+
+/* live wall clock */
+function drawClock(){const d=new Date(),h=d.getHours()%12,m=d.getMinutes();const ha=(h+m/60)*30,ma=m*6;
+  let s=`<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#fff" stroke="#ef4444" stroke-width="8"/><circle cx="60" cy="60" r="50" fill="#fff" stroke="#24203d" stroke-width="1.5"/>`;
+  for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;s+=`<text x="${60+Math.sin(a)*39}" y="${60-Math.cos(a)*39+5}" font-size="13" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" fill="#24203d">${i}</text>`}
+  s+=`<line x1="60" y1="60" x2="${60+Math.sin(ha*Math.PI/180)*24}" y2="${60-Math.cos(ha*Math.PI/180)*24}" stroke="#24203d" stroke-width="6" stroke-linecap="round"/>`+
+     `<line x1="60" y1="60" x2="${60+Math.sin(ma*Math.PI/180)*36}" y2="${60-Math.cos(ma*Math.PI/180)*36}" stroke="#2f80ed" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="60" r="5" fill="#ef4444"/></svg>`;
+  $('clock').innerHTML=s;$('clock').setAttribute('aria-label',`Wall clock showing ${d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}`)}
+drawClock();setInterval(drawClock,15000);
+
+/* ---------- views + routing ---------- */
+const VIEWS=['room','reader','basket'];let backTo='',lastFocus=null;
+function show(v){VIEWS.forEach(x=>$(x).hidden=x!==v);window.scrollTo(0,0)}
+function route(){const h=decodeURIComponent(location.hash.slice(1));READ.stop();
+  let m;if((m=h.match(/^book\/([\w-]+)(?:\/from\/(\w+))?/))&&BYID[m[1]]){openBook(BYID[m[1]],m[2]);return}
+  if((m=h.match(/^basket\/(\d)/))){openBasket(+m[1]);return}
+  show('room');if(lastFocus){const el=document.querySelector(lastFocus);if(el){el.focus({preventScroll:true});el.scrollIntoView({block:'center'})}}}
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(b){lastFocus=`[data-book="${b.dataset.book}"]`;location.hash='book/'+b.dataset.book;return}
+  const k=e.target.closest('[data-basket]');if(k){const n=+k.dataset.basket;if(n!==1){toast('Basket '+n+' is coming soon! New makerspace ideas are on the way.');return}lastFocus=`[data-basket="${n}"]`;location.hash='basket/'+n}});
+
+/* ---------- reader ---------- */
+let book=null,pages=[],pi=0;
+const words=s=>s.split(/\s+/).length;
+function buildPages(b){const out=[{kind:'cover'}];
+  if(b.chapters){b.chapters.forEach(ch=>{let cur={h:ch.h,ps:[]},n=0;ch.p.forEach(p=>{const w=words(p);if(cur.ps.length&&n+w>230){out.push(cur);cur={ps:[]};n=0}cur.ps.push(p);n+=w});out.push(cur)})}
+  else b.pages.forEach(p=>out.push({h:p.h,ps:[p.t],pic:p.pic,eq:p.eq}));
+  out.push({kind:'end'});return out}
+const sentences=t=>(t.match(/[^.!?]+[.!?]+["\u201d\u2019')]*\s*|[^.!?]+$/g)||[t]).map(s=>s.trim()).filter(Boolean);
+function picHTML(spec){if(!spec)return'';if(spec.raw)return spec.raw;return ART.pic(spec)}
+function renderPage(){const b=book,p=pages[pi],el=$('rBook');let h='';let si=0;const S=t=>sentences(t).map(x=>`<span class="s" data-i="${si++}">${esc(x)}</span>`).join(' ');
+  if(p.kind==='cover'){h=`<div class="coverPg"><div class="cv">${coverSVG(b)}</div><div><span class="gradeTag" style="background:${GCOL[b.grade]}">${GNAME[b.grade]}</span><h3><span class="s" data-i="0">${esc(b.title)}</span></h3>
+     <p>${b.chapters?'A chapter book with '+b.chapters.length+' chapters.':(pages.length-2)+' pages'+(b.pages.some(x=>x.pic)?' with pictures.':'.')} Tap <b>Next</b> to start, or <b>🔊 Read to me</b> to listen.</p>
+     <button class="btn go" id="openBook">Open the book ▶</button></div></div>`}
+  else if(p.kind==='end'){h=`<div class="endPg"><h3><span class="s" data-i="0">The End.</span></h3><p style="font-size:20px;margin:0 0 20px">You finished <b>${esc(b.title)}</b>!</p><div class="btns"><button class="btn" id="again">↺ Read it again</button><button class="btn go" id="done">${backTo==='basket'?'Back to the basket':'Back to the library'}</button></div></div>`}
+  else{const txt=(p.h?`<h3>${S(p.h)}</h3>`:'')+p.ps.map(x=>`<p>${S(x)}</p>`).join('')+(p.eq?`<div class="eq">${esc(p.eq)}</div>`:'');
+    h=`<div class="pg ${p.pic?'withPic':''} g-${b.grade}">${p.pic?`<div class="pic">${picHTML(p.pic)}</div>`:''}<div class="txt">${txt}</div></div>`}
+  el.innerHTML=h;el.className='book g-'+b.grade;
+  $('rCnt').textContent=p.kind==='cover'?'Cover':p.kind==='end'?'The End':`Page ${pi} of ${pages.length-2}`;
+  $('rPrev').disabled=pi===0;$('rNext').disabled=pi===pages.length-1;
+  const ob=$('openBook');if(ob)ob.onclick=()=>go(1);
+  const ag=$('again');if(ag)ag.onclick=()=>{pi=0;renderPage()};
+  const dn=$('done');if(dn)dn.onclick=()=>goBack()}
+function go(d){const n=pi+d;if(n<0||n>=pages.length)return;pi=n;renderPage();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});READ.pageChanged()}
+function openBook(b,from){book=b;pages=buildPages(b);pi=0;backTo=from||'';
+  $('rTitle').innerHTML=`<span class="gradeTag" style="background:${GCOL[b.grade]}">${GNAME[b.grade]}</span>${esc(b.title)}`;
+  $('rBack').textContent=backTo==='basket'?'‹ Back to the basket':'‹ Back to the library';show('reader');renderPage();READ.reset();$('rNext').focus({preventScroll:true})}
+function goBack(){READ.stop();location.hash=backTo==='basket'?'basket/'+(book.basket||1):''}
+$('rPrev').onclick=()=>go(-1);$('rNext').onclick=()=>go(1);$('rBack').onclick=goBack;
+document.addEventListener('keydown',e=>{if($('reader').hidden||e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'){go(1)}else if(e.key==='ArrowLeft'){go(-1)}});
+
+/* ---------- read aloud: sentence by sentence, so Pause can resume where it stopped ---------- */
+const READ=(()=>{const can='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+  let state='idle',idx=0,token=0,voice=null,rate=1;
+  const NOV=/Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley|eSpeak/i;
+  function pickVoice(){if(!can)return;let pref={};try{pref=JSON.parse(localStorage.getItem('qqVoice')||'{}')||{}}catch(e){}rate=+pref.rate||1;
+    const sc=v=>{const n=v.name;let s=0;if(/Rishi/i.test(n))s+=100;if(/natural|neural|online|premium|enhanced/i.test(n))s+=50;if(/Google US English/i.test(n))s+=40;if(/Ava|Samantha|Allison|Susan|Zoe|Evan|Nathan|Jenny|Aria|Guy|Joanna|Matthew/i.test(n))s+=20;if(/^en[-_]US/i.test(v.lang))s+=10;return s};
+    const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)&&!NOV.test(v.name)).sort((a,b)=>sc(b)-sc(a));voice=vs.find(v=>v.name===pref.voice)||vs[0]||null}
+  if(can){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+  const spans=()=>[...$('rBook').querySelectorAll('.s')];
+  function mark(i){spans().forEach(s=>s.classList.toggle('now',+s.dataset.i===i));const el=spans()[i];if(el&&!reduce){const r=el.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-90)el.scrollIntoView({block:'center',behavior:'smooth'})}}
+  function ui(){$('raPlay').hidden=state!=='idle';$('raPause').hidden=state==='idle';$('raStop').hidden=state==='idle';$('raPause').textContent=state==='paused'?'▶ Resume':'⏸ Pause';$('raPause').classList.toggle('go',state==='paused')}
+  function sayNext(){const my=++token;const list=spans();
+    if(idx>=list.length){if(pi<pages.length-1){setTimeout(()=>{if(my!==token||state!=='reading')return;go(1)},700)}else stop();return}
+    mark(idx);const u=new SpeechSynthesisUtterance(list[idx].textContent.replace(/[\u201c\u201d"]/g,''));u.rate=Math.max(.5,.92*rate);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='en-US';
+    u.onend=()=>{if(my!==token||state!=='reading')return;idx++;sayNext()};u.onerror=u.onend;speechSynthesis.speak(u)}
+  function start(){if(!can){toast('Read-aloud isn\u2019t available in this browser. Try Chrome, Safari, or Edge.');return}if(!voice)pickVoice();speechSynthesis.cancel();state='reading';ui();setTimeout(sayNext,120)}
+  function pause(){if(state==='reading'){state='paused';token++;speechSynthesis.cancel();ui()}else if(state==='paused'){state='reading';ui();sayNext()}}
+  function stop(){token++;if(can)speechSynthesis.cancel();state='idle';idx=0;ui();document.querySelectorAll('#rBook .s.now').forEach(s=>s.classList.remove('now'))}
+  function pageChanged(){idx=0;if(state==='reading'){token++;speechSynthesis.cancel();setTimeout(sayNext,250)}}
+  $('raPlay').onclick=start;$('raPause').onclick=pause;$('raStop').onclick=stop;
+  return{stop,reset:stop,pageChanged,get state(){return state}}})();
+
+/* ---------- basket 1: Babe Ruth + baseball coding ---------- */
+const N=7,CELL=60;
+const GAME={puzzle:null,code:[],running:false,count:0};
+const CLASSIC={home:[3,6],bases:[[5,4],[3,2],[1,4]]};
+const key=p=>p.join(',');const dist=(a,b)=>Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1]);
+function minSteps(P){const pts=[P.home,...P.bases,P.home];let s=0;for(let i=1;i<pts.length;i++)s+=dist(pts[i-1],pts[i]);return s}
+function newPuzzle(){for(let t=0;t<500;t++){const home=[Math.floor(Math.random()*N),N-1-Math.floor(Math.random()*2)];const bases=[];
+    while(bases.length<3){const c=[Math.floor(Math.random()*N),Math.floor(Math.random()*(N-1))];if([home,...bases].some(p=>dist(p,c)<2))continue;bases.push(c)}
+    const P={home,bases},m=minSteps(P);if(m<10||m>22)continue;if(key(home)===key(CLASSIC.home)&&bases.every((b,i)=>key(b)===key(CLASSIC.bases[i])))continue;
+    // avoid the plain diamond shape: bases must not all be the same distance from home in a symmetric layout
+    const sym=bases[0][1]===bases[2][1]&&bases[0][0]+bases[2][0]===2*home[0]&&bases[1][0]===home[0];if(sym)continue;return P}
+  return{home:[1,6],bases:[[5,5],[4,1],[0,2]]}}
+function fieldSVG(P,runner,touched,trail){let s=`<svg viewBox="0 0 ${N*CELL} ${N*CELL}" role="img" aria-label="Baseball field grid">`;
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++)s+=`<rect x="${x*CELL}" y="${y*CELL}" width="${CELL}" height="${CELL}" fill="${(x+y)%2?'#4caf50':'#5cbf5f'}"/>`;
+  for(let i=1;i<N;i++)s+=`<path d="M${i*CELL} 0V${N*CELL}M0 ${i*CELL}H${N*CELL}" stroke="#2e7d32" stroke-width="1.5" opacity=".6"/>`;
+  (trail||[]).forEach(([x,y],i)=>{if(i)s+=`<line x1="${trail[i-1][0]*CELL+30}" y1="${trail[i-1][1]*CELL+30}" x2="${x*CELL+30}" y2="${y*CELL+30}" stroke="#d9a35f" stroke-width="14" stroke-linecap="round" opacity=".85"/>`});
+  const lab=['1st','2nd','3rd'];
+  P.bases.forEach(([x,y],i)=>{const cx=x*CELL+30,cy=y*CELL+30,ok=touched&&touched[i];s+=`<rect x="${cx-15}" y="${cy-15}" width="30" height="30" fill="${ok?'#ffd21f':'#fff'}" stroke="#2b2140" stroke-width="3" transform="rotate(45 ${cx} ${cy})"/><text x="${cx}" y="${cy+5}" font-size="14" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" fill="#2b2140">${ok?'✓':lab[i]}</text>`});
+  const[hx,hy]=P.home,cx=hx*CELL+30,cy=hy*CELL+30;
+  s+=`<path d="M${cx-17} ${cy-14}h34v14l-17 15l-17-15z" fill="#fff" stroke="#2b2140" stroke-width="3"/><text x="${cx}" y="${cy+3}" font-size="11" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" fill="#2b2140">HOME</text>`;
+  if(runner){const[rx,ry]=runner;const X=rx*CELL+30,Y=ry*CELL+30;s+=`<g transform="translate(${X} ${Y})"><circle r="16" fill="#1d2b5c" stroke="#fff" stroke-width="3"/><path d="M-12 -4 Q-12 -16 0 -16 Q12 -16 12 -4Z" fill="#ef4444"/><rect x="0" y="-7" width="15" height="4" rx="2" fill="#ef4444"/><circle cx="-4" cy="3" r="2" fill="#fff"/><circle cx="5" cy="3" r="2" fill="#fff"/></g>`}
+  return s+'</svg>'}
+const ARR={U:['⬆','Up',[0,-1]],D:['⬇','Down',[0,1]],L:['⬅','Left',[-1,0]],R:['➡','Right',[1,0]]};
+function openBasket(n){if(n!==1){location.hash='';return}show('basket');$('bTitle').textContent='Basket 1: Babe Ruth Baseball Coding';
+  const b=BABE_BOOK;
+  $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div>
+   <div class="game"><span class="step" style="background:var(--green)">Step 2: Code the bases</span><h3>Run the Bases Like Babe</h3>
+    <p class="how">Write code to send your runner from <b>HOME</b> to <b>1st</b>, <b>2nd</b>, and <b>3rd</b> base in order, then back <b>HOME</b>. Build all your code first, then press <b>Play ball!</b></p>
+    <div class="gArea"><div class="field" id="field"></div>
+     <div><div class="arrows"><button class="btn up" data-c="U" aria-label="Add Up">⬆</button><button class="btn lf" data-c="L" aria-label="Add Left">⬅</button><button class="btn dn" data-c="D" aria-label="Add Down">⬇</button><button class="btn rt" data-c="R" aria-label="Add Right">➡</button></div>
+      <div class="code" id="code" aria-label="Your code" aria-live="polite"></div>
+      <div class="ctl"><button class="btn go" id="play">▶ Play ball!</button><button class="btn sm" id="undoStep">⌫ Take back a step</button><button class="btn sm" id="clearCode">Clear code</button><button class="btn sm yellow" id="newPz">🔀 New puzzle</button></div></div></div>
+    <div class="msg" id="msg">Puzzle 1: the classic diamond. How will your runner get around?</div></div></div>`;
+  const read=()=>{location.hash='book/b-babe/from/basket'};$('bOpen').onclick=read;$('bOpen2').onclick=read;
+  if(!GAME.puzzle){GAME.puzzle=CLASSIC;GAME.count=1}
+  drawGame();
+  $('bBody').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>addStep(b.dataset.c));
+  $('undoStep').onclick=()=>{if(GAME.running)return;GAME.code.pop();drawGame()};
+  $('clearCode').onclick=()=>{if(GAME.running)return;GAME.code=[];drawGame();msg('Code cleared. Try a new plan!')};
+  $('newPz').onclick=()=>{if(GAME.running)return;GAME.puzzle=newPuzzle();GAME.count++;GAME.code=[];drawGame();msg(`Puzzle ${GAME.count}: the bases moved! Can you code a home run?`)};
+  $('play').onclick=run}
+function msg(t,cls){const m=$('msg');m.textContent=t;m.className='msg'+(cls?' '+cls:'')}
+function addStep(c){if(GAME.running)return;if(GAME.code.length>=40){msg('That\u2019s 40 steps. Press Play ball! or take some back.','oops');return}GAME.code.push(c);drawGame()}
+function drawGame(runner,touched,trail,on){const P=GAME.puzzle;$('field').innerHTML=fieldSVG(P,runner||P.home,touched,trail);
+  $('code').innerHTML=GAME.code.map((c,i)=>`<span class="chip${i===on?' on':''}"><i>${i+1}</i>${ARR[c][0]} ${ARR[c][1]}</span>`).join('');
+  $('bBody').querySelectorAll('.ctl .btn,[data-c]').forEach(b=>b.disabled=GAME.running)}
+document.addEventListener('keydown',e=>{if($('basket').hidden||GAME.running||e.target.closest('input,textarea'))return;const m={ArrowUp:'U',ArrowDown:'D',ArrowLeft:'L',ArrowRight:'R'}[e.key];if(m){e.preventDefault();addStep(m)}});
+function run(){const P=GAME.puzzle;if(!GAME.code.length){msg('Add some code first! Tap the arrows to plan the runner\u2019s path.','oops');return}
+  GAME.running=true;let pos=P.home.slice(),next=0,step=0;const touched=[false,false,false],trail=[pos.slice()];msg('Play ball! Your code is running...');drawGame(pos,touched,trail);
+  const tick=()=>{if(step>=GAME.code.length){finish();return}const d=ARR[GAME.code[step]][2];const np=[pos[0]+d[0],pos[1]+d[1]];
+    if(np[0]<0||np[1]<0||np[0]>=N||np[1]>=N){drawGame(pos,touched,trail,step);GAME.running=false;drawGame(pos,touched,trail,step);msg(`Oops! Step ${step+1} sends the runner off the field. Change that step and try again.`,'oops');return}
+    pos=np;trail.push(pos.slice());if(next<3&&key(pos)===key(P.bases[next])){touched[next]=true;next++}
+    drawGame(pos,touched,trail,step);step++;setTimeout(tick,reduce?120:420)};
+  const finish=()=>{GAME.running=false;drawGame(pos,touched,trail);const home=key(pos)===key(P.home),names=['1st','2nd','3rd'];
+    if(next===3&&home){const best=minSteps(P);msg(`⚾ HOME RUN! You touched every base and made it home in ${GAME.code.length} steps.${GAME.code.length===best?' That\u2019s the fewest steps possible!':' Challenge: can you do it in '+best+'?'}`,'good');cheer()}
+    else if(home&&next<3)msg(`Your runner got home, but missed ${names[next]} base. Runners must touch every base in order: 1st, 2nd, 3rd, then home.`,'oops');
+    else if(next===3)msg('You touched all three bases! Now add code to get your runner back HOME.','oops');
+    else msg(next?`Nice! You touched ${names.slice(0,next).join(' and ')}. Next stop: ${names[next]} base. Keep coding!`:'Your runner didn\u2019t reach 1st base yet. Count the squares and try again.','oops')};
+  setTimeout(tick,350)}
+function cheer(){if(window.QQVoice)QQVoice.speak('Home run!');if(reduce)return;const f=$('field');f.style.position='relative';
+  for(let i=0;i<26;i++){const s=document.createElement('span');s.textContent=['🎉','⭐','⚾','✨'][i%4];s.style.cssText=`position:absolute;left:${50+(Math.random()-.5)*20}%;top:55%;font-size:${18+Math.random()*16}px;pointer-events:none;transition:transform 1.1s ease-out,opacity 1.1s`;f.appendChild(s);
+    requestAnimationFrame(()=>{s.style.transform=`translate(${(Math.random()-.5)*360}px,${-80-Math.random()*220}px) rotate(${Math.random()*360}deg)`;s.style.opacity='0'});setTimeout(()=>s.remove(),1200)}}
+$('bBack').onclick=()=>{location.hash=''};
+
+window.__sw={BOOKS:ALL,GAME,READ,newPuzzle,minSteps,go:n=>go(n),get pi(){return pi},get pages(){return pages}};
+route();
+})();
+
+</script>
+</body>
+</html>
