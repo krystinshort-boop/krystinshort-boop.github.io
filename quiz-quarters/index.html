@@ -168,12 +168,34 @@
     text-shadow: 0 1px 3px rgba(0,0,0,.45);
   }
 
+  /* ---------- desk groups ---------- */
+  .group { max-width: 1000px; margin: 0 auto 56px; }
+  .group:last-of-type { margin-bottom: 36px; }
+  .sign {
+    display: table;
+    margin: 0 auto 30px;
+    padding: 8px 22px 9px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+    color: #fff6e6;
+    background: #3f5a45;
+    border: 5px solid #9a6a35;
+    border-radius: 6px;
+    box-shadow: 0 5px 10px rgba(0,0,0,.3);
+  }
+
   .desks {
-    max-width: 980px;
+    max-width: 1000px;
     margin: 0 auto;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
     gap: 40px 26px;
+  }
+
+  @media (min-width: 721px) {
+    /* same desk size in both groups, rows centered */
+    .desks { grid-template-columns: repeat(auto-fill, 226px); justify-content: center; }
   }
 
   .desk {
@@ -315,7 +337,9 @@
   <main class="floor">
     <h2>Where are we sitting today?</h2>
 
-    <div class="desks">
+    <section class="group">
+      <h3 class="sign">Core Subjects</h3>
+      <div class="desks">
       <a class="desk" href="https://krystinshort-boop.github.io/math-quiz.html" style="--tilt:-4deg">
         <div class="top"><span class="pencil"></span><span class="word">Math</span></div>
       </a>
@@ -332,10 +356,6 @@
         <div class="top"><span class="word">Science</span></div>
       </a>
 
-      <a class="desk" href="https://krystinshort-boop.github.io/science-room.html" style="--tilt:1deg">
-        <div class="top"><span class="word">Science Room</span></div>
-      </a>
-
       <a class="desk" href="https://krystinshort-boop.github.io/reading-quiz.html" style="--tilt:3deg">
         <div class="top"><span class="pencil"></span><span class="word">Reading</span></div>
       </a>
@@ -347,6 +367,15 @@
       <a class="desk" href="https://krystinshort-boop.github.io/geography-quiz.html" style="--tilt:1deg">
         <div class="top"><span class="apple"></span><span class="word">Geography</span></div>
       </a>
+      </div>
+    </section>
+
+    <section class="group">
+      <h3 class="sign">Activity Classes</h3>
+      <div class="desks">
+      <a class="desk" href="https://krystinshort-boop.github.io/science-room.html" style="--tilt:1deg">
+        <div class="top"><span class="word">Science Room</span></div>
+      </a>
 
       <a class="desk" href="https://krystinshort-boop.github.io/sound-station.html" style="--tilt:-2deg">
         <div class="top"><span class="word">Sound Station</span></div>
@@ -355,10 +384,12 @@
       <a class="desk" href="https://krystinshort-boop.github.io/art-exploration.html" style="--tilt:1deg">
         <div class="top"><span class="word">Art Exploration</span></div>
       </a>
+
       <a class="desk" href="https://krystinshort-boop.github.io/story-workshop.html" style="--tilt:-1deg">
         <div class="top"><span class="word">Story Workshop</span></div>
       </a>
-    </div>
+      </div>
+    </section>
 
     <footer>No hall pass required. Gum is still a no.</footer>
   </main>
