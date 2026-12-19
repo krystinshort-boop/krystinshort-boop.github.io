@@ -114,6 +114,9 @@ h1,h2,h3{margin:0;line-height:1.1}
 .g-K .txt,.g-1 .txt{font-size:clamp(24px,3vw,32px);line-height:1.45}
 .g-2 .txt,.g-3 .txt{font-size:clamp(20px,2.3vw,24px);line-height:1.55}
 .g-4 .txt,.g-5 .txt,.g-6 .txt{font-size:clamp(18px,1.9vw,21px);line-height:1.65;max-width:66ch;margin:0 auto}
+.poem{margin:4px auto 0;max-width:34em;padding:16px 20px;background:#fffdf6;border:3px solid #1d2b5c;border-left:12px solid #b22234;border-radius:12px;line-height:1.7;font-style:italic}
+.poem .s{display:block;padding-left:1.2em;text-indent:-1.2em}
+@media (max-width:600px){.poem{padding:12px 12px 12px 14px;border-left-width:8px;line-height:1.5}.poem .s{margin-bottom:.35em}}
 .eq{display:inline-block;margin-top:6px;font:900 1.1em Nunito,Verdana,serif;background:#fff3c4;border:3px solid #2a2340;border-radius:12px;padding:2px 14px}
 .s.now{background:#fff07a;border-radius:6px;box-shadow:0 0 0 3px #fff07a}
 .coverPg{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:26px;padding:26px;align-items:center}
@@ -984,7 +987,10 @@ BOOKS.push({id:'g5-banner',grade:'5',title:'By the Dawn\u2019s Early Light',colo
    'As the sky slowly turned gray, Mr. Key raised his spyglass toward the fort. Owen held his breath. Through the morning mist, they saw it: a gigantic American flag, with fifteen stars and fifteen stripes, rising over Fort McHenry. The fort had not fallen. Baltimore was safe!',
    'Owen felt like cheering until his voice gave out. The flag was so big, more than forty feet long, that it could be seen for miles. It had been sewn by a Baltimore flag maker named Mary Pickersgill and the girls who worked with her. Mr. Key\u2019s eyes filled with tears. He pulled a letter from his pocket, turned it over, and began to write on the back.',
    'Owen leaned close and read the words as they appeared. "O say can you see by the dawn\u2019s early light..." Mr. Key was writing a poem about everything they had just seen: the rockets\u2019 red glare, the bombs bursting in air, and the flag that was still there. Later, the poem was printed and set to music, and in 1931 it became the national anthem of the United States, "The Star-Spangled Banner."',
-   'The compass in Owen\u2019s pocket began to spin. When the world settled, he was back in his grandmother\u2019s kitchen. His report was still blank. But now he knew exactly what to write. The next time Owen sang the anthem at a ballgame, he closed his eyes and saw that flag rising through the morning mist.']}]});
+   'The compass in Owen\u2019s pocket began to spin. When the world settled, he was back in his grandmother\u2019s kitchen. His report was still blank. But now he knew exactly what to write. The next time Owen sang the anthem at a ballgame, he closed his eyes and saw that flag rising through the morning mist.']},
+  {h:'The Star-Spangled Banner',p:[
+   'Here are the words Francis Scott Key wrote that morning in 1814. Mr. Key\u2019s poem has four verses. The first verse is the one Americans sing today at ballgames, school programs, and celebrations.'],
+   poem:['O say can you see, by the dawn\u2019s early light,','What so proudly we hailed at the twilight\u2019s last gleaming,','Whose broad stripes and bright stars through the perilous fight,','O\u2019er the ramparts we watched, were so gallantly streaming?','And the rocket\u2019s red glare, the bombs bursting in air,','Gave proof through the night that our flag was still there;','O say does that star-spangled banner yet wave','O\u2019er the land of the free and the home of the brave?']}]});
 
 BOOKS.push({id:'g5-moon',grade:'5',title:'Mission to the Moon',color:'#34495e',
  coverSpec:{bg:'space',items:[['moon',150,260,3.2],['earth',250,80,1.2],['rocket',80,170,1.4],['astronaut',150,400,1.4]]},
@@ -1208,7 +1214,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if
 let book=null,pages=[],pi=0;
 const words=s=>s.split(/\s+/).length;
 function buildPages(b){const out=[{kind:'cover'}];
-  if(b.chapters){b.chapters.forEach(ch=>{let cur={h:ch.h,ps:[]},n=0;ch.p.forEach(p=>{const w=words(p);if(cur.ps.length&&n+w>230){out.push(cur);cur={ps:[]};n=0}cur.ps.push(p);n+=w});out.push(cur)})}
+  if(b.chapters){b.chapters.forEach(ch=>{let cur={h:ch.h,ps:[]},n=0;ch.p.forEach(p=>{const w=words(p);if(cur.ps.length&&n+w>230){out.push(cur);cur={ps:[]};n=0}cur.ps.push(p);n+=w});if(ch.poem)cur.poem=ch.poem;out.push(cur)})}
   else b.pages.forEach(p=>out.push({h:p.h,ps:[p.t],pic:p.pic,eq:p.eq}));
   out.push({kind:'end'});return out}
 const sentences=t=>(t.match(/[^.!?]+[.!?]+["\u201d\u2019')]*\s*|[^.!?]+$/g)||[t]).map(s=>s.trim()).filter(Boolean);
@@ -1218,7 +1224,7 @@ function renderPage(){const b=book,p=pages[pi],el=$('rBook');let h='';let si=0;c
      <p>${b.chapters?'A chapter book with '+b.chapters.length+' chapters.':(pages.length-2)+' pages'+(b.pages.some(x=>x.pic)?' with pictures.':'.')} Tap <b>Next</b> to start, or <b>🔊 Read to me</b> to listen.</p>
      <button class="btn go" id="openBook">Open the book ▶</button></div></div>`}
   else if(p.kind==='end'){h=`<div class="endPg"><h3><span class="s" data-i="0">The End.</span></h3><p style="font-size:20px;margin:0 0 20px">You finished <b>${esc(b.title)}</b>!</p><div class="btns"><button class="btn" id="again">↺ Read it again</button><button class="btn go" id="done">${backTo==='basket'?'Back to the basket':'Back to the library'}</button></div></div>`}
-  else{const txt=(p.h?`<h3>${S(p.h)}</h3>`:'')+p.ps.map(x=>`<p>${S(x)}</p>`).join('')+(p.eq?`<div class="eq">${esc(p.eq)}</div>`:'');
+  else{const txt=(p.h?`<h3>${S(p.h)}</h3>`:'')+p.ps.map(x=>`<p>${S(x)}</p>`).join('')+(p.eq?`<div class="eq">${esc(p.eq)}</div>`:'')+(p.poem?`<div class="poem">${p.poem.map(l=>`<span class="s" data-i="${si++}">${esc(l)}</span>`).join('')}</div>`:'');
     h=`<div class="pg ${p.pic?'withPic':''} g-${b.grade}">${p.pic?`<div class="pic">${picHTML(p.pic)}</div>`:''}<div class="txt">${txt}</div></div>`}
   el.innerHTML=h;el.className='book g-'+b.grade;
   $('rCnt').textContent=p.kind==='cover'?'Cover':p.kind==='end'?'The End':`Page ${pi} of ${pages.length-2}`;
