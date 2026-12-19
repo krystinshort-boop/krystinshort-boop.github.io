@@ -410,6 +410,39 @@ function usFlag(x,y,w,h){let s=`<g transform="translate(${x} ${y})">`;for(let i=
   for(let r=0;r<5;r++)for(let c=0;c<3;c++)s+=C(w*.07+c*w*.14,h*.07+r*h*.105,1.4,'#fff');return s+'</g>'}
 Object.keys(A).forEach(k=>PART[k]=A[k]);
 PART.kid=kid;PART.adult=adult;
+/* Babe Ruth: big round face, wide nose, barrel chest, old-time flannel uniform.
+   o.team:'sox' (red cap, plain gray) | 'yanks' (navy cap, pinstripes); o.num shows a 3; o.pose:'bat'|'wave'|'swing' */
+PART.babe=(o={})=>{const sk='#f2c9a0',cap=o.team==='sox'?'#b22234':'#1d2b5c',uni=o.team==='sox'?'#d9d9d4':'#f7f5ee',trim=cap;
+  let s='';
+  // shoes + socks + knickers
+  s+=E(-11,0,11,5,'#1b1b1b')+E(11,0,11,5,'#1b1b1b');
+  s+=R(-17,-32,13,30,trim,OL)+R(4,-32,13,30,trim,OL);
+  s+=P('M-20 -58 L20 -58 L19 -30 L4 -30 L0 -40 L-4 -30 L-19 -30Z',uni,OL);
+  // barrel chest
+  s+=P('M-22 -108 Q0 -116 22 -108 Q32 -84 24 -56 L-24 -56 Q-32 -84 -22 -108Z',uni,OL);
+  if(o.team!=='sox')[-15,-9,-3,3,9,15].forEach(x=>s+=L(`M${x} -110 L${x*1.12} -58`,'#1d2b5c',1.2,'opacity=".55"'));
+  s+=R(-24,-62,48,6,'#2b2140')+R(-4,-62,8,6,'#c9a24a');
+  s+=L('M-8 -111 L0 -100 L8 -111',trim,3);
+  if(o.num)s+=`<text x="13" y="-80" font-size="15" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" fill="${trim}">3</text>`;
+  // arms
+  const arm=d=>L(d,'#2b2140',13)+L(d,uni,9);
+  if(o.pose==='wave')s+=arm('M-20 -104 L-36 -132')+C(-37,-135,6,sk,OL)+arm('M20 -104 L28 -70')+C(29,-66,6,sk,OL);
+  else if(o.pose==='swing')s+=arm('M20 -104 L-30 -96')+arm('M-20 -104 L-34 -94')+g(-36,-95,1,L('M0 0 L-30 -34','#c98d4e',6)+L('M-20 -22 L-38 -44','#c98d4e',10))+C(-36,-95,7,sk,OL);
+  else s+=g(26,-118,1,L('M0 0 L18 -44','#c98d4e',6)+L('M12 -30 L20 -52','#c98d4e',10))+arm('M-20 -104 L-26 -72')+C(-26,-68,6,sk,OL)+arm('M20 -104 L26 -116')+C(26,-118,7,sk,OL);
+  // neck + big round head
+  s+=R(-7,-124,14,12,sk)+C(0,-140,21,sk,OL);
+  s+=C(-21,-138,4.5,sk,OL)+C(21,-138,4.5,sk,OL);
+  // dark hair peeking under cap
+  s+=P('M-20 -146 Q-22 -136 -18 -132 L-16 -146Z','#2a1a10')+P('M20 -146 Q22 -136 18 -132 L16 -146Z','#2a1a10');
+  // cap with short old-time bill
+  s+=P('M-21 -146 Q-20 -166 0 -166 Q20 -166 21 -146Z',cap,OL)+P('M-22 -147 Q0 -152 30 -145 Q8 -142 -22 -144Z',cap,OL)+C(0,-166,2,cap);
+  // face: thick brows, small eyes, wide flat nose, big grin
+  s+=L('M-13 -147 L-4 -145M4 -145 L13 -147','#2a1a10',3);
+  s+=eyes(-8,8,-140,2.3);
+  s+=P('M-3 -138 Q-9 -130 -7 -128 Q0 -125 7 -128 Q9 -130 3 -138Z','#e8b48c')+L('M-6 -128 Q0 -126 6 -128','#b9785a',1.4);
+  s+=P('M-10 -123 Q0 -114 10 -123Z','#fff','stroke="#2b2140" stroke-width="1.6"');
+  s+=C(-14,-128,3.5,'#ff9aa8','opacity=".45"')+C(14,-128,3.5,'#ff9aa8','opacity=".45"');
+  return s};
 
 /* ---------- backgrounds ---------- */
 let UID=0;
@@ -775,19 +808,19 @@ BOOKS.push({id:'g3-storm',grade:'3',title:'Storm Over Central Arkansas',color:'#
 
 /* ===== Basket 1 book (3rd grade) ===== */
 const BABE_BOOK={id:'b-babe',grade:'3',basket:1,title:'Babe Ruth: The Kid Who Swung for the Fences',color:'#1d2b5c',
- coverSpec:{bg:'stadium',items:[['stadium',150,250,1],['diamond',150,350,1.4],['adult',150,370,1.3,{skin:'#ffdbac',hair:'#3b2414',shirt:'#f4f4f4',pants:'#f4f4f4',cap:'#1d2b5c',hold:'bat'}]]},
+ coverSpec:{bg:'stadium',items:[['stadium',150,250,1],['diamond',150,350,1.4],['babe',150,392,1.55,{team:'yanks',num:1}]]},
  pages:[
   {h:'A Boy in Baltimore',t:'George Herman Ruth was born in Baltimore, Maryland, in 1895. His family lived above a busy saloon near the docks. George was full of energy and often got into trouble. When he was seven years old, his parents sent him to St. Mary\u2019s Industrial School for Boys.',pic:{bg:'town',items:[['shop',150,200,1.4,{sign:'BALTIMORE'}],['kid',290,236,1.1,Object.assign({},K[2],{cap:'#555'})]]}},
   {t:'At St. Mary\u2019s, a teacher named Brother Matthias noticed George. Brother Matthias was tall and calm, and he could hit a baseball a mile. He taught George how to play the game. George practiced every chance he got.'},
   {t:'George could do it all. He could catch, he could pitch, and he could hit the ball harder than anyone at school. People started coming to watch the big kid from St. Mary\u2019s play.',pic:{bg:'stadium',items:[['diamond',200,190,1.4],['kid',200,236,1.1,Object.assign({},K[2],{cap:'#555',hold:'bat'})]]}},
   {h:'Becoming "Babe"',t:'In 1914, when George was 19, the owner of the Baltimore Orioles, Jack Dunn, signed him to play baseball. George was so young that the other players joked he was Jack Dunn\u2019s new "babe." The nickname stuck. From then on, everyone called him Babe Ruth.'},
-  {t:'That same year, Babe joined the Boston Red Sox. At first, he was a pitcher, and a great one. He helped the Red Sox win the World Series. But Babe loved to hit, and when he hit, the ball went farther than anybody had ever seen.',pic:{bg:'stadium',items:[['stadium',200,150,1.2],['baseball',300,60,2],['adult',140,236,1,{skin:'#ffdbac',hair:'#3b2414',shirt:'#f4f4f4',pants:'#f4f4f4',cap:'#c0392b',hold:'bat'}]]}},
-  {h:'The Sultan of Swat',t:'In 1920, Babe was sold to the New York Yankees. The Yankees let him play every day so he could hit. That year he hit 54 home runs. No one had ever hit that many in one season. Fans packed the ballpark just to see him swing.'},
+  {t:'That same year, Babe joined the Boston Red Sox. At first, he was a pitcher, and a great one. He helped the Red Sox win the World Series. But Babe loved to hit, and when he hit, the ball went farther than anybody had ever seen.',pic:{bg:'stadium',items:[['stadium',200,150,1.2],['baseball',300,60,2],['babe',120,246,1.25,{team:'sox',pose:'swing'}]]}},
+  {h:'The Sultan of Swat',t:'In 1920, Babe was sold to the New York Yankees. The Yankees let him play every day so he could hit. That year he hit 54 home runs. No one had ever hit that many in one season. Fans packed the ballpark just to see him swing.',pic:{bg:'stadium',items:[['stadium',290,150,1],['baseball',350,50,2],['babe',150,250,1.25,{team:'yanks'}]],label:[['54 HOME RUNS!',300,235,20,'#1d2b5c']]}},
   {t:'Babe was so popular that the Yankees built a giant new stadium. It opened in 1923, and Babe hit a home run in the very first game there. People called Yankee Stadium "The House That Ruth Built."',pic:{bg:'stadium',items:[['stadium',200,170,1.4],['pennant',60,80,1.2],['pennant',300,80,1.2,{c:'#c0392b'}]]}},
   {t:'In 1927, Babe hit 60 home runs in one season, a record that lasted for 34 years. Over his whole career, he hit 714 home runs. He had nicknames like "The Bambino" and "The Sultan of Swat."'},
   {h:'Running the Bases',t:'Hitting a home run is only half the job. After the ball flies over the fence, the batter must run around the bases in order: first base, second base, third base, and then home plate. If a runner misses a base, he can be called out! Babe made sure to touch every single one.',pic:{bg:'stadium',items:[['diamond',200,150,1.6]],label:[['1st',305,155,16],['2nd',200,50,16],['3rd',95,155,16],['HOME',200,250,16]]}},
   {t:'Babe never forgot where he came from. He visited children in hospitals and orphanages, signed autographs, and gave away baseballs. He knew how it felt to be a kid who needed someone to believe in him.'},
-  {h:'A Legend',t:'In 1936, Babe Ruth was one of the first five players chosen for the brand-new Baseball Hall of Fame. He died in 1948, but people still talk about him today. When someone hits a huge home run, fans still say it was a "Ruthian" blast.',pic:{bg:'stadium',items:[['stadium',200,150,1.2],['adult',200,236,1,{skin:'#ffdbac',hair:'#3b2414',shirt:'#f4f4f4',pants:'#f4f4f4',cap:'#1d2b5c',pose:'wave'}]]}},
+  {h:'A Legend',t:'In 1936, Babe Ruth was one of the first five players chosen for the brand-new Baseball Hall of Fame. He died in 1948, but people still talk about him today. When someone hits a huge home run, fans still say it was a "Ruthian" blast.',pic:{bg:'stadium',items:[['stadium',200,150,1.2],['babe',200,250,1.25,{team:'yanks',num:1,pose:'wave'}]]}},
   {t:'Now it\u2019s your turn to run the bases like Babe. In the basket, you will write code to send a runner to first, second, and third base, and then home. Plan every step. Then press play and see if you hit a home run!'}]};
 
 /* ================= FOURTH GRADE (chapter books, cover picture only) ================= */
