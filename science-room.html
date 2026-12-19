@@ -222,6 +222,30 @@ nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding-top:8px}
 .lvl{min-height:46px;border-radius:14px;border:3px solid var(--line);background:transparent;color:var(--ink);font-weight:800;font-size:16px;padding:2px 14px}
 .lvl[aria-pressed="true"]{background:#8be22a;border-color:#5aa815;color:#173300}
 .frame{padding:14px;border-radius:24px;background:linear-gradient(135deg,#8a5a2b,#5b3716);box-shadow:0 8px 0 rgba(0,0,0,.3),inset 0 0 0 4px #b98247}
+/* boat dock */
+.matnote{margin:6px 0 2px;padding:8px 12px;border-radius:12px;background:#e6f6ff;color:#0b3f78;font-size:17px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .matnote{background:#173a6a;color:#d4ecff}}
+:root[data-theme="dark"] .matnote{background:#173a6a;color:#d4ecff}
+.pennies{display:flex;align-items:center;gap:10px;margin-top:4px}
+.pbtn{width:48px;height:48px;border-radius:14px;border:3px solid var(--line);background:transparent;color:var(--ink);font:800 26px/1 "Atkinson Hyperlegible Next",Verdana,serif}
+.pbtn:disabled{opacity:.4}
+.pcount{font:800 19px "Atkinson Hyperlegible Next",Verdana,serif;min-width:7.5em;display:inline-flex;align-items:center;gap:6px}
+.pcount::before{content:"";width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6c08a,#b4632b);border:2px solid #7a3d14}
+.rivtop{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between}
+.riverwrap{margin-top:14px;border-radius:18px;overflow:hidden;border:4px solid #1b2140}
+#river{width:100%;aspect-ratio:900/380;display:block;background:#bfe6ff}
+.rivbar{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:center;margin-top:10px;font:800 18px "Atkinson Hyperlegible Next",Verdana,serif}
+.rivbar .clock b{font-variant-numeric:tabular-nums}
+.blog{width:100%;border-collapse:collapse;font-size:16px}
+.blog th,.blog td{text-align:left;padding:6px 8px;border-bottom:2px solid var(--line)}
+.blog th{font:800 13px "Atkinson Hyperlegible Next",Verdana,serif;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+.blogwrap{overflow-x:auto}
+.res{display:inline-block;padding:1px 10px;border-radius:999px;font-weight:800;font-size:14px;white-space:nowrap}
+.res.dock{background:#d6f8e3;color:#0b5a2e}.res.sank{background:#d4ecff;color:#0b3f78}.res.tipped{background:#ffe0c2;color:#7a3a00}.res.drift{background:#eee;color:#444}
+.lshelf.solo{grid-template-columns:minmax(0,1fr)}
+.lshelf.solo .basket{width:50%;margin:0 auto}
+.basket.bt .tag{transform:translateX(-50%) rotate(1deg)}
+@media (max-width:640px){.lshelf.solo .basket{width:100%}}
 </style>
 </head>
 <body>
@@ -237,6 +261,7 @@ nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding-top:8px}
       <button class="tab" data-go="fw" data-st="fw"><span class="led" aria-hidden="true"></span>Fireworks</button>
       <button class="tab" data-go="bf" data-st="bf"><span class="led" aria-hidden="true"></span>Butterflies</button>
       <button class="tab" data-go="mz" data-st="mz"><span class="led" aria-hidden="true"></span>Magnet Maze</button>
+      <button class="tab" data-go="bt" data-st="bt"><span class="led" aria-hidden="true"></span>Boat Dock</button>
     </nav>
   </div>
 </header>
@@ -247,7 +272,7 @@ nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding-top:8px}
   <div class="w">
     <div class="hero">
       <h1><span>Science</span> <span>Room</span></h1>
-      <p>Pick a basket off the shelf and get to work. Mix real stuff, launch fireworks in their true colors, raise some butterflies, or drag a steel ball through a maze with a magnet. Every discovery lights up a basket.</p>
+      <p>Pick a basket off the shelf and get to work. Mix real stuff, launch fireworks in their true colors, raise some butterflies, drag a steel ball through a maze with a magnet, or build a boat and see if it floats. Every discovery lights up a basket.</p>
     </div>
 
     <div class="lab">
@@ -359,6 +384,32 @@ nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding-top:8px}
           </button>
         </div>
         <div class="plank"></div>
+        <div class="lshelf solo">
+          <button class="basket bt" data-pull="bt" data-st="bt" aria-label="Boat Dock: boat materials, a fan and a river">
+            <span class="pullhint">Pull it off!</span>
+            <svg viewBox="0 0 300 230" aria-hidden="true">
+              <!-- little fan -->
+              <rect x="34" y="70" width="8" height="40" fill="#2b2f4a"/><rect x="22" y="104" width="32" height="8" rx="3" fill="#2b2f4a"/>
+              <circle cx="38" cy="58" r="22" fill="#e8ecf5" stroke="#2b2f4a" stroke-width="4"/>
+              <g fill="#2f7cf6"><ellipse cx="38" cy="47" rx="6" ry="10"/><ellipse cx="38" cy="47" rx="6" ry="10" transform="rotate(120 38 58)"/><ellipse cx="38" cy="47" rx="6" ry="10" transform="rotate(240 38 58)"/></g>
+              <circle cx="38" cy="58" r="4" fill="#2b2f4a"/>
+              <g stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".9"><path d="M66 48q10-3 20 0M66 62q12-3 24 0"/></g>
+              <!-- paper boat -->
+              <g transform="translate(0 -6)"><path d="M96 92h70l-12 18h-46z" fill="#f6f3ea" stroke="#1b2140" stroke-width="3" stroke-linejoin="round"/><path d="M112 92l19-34 19 34z" fill="#fff" stroke="#1b2140" stroke-width="3" stroke-linejoin="round"/>
+              <!-- foil boat with a sail -->
+              <path d="M178 96h64q-6 16-30 16t-34-16z" fill="#d3dae4" stroke="#6f7a8a" stroke-width="3"/><path d="M210 96V40" stroke="#5b3716" stroke-width="4"/><path d="M213 42q22 22 22 52h-22z" fill="#fff" stroke="#1b2140" stroke-width="3"/><path d="M210 40l-14 5 14 5z" fill="#ff4f9a"/></g>
+              <!-- pennies -->
+              <g fill="#c4723a" stroke="#7a3d14" stroke-width="2"><ellipse cx="262" cy="104" rx="12" ry="5"/><ellipse cx="262" cy="98" rx="12" ry="5"/><ellipse cx="262" cy="92" rx="12" ry="5"/></g>
+              <!-- blue water tub -->
+              <path d="M16 106h268l-14 116H30z" fill="#3fa3e8" stroke="#124d86" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M24 136q20-8 40 0t40 0 40 0 40 0 40 0 40 0 24 0" fill="none" stroke="#bfe6ff" stroke-width="4" stroke-linecap="round"/>
+              <path d="M30 170q20-8 40 0t40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#9fd3ff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+              <rect x="10" y="98" width="280" height="14" rx="7" fill="#5bb6f0" stroke="#124d86" stroke-width="4"/>
+            </svg>
+            <span class="tag"><b><span class="led"></span>Boat Dock</b><small>Paper, foil, wood &amp; a fan</small></span>
+          </button>
+        </div>
+        <div class="plank"></div>
       </div>
 
       <div class="bench" aria-hidden="true">
@@ -459,6 +510,38 @@ nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding-top:8px}
     <div id="mzCard" hidden></div>
   </div>
 </section>
+
+<!-- ================= BOAT DOCK ================= -->
+<section id="bt" class="station g" hidden>
+  <div class="w">
+    <div class="sthead"><div><h1>Boat Dock</h1><p>Build a boat, set it in the river, and turn on the fan. Will it sail all the way to the dock, tip over, or sink? Try different materials and watch what the water does to each one.</p></div></div>
+    <div class="circuit" id="cBt"></div>
+    <div class="panel">
+      <h2>1. Build your boat</h2>
+      <div class="trait"><div class="lbl">What is it made of?</div><div class="opts" id="btMat"></div></div>
+      <p class="matnote" id="btMatNote"></p>
+      <div class="trait"><div class="lbl">Boat shape</div><div class="opts" id="btShape"></div></div>
+      <div class="trait"><div class="lbl">Sail</div><div class="opts" id="btSail"></div></div>
+      <div class="trait"><div class="lbl">Cargo</div>
+        <div class="pennies"><button class="pbtn" id="pMinus" aria-label="Take out a penny">−</button><span class="pcount"><b id="pN">0</b> <span id="pWord">pennies</span></span><button class="pbtn" id="pPlus" aria-label="Add a penny">+</button></div></div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <h2>2. Test it in the river</h2>
+      <div class="guess" id="btGuess" style="margin:0 0 14px"></div>
+      <div class="rivtop">
+        <div class="trait" style="margin:0"><div class="lbl">Fan</div><div class="opts" id="btFan"></div></div>
+        <div class="row"><button class="btn go" id="btLaunch">Put it in the river</button><button class="btn ghost" id="btReset" hidden>Take it out</button></div>
+      </div>
+      <div class="riverwrap"><canvas id="river" width="900" height="380" aria-label="A river with a fan on the left bank and a dock on the right. Your boat floats in the water."></canvas></div>
+      <div class="rivbar"><span id="btStatus">Your boat is ready at the start.</span><span class="clock">⏱ <b id="btTime">0.0</b> sec</span></div>
+    </div>
+    <div id="btCard" hidden></div>
+    <div class="panel" style="margin-top:16px">
+      <h2>Boat log</h2>
+      <div id="btLog"><p class="note" style="margin:0">Every test run shows up here so you can compare boats.</p></div>
+    </div>
+  </div>
+</section>
 </main>
 
 <script src="voice.js"></script>
@@ -473,13 +556,14 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 
 /* ---------- saved progress ---------- */
 const SAVE='scienceRoom';
-let P={mix:[],fw:[],bf:0,mz:0};
+let P={mix:[],fw:[],bf:0,mz:0,bt:[]};
 try{const s=JSON.parse(localStorage.getItem(SAVE)||'{}');if(s&&typeof s==='object')P=Object.assign(P,s)}catch(e){}
+if(!Array.isArray(P.bt))P.bt=[];
 function save(){try{localStorage.setItem(SAVE,JSON.stringify(P))}catch(e){}}
-function discTotal(){return P.mix.length+P.fw.length+Math.min(P.bf,1)+Math.min(P.mz,1)}
+function discTotal(){return P.mix.length+P.fw.length+Math.min(P.bf,1)+Math.min(P.mz,1)+P.bt.length}
 function paintProgress(){
   const n=discTotal();$('discN').textContent=n;
-  const on={mix:P.mix.length>0,fw:P.fw.length>0,bf:P.bf>0,mz:P.mz>0};
+  const on={mix:P.mix.length>0,fw:P.fw.length>0,bf:P.bf>0,mz:P.mz>0,bt:P.bt.length>0};
   document.querySelectorAll('[data-st]').forEach(el=>el.classList.toggle('on',!!on[el.dataset.st]));
 }
 function zap(circuitId){
@@ -493,7 +577,7 @@ function sayBtn(text){return `<button class="say" data-say="${esc(text)}"><svg w
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b&&window.QQVoice)QQVoice.speak(b.dataset.say)});
 
 /* ---------- navigation ---------- */
-const VIEWS=['hub','mix','fw','bf','mz'];
+const VIEWS=['hub','mix','fw','bf','mz','bt'];
 function show(v){
   if(!VIEWS.includes(v))v='hub';
   VIEWS.forEach(id=>$(id).hidden=id!==v);
@@ -503,6 +587,7 @@ function show(v){
   if(v==='mz')Maze.start();else Maze.stop();
   if(v==='fw')Sky.start();else Sky.stop();
   if(v==='mix')Beaker.start();else Beaker.stop();
+  if(v==='bt')Boat.start();else Boat.stop();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const v=b.dataset.go;if(location.hash.slice(1)!==v)location.hash=v;else show(v)});
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
@@ -1069,11 +1154,245 @@ const Maze=(()=>{
   return{start(){if(!raf){last=0;raf=requestAnimationFrame(frame)}},stop(){cancelAnimationFrame(raf);raf=0},get state(){return{ball,won,stars,finish,walls,LV,CW,CH,COLS,ROWS}},setLevel(i){setLevel(i);seed++;build()},debug:{setMag(x,y,on){mag.x=x;mag.y=y;mag.on=on;mag.inside=on}}};
 })();
 
+/* =====================================================================
+   BOAT DOCK
+   ===================================================================== */
+const BMATS=[
+  {id:'paper',name:'Paper',cap:5,soak:.32,base:.16,mass:.6,col:'#f6f3ea',edge:'#a9a28e',wet:'#aebfc8',
+   note:'Light and thin. Paper is made of tiny wood fibers pressed together.'},
+  {id:'card',name:'Cardboard',cap:9,soak:.17,base:.22,mass:1.4,col:'#cf9f5f',edge:'#7a5a2e',wet:'#86663e',
+   note:'Thick paper with wavy layers and air pockets inside.'},
+  {id:'foil',name:'Aluminum foil',cap:14,soak:0,base:.12,mass:.6,col:'#d3dae4',edge:'#6f7a8a',
+   note:'A thin sheet of metal. Squished into a ball, metal sinks!'},
+  {id:'wood',name:'Wood',cap:16,soak:.006,base:.36,mass:2.5,col:'#c08045',edge:'#6b3e17',wet:'#8f5a2c',
+   note:'A thin piece of balsa wood, the kind used in model airplanes.'},
+  {id:'foam',name:'Foam',cap:20,soak:0,base:.1,mass:.3,col:'#fbfbff',edge:'#9aa6bb',
+   note:'A foam tray. Foam is mostly tiny bubbles of trapped air.'},
+  {id:'clay',name:'Clay',cap:6,soak:0,base:.6,mass:4,col:'#d4674b',edge:'#7e2f1f',
+   note:'Modeling clay pressed thin into a boat. A lump of clay sinks like a rock.'}];
+const BSHAPES=[
+  {id:'raft',name:'Flat raft',cap:.85,stab:1.6,drag:1.25,w:104,h:14},
+  {id:'canoe',name:'Canoe',cap:.9,stab:.7,drag:.7,w:110,h:24},
+  {id:'tub',name:'Tub',cap:1.25,stab:1.1,drag:1.1,w:86,h:34}];
+const BSAILS=[{id:'none',name:'No sail',area:.25,h:0},{id:'small',name:'Small sail',area:1,h:42},{id:'big',name:'Big sail',area:1.9,h:72}];
+const BFANS=[{id:0,name:'Off',f:0},{id:1,name:'Low',f:22},{id:2,name:'High',f:50}];
+const BMAX_P=20,CURRENT=8,TIPK=1000,TLIMIT=60;
+const BWHY={
+  paper:{sank:'Paper floated at first because it is light, and the boat shape pushed water out of the way. But paper is made of tiny wood fibers that soak up water like a sponge. The wetter it got, the heavier and floppier it got, until the water came over the sides and down it went.',
+         ok:'Paper soaks up water the whole time it floats, so your boat was slowly getting heavier and soggier. A quick trip got it to the dock before the water won. Leave it in longer and it will sink.'},
+  card:{sank:'Cardboard lasts longer than paper because it is thicker and has air pockets inside. But it is still made of paper fibers, so it slowly soaked up water and got too heavy to float.',
+        ok:'Cardboard is thicker than paper and has air pockets inside, so it soaks up water more slowly. It was still getting soggy, though. Give it enough time and it will sink too.'},
+  foil:{ok:'Aluminum is a metal, and metal is heavier than water. Squish foil into a tight ball and it sinks! Shaped like a boat, it pushes aside a lot of water, and that water pushes back up hard enough to hold it. Metal does not soak up water, so it can float for a long, long time. That is how giant steel ships float.'},
+  wood:{ok:'Wood floats all by itself because it is less dense than water: a block of wood weighs less than the same size block of water. It only soaks up a tiny bit of water, so it stays afloat.'},
+  foam:{ok:'Foam is mostly tiny bubbles of trapped air, so it is very light for its size. It floats high in the water and can carry lots of cargo. Being so light, it also gets pushed around easily by the wind.'},
+  clay:{ok:'Clay is much heavier than water. A lump of clay sinks straight to the bottom. Pressed into a hollow boat shape, it pushes aside enough water to float, but just barely. That is why it rides so low.'}};
+const BHEAVY='Your boat was carrying more weight than the water it pushed aside could hold up. Every boat has a limit. A bigger boat shape pushes aside more water, so it can carry more.';
+const BTIP='The fan pushed on the tall sail way up above the water, and that push rolled the boat over. A wider boat, a smaller sail, or a few pennies in the bottom helps keep it upright. Sailors call that extra weight down low ballast.';
+const BDRIFT='With no wind, only the slow river current moved your boat. Turn on the fan so the sail can catch some wind.';
+const BTAGS={dock:'Made it',sank:'Sank',tipped:'Tipped over',drift:'Still drifting'};
+
+let bMat='paper',bShape='canoe',bSail='small',bP=0,bFan=1,bGuess=null,bLog=[];
+
+function boatOpts(el,list,cur,key){$(el).innerHTML=list.map(o=>`<button class="opt" data-${key}="${o.id}" aria-pressed="${String(o.id)===String(cur)}">${esc(o.name)}</button>`).join('')}
+function paintBoatBuild(){
+  boatOpts('btMat',BMATS,bMat,'bmat');boatOpts('btShape',BSHAPES,bShape,'bshape');boatOpts('btSail',BSAILS,bSail,'bsail');boatOpts('btFan',BFANS,bFan,'bfan');
+  $('btMatNote').textContent=BMATS.find(m=>m.id===bMat).note;
+  $('pN').textContent=bP;$('pWord').textContent=bP===1?'penny':'pennies';$('pMinus').disabled=bP<=0;$('pPlus').disabled=bP>=BMAX_P;
+  const locked=Boat.running;document.querySelectorAll('#btMat .opt,#btShape .opt,#btSail .opt,#pMinus,#pPlus').forEach(b=>{if(locked)b.disabled=true;else if(b.id!=='pMinus'&&b.id!=='pPlus')b.disabled=false});
+  if(!locked){$('pMinus').disabled=bP<=0;$('pPlus').disabled=bP>=BMAX_P}
+}
+function paintBoatGuess(){
+  const opts=['It will make it to the dock','It will sink','It will tip over'];
+  $('btGuess').innerHTML=`<p class="gq">🤔 What do you think will happen?<small>Make a guess if you want (totally optional), then put your boat in the river.</small></p><div class="gopts">${opts.map(o=>`<button class="gopt" data-bguess="${esc(o)}" aria-pressed="${bGuess===o}">${esc(o)}</button>`).join('')}</div>`;
+}
+function paintBoatLog(){
+  if(!bLog.length)return;
+  const N=o=>(BMATS.find(m=>m.id===o.mat)||{}).name;
+  $('btLog').innerHTML=`<div class="blogwrap"><table class="blog"><thead><tr><th>#</th><th>Material</th><th>Shape</th><th>Sail</th><th>Pennies</th><th>Fan</th><th>What happened</th></tr></thead><tbody>${bLog.map(r=>`<tr><td>${r.n}</td><td>${esc(N(r))}</td><td>${esc(BSHAPES.find(s=>s.id===r.shape).name)}</td><td>${esc(BSAILS.find(s=>s.id===r.sail).name)}</td><td>${r.p}</td><td>${esc(BFANS[r.fan].name)}</td><td><span class="res ${r.out}">${esc(BTAGS[r.out])}</span> ${r.t.toFixed(1)} s</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+const Boat=(()=>{
+  const cv=$('river'),ctx=cv.getContext('2d'),W=900,H=380,WY=210,BED=356,START=205,FINISH=770;
+  let raf=0,last=0,T=0,b=null,running=false,done=false,bubbles=[],drops=[],conf=[];
+  function cfg(){const m=BMATS.find(x=>x.id===bMat),s=BSHAPES.find(x=>x.id===bShape),sl=BSAILS.find(x=>x.id===bSail);return{m,s,sl,cap:m.cap*s.cap}}
+  function fresh(){b={x:START,v:0,water:0,d:0,heel:0,roll:0,state:'float',t:0,sinkV:0,out:null};T=0;bubbles=[];drops=[];conf=[];updDraft(1)}
+  function fill(){const c=cfg();return(bP+b.water)/c.cap}
+  function draftTarget(){const c=cfg();const f=Math.min(fill(),1.05);return c.m.base+(1-c.m.base)*Math.min(f,1)*.92}
+  function updDraft(k){b.d+=(draftTarget()-b.d)*k}
+  function tipScore(){const c=cfg();const fall=Math.max(.35,1-(b.x-80)/1300);return BFANS[bFan].f*fall*c.sl.area*c.sl.h/(c.s.stab*(4+c.m.mass*1.5+bP*1.2)*TIPK)}
+  function finish(out){if(b.out)return;b.out=out;running=false;done=true;
+    if(out==='dock'){for(let i=0;i<(reduce?30:110);i++){const a=rnd(0,7),s=rnd(80,240);conf.push({x:FINISH+40,y:WY-60,vx:Math.cos(a)*s,vy:Math.sin(a)*s-120,c:['#ff4f9a','#16c4d6','#ffc53d','#8be22a','#7b4dff'][i%5],life:rnd(.8,1.6),r:rnd(3,6)})}}
+    boatResult(out,b.t);paintBoatBuild()}
+  function step(dt){
+    const c=cfg();
+    if(b.state==='float'||b.state==='heavy'){
+      if(running){
+        b.t+=dt;
+        b.water+=c.m.soak*dt*(c.s.id==='raft'?1.3:1);
+        const fall=Math.max(.35,1-(b.x-80)/1300);
+        const push=CURRENT+BFANS[bFan].f*c.sl.area*fall;
+        const vT=push/(c.s.drag*(.7+b.d*.8)),m=c.m.mass+bP*.25+b.water*.5+1;
+        b.v+=(vT-b.v)*Math.min(1,dt/(m*.35));b.x+=b.v*dt;
+        // heel from the wind on the sail
+        const ts=tipScore();b.heel+=(Math.min(ts,1.15)*24-b.heel)*Math.min(1,dt*3);
+        if(ts>1&&b.t>.4){b.state='tip';b.rollV=0;}
+        if(fill()>=1){b.state='sink';b.out0=bP>=c.cap?'heavy':'soaked'}
+        if(b.x>=FINISH&&b.state==='float'){b.v=0;finish('dock')}
+        if(b.t>=TLIMIT&&b.state==='float')finish('drift');
+      }else{b.heel+=(0-b.heel)*Math.min(1,dt*3);
+        if(done&&b.out==='dock'&&c.m.soak>0){b.water+=c.m.soak*dt;if(fill()>=1){b.state='sink';b.afterDock=true}}}
+      updDraft(Math.min(1,dt*3));
+      if(running&&c.m.soak>0&&Math.random()<dt*2*fill())drops.push({x:b.x+rnd(-30,30),y:WY+2,r:rnd(1.5,3),life:1});
+    }else if(b.state==='sink'){
+      b.t+=running?dt:0;b.v*=Math.pow(.2,dt);b.x+=b.v*dt;
+      b.sinkV=Math.min(46,b.sinkV+30*dt);b.d+=b.sinkV*dt/cfg().s.h;b.heel+=(14-b.heel)*dt;
+      if(Math.random()<dt*14)bubbles.push({x:b.x+rnd(-30,30),y:WY+b.d*cfg().s.h-cfg().s.h,r:rnd(2,5),vy:-rnd(30,60)});
+      if(WY+b.d*c.s.h-c.s.h*.4>=BED-4){b.state='bottom';if(running)finish('sank')}
+    }else if(b.state==='tip'){
+      b.t+=running?dt:0;b.v*=Math.pow(.4,dt);b.x+=b.v*dt;
+      b.roll=Math.min(180,b.roll+260*dt);b.heel=0;
+      if(b.roll>=180&&running){finish('tipped')}
+    }
+    for(const q of bubbles){q.y+=q.vy*dt;q.vy*=.99}bubbles=bubbles.filter(q=>q.y>WY);
+    for(const q of drops){q.life-=dt*.6;q.y+=12*dt}drops=drops.filter(q=>q.life>0);
+    for(const p of conf){p.life-=dt;p.vy+=380*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}conf=conf.filter(p=>p.life>0);
+  }
+  /* ---------- drawing ---------- */
+  function hullPath(s,top,bot){const w=s.w/2;ctx.beginPath();
+    if(s.id==='canoe'){ctx.moveTo(-w-8,top-6);ctx.quadraticCurveTo(-w+6,bot,0,bot);ctx.quadraticCurveTo(w-6,bot,w+8,top-6);ctx.lineTo(w-4,top);ctx.lineTo(-w+4,top);ctx.closePath()}
+    else if(s.id==='tub'){ctx.moveTo(-w,top);ctx.lineTo(-w+6,bot-6);ctx.quadraticCurveTo(-w+8,bot,-w+16,bot);ctx.lineTo(w-16,bot);ctx.quadraticCurveTo(w-8,bot,w-6,bot-6);ctx.lineTo(w,top);ctx.closePath()}
+    else{ctx.moveTo(-w,top);ctx.lineTo(w,top);ctx.lineTo(w-3,bot);ctx.lineTo(-w+3,bot);ctx.closePath()}}
+  function mix(a,b2,t){const A=hex2rgb(a),B=hex2rgb(b2);return rgb(lerpC(A,B,Math.max(0,Math.min(1,t))))}
+  function drawBoat(ts){
+    const c=cfg(),s=c.s,m=c.m,h=s.h,bot=0,top=-h;
+    const wetT=m.soak>0?Math.min(1,b.water/(c.cap*.8)):0,col=m.wet?mix(m.col,m.wet,wetT):m.col;
+    const bob=(b.state==='float'||b.state==='heavy')?Math.sin(ts*.003)*1.5:0;
+    const yBot=WY+b.d*h+bob;
+    ctx.save();ctx.translate(b.x,yBot-h*.5);ctx.rotate((b.heel+(b.roll||0))*Math.PI/180);ctx.translate(0,h*.5);
+    // sail
+    if(c.sl.h){const sh=c.sl.h,bend=(BFANS[bFan].f>0&&b.state==='float'?BFANS[bFan].f/50:0)*10;
+      ctx.strokeStyle='#5b3716';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(0,top);ctx.lineTo(0,top-sh-6);ctx.stroke();
+      ctx.fillStyle='#ffffff';ctx.strokeStyle='#1b2140';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(3,top-sh-4);ctx.quadraticCurveTo(sh*.45+bend,top-sh*.55,sh*.62,top-4);ctx.lineTo(3,top-4);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.fillStyle='#ff4f9a';ctx.beginPath();ctx.moveTo(0,top-sh-6);ctx.lineTo(-16,top-sh-1+Math.sin(ts*.012)*2);ctx.lineTo(0,top-sh+4);ctx.fill()}
+    // pennies inside
+    if(bP){ctx.fillStyle='#c4723a';ctx.strokeStyle='#7a3d14';ctx.lineWidth=1.5;const per=Math.ceil(bP/Math.max(1,Math.floor(s.w/22)));let k=0;
+      for(let i=0;i<bP;i++){const col2=Math.floor(i/per),row=i%per;const px=-s.w/2+18+col2*18,py=top+4-row*4;if(px>s.w/2-14)continue;ctx.beginPath();ctx.ellipse(px,py,8,3,0,0,7);ctx.fill();ctx.stroke();k++}}
+    // hull
+    hullPath(s,top,bot);ctx.fillStyle=col;ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=m.edge;ctx.stroke();
+    ctx.save();hullPath(s,top,bot);ctx.clip();ctx.lineWidth=1.5;
+    if(m.id==='wood'){ctx.strokeStyle='rgba(90,50,15,.45)';for(let y=top+5;y<bot;y+=6){ctx.beginPath();ctx.moveTo(-s.w/2,y);ctx.bezierCurveTo(-20,y+2,20,y-2,s.w/2,y+1);ctx.stroke()}}
+    else if(m.id==='card'){ctx.strokeStyle='rgba(90,60,25,.35)';for(let x=-s.w/2;x<s.w/2;x+=7){ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,bot);ctx.stroke()}}
+    else if(m.id==='foil'){ctx.strokeStyle='rgba(255,255,255,.9)';for(let i=0;i<7;i++){const x=-s.w/2+10+i*s.w/7;ctx.beginPath();ctx.moveTo(x,top+2);ctx.lineTo(x+8,top+h*.5);ctx.lineTo(x+2,bot);ctx.stroke()}}
+    else if(m.id==='foam'){ctx.fillStyle='rgba(150,165,190,.35)';for(let i=0;i<26;i++){ctx.beginPath();ctx.arc(-s.w/2+((i*37)%s.w),top+((i*13)%h),1.8,0,7);ctx.fill()}}
+    else if(m.id==='clay'){ctx.fillStyle='rgba(255,255,255,.18)';ctx.beginPath();ctx.ellipse(-s.w*.2,top+h*.35,10,4,0,0,7);ctx.ellipse(s.w*.15,top+h*.55,8,3,0,0,7);ctx.fill()}
+    else if(m.id==='paper'){ctx.strokeStyle='rgba(120,140,170,.35)';ctx.beginPath();ctx.moveTo(-s.w/2,top+h*.45);ctx.lineTo(s.w/2,top+h*.45);ctx.stroke()}
+    ctx.restore();
+    // soggy droop
+    if(wetT>.25&&m.soak>0){ctx.strokeStyle=m.edge;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-s.w/2,top);ctx.quadraticCurveTo(-s.w/2-4,top+wetT*10,-s.w/2+6,top+wetT*14);ctx.stroke()}
+    ctx.restore();
+  }
+  function drawFan(ts){
+    const x=56,y=WY-78,on=BFANS[bFan].f>0&&!(done&&b.out!=='dock'&&false);
+    ctx.fillStyle='#6b4a2a';ctx.fillRect(0,WY-14,112,14);ctx.fillStyle='#4f8a3c';ctx.fillRect(0,WY-20,112,8);
+    ctx.fillStyle='#2b2f4a';ctx.fillRect(x-6,y+20,12,WY-20-(y+20));ctx.fillRect(x-24,WY-24,48,8);
+    ctx.save();ctx.translate(x,y);ctx.fillStyle='#e8ecf5';ctx.strokeStyle='#2b2f4a';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,0,30,0,7);ctx.fill();ctx.stroke();
+    ctx.rotate(on?ts*.004*(bFan===2?3.2:1.6):0);ctx.fillStyle='#2f7cf6';
+    for(let i=0;i<3;i++){ctx.rotate(Math.PI*2/3);ctx.beginPath();ctx.ellipse(0,-14,8,14,0,0,7);ctx.fill()}
+    ctx.fillStyle='#2b2f4a';ctx.beginPath();ctx.arc(0,0,5,0,7);ctx.fill();ctx.restore();
+    ctx.strokeStyle='rgba(43,47,74,.5)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,30,0,7);ctx.stroke();
+    // wind streaks
+    if(on){const n=bFan===2?9:5,sp=bFan===2?.42:.22;ctx.lineCap='round';
+      for(let i=0;i<n;i++){const ph=((ts*sp*.001*400/600)+i/n)%1,sx=96+ph*700,sy=y-26+((i*23)%56);const a=(1-ph)*(bFan===2?.7:.5);
+        ctx.strokeStyle=`rgba(255,255,255,${a})`;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(sx,sy);ctx.quadraticCurveTo(sx+20,sy-4,sx+44,sy);ctx.stroke()}}
+  }
+  function drawDock(ts){
+    const x=FINISH+30;ctx.fillStyle='#8a5a2b';for(const px of [x+6,x+50,x+94])ctx.fillRect(px,WY-30,10,BED-(WY-30));
+    ctx.fillStyle='#b98247';ctx.fillRect(x-6,WY-36,140,12);ctx.strokeStyle='#5b3716';ctx.lineWidth=2;for(let i=0;i<7;i++){ctx.beginPath();ctx.moveTo(x-6+i*20,WY-36);ctx.lineTo(x-6+i*20,WY-24);ctx.stroke()}
+    ctx.strokeStyle='#5b3716';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x+20,WY-36);ctx.lineTo(x+20,WY-110);ctx.stroke();
+    ctx.fillStyle='#ff4f9a';ctx.beginPath();ctx.moveTo(x+22,WY-110);ctx.lineTo(x+62,WY-98+Math.sin(ts*.006)*3);ctx.lineTo(x+22,WY-86);ctx.fill();
+    ctx.fillStyle='#1b2140';ctx.font='800 18px "Atkinson Hyperlegible Next",Verdana';ctx.textAlign='center';ctx.fillText('DOCK',x+66,WY-48);ctx.textAlign='left';
+    ctx.strokeStyle='rgba(255,255,255,.7)';ctx.setLineDash([10,10]);ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(FINISH+bHalf(),WY-26);ctx.lineTo(FINISH+bHalf(),BED);ctx.stroke();ctx.setLineDash([]);
+  }
+  function bHalf(){return cfg().s.w/2}
+  function frame(ts){
+    const dt=Math.min(.033,(ts-(last||ts))/1000);last=ts;
+    for(let i=0;i<3;i++)step(dt/3);
+    // sky + hills
+    const sky=ctx.createLinearGradient(0,0,0,WY);sky.addColorStop(0,'#8fd3ff');sky.addColorStop(1,'#d9f2ff');ctx.fillStyle=sky;ctx.fillRect(0,0,W,WY);
+    ctx.fillStyle='#ffe27a';ctx.beginPath();ctx.arc(820,52,26,0,7);ctx.fill();
+    ctx.fillStyle='#9ed37a';ctx.beginPath();ctx.moveTo(0,WY-20);ctx.quadraticCurveTo(220,WY-110,420,WY-30);ctx.quadraticCurveTo(620,WY-120,900,WY-34);ctx.lineTo(900,WY);ctx.lineTo(0,WY);ctx.fill();
+    ctx.fillStyle='#3f9e4d';for(const [tx,tsz] of [[300,1],[360,.8],[560,1.1],[640,.9]]){ctx.beginPath();ctx.arc(tx,WY-44*tsz,18*tsz,0,7);ctx.fill();ctx.fillStyle='#6b4a2a';ctx.fillRect(tx-3,WY-30*tsz,6,24*tsz);ctx.fillStyle='#3f9e4d'}
+    drawFan(ts);drawDock(ts);
+    // boat behind water
+    drawBoat(ts);
+    // water body
+    const wg=ctx.createLinearGradient(0,WY,0,BED);wg.addColorStop(0,'rgba(64,160,230,.72)');wg.addColorStop(1,'rgba(20,80,160,.92)');
+    ctx.fillStyle=wg;ctx.beginPath();ctx.moveTo(112,WY);for(let x=112;x<=W;x+=20)ctx.lineTo(x,WY+Math.sin(x*.05+ts*.003)*2);ctx.lineTo(W,BED);ctx.lineTo(112,BED);ctx.fill();
+    ctx.fillStyle='rgba(20,80,160,.92)';ctx.fillRect(112,WY+4,0,0);
+    // bank under the fan
+    ctx.fillStyle='#6b4a2a';ctx.beginPath();ctx.moveTo(0,WY-12);ctx.lineTo(112,WY-12);ctx.lineTo(132,BED);ctx.lineTo(0,BED);ctx.fill();
+    // riverbed
+    ctx.fillStyle='#8a6a40';ctx.fillRect(0,BED,W,H-BED);ctx.fillStyle='#a8865a';for(let x=8;x<W;x+=34){ctx.beginPath();ctx.ellipse(x+((x*7)%13),BED+8,7,4,0,0,7);ctx.fill()}
+    // current arrows
+    ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=2;for(let i=0;i<6;i++){const x=150+((ts*.02+i*130)%700),y=WY+60+(i%3)*34;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+26,y);ctx.lineTo(x+20,y-5);ctx.moveTo(x+26,y);ctx.lineTo(x+20,y+5);ctx.stroke()}
+    // waterline ripples at the boat
+    if(b.state==='float'&&running&&b.v>5){ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=2;const w2=bHalf();ctx.beginPath();ctx.moveTo(b.x-w2-14,WY+3);ctx.lineTo(b.x-w2-34,WY+5);ctx.moveTo(b.x+w2+6,WY+2);ctx.quadraticCurveTo(b.x+w2+14,WY-4,b.x+w2+20,WY+2);ctx.stroke()}
+    for(const q of bubbles){ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,7);ctx.stroke()}
+    for(const q of drops){ctx.fillStyle=`rgba(255,255,255,${q.life*.6})`;ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,7);ctx.fill()}
+    for(const p of conf){ctx.fillStyle=p.c;ctx.globalAlpha=Math.max(0,Math.min(1,p.life));ctx.fillRect(p.x,p.y,p.r,p.r*1.6)}ctx.globalAlpha=1;
+    $('btTime').textContent=b.t.toFixed(1);
+    if(b.afterDock)$('btStatus').textContent=b.state==='bottom'?'It made it to the dock, then soaked through and sank.':'It made it, but now it is soaking through and sinking at the dock!';
+    else if(running){const f=fill();$('btStatus').textContent=b.state==='sink'?'Uh-oh, it is sinking!':b.state==='tip'?'Whoa, it is tipping!':BMATS.find(m=>m.id===bMat).soak>0&&f>.6?'It is getting soggy and riding low…':'Sailing…'}
+    raf=requestAnimationFrame(frame);
+  }
+  function launch(){fresh();running=true;done=false;$('btCard').hidden=true;$('btLaunch').hidden=true;$('btReset').hidden=false;$('btReset').textContent='Take it out';paintBoatBuild()}
+  function reset(){fresh();running=false;done=false;$('btCard').hidden=true;$('btLaunch').hidden=false;$('btLaunch').textContent='Put it in the river';$('btReset').hidden=true;$('btStatus').textContent='Your boat is ready at the start.';paintBoatBuild()}
+  fresh();
+  return{start(){if(!raf){last=0;raf=requestAnimationFrame(frame)}},stop(){cancelAnimationFrame(raf);raf=0},launch,reset,refresh(){if(!running&&!done)fresh();else if(!running)fresh()},
+    get running(){return running},get state(){return{b,running,done,cap:cfg().cap,tip:tipScore()}},finishX:FINISH,
+    debug:{step(n,dt=1/60){for(let i=0;i<n;i++)step(dt)}}};
+})();
+
+function boatResult(out,t){
+  const c={m:BMATS.find(x=>x.id===bMat)},cap=c.m.cap*BSHAPES.find(x=>x.id===bShape).cap;
+  let head,why,tag;
+  const st=Boat.state.b;
+  if(out==='dock'){head=`Made it to the dock in ${t.toFixed(1)} seconds!`;why=(BWHY[bMat].ok);tag='Buoyancy'}
+  else if(out==='sank'){head=`It sank after ${t.toFixed(1)} seconds.`;why=st.out0==='heavy'||!BWHY[bMat].sank?BHEAVY:BWHY[bMat].sank;tag=st.out0==='heavy'?'Too much cargo':'Soaked up water'}
+  else if(out==='tipped'){head='Whoa, it tipped over!';why=BTIP;tag='Wind and balance'}
+  else{head='Your boat is still floating, just drifting along.';why=BDRIFT;tag='No wind'}
+  let gl='';
+  if(bGuess){const right={dock:'It will make it to the dock',sank:'It will sink',tipped:'It will tip over'}[out];gl=`<p class="guessres">You guessed: <b>${esc(bGuess.replace('It will ','it would '))}</b>. ${right===bGuess?'Nice call, scientist!':'Not this time. Now you know something new!'}</p>`}
+  const card=$('btCard');card.className='explain';
+  card.innerHTML=`${gl}<h3>${esc(head)}</h3><span class="tag">${esc(tag)}</span><p>${esc(why)}</p><div class="row" style="margin-top:10px"><button class="btn go" id="btAgain">Try it again</button><button class="btn" id="btNew">Change the boat</button></div>`+sayBtn(head+' '+why);
+  card.hidden=false;
+  $('btAgain').onclick=()=>{Boat.reset();Boat.launch()};
+  $('btNew').onclick=()=>{Boat.reset();$('bt').querySelector('.panel').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})};
+  bLog.unshift({n:(bLog[0]?.n||0)+1,mat:bMat,shape:bShape,sail:bSail,p:bP,fan:bFan,out,t});bLog=bLog.slice(0,8);paintBoatLog();
+  $('btLaunch').hidden=true;$('btReset').hidden=false;$('btReset').textContent='Take it out';
+  $('btStatus').textContent=BTAGS[out]+'.';
+  if(!P.bt.includes(bMat)){P.bt.push(bMat);save()}zap('cBt');
+  if(out==='dock'&&window.QQVoice)QQVoice.speak('You made it to the dock!');
+  setTimeout(()=>card.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'}),300);
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-bmat],[data-bshape],[data-bsail],[data-bfan],[data-bguess]');if(!t||t.disabled)return;
+  if(t.dataset.bfan!==undefined){bFan=+t.dataset.bfan;paintBoatBuild();return}
+  if(t.dataset.bguess!==undefined){bGuess=bGuess===t.dataset.bguess?null:t.dataset.bguess;paintBoatGuess();return}
+  if(Boat.running)return;
+  if(t.dataset.bmat)bMat=t.dataset.bmat;if(t.dataset.bshape)bShape=t.dataset.bshape;if(t.dataset.bsail)bSail=t.dataset.bsail;
+  Boat.reset();paintBoatBuild();
+});
+$('pPlus').onclick=()=>{if(Boat.running||bP>=BMAX_P)return;bP++;Boat.reset();paintBoatBuild()};
+$('pMinus').onclick=()=>{if(Boat.running||bP<=0)return;bP--;Boat.reset();paintBoatBuild()};
+$('btLaunch').onclick=()=>Boat.launch();
+$('btReset').onclick=()=>Boat.reset();
+
 /* ---------- boot ---------- */
 if(reduce)document.querySelectorAll('animateTransform').forEach(el=>el.remove());
-paintShelf();paintBeakerList();paintFound();paintSalts();paintParents();paintProgress();
+paintShelf();paintBeakerList();paintFound();paintSalts();paintParents();paintBoatBuild();paintBoatGuess();paintProgress();
 show(location.hash.slice(1)||'hub');
-window.__sr={Beaker,Sky,Maze,matchRule,RULES,P};
+window.__sr={Beaker,Sky,Maze,Boat,matchRule,RULES,P};
 </script>
 </body>
 </html>
