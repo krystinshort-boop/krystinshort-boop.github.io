@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
 <title>Spelling Bee Buzz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -165,6 +166,12 @@ body .play{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
   .pic{font-size:72px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* high school grades grouped like the other desks */
+.hsrow{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}.hsrow>span{font-weight:800}
+.hsg{min-height:44px;padding:0 16px;border-radius:999px;border:3px solid var(--black);background:#fff;color:var(--black);font:800 16px "Nunito",Verdana,serif;cursor:pointer}
+.hsg[aria-pressed="true"]{background:var(--black);color:var(--honey)}
+.hsg:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -206,7 +213,11 @@ const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 /* ---------- home ---------- */
 function renderHome(){
   const g=S.grade?gradeOf(S.grade):null;
-  const gb=GRADES.map(x=>{const st=gradeStars(x);return `<span class="gwrap">${st?`<span class="dot">${st}★</span>`:''}<button class="hexbtn${x.id.length>2?' wide':''}" data-g="${x.id}" aria-pressed="${g&&g.id===x.id}" aria-label="${esc(x.name)}">${esc(x.id)}</button></span>`}).join('');
+  const HSG=['9','10','11','12'],inHS=!!(g&&HSG.includes(g.id));
+  const hsSt=GRADES.filter(x=>HSG.includes(x.id)).reduce((n,x)=>n+gradeStars(x),0);
+  const gb=GRADES.filter(x=>!HSG.includes(x.id)).map(x=>{const st=gradeStars(x);return `<span class="gwrap">${st?`<span class="dot">${st}★</span>`:''}<button class="hexbtn${x.id.length>2?' wide':''}" data-g="${x.id}" aria-pressed="${g&&g.id===x.id}" aria-label="${esc(x.name)}">${esc(x.id)}</button></span>`}).join('')
+    +`<span class="gwrap">${hsSt?`<span class="dot">${hsSt}★</span>`:''}<button class="hexbtn wide" data-g="${inHS?g.id:'9'}" aria-pressed="${inHS}" aria-label="High School">High School</button></span>`
+    +(inHS?`<div class="hsrow" role="group" aria-label="Pick your high school grade"><span>Pick your grade:</span>${HSG.map(id=>{const x=gradeOf(id);return `<button class="hsg" data-hsg="${id}" aria-pressed="${g.id===id}">${esc(x.name)}</button>`}).join('')}</div>`:'');
   let hives='';
   if(g){
     hives=`<section class="g"><div class="w"><div class="hiveshead"><h2>${esc(g.name)} hive</h2><p>Pick a honeycomb. 10 words a round. ${PIC_GRADES.includes(g.id)?'You get a picture, the word and a sentence.':'Listen closely: sound only, just like a real bee.'}</p></div>
@@ -220,6 +231,7 @@ function renderHome(){
    ${hives||'<section class="g"><div class="w"><p class="empty">Pick a grade to open your hive.</p></div></section>'}
    <footer class="g">Your honey and stars are saved on this device.</footer>`;
   document.querySelectorAll('.hexbtn').forEach(b=>b.onclick=()=>{S.grade=b.dataset.g;save();renderHome();const c=$('comb');if(c)c.scrollIntoView({behavior:'smooth',block:'center'})});
+  document.querySelectorAll('.hsg').forEach(b=>b.onclick=()=>{S.grade=b.dataset.hsg;save();renderHome();const c=$('comb');if(c)c.scrollIntoView({behavior:'smooth',block:'center'})});
   const c=$('comb');if(c)c.onclick=e=>{const b=e.target.closest('[data-h]');if(b)startHive(g,+b.dataset.h)};
 }
 
