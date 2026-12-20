@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
 <title>Space Math Blasters</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,6 +108,9 @@ header.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:c
 .skip{position:absolute;right:16px;top:calc(16px + env(safe-area-inset-top,0px));z-index:7}
 @media (max-width:760px){.title{grid-template-columns:1fr}.art{max-width:300px;margin:0 auto}}
 @media (prefers-reduced-motion:reduce){.crawl{transform:translateX(-50%)}.crawl .inner{animation:none}.toast{animation-duration:1.2s}}
+
+/* readability fixes */
+.gr{text-shadow:0 0 3px rgba(0,0,0,.65),0 2px 0 rgba(0,0,0,.45)}
 </style>
 </head>
 <body>
