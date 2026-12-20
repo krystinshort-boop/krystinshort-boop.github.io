@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
 <title>Route 66 Road Trip</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -179,6 +180,10 @@ footer{padding-block:10px 20px;color:var(--soft);font-size:15px;text-align:cente
   .opts{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* readability fixes */
+.heroin h1{text-shadow:2px 2px 0 #1b2140,-1px -1px 0 #1b2140,1px -1px 0 #1b2140,-1px 1px 0 #1b2140,0 3px 0 #1b2140}.heroin h1 small{text-shadow:none;background:rgba(255,255,255,.85);color:#0b5d57;padding:0 8px;border-radius:8px;display:inline-block}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .heroin h1 small{background:rgba(0,0,0,.45);color:#7fe3da}}
 </style>
 </head>
 <body>
@@ -325,7 +330,7 @@ function renderQ(){
   <div class="meter"><div class="odo"><i style="width:${run.q/run.order.length*100}%"></i></div><b>${run.res.filter(Boolean).length} right</b></div>
   <div class="dots" aria-label="Question ${run.q+1} of ${run.order.length}">${dotsHTML()}</div>
   <div class="note"><div class="qhead"><span>Question ${run.q+1} of ${run.order.length}${it.review?'<span class="tag">Second chance</span>':''}</span>
-  <button class="say" id="sayBtn">${speakerSVG()}Read it to me</button></div>
+  <button class="say" id="sayBtn">${speakerSVG()}Read the question to me</button></div>
   ${artHTML(it.art)}
   <p class="qt" id="qText">${esc(it.q)}</p>
   <div class="opts" id="opts">${it.opts.map((o,i)=>`<button class="opt" data-o="${esc(o)}"><span class="l">${L[i]}</span><span>${esc(o)}</span></button>`).join('')}</div>
@@ -343,6 +348,7 @@ function renderQ(){
 function answer(o){
   const it=run.order[run.q];run.picked=o;const ok=o===it.a;stopSpeech();
   run.res.push(ok);
+  {const mb=document.querySelector('.meter b');if(mb)mb.textContent=run.res.filter(Boolean).length+' right';const dd=document.querySelector('.dots');if(dd&&typeof dotsHTML==='function')dd.innerHTML=dotsHTML()}
   document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const v=b.dataset.o;if(v===it.a)b.classList.add('right');else if(v===o)b.classList.add('wrong');else b.classList.add('dim')});
   const t=run.t;
   S.seen[t.id]=[...new Set([...(S.seen[t.id]||[]),it.i])];
