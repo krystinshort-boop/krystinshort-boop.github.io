@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
 <title>Sound Station</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -149,6 +150,11 @@ section.part{margin-top:28px;scroll-margin-top:calc(var(--tbh,90px) + 14px)}
 .start button span{font-size:clamp(40px,8vw,64px)}
 @keyframes breathe{50%{transform:scale(1.05)}}
 @media (prefers-reduced-motion: reduce){.start button,.lt.next,.key.hint::after{animation:none}.floatn{display:none}}
+
+/* readability fixes */
+.over{color:#2a1b5e}.over:disabled{color:#6b5fa0}
+.qbeat,.qpiano{text-shadow:0 2px 0 rgba(0,0,0,.3),0 0 6px rgba(0,0,0,.35)}
+.beat.none small{color:#fff}
 </style>
 </head>
 <body>
