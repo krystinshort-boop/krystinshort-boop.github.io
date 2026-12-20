@@ -1,4 +1,9 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only light"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* grade prompt */
+.picknote{margin:12px 0 0;display:inline-block;padding:8px 14px;border-radius:12px;background:#2f4a3a;color:#fff6e6;font:700 16px 'Atkinson Hyperlegible Next',Verdana,serif}
+@media(max-width:640px){.gr.hsb{grid-column:span 3;font-size:15px}}
+</style></head><body>
 <title>Math Class Quiz</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -165,6 +170,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
       </div>
     </div>
     <div class="grades" id="grades" role="group" aria-label="Choose a grade"></div>
+    <p class="picknote" id="pickNote" hidden>👆 Tap your grade to start. Until you do, you get 6th grade questions.</p>
   </div>
 </header>
 <div class="ferrule" aria-hidden="true"></div>
@@ -1097,12 +1103,13 @@ function speak(){if(!canSpeak)return;const p=P();if(p.i>=25)return;const q=p.qs[
 function renderGrades(){
   const btn=(g,lab,on,cls='')=>{const b=S.best[g],s=b!=null?stars(b):0;return `<button class="gr${cls}" data-g="${g}" aria-pressed="${on}" title="${name(g)}">${lab}${s?`<span class="st">${'★'.repeat(s)}</span>`:''}</button>`};
   const hs=HSC.includes(S.grade),hsStars=HSC.reduce((a,c)=>a+(S.best[c]!=null?stars(S.best[c]):0),0);
-  $('grades').innerHTML=GR.map(g=>btn(g,g,g===S.grade)).join('')+`<button class="gr hsb" data-g="HS" aria-pressed="${hs}" title="High school courses">HS${hsStars?`<span class="st">${hsStars}★</span>`:''}</button>`+
+  $('grades').innerHTML=GR.map(g=>btn(g,g,g===S.grade)).join('')+`<button class="gr hsb" data-g="HS" aria-pressed="${hs}" title="High school courses">High School${hsStars?`<span class="st">${hsStars}★</span>`:''}</button>`+
     (hs?`<div class="courses" role="group" aria-label="Choose a high school course"><span>Pick a course:</span>${HSC.map(c=>btn(c,COURSE[c],c===S.grade,' crs')).join('')}</div>`:'');
 }
 function render(){
   const g=S.grade,p=P(),qs=p.qs;
   renderGrades();
+  {const pn=$('pickNote');if(pn)pn.hidden=S.picked!==false||view!=='quiz'}
   const right=p.picks.filter(v=>v===0).length,done=p.picks.filter(v=>v!=null).length;
   const tally=`<div class="tally" aria-hidden="true">${p.picks.map((v,k)=>`<span class="${v===0?'ok':v!=null?'no':k===p.i?'cur':''}"></span>`).join('')}</div>`;
   const little=g==='K'||g==='1'||g==='2';
@@ -1190,7 +1197,7 @@ async function saveRound(g){
   render();
 }
 function newRound(){S.prog[S.grade]=fresh(S.grade);S.streak=0;render()}
-function setGrade(g){if(g==='HS')g=S.lastHS||'A1';if(COURSE[g])S.lastHS=g;S.grade=g;S.streak=0;render()}
+function setGrade(g){S.picked=true;if(g==='HS')g=S.lastHS||'A1';if(COURSE[g])S.lastHS=g;S.grade=g;S.streak=0;render()}
 
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-g],[data-slot],[data-act],[data-view]');if(!t)return;
@@ -1316,6 +1323,7 @@ function start(data){
   const MIG={9:'A1',10:'GE',11:'A2',12:'PC'};for(const o in MIG){if(S.best[o]!=null){S.best[MIG[o]]=Math.max(S.best[MIG[o]]??0,S.best[o]);delete S.best[o]}if(S.prog[o])delete S.prog[o];if(S.grade===o)S.grade=MIG[o]}
   for(const g in S.prog){const q=S.prog[g]&&S.prog[g].qs;if(!G.includes(g)||(q&&q.length&&q[0].v!==2))delete S.prog[g]}
   if(!BQ[S.grade])S.grade='6';
+  if(!(data&&data.prog)&&!(saved&&saved.prog))S.picked=false;else if(S.picked===undefined)S.picked=true;
   render();connect();
 }
 window.claude?.hot?.snapshot?.(()=>S);
