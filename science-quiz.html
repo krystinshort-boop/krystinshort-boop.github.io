@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
 <title>Science Field Trip</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -157,6 +158,10 @@ footer{padding-block:10px 90px;color:var(--soft);font-size:15px;text-align:cente
   .opts{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* readability fixes */
+.hero h1 .l1,.hero h1 .l2,.hero h1 .l3,.hero h1 .l4,.l1,.l2,.l3,.l4{text-shadow:2px 2px 0 #1b2140,-1px -1px 0 #1b2140,1px -1px 0 #1b2140,-1px 1px 0 #1b2140,0 3px 0 #1b2140}
+.hud .stat{background:rgba(0,0,0,.22)}.hud .stat span{opacity:1}
 </style>
 </head>
 <body>
@@ -290,7 +295,7 @@ function renderQ(){
   <div class="meter"><div class="tubeBar"><i style="width:${run.q/run.order.length*100}%"></i></div><b>${run.res.filter(Boolean).length} right</b></div>
   <div class="dots" aria-label="Question ${run.q+1} of ${run.order.length}">${dotsHTML()}</div>
   <div class="note"><div class="qhead"><span>Question ${run.q+1} of ${run.order.length}${it.review?'<span class="tag">Try again</span>':''}</span>
-  <button class="say" id="sayBtn" aria-pressed="false">${speakerSVG()}Read it to me</button></div>
+  <button class="say" id="sayBtn" aria-pressed="false">${speakerSVG()}Read the question to me</button></div>
   ${it.art&&ART[it.art]?`<figure class="art ${it.art.startsWith('p_')?'pic':'dia'}"><svg viewBox="0 0 320 180" role="img" aria-label="${it.art.startsWith('p_')?'Picture':'Diagram'} for this question">${ART[it.art]}</svg>${it.art.startsWith('d_')?'<figcaption>Diagram</figcaption>':''}</figure>`:''}
   <p class="qt" id="qText">${esc(it.q)}</p>
   <div class="opts" id="opts">${it.opts.map((o,i)=>`<button class="opt" data-o="${esc(o)}"><span class="l">${L[i]}</span><span>${esc(o)}</span></button>`).join('')}</div>
@@ -307,6 +312,7 @@ function renderQ(){
 function answer(o){
   const it=run.order[run.q];run.picked=o;const ok=o===it.a;stopSpeech();
   run.res.push(ok);
+  {const mb=document.querySelector('#qin .meter b');if(mb)mb.textContent=run.res.filter(Boolean).length+' right';const dd=document.querySelector('#qin .dots');if(dd)dd.innerHTML=dotsHTML()}
   document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const v=b.dataset.o;if(v===it.a)b.classList.add('right');else if(v===o)b.classList.add('wrong');else b.classList.add('dim')});
   const t=run.t;
   S.seen[t.id]=[...new Set([...(S.seen[t.id]||[]),it.i])];
