@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
 <title>Quiz Quarters</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -165,7 +166,13 @@
     font-size: 1.25rem;
     font-weight: 600;
     color: #fff6e6;
-    text-shadow: 0 1px 3px rgba(0,0,0,.45);
+  }
+  .floor h2, footer {
+    display: table;
+    margin-left: auto; margin-right: auto;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: rgba(42,33,27,.85);
   }
 
   /* ---------- desk groups ---------- */
@@ -227,10 +234,13 @@
   .desk::before { left: 18%; }
   .desk::after  { right: 18%; }
 
+  .desk { display: flex; flex-direction: column; }
   .top {
     position: relative;
     z-index: 1;
-    height: 112px;
+    flex: 1;
+    min-height: 112px;
+    padding: 14px 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -242,12 +252,32 @@
     transform: perspective(600px) rotateX(26deg);
   }
 
+  /* desk name on a solid name plate: cream letters on dark walnut, always readable */
   .word {
-    font-size: clamp(1.45rem, 4.6vw, 1.85rem);
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    max-width: calc(100% - 36px);
+    padding: 6px 14px 7px;
+    border-radius: 10px;
+    border: 3px solid #c9a46a;
+    background: #2a211b;
+    color: #fff6e6;
+    text-align: center;
+    font-size: clamp(1.2rem, 4.4vw, 1.4rem);
+    font-weight: 700;
+    line-height: 1.12;
+    overflow-wrap: break-word;
+    box-shadow: 0 3px 0 rgba(0,0,0,.25);
+    transform: rotate(calc(var(--tilt, -2deg) * .5));
+  }
+  .word small {
+    display: block;
+    margin-top: 3px;
+    font-size: .8rem;
     font-weight: 600;
-    color: var(--pencil);
-    opacity: .82;
-    transform: rotate(var(--tilt, -3deg));
+    letter-spacing: .02em;
+    color: #f2d9a6;
   }
 
   /* little desk clutter */
@@ -291,7 +321,6 @@
     text-align: center;
     font-size: .95rem;
     color: #fff6e6;
-    text-shadow: 0 1px 3px rgba(0,0,0,.45);
   }
 
   .toast {
@@ -341,31 +370,31 @@
       <h3 class="sign">Core Subjects</h3>
       <div class="desks">
       <a class="desk" href="https://krystinshort-boop.github.io/math-quiz.html" style="--tilt:-4deg">
-        <div class="top"><span class="pencil"></span><span class="word">Math</span></div>
+        <div class="top"><span class="pencil"></span><span class="word">Math<small>K – High School</small></span></div>
       </a>
 
       <a class="desk" href="https://krystinshort-boop.github.io/math-shooter.html" style="--tilt:-1deg">
-        <div class="top"><span class="pencil"></span><span class="word">Space Math</span></div>
+        <div class="top"><span class="pencil"></span><span class="word">Space Math<small>Grades 3 – 6</small></span></div>
       </a>
 
       <a class="desk" href="https://krystinshort-boop.github.io/history-quiz.html" style="--tilt:2deg">
-        <div class="top"><span class="apple"></span><span class="word">History</span></div>
+        <div class="top"><span class="apple"></span><span class="word">History<small>All grades</small></span></div>
       </a>
 
       <a class="desk" href="https://krystinshort-boop.github.io/science-quiz.html" style="--tilt:-2deg">
-        <div class="top"><span class="word">Science</span></div>
+        <div class="top"><span class="word">Science<small>K – High School</small></span></div>
       </a>
 
       <a class="desk" href="https://krystinshort-boop.github.io/reading-quiz.html" style="--tilt:3deg">
-        <div class="top"><span class="pencil"></span><span class="word">Reading</span></div>
+        <div class="top"><span class="pencil"></span><span class="word">Reading<small>K – High School</small></span></div>
       </a>
 
       <a class="desk" href="https://krystinshort-boop.github.io/spelling-bee.html" style="--tilt:-3deg">
-        <div class="top"><span class="word">Spelling</span></div>
+        <div class="top"><span class="word">Spelling<small>K – High School</small></span></div>
       </a>
 
       <a class="desk" href="https://krystinshort-boop.github.io/geography-quiz.html" style="--tilt:1deg">
-        <div class="top"><span class="apple"></span><span class="word">Geography</span></div>
+        <div class="top"><span class="apple"></span><span class="word">Geography<small>K – High School</small></span></div>
       </a>
       </div>
     </section>
@@ -374,19 +403,19 @@
       <h3 class="sign">Activity Classes</h3>
       <div class="desks">
       <a class="desk" href="https://krystinshort-boop.github.io/science-room.html" style="--tilt:1deg">
-        <div class="top"><span class="word">Science Room</span></div>
+        <div class="top"><span class="word">Science Room<small>All grades</small></span></div>
       </a>
 
       <a class="desk" href="https://krystinshort-boop.github.io/sound-station.html" style="--tilt:-2deg">
-        <div class="top"><span class="word">Sound Station</span></div>
+        <div class="top"><span class="word">Sound Station<small>All grades</small></span></div>
       </a>
 
       <a class="desk" href="https://krystinshort-boop.github.io/art-exploration.html" style="--tilt:1deg">
-        <div class="top"><span class="word">Art Exploration</span></div>
+        <div class="top"><span class="word">Art Exploration<small>All grades</small></span></div>
       </a>
 
       <a class="desk" href="https://krystinshort-boop.github.io/story-workshop.html" style="--tilt:-1deg">
-        <div class="top"><span class="word">Story Workshop</span></div>
+        <div class="top"><span class="word">Story Workshop<small>K – 6th grade</small></span></div>
       </a>
       </div>
     </section>
