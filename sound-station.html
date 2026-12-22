@@ -117,7 +117,8 @@ section.part{margin-top:28px;scroll-margin-top:calc(var(--tbh,90px) + 14px)}
 .songs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .song{min-height:54px;border-radius:12px;border:0;background:#fff8e7;color:#3d2610;font-weight:800;font-size:17px;padding:4px 14px;box-shadow:0 4px 0 #2a1a08;display:inline-flex;align-items:center;gap:8px}
 .song[aria-pressed="true"]{background:var(--sun);box-shadow:0 0 0 3px #fff,0 4px 0 #2a1a08}
-.sheet{margin-top:12px;background:#fffdf5;border-radius:14px;padding:14px;color:#2a1a08;background-image:repeating-linear-gradient(transparent 0 26px,#e9dcc0 26px 28px)}
+.sheet{margin-top:12px;background:#1d1248;border:3px solid #ffe45c;border-radius:14px;padding:14px;color:#fff8e7;background-image:repeating-linear-gradient(transparent 0 26px,rgba(255,255,255,.07) 26px 28px)}
+.sheet h4{color:#ffe45c}
 .sheet h4{margin:0;font-size:22px}
 .sheet .msg{margin:6px 0 0;font-size:18px;min-height:1.5em}
 .letters{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
@@ -127,8 +128,8 @@ section.part{margin-top:28px;scroll-margin-top:calc(var(--tbh,90px) + 14px)}
 @keyframes bob{50%{transform:scale(1.15) translateY(-4px)}}
 .lt.br{width:14px;background:none;border:0}
 .sheetbtns{margin-top:12px}
-.sbtn{min-height:48px;border-radius:12px;border:0;font-weight:800;font-size:17px;padding:4px 16px;background:#3d2610;color:#fff8e7}
-.sbtn.alt{background:transparent;color:#3d2610;border:3px solid #3d2610}
+.sbtn{min-height:48px;border-radius:12px;border:0;font-weight:800;font-size:17px;padding:4px 16px;background:#ffe45c;color:#2a1a08}
+.sbtn.alt{background:transparent;color:#ffffff;border:3px solid #ffffff}
 .played{display:flex;align-items:center;gap:14px;color:#fff;margin:6px 4px 12px;flex-wrap:wrap}
 .played .now{width:76px;height:76px;border-radius:18px;background:var(--lit);color:#3a2a00;display:grid;place-items:center;font-size:48px;font-weight:800;box-shadow:0 0 24px rgba(255,228,92,.6)}
 .played .now.pop{animation:popn .25s}
@@ -145,7 +146,12 @@ section.part{margin-top:28px;scroll-margin-top:calc(var(--tbh,90px) + 14px)}
 @media (max-width:700px){.key.hi{display:none}.tempo input{width:110px}}
 @media (max-width:640px){.qbtn{min-height:62px;font-size:20px;flex-basis:140px}.jump{min-height:44px;font-size:15px;padding:2px 8px}.chords{display:none}.big{min-height:50px;font-size:18px;padding:4px 14px}#eq{flex-basis:90px;height:40px}.tbar{gap:8px 10px}}
 .foot{color:#d8d0ff;font-size:16px;margin:22px 0 110px}
-.start{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(20,10,50,.82);backdrop-filter:blur(4px)}
+.start{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:radial-gradient(900px 520px at 15% 0,#7a45e6 0,transparent 60%),radial-gradient(800px 520px at 100% 20%,#e0479e 0,transparent 55%),#3b2585;overflow:auto}
+.startin{text-align:center;display:grid;gap:14px;justify-items:center;max-width:640px}
+.sttl{margin:0;font-size:clamp(46px,10vw,84px);font-weight:800;line-height:1.05}
+.sttl span{display:inline-block}.sttl span:nth-child(1){color:#ffe45c;transform:rotate(-3deg)}.sttl span:nth-child(2){color:#5ef2e0;transform:rotate(2deg)}
+.sp{margin:0;color:#fff;font-size:clamp(20px,3.6vw,26px);font-weight:800}
+.snote{margin:4px 0 0;color:#f1ecff;font-size:16px;max-width:38ch}
 .start button{min-height:120px;border-radius:32px;border:0;padding:20px 40px;font-size:clamp(26px,5vw,40px);font-weight:800;background:linear-gradient(180deg,#ffe45c,#ffb21f);color:#3a2a00;box-shadow:0 10px 0 #a86a00,0 0 60px rgba(255,228,92,.6);animation:breathe 1.8s ease-in-out infinite;display:grid;gap:4px;justify-items:center}
 .start button span{font-size:clamp(40px,8vw,64px)}
 @keyframes breathe{50%{transform:scale(1.05)}}
@@ -158,7 +164,7 @@ section.part{margin-top:28px;scroll-margin-top:calc(var(--tbh,90px) + 14px)}
 </style>
 </head>
 <body>
-<div class="start" id="startScreen"><button id="startBtn"><span aria-hidden="true">🎵</span>Tap to start making music</button></div>
+<div class="start" id="startScreen"><div class="startin"><h1 class="sttl"><span>Sound</span> <span>Station</span></h1><p class="sp">Tap the yellow button to turn the sound on.</p><button id="startBtn"><span aria-hidden="true">🎵</span>Tap to start making music</button><p class="snote">Your browser needs one tap before it can play music. That’s all this is.</p></div></div>
 
 <div class="g"><div class="w">
   <a class="home" href="quiz-quarters/" aria-label="Back to Quiz Quarters">‹ Quiz Quarters</a>
@@ -343,8 +349,8 @@ function scheduleStep(st,t){
   vis.push({t,st,hits,drum:S.beat&&Object.values(BEATBY[S.beat].p).some(r=>r[s]==='x')});
 }
 function tick(){while(S.next<ctx.currentTime+.12){scheduleStep(S.step,S.next);S.next+=stepDur();S.step=(S.step+1)%64}}
-function play(){initAudio();if(S.playing)return;S.playing=true;S.step=0;S.next=ctx.currentTime+.06;tick();timer=setInterval(tick,25);paintTransport()}
-function stop(){S.playing=false;clearInterval(timer);vis=[];paintTransport();document.querySelectorAll('#chords span').forEach(s=>s.classList.remove('now'))}
+function play(){initAudio();if(S.playing)return;S.playing=true;S.step=0;S.next=ctx.currentTime+.06;tick();timer=setInterval(tick,25);paintTransport();{const m=$('mixMsg');if(m&&m.textContent.startsWith('⏸'))m.textContent='🎶 Playing your song.'}}
+function stop(){S.playing=false;clearInterval(timer);vis=[];paintTransport();{const m=$('mixMsg');if(m&&m.textContent)m.textContent='⏸ Stopped. Press Play to hear your song again.'}document.querySelectorAll('#chords span').forEach(s=>s.classList.remove('now'))}
 function ensurePlaying(){if(!S.playing)play()}
 
 /* ---------------- UI: beats ---------------- */
@@ -392,6 +398,10 @@ $('overBtn').onclick=()=>{stop();S.beat=null;S.bpm=100;$('tempo').value=100;$('t
 /* ---------------- shortcuts & starter mix ---------------- */
 function setTbh(){document.documentElement.style.setProperty('--tbh',document.querySelector('.transport').offsetHeight+'px')}
 setTbh();addEventListener('resize',setTbh);
+/* music stops when you leave the page or switch tabs */
+function quiet(){if(S.playing)stop();if(typeof stopDemo==='function')stopDemo();try{if(ctx&&ctx.state==='running')ctx.suspend()}catch(e){}}
+function wake(){try{if(ctx&&ctx.state==='suspended')ctx.resume()}catch(e){}}
+addEventListener('pagehide',quiet);document.addEventListener('visibilitychange',()=>{if(document.hidden)quiet();else wake()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;setTbh();const t=$(b.dataset.jump);t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
   if(b.dataset.jump==='pianoSec'){const k=document.querySelector('.key');if(k)setTimeout(()=>k.focus({preventScroll:true}),reduce?0:500)}});
 $('tryMix').onclick=()=>{initAudio();
