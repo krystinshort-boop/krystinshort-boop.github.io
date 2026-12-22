@@ -14,16 +14,10 @@
   --cb:#c8915a; --paint:#ff4f8b; --blocks:#ffaa1d; --color:#2fa8ff; --clay:#8a5cff; --collage:#21b573;
   --lit:#ffd23f; color-scheme:light;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--wall:#2a2238;--wall2:#231c30;--ink:#f6f1ff;--soft:#c9c0e6;--card:#352c4a;--line:#4b4166;color-scheme:dark}}
-:root[data-theme="dark"]{--wall:#2a2238;--wall2:#231c30;--ink:#f6f1ff;--soft:#c9c0e6;--card:#352c4a;--line:#4b4166;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0}
 body{background:
-  radial-gradient(circle at 8% 12%,rgba(255,79,139,.18) 0 40px,transparent 41px),
-  radial-gradient(circle at 92% 20%,rgba(47,168,255,.18) 0 56px,transparent 57px),
-  radial-gradient(circle at 80% 85%,rgba(255,170,29,.18) 0 46px,transparent 47px),
-  radial-gradient(circle at 15% 78%,rgba(33,181,115,.16) 0 38px,transparent 39px),
   linear-gradient(var(--wall),var(--wall2));background-attachment:fixed;
   color:var(--ink);font:18px/1.5 "Shantell Sans",Verdana,serif;overflow-x:clip;min-height:100vh}
 button,input,select{font:inherit;color:inherit}
@@ -41,7 +35,7 @@ nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
 .tab i{width:14px;height:14px;border-radius:4px;background:var(--c);display:inline-block}
 .tab[aria-current="page"]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.35)}
 .tab[aria-current="page"] i{background:#fff}
-@media (max-width:700px){nav.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tab{flex:none}header.bar{position:relative}}
+@media (max-width:700px){nav.tabs{flex-wrap:wrap;gap:6px}.tab{flex:1 1 auto;justify-content:center;min-height:44px;padding:2px 10px;font-size:15px}header.bar{position:relative}}
 
 /* hub */
 .hero{padding-top:22px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 20px}
@@ -49,7 +43,7 @@ nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
 .hero h1 span{display:inline-block}
 .hero h1 span:nth-child(1){color:var(--paint);transform:rotate(-3deg)}
 .hero h1 span:nth-child(2){color:var(--color);transform:rotate(2deg)}
-.hero p{margin:6px 0 0;color:var(--soft);max-width:56ch}
+.hero p{margin:6px 0 0;color:var(--ink);max-width:56ch;font-size:19px}
 .room{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:22px 0 110px}
 @media (max-width:900px){.room{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.room{grid-template-columns:minmax(0,1fr)}}
@@ -92,6 +86,9 @@ nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
 .toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:6px 16px;font-weight:800;font-size:16px;pointer-events:none;opacity:0;transition:opacity .2s;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
 .toast.on{opacity:1}
 #cb .cbCol{position:sticky;top:var(--cbTop,8px);z-index:6;align-self:start}
+#collage .coCol{position:sticky;top:var(--coTop,8px);z-index:6;align-self:start}
+#coStage{max-width:calc((100vh - var(--coTop,8px) - 90px) * 1000 / 680);margin-inline:auto}
+@media (max-width:860px){#collage .layout{display:flex;flex-direction:column;align-items:stretch}#collage .coCol{order:1;align-self:stretch;background:var(--wall);padding:6px 0 8px;box-shadow:0 12px 12px -12px rgba(0,0,0,.3)}#collage .layout>.panel{order:2}#coStage{max-width:calc((55vh - var(--coTop,0px)) * 1000 / 680)}}
 #cbStage{margin:0 auto}
 #cb .cbViewRow{flex-wrap:nowrap;gap:6px}#cb .cbViewRow .b{flex:1 1 0;padding:2px 6px;min-width:0}#cb .cbViewRow #cbUndo{flex-grow:1.8}
 .cbCoach{margin:8px 0 0;background:var(--card);border:3px solid #ff4f8b;border-radius:14px;padding:8px 12px;font-weight:800;font-size:16px;line-height:1.35}
@@ -292,7 +289,7 @@ nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
       <div class="btns" style="margin-top:8px"><button class="b main" id="coMake">Make this piece</button></div>
       <p class="hint" id="coDrawHint" hidden>Draw your own shape right on the table.</p>
       <h3>Picked piece</h3>
-      <p class="hint">Tap a piece to pick it. The red ✕ takes just that one off the table.</p>
+      <p class="hint">Your newest piece is picked for you, so these work right away. Tap any other piece to pick it instead. The red ✕ takes just that one off the table.</p>
       <div class="range"><label for="coRot">Turn</label><input type="range" id="coRot" min="-180" max="180" value="0"></div>
       <div class="range"><label for="coScale">Size</label><input type="range" id="coScale" min="30" max="260" value="100"></div>
       <div class="btns"><button class="b" id="coUp">Bring to top</button><button class="b" id="coDown">Send under</button><button class="b main" id="coGlue">🧴 Glue down</button><button class="b" id="coDel">🗑 Remove this piece</button></div>
@@ -301,11 +298,11 @@ nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
       <h3>Table</h3>
       <div class="btns" id="coBgs"></div>
       <div class="btns" style="margin-top:6px"><button class="b" id="coGlueAll">Glue everything</button><button class="b" id="coClear">Clear the table</button></div>
+      <p class="note"><b>Notice:</b> a cut edge is clean and sharp. A torn edge is fuzzy, and on paper you can see a white strip where the inside of the paper shows. Fabric frays into threads instead.</p>
     </div>
-    <div>
+    <div class="coCol">
       <div class="stage" id="coStage"><svg id="coSvg" viewBox="0 0 1000 680" aria-label="Collage table"></svg><div class="toast" id="coToast"></div></div>
       <div class="btns" style="margin-top:8px"><button class="b" id="coUndo">↶ Undo</button></div>
-      <p class="note"><b>Notice:</b> a cut edge is clean and sharp. A torn edge is fuzzy, and on paper you can see a white strip where the inside of the paper shows. Fabric frays into threads instead.</p>
     </div>
   </div>
 </div></section>
@@ -1387,7 +1384,9 @@ function up(){if(drawing){const pts=drawing;drawing=null;draft.innerHTML='';
   if(dragging){dragging=null;render()}}
 ['pointerup','pointercancel'].forEach(t=>svg.addEventListener(t,up));
 render();
-STATIONS.collage={start(){render()}};
+function coTop(){const hb=document.querySelector('header.bar'),t=hb&&getComputedStyle(hb).position==='sticky'?hb.getBoundingClientRect().height+6:(innerWidth<=860?0:8);document.getElementById('collage').style.setProperty('--coTop',t+'px')}
+addEventListener('resize',coTop);
+STATIONS.collage={start(){coTop();render()}};
 window.__collage={get pieces(){return pieces},make:makePiece,makeShape,setEdge(v){edge=v},setMat(v){mat=v}};
 })();
 
