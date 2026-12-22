@@ -63,8 +63,9 @@ header.bar::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:
 .plate{width:84px;height:52px;border-radius:9px;border:3px solid var(--navy);background:#fffaf0;color:var(--navy);display:grid;grid-template-rows:auto 1fr;padding:2px 4px 4px;position:relative;box-shadow:0 4px 0 rgba(0,0,0,.25);transition:transform .12s}
 .plate .st{font-size:8px;font-weight:800;letter-spacing:.12em;color:var(--red);line-height:1.2}
 .plate .n{font:400 21px/1 "Bungee",Verdana,serif;align-self:center}
-.plate.hs{width:112px}
-.plate.hs .n{font-size:15px}
+.plate.hs{width:auto;min-width:112px;padding:2px 10px 4px}
+.plate.hs .n{font-size:15px;white-space:nowrap}
+.plate.hs .st{white-space:nowrap}
 .plate:hover{transform:translateY(-3px) rotate(-2deg)}
 .plate[aria-pressed="true"]{background:var(--dash);outline:4px solid var(--card);outline-offset:2px;transform:translateY(-3px)}
 .plate .dot{position:absolute;top:-9px;right:-9px;background:var(--teal);color:#fff;font-size:11px;font-weight:800;border-radius:9px;padding:0 5px;line-height:17px;border:2px solid #fff}
@@ -133,9 +134,14 @@ footer{padding-block:10px 20px;color:var(--soft);font-size:15px;text-align:cente
 .art .ph span{display:block;font-size:48px}
 .map .st{fill:var(--land);stroke:var(--landline)}
 .map .hl{fill:var(--hl);stroke:var(--hlline)}
+.map .hl2{fill:#f2b533;stroke:#7a5200}
+.map .riv{fill:none;stroke:#1f7fd1;stroke-linecap:round;stroke-linejoin:round}
+.map .rivl{fill:#0d4f8c;font-family:"Atkinson Hyperlegible Next",Verdana,sans-serif;font-weight:800;font-style:italic;stroke:#ffffffd9;paint-order:stroke;stroke-linejoin:round}
+.map .stl{fill:#2b2416;font-family:"Atkinson Hyperlegible Next",Verdana,sans-serif;font-weight:800;stroke:#fffaf0e6;paint-order:stroke;stroke-linejoin:round;pointer-events:none}
 .map .r66{fill:none;stroke:#2b2416;stroke-linecap:round;stroke-linejoin:round}
 .map .r66d{fill:none;stroke:#ffd23f;stroke-linecap:round;stroke-linejoin:round}
 .qt{font-size:clamp(22px,3.4vw,29px);line-height:1.35;margin:14px 0 6px;overflow-wrap:anywhere;font-weight:700}
+.qt:focus{outline:none}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
 .opt{display:flex;align-items:center;gap:12px;text-align:left;min-height:66px;padding:10px 14px 10px 10px;border:3px solid var(--line);border-radius:16px;background:var(--card);font-size:19px;color:var(--ink);transition:transform .1s,border-color .1s;overflow-wrap:anywhere}
 .opt:hover:not(:disabled){border-color:var(--oc);transform:translateY(-3px)}
@@ -243,10 +249,29 @@ function signSVG(c,abbr,n){return `<svg viewBox="0 0 130 130" aria-hidden="true"
  <text x="65" y="56" text-anchor="middle" font-family="Bungee,Verdana" font-size="32" fill="${c}">${abbr}</text></g>
  <circle cx="22" cy="24" r="12" fill="#ffd23f" stroke="#1d2340" stroke-width="3"/><text x="22" y="29" text-anchor="middle" font-family="Bungee,Verdana" font-size="14" fill="#1d2340">${n}</text></svg>`}
 function pinSVG(x,y,k){return `<g transform="translate(${x} ${y}) scale(${k.toFixed(2)})"><circle r="15" fill="#1d2340" opacity=".18"/><path d="M0 0c-6-8-10-13-10-18a10 10 0 0 1 20 0c0 5-4 10-10 18z" fill="#1d2340" stroke="#fff" stroke-width="2.5"/><circle cy="-18" r="3.5" fill="#ffd23f"/></g>`}
-function drawMap(o){ if(!o)return ''; const hl=new Set(o.hl||[]);
+const STAB={"Alabama":"AL","Alaska":"AK","Arizona":"AZ","Arkansas":"AR","California":"CA","Colorado":"CO","Connecticut":"CT","Delaware":"DE","District of Columbia":"DC","Florida":"FL","Georgia":"GA","Hawaii":"HI","Idaho":"ID","Illinois":"IL","Indiana":"IN","Iowa":"IA","Kansas":"KS","Kentucky":"KY","Louisiana":"LA","Maine":"ME","Maryland":"MD","Massachusetts":"MA","Michigan":"MI","Minnesota":"MN","Mississippi":"MS","Missouri":"MO","Montana":"MT","Nebraska":"NE","Nevada":"NV","New Hampshire":"NH","New Jersey":"NJ","New Mexico":"NM","New York":"NY","North Carolina":"NC","North Dakota":"ND","Ohio":"OH","Oklahoma":"OK","Oregon":"OR","Pennsylvania":"PA","Rhode Island":"RI","South Carolina":"SC","South Dakota":"SD","Tennessee":"TN","Texas":"TX","Utah":"UT","Vermont":"VT","Virginia":"VA","Washington":"WA","West Virginia":"WV","Wisconsin":"WI","Wyoming":"WY"};
+const MISS='510.3,110.3 524.6,122.4 527.4,148.4 541.8,161 550,166 553,169 556,170 557,170 558,171 559,172 561,173 563,174 564,177 565,178 567,179 569,181 572,182 574,185 575,187 575,188 575,190 575,191 575,192 576,193 576,194 576,195 576,196 578,197 579,198 577,201 577,203 578,205 578,206 578,207 579,210 581,211 585,212 586,214 587,215 586,216 588,216 588,217 590,218 591,219 590,220 591,221 594,222 595,223 595,225 596,226 595,227 595,228 595,231 594,231 593,232 593,233 593,236 592,236 591,237 589,238 588,239 586,239 584,239 583,240 582,240 581,240 581,243 580,244 581,246 582,246 583,247 583,249 583,251 583,252 581,254 581,255 581,257 580,258 579,258 577,259 576,260 577,261 577,264 576,264 575,265 575,268 575,270 575,272 576,275 576,276 576,277 578,278 578,279 580,281 581,282 582,283 584,285 587,287 589,289 590,293 590,294 590,295 591,297 592,298 593,298 594,296 597,296 598,296 600,298 600,299 599,301 600,303 599,304 598,305 598,308 597,309 597,311 597,313 599,314 599,315 601,316 602,317 603,317 604,318 605,318 604,319 605,320 606,320 607,319 608,320 609,320 610,322 611,323 613,324 613,325 614,326 613,326 613,327 614,329 615,331 615,332 614,332 613,333 614,334 614,335 616,338 618,339 617,338 618,338 619,339 620,340 621,339 621,340 621,343 620,343 621,344 620,345 620,346 621,347 620,348 620,349 619,349 618,348 617,348 616,351 614,351 615,352 614,352 615,354 614,355 613,355 615,356 614,357 612,357 613,358 614,360 612,361 612,363 611,363 612,363 613,365 612,365 611,365 611,366 612,367 611,367 610,368 609,369 609,368 608,369 608,370 608,371 610,370 610,371 608,372 609,373 609,374 607,373 606,374 607,375 606,377 606,375 605,375 604,376 604,377 605,377 606,377 606,379 605,379 605,380 606,380 606,381 606,382 607,383 606,383 605,383 604,385 603,385 602,386 603,387 604,388 602,389 600,390 600,389 599,389 600,390 600,392 600,393 599,393 599,391 598,393 600,393 600,394 599,395 598,395 598,394 598,395 599,397 598,398 598,399 598,400 597,401 597,402 596,402 596,401 595,401 595,402 595,403 594,403 593,405 592,404 592,405 593,405 594,405 594,406 592,406 592,407 593,408 593,409 591,409 592,410 591,410 590,410 589,410 589,411 591,411 590,413 590,414 591,415 588,415 588,416 589,417 590,416 591,417 589,418 588,417 587,417 589,418 589,419 587,420 588,421 587,423 588,422 588,421 589,422 589,423 588,423 588,424 589,424 590,422 590,423 589,425 589,426 590,427 590,426 591,426 590,428 590,429 590,430 588,429 588,430 590,431 589,433 589.7,433.2 595.6,447.7 586.6,466.2 583.3,479.1 591.9,491.2 614.4,501.3 624.3,510.9 631.8,518.4';
+let RINGS={};function ringsOf(n){if(!RINGS[n])RINGS[n]=MD.US[n].split('M').filter(Boolean).map(r=>r.replace(/Z/g,'').split('L').map(p=>p.split(',').map(Number)));return RINGS[n]}
+function inRing(x,y,r){let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const [xi,yi]=r[i],[xj,yj]=r[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
+function labelPt(n,V){const rs=ringsOf(n);const big=rs.reduce((a,b)=>b.length>a.length?b:a);let A=0,cx=0,cy=0;for(let i=0;i<big.length;i++){const [x0,y0]=big[i],[x1,y1]=big[(i+1)%big.length];const c=x0*y1-x1*y0;A+=c;cx+=(x0+x1)*c;cy+=(y0+y1)*c}A/=2;const c0=A?[cx/(6*A),cy/(6*A)]:big[0];
+  const m=V.w*.07,inV=(x,y)=>x>V.x+m&&x<V.x+V.w-m&&y>V.y+m&&y<V.y+V.h-m;if(inV(c0[0],c0[1])&&rs.some(r=>inRing(c0[0],c0[1],r)))return c0;
+  let sx=0,sy=0,k=0;for(let i=0;i<=16;i++)for(let j=0;j<=10;j++){const x=V.x+m+(V.w-2*m)*i/16,y=V.y+m+(V.h-2*m)*j/10;if(rs.some(r=>inRing(x,y,r))){sx+=x;sy+=y;k++}}return k>=3?[sx/k,sy/k]:null}
+/* names the student must work out (in the answer choices but not the question) never get a label */
+function hiddenNames(it){if(!it)return '';return (it.opts||[]).join(' | ').toLowerCase()}
+function shows(name,it){if(!it)return true;const re=new RegExp('\\b'+name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i');return re.test(it.q||'')||!re.test(hiddenNames(it))}
+function drawMap(o,it){ if(!o)return ''; const hl=new Set(o.hl||[]);const hlo=[...(o.hl||[])];
  if(o.t==='us'){ const vb=o.vb||'0 0 975 610';const k=o.vb?(+vb.split(' ')[2]/975):1;
   let s=`<svg class="map us" viewBox="${vb}" role="img" aria-label="Map for this question"><rect x="-300" y="-300" width="1600" height="1300" fill="var(--sea)"/>`;
-  for(const n in MD.US)s+=`<path d="${MD.US[n]}" class="${hl.has(n)?'hl':'st'}" stroke-width="${(1.2*k).toFixed(2)}"/>`;
+  for(const n in MD.US)if(!hl.has(n))s+=`<path d="${MD.US[n]}" class="st" stroke-width="${(1.2*k).toFixed(2)}"/>`;
+  hlo.forEach((n,i)=>{if(MD.US[n])s+=`<path d="${MD.US[n]}" class="${i%2?'hl2':'hl'}" stroke-width="${(2.4*k).toFixed(2)}"/>`});
+  const V={x:+vb.split(' ')[0],y:+vb.split(' ')[1],w:+vb.split(' ')[2],h:+vb.split(' ')[3]};
+  s+=`<polyline points="${MISS}" class="riv" stroke-width="${(4*k).toFixed(2)}"/>`;
+  if(shows('Mississippi',it)){const P=MISS.split(' ').map(p=>p.split(',').map(Number));const ty=V.y+V.h*(o.vb?.66:.4),m=V.w*.08;let bi=-1,bd=1e9;P.forEach(([x,y],i)=>{if(x>V.x+m&&x<V.x+V.w-m&&y>V.y+m&&y<V.y+V.h-m){const d=Math.abs(y-ty);if(d<bd){bd=d;bi=i}}});
+    if(bi>=0){const a=P[Math.max(0,bi-4)],b=P[Math.min(P.length-1,bi+4)];let ang=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;if(ang>90)ang-=180;if(ang<-90)ang+=180;const fs=V.w*(o.vb?.034:.017);
+      s+=`<text class="rivl" transform="translate(${P[bi][0].toFixed(1)} ${P[bi][1].toFixed(1)}) rotate(${ang.toFixed(0)}) translate(0 ${(-fs*.45).toFixed(1)})" text-anchor="middle" font-size="${fs.toFixed(1)}" stroke-width="${(fs*.28).toFixed(1)}">Mississippi River</text>`}}
+  const fsl=V.w*(o.vb?.04:.02);
+  for(const n in MD.US){if(!o.vb&&!hl.has(n))continue;if(!shows(n,it))continue;const pt=labelPt(n,V);if(!pt)continue;const ab=(STAB[n]||n);if(!shows(ab,it)&&ab.length>2)continue;
+    s+=`<text class="stl" x="${pt[0].toFixed(1)}" y="${(pt[1]+fsl*.35).toFixed(1)}" text-anchor="middle" font-size="${fsl.toFixed(1)}" stroke-width="${(fsl*.25).toFixed(1)}">${o.vb?ab:n}</text>`}
   if(o.route){const pts=o.route.map(p=>p.join(',')).join(' ');s+=`<polyline points="${pts}" class="r66" stroke-width="${(7*k).toFixed(1)}"/><polyline points="${pts}" class="r66d" stroke-width="${(2.2*k).toFixed(1)}" stroke-dasharray="${(8*k).toFixed(1)} ${(7*k).toFixed(1)}"/>`}
   for(const p of o.pins||[])s+=pinSVG(p[0],p[1],k*(o.vb?1.9:1.3)); return s+'</svg>'; }
  const vb=o.vb||'0 0 960 500';const k=o.vb?(+vb.split(' ')[2]/960):1;
@@ -254,9 +279,9 @@ function drawMap(o){ if(!o)return ''; const hl=new Set(o.hl||[]);
  for(const n in MD.W)s+=`<path d="${MD.W[n].d}" class="${hl.has(n)?'hl':'st'}" stroke-width="${(.6*k).toFixed(2)}"/>`;
  for(const p of o.pins||[])s+=pinSVG(p[0],p[1],k*(o.vb?1.8:1.1)); return s+'</svg>'; }
 const WIKI={};
-function artHTML(a){
+function artHTML(a,it){
   if(!a)return '';
-  if(a.t==='us'||a.t==='w')return `<figure class="art">${drawMap(a)}</figure>`;
+  if(a.t==='us'||a.t==='w')return `<figure class="art">${drawMap(a,it)}</figure>`;
   if(a.t==='e')return `<figure class="art"><div class="emo" role="img" aria-label="Picture for this question">${a.v}</div></figure>`;
   if(a.t==='wiki')return `<figure class="art" id="wk"><div class="ph"><div><span>📷</span>Loading a photo…</div></div></figure>`;
   return '';
@@ -282,12 +307,12 @@ function fillWiki(a,qn){
 /* ---------- map of stops ---------- */
 function renderMap(){
   const g=S.grade?gradeOf(S.grade):null;
-  const gbtns=GRADES.map((x,i)=>{const st=gradeStars(x);return `<button class="plate${x.id==='HS'?' hs':''}" data-g="${x.id}" aria-pressed="${!!(g&&g.id===x.id)}" aria-label="${esc(x.name)}"><span class="st">GRADE</span><span class="n">${x.id==='HS'?'HIGH SCH':esc(x.id)}</span>${st?`<span class="dot">${st}★</span>`:''}</button>`}).join('');
+  const gbtns=GRADES.map((x,i)=>{const st=gradeStars(x);return `<button class="plate${x.id==='HS'?' hs':''}" data-g="${x.id}" aria-pressed="${!!(g&&g.id===x.id)}" aria-label="${esc(x.name)}"><span class="st">${x.id==='HS'?'GRADES 9–12':'GRADE'}</span><span class="n">${x.id==='HS'?'HIGH SCHOOL':esc(x.id)}</span>${st?`<span class="dot">${st}★</span>`:''}</button>`}).join('');
   let trail='';
   if(g){
-    const stops=g.topics.map((t,i)=>{const b=S.best[t.id];const done=b!==undefined;const c=NEON[i%4];const [city,st]=TOWNS[i%4];
-      return `<button class="stop" style="--c:${c}" data-t="${i}"><span class="mark">${signSVG(c,st,i+1)}</span><span class="info"><span class="city">${city}, ${st}</span><h3>${esc(t.name)}</h3><small>${esc(t.sub)}</small>${done?`<div class="stars" aria-label="${starsFor(b)} of 3 stars">${starRow(starsFor(b))}</div><span class="go">Best: ${b}/${PER_TRIP} · drive it again →</span>`:`<span class="go">Pull in here →</span>`}</span></button>`}).join('');
-    trail=`<section class="g"><div class="w"><div class="trailhead"><h2>${esc(g.name)}</h2><p>Four stops, Chicago to Santa Monica. Take them in any order. 20 questions each.</p></div>
+    const stops=g.topics.map((t,i)=>{const b=S.best[t.id];const done=b!==undefined;const c=NEON[i%4];
+      return `<button class="stop" style="--c:${c}" data-t="${i}"><span class="mark">${signSVG(c,'66',i+1)}</span><span class="info"><span class="city">Route 66 · Stop ${i+1}</span><h3>${esc(t.name)}</h3><small>${esc(t.sub)}</small>${done?`<div class="stars" aria-label="${starsFor(b)} of 3 stars">${starRow(starsFor(b))}</div><span class="go">Best: ${b}/${PER_TRIP} · drive it again →</span>`:`<span class="go">Pull in here →</span>`}</span></button>`}).join('');
+    trail=`<section class="g"><div class="w"><div class="trailhead"><h2>${esc(g.name)}</h2><p>Four stops on the Mother Road. Take them in any order. 20 questions each.</p></div>
     <div class="tmap" id="tmap"><svg aria-hidden="true"><path class="rd1" id="p1"/><path class="rd2" id="p2"/><path class="rd3" id="p3"/><path class="rd4" id="p4"/></svg><div class="stops" id="stops">${stops}</div></div></div></section>`;
   }
   $('app').innerHTML=`<section class="hero"><div class="g"><div class="w heroin"><div>
@@ -322,7 +347,7 @@ function startTopic(g,ti){
 }
 function closeQuiz(){stopSpeech();$('quiz').hidden=true;document.body.style.overflow='';run=null;renderMap()}
 function dotsHTML(){return run.order.map((_,i)=>`<i class="${i<run.res.length?(run.res[i]?'ok':'bad'):i===run.q?'cur':''}"></i>`).join('')}
-function topHTML(t){const [city,st]=TOWNS[run.ti%4];return `<div class="qtop"><h2 id="qTitle">${shield(st)}${esc(t.name)}</h2><button class="x" id="xBtn">Back to the road</button></div>`}
+function topHTML(t){return `<div class="qtop"><h2 id="qTitle">${shield('66')}${esc(t.name)}</h2><button class="x" id="xBtn">Back to the road</button></div>`}
 function renderQ(){
   const it=run.order[run.q];const t=run.t;const L='ABCD';
   $('qin').style.setProperty('--c',NEON[run.ti%4]);
@@ -331,7 +356,7 @@ function renderQ(){
   <div class="dots" aria-label="Question ${run.q+1} of ${run.order.length}">${dotsHTML()}</div>
   <div class="note"><div class="qhead"><span>Question ${run.q+1} of ${run.order.length}${it.review?'<span class="tag">Second chance</span>':''}</span>
   <button class="say" id="sayBtn">${speakerSVG()}Read the question to me</button></div>
-  ${artHTML(it.art)}
+  ${artHTML(it.art,it)}
   <p class="qt" id="qText">${esc(it.q)}</p>
   <div class="opts" id="opts">${it.opts.map((o,i)=>`<button class="opt" data-o="${esc(o)}"><span class="l">${L[i]}</span><span>${esc(o)}</span></button>`).join('')}</div>
   <div id="fb"></div>
@@ -342,7 +367,7 @@ function renderQ(){
   $('opts').onclick=e=>{const b=e.target.closest('.opt');if(b&&run.picked===null)answer(b.dataset.o)};
   $('nextBtn').onclick=next;
   if(S.read)speakQ(it);
-  const first=$('opts').querySelector('.opt');if(first)first.focus({preventScroll:true});
+  const qt=$('qText');if(qt){qt.tabIndex=-1;qt.focus({preventScroll:true})}
   $('quiz').scrollTop=0;
 }
 function answer(o){
