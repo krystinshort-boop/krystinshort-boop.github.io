@@ -136,6 +136,8 @@ footer{padding-block:10px 90px;color:var(--soft);font-size:15px;text-align:cente
 .btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--lab2)}
 .btn.ghost{background:var(--card);color:var(--lab);border:3px solid var(--lab);box-shadow:none}
 .hint{color:var(--soft);font-size:15px;font-weight:700}
+.prog{display:block;margin-top:8px;font:800 15px "Atkinson Hyperlegible Next",Verdana,serif;color:var(--ink,#1d2340)}
+.linkbtn{background:none;border:0;padding:4px 2px;margin-left:4px;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;min-height:32px}
 .end{text-align:center;padding:10px 0}
 .end .big{font:800 clamp(56px,11vw,90px)/1 "Atkinson Hyperlegible Next",Verdana,serif;color:var(--lab)}
 .end .stars{font-size:44px;margin:6px 0}
@@ -234,8 +236,9 @@ const starsFor=n=>n>=18?3:n>=14?2:n>=10?1:0;
 const starRow=n=>'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';
 
 /* saved progress (this device only) */
-let S={grade:null,score:0,streak:0,best:{},seen:{},miss:{},read:false};
+let S={grade:null,score:0,streak:0,best:{},seen:{},miss:{},read:false,prog:{}};
 try{const s=JSON.parse(localStorage.getItem('sciTrip')||'null');if(s&&typeof s==='object')S={...S,...s}}catch(e){}
+if(!S.prog||typeof S.prog!=='object')S.prog={};
 const save=()=>{try{localStorage.setItem('sciTrip',JSON.stringify(S))}catch(e){}};
 const totalStars=()=>Object.values(S.best).reduce((n,b)=>n+starsFor(b),0);
 function hud(b){$('sScore').textContent=S.score;$('sStreak').textContent=S.streak;$('sBadges').textContent=totalStars();if(b){const el=$(b);el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}}
@@ -249,7 +252,7 @@ function renderMap(){
   const gbtns=GRADES.map(x=>{const st=gradeStars(x);return `<button class="gr${x.id==='HS'?' hs':''}" style="--c:${GCOL[GRADES.indexOf(x)]}" data-g="${x.id}" aria-pressed="${g&&g.id===x.id}" aria-label="${esc(x.name)}">${x.id==='HS'?'High School':esc(x.id)}${st?`<span class="dot">${st}★</span>`:''}</button>`}).join('');
   let trail='';
   if(g){
-    const stops=g.topics.map((t,i)=>{const b=S.best[t.id];const done=b!==undefined;return `<button class="stop${done?' done':''}" style="--c:${COLORS[i%COLORS.length]}" data-t="${i}"><span class="mark"><span class="num">${i+1}</span>${flask(COLORS[i%COLORS.length],t.icon)}</span><span class="info"><h3>${esc(t.name)}</h3><small>${esc(t.sub)}</small>${done?`<div class="stars" aria-label="${starsFor(b)} of 3 stars">${starRow(starsFor(b))}</div><span class="go">Best: ${b}/${PER_TRIP} · go again →</span>`:`<span class="go">Start this experiment →</span>`}</span></button>`}).join('');
+    const stops=g.topics.map((t,i)=>{const b=S.best[t.id];const done=b!==undefined;const pg=S.prog[t.id];const np=pg&&pg.res?pg.res.length:0;const inprog=np>0?`<span class="prog">In progress: ${np}/${pg.order.length} answered</span><span class="go">Keep going →</span>`:'';return `<button class="stop${done?' done':''}" style="--c:${COLORS[i%COLORS.length]}" data-t="${i}"><span class="mark"><span class="num">${i+1}</span>${flask(COLORS[i%COLORS.length],t.icon)}</span><span class="info"><h3>${esc(t.name)}</h3><small>${esc(t.sub)}</small>${done?`<div class="stars" aria-label="${starsFor(b)} of 3 stars">${starRow(starsFor(b))}</div>${inprog||`<span class="go">Best: ${b}/${PER_TRIP} · go again →</span>`}`:(inprog||`<span class="go">Start this experiment →</span>`)}</span></button>`}).join('');
     trail=`<section class="g"><div class="w"><div class="trailhead"><h2>${esc(g.name)} lab</h2><p>${g.id==='HS'?'Pick a course. ':'Pick any experiment, in any order. '}20 questions each.</p></div>
     <div class="tmap" id="tmap"><svg id="tsvg" aria-hidden="true"><path class="tube" id="p1"/><path class="tube2" id="p2"/><path class="bub" id="p3"/></svg><div class="stops" id="stops">${stops}</div></div></div></section>`;
   }
@@ -283,9 +286,16 @@ function pickQuestions(t){
 }
 function startTopic(g,ti){
   const t=g.topics[ti];
-  run={g,ti,t,order:pickQuestions(t),q:0,res:[],picked:null,missed:[]};
-  $('quiz').hidden=false;document.body.style.overflow='hidden';renderQ();
+  const pg=S.prog[t.id];let resumed=false;
+  if(pg&&Array.isArray(pg.order)&&pg.order.length&&Array.isArray(pg.res)&&pg.res.length&&pg.res.length<pg.order.length&&pg.order.every(o=>t.qs[o.i])){
+    const order=pg.order.map(o=>{const q=t.qs[o.i];return {i:o.i,q:q[0],a:q[1][0],opts:o.opts&&o.opts.length===q[1].length?o.opts:shuffle(q[1]),why:q[2],art:q[3],review:!!o.review}});
+    run={g,ti,t,order,q:pg.res.length,res:pg.res.slice(),picked:null,missed:(pg.missed||[]).map(i=>order.find(x=>x.i===i)).filter(Boolean),resumed:true};resumed=true;
+  }
+  if(!resumed){delete S.prog[t.id];run={g,ti,t,order:pickQuestions(t),q:0,res:[],picked:null,missed:[]}}
+  if(run.resumed)run.backAt=run.q;$('quiz').hidden=false;document.body.style.overflow='hidden';renderQ();
 }
+function saveProg(){if(!run)return;S.prog[run.t.id]={order:run.order.map(x=>({i:x.i,opts:x.opts,review:!!x.review})),res:run.res.slice(),missed:run.missed.map(x=>x.i)};save()}
+function startOver(){if(!run)return;const g=run.g,ti=run.ti;delete S.prog[run.t.id];save();stopSpeech();startTopic(g,ti)}
 function closeQuiz(){stopSpeech();$('quiz').hidden=true;document.body.style.overflow='';run=null;renderMap()}
 function dotsHTML(){return run.order.map((_,i)=>`<i class="${i<run.res.length?(run.res[i]?'ok':'bad'):i===run.q?'cur':''}"></i>`).join('')}
 function renderQ(){
@@ -300,8 +310,8 @@ function renderQ(){
   <p class="qt" id="qText">${esc(it.q)}</p>
   <div class="opts" id="opts">${it.opts.map((o,i)=>`<button class="opt" data-o="${esc(o)}"><span class="l">${L[i]}</span><span>${esc(o)}</span></button>`).join('')}</div>
   <div id="fb"></div>
-  <div class="row"><span class="hint" id="hint">Tap an answer.</span><button class="btn" id="nextBtn" hidden>${run.q+1<run.order.length?'Next question':'See my score'}</button></div></div>`;
-  $('xBtn').onclick=closeQuiz;
+  <div class="row"><span class="hint" id="hint">${run.resumed&&run.backAt===run.q&&run.picked===null?`Welcome back! You were on question ${run.q+1}. <button class="linkbtn" id="overBtn">Start this topic over</button>`:'Tap an answer.'}</span><button class="btn" id="nextBtn" hidden>${run.q+1<run.order.length?'Next question':'See my score'}</button></div></div>`;
+  $('xBtn').onclick=closeQuiz;if($('overBtn'))$('overBtn').onclick=startOver;
   $('sayBtn').onclick=()=>speakQ(it);
   $('opts').onclick=e=>{const b=e.target.closest('.opt');if(b&&run.picked===null)answer(b.dataset.o)};
   $('nextBtn').onclick=next;
@@ -318,7 +328,7 @@ function answer(o){
   S.seen[t.id]=[...new Set([...(S.seen[t.id]||[]),it.i])];
   let miss=new Set(S.miss[t.id]||[]);
   if(ok){S.streak++;S.score+=10+Math.min(S.streak-1,5)*2;miss.delete(it.i)}else{S.streak=0;miss.add(it.i);run.missed.push(it)}
-  S.miss[t.id]=[...miss];save();hud(ok?'sScore':'sStreak');if(ok)bubbles(document.querySelector('.opt.right'));
+  S.miss[t.id]=[...miss];if(run.res.length<run.order.length)saveProg();else{delete S.prog[t.id];save()}hud(ok?'sScore':'sStreak');if(ok)bubbles(document.querySelector('.opt.right'));
   $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}" role="status"><b>${ok?pick(['Nailed it!','Right on!','Yes!','Exactly right.','You got it!']):'Not quite. The answer is '+esc(it.a)+'.'}</b> ${esc(it.why)}</div>`;
   $('hint').textContent=ok&&S.streak>1?`Streak: ${S.streak} in a row`:'';
   const n=$('nextBtn');n.hidden=false;n.focus({preventScroll:true});
@@ -330,7 +340,7 @@ function next(){run.q++;run.picked=null;if(run.q<run.order.length)renderQ();else
 function finish(){
   const t=run.t;const right=run.res.filter(Boolean).length;
   const prev=S.best[t.id];const better=prev===undefined||right>prev;
-  if(better)S.best[t.id]=right;save();hud('sBadges');
+  if(better)S.best[t.id]=right;delete S.prog[t.id];save();hud('sBadges');
   const s=starsFor(right);
   const msg=s===3?'Top of the class. The science fair judges are nervous.':s===2?'Solid trip. One more and that third star is yours.':s===1?'Good start. The ones you missed will come back next time.':'Every scientist has a rough day. Go again and the missed ones will look familiar.';
   $('qin').innerHTML=`<div class="qtop"><h2 id="qTitle">${icon(t.icon)}${esc(t.name)}</h2><button class="x" id="xBtn">Back to the lab</button></div>
