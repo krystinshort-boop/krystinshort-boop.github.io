@@ -77,6 +77,8 @@ header.bar{position:sticky;top:0;z-index:20;background:var(--couch2);color:#fff;
 .bk small{font-size:13px;opacity:.95}
 .bk .st{font-size:15px;letter-spacing:.08em;color:#fff6c4}
 .bk .st i{font-style:normal;opacity:.45}
+.bk .ipt{display:inline-block;font:800 13px/1.25 "Atkinson Hyperlegible Next",Verdana,serif;background:rgba(0,0,0,.28);border-radius:8px;padding:3px 7px}
+.bk.inprog{outline:3px dashed var(--lamp);outline-offset:3px}
 .bk .new{position:absolute;top:-8px;right:-6px;background:var(--lamp);color:#3b2a00;font:800 11px "Atkinson Hyperlegible Next",Verdana,serif;border-radius:9px;padding:1px 7px}
 .empty{margin-top:30px;color:var(--soft);font-size:18px}
 footer{padding-block:16px 20px;color:var(--soft);font-size:15px;text-align:center}
@@ -189,7 +191,7 @@ const bookStars=n=>n>=5?3:n>=4?2:n>=3?1:0;
 const roundStars=n=>n>=18?3:n>=14?2:n>=10?1:0;
 const starRow=n=>'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';
 
-let S={grade:null,pages:0,streak:0,best:{},miss:{},seen:{},fs:19};
+let S={grade:null,pages:0,streak:0,best:{},miss:{},seen:{},fs:19,prog:null};
 try{const s=JSON.parse(localStorage.getItem('readNook')||'null');if(s&&typeof s==='object')S={...S,...s}}catch(e){}
 const save=()=>{try{localStorage.setItem('readNook',JSON.stringify(S))}catch(e){}};
 const totalStars=()=>Object.values(S.best).reduce((n,b)=>n+bookStars(b),0);
@@ -216,13 +218,13 @@ function sceneSVG(){return `<svg viewBox="0 0 420 250" aria-hidden="true">
 
 /* ---------- home ---------- */
 function renderHome(){
-  const g=S.grade?gradeOf(S.grade):null;
+  const g=S.grade?gradeOf(S.grade):null;const pr=g?progFor(g):null;
   const gb=GRADES.map((x,i)=>{const st=gradeStars(x);return `<button class="pillow" style="--c:${GCOL[i]}" data-g="${x.id}" aria-pressed="${!!(g&&g.id===x.id)}" aria-label="${esc(x.name)}">${x.id==='HS'?'High School':esc(x.id)}${st?`<span class="dot">${st}★</span>`:''}</button>`}).join('');
   let shelf='';
   if(g){
-    const books=g.passages.map((p,i)=>{const b=S.best[p.id];const read=b!==undefined;return `<button class="bk" style="--c:${BCOL[i%BCOL.length]}" data-p="${i}" aria-label="${esc(p.title)}${read?`, ${bookStars(b)} of 3 stars`:', not read yet'}"><span class="em" aria-hidden="true">${p.art}</span><b>${esc(p.title)}</b><span>${read?`<span class="st">${starRow(bookStars(b))}</span>`:`<small>${esc(p.genre)}</small>`}</span>${read?'':'<span class="new">New</span>'}</button>`}).join('');
+    const books=g.passages.map((p,i)=>{const b=S.best[p.id];const read=b!==undefined;const ip=pr?pr.answeredIn(i):0;const inp=ip>0&&ip<5;return `<button class="bk${inp?' inprog':''}" style="--c:${BCOL[i%BCOL.length]}" data-p="${i}" aria-label="${esc(p.title)}${inp?`, in progress, ${ip} of 5 answered`:read?`, ${bookStars(b)} of 3 stars`:', not read yet'}"><span class="em" aria-hidden="true">${p.art}</span><b>${esc(p.title)}</b><span>${inp?`<span class="ipt">In progress: ${ip} of 5 answered</span>`:read?`<span class="st">${starRow(bookStars(b))}</span>`:`<small>${esc(p.genre)}</small>`}</span>${inp?'<span class="new">Reading</span>':read?'':'<span class="new">New</span>'}</button>`}).join('');
     shelf=`<section class="g"><div class="w"><div class="shelfhead"><h2>${esc(g.name)} bookshelf</h2><p>${g.passages.length} stories. Each round is 4 stories with 5 questions each.</p></div>
-    <div class="start"><button class="btn" id="go">Start a reading round</button><span class="hint">New stories come first. Missed questions come back later.</span></div>
+    <div class="start">${pr?`<button class="btn" id="go">Keep reading: question ${pr.n+1} of ${pr.items.length}</button><button class="btn ghost" id="fresh">Start a new round</button>`:`<button class="btn" id="go">Start a reading round</button><span class="hint">New stories come first. Missed questions come back later.</span>`}</div>
     <div class="books" id="books">${books}</div><p class="hint" style="margin-top:8px">Want a certain story? Tap a book to read just that one.</p></div></section>`;
   }
   $('app').innerHTML=`<section class="g"><div class="w hero"><div>
@@ -233,7 +235,7 @@ function renderHome(){
   ${shelf||`<section class="g"><div class="w"><p class="empty">Pick a grade and your bookshelf will appear. The couch is already warm.</p></div></section>`}
   <footer class="g">Your stars and pages are saved on this device. Every story was written for this club, except a few famous historical speeches and poems that are free for anyone to share.</footer>`;
   document.querySelectorAll('.pillow').forEach(b=>b.onclick=()=>{S.grade=b.dataset.g;save();renderHome();const t=document.querySelector('.shelfhead');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
-  if(g){$('go').onclick=()=>startRound(g);$('books').onclick=e=>{const b=e.target.closest('[data-p]');if(b)startRound(g,[+b.dataset.p])}}
+  if(g){$('go').onclick=()=>pr?resumeRound(g):startRound(g);if($('fresh'))$('fresh').onclick=()=>{S.prog=null;save();startRound(g)};$('books').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const i=+b.dataset.p;if(pr&&pr.idx.includes(i)&&pr.answeredIn(i)<5)resumeRound(g);else startRound(g,[i])}}
 }
 
 /* ---------- round ---------- */
@@ -243,11 +245,19 @@ function choosePassages(g){
   ps.sort((a,b)=>(b.unread-a.unread)||(b.miss-a.miss)||(a.best-b.best)||(a.r-b.r));
   return ps.slice(0,PER).map(x=>x.i);
 }
+function progFor(g){const P=S.prog;if(!P||P.g!==g.id||!Array.isArray(P.items)||!Array.isArray(P.res)||!P.res.length||P.res.length>=P.items.length)return null;if(!P.items.every(x=>g.passages[x.pi]&&g.passages[x.pi].qs[x.qi]))return null;
+  return {idx:P.idx,items:P.items,n:P.res.length,answeredIn:i=>P.items.filter((x,k)=>x.pi===i&&k<P.res.length).length}}
+function saveProg(){if(!run)return;if(run.res.length>=run.items.length){S.prog=null}else S.prog={g:run.g.id,idx:run.idx,items:run.items.map(x=>({pi:x.pi,k:x.k,qi:x.qi,opts:x.opts,review:x.review})),res:run.res.slice(),perBook:run.perBook,missed:run.items.map((x,k)=>run.missed.includes(x)?k:-1).filter(k=>k>=0)};save()}
+function resumeRound(g){const P=S.prog;
+  const items=P.items.map(x=>{const q=g.passages[x.pi].qs[x.qi];return {pi:x.pi,k:x.k,qi:x.qi,q:q[0],a:q[1][0],opts:x.opts&&x.opts.length===q[1].length?x.opts:shuffle(q[1]),why:q[2],std:q[3],review:!!x.review}});
+  run={g,idx:P.idx,items,n:P.res.length,res:P.res.slice(),picked:null,missed:(P.missed||[]).map(k=>items[k]).filter(Boolean),perBook:{...(P.perBook||{})}};
+  $('quiz').hidden=false;document.body.style.overflow='hidden';renderQ(true);
+}
 function startRound(g,only){
   const idx=only||choosePassages(g);
   const items=[];
   idx.forEach((pi,k)=>{const p=g.passages[pi];p.qs.forEach((q,qi)=>items.push({pi,k,qi,q:q[0],a:q[1][0],opts:shuffle(q[1]),why:q[2],std:q[3],review:(S.miss[p.id]||[]).includes(qi)}))});
-  run={g,idx,items,n:0,res:[],picked:null,missed:[],perBook:{}};
+  S.prog=null;save();run={g,idx,items,n:0,res:[],picked:null,missed:[],perBook:{}};
   $('quiz').hidden=false;document.body.style.overflow='hidden';renderQ(true);
 }
 function closeQuiz(){stopSpeech();$('quiz').hidden=true;document.body.style.overflow='';run=null;renderHome()}
@@ -266,7 +276,7 @@ function renderQ(fresh){
   $('qin').innerHTML=`<div class="qtop"><h2 id="qTitle">📖 Story ${it.k+1} of ${run.idx.length}</h2><button class="x" id="xBtn">Back to the couch</button>
    <div class="prog"><span>Question ${run.n+1} of ${run.items.length}</span><div class="dots" aria-hidden="true">${dotsHTML()}</div></div></div>
    <div class="open">${storyHTML(p)}
-   <div class="pg"><div class="qhead"><span>Question ${it.qi+1} of 5${it.review?'<span class="tag">Second try</span>':''}</span><button class="say alt" id="readQ">${spk}Read the question</button></div>
+   <div class="pg"><div class="qhead"><span>Question ${it.qi+1} of 5${it.review?'<span class="tag">Second try</span>':''}</span><button class="say alt" id="readQ">${spk}Read the question to me</button></div>
    <p class="qt" id="qText">${esc(it.q)}</p>
    <div class="opts" id="opts">${it.opts.map((o,i)=>`<button class="opt" data-o="${esc(o)}"><span class="l">${L[i]}</span><span>${esc(o)}</span></button>`).join('')}</div>
    <div id="fb"></div>
@@ -287,7 +297,7 @@ function answer(o){
   document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const v=b.dataset.o;if(v===it.a)b.classList.add('right');else if(v===o)b.classList.add('wrong');else b.classList.add('dim')});
   const m=new Set(S.miss[p.id]||[]);
   if(ok){S.streak++;S.pages++;m.delete(it.qi)}else{S.streak=0;m.add(it.qi);run.missed.push(it)}
-  S.miss[p.id]=[...m];save();hud(ok?'sPages':'sStreak');if(ok)confetti(document.querySelector('.opt.right'));
+  S.miss[p.id]=[...m];if(it.qi===4){const got=run.perBook[p.id]||0;if(S.best[p.id]===undefined||got>S.best[p.id])S.best[p.id]=got;hud('sStars')}saveProg();hud(ok?'sPages':'sStreak');if(ok)confetti(document.querySelector('.opt.right'));
   $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}" role="status"><b>${ok?pick(['Nailed it!','Yes!','Great reading.','You got it!','Exactly right.']):'Not quite. The answer is: '+esc(it.a)+'.'}</b> ${esc(it.why)}<span class="std">Arkansas standard ${esc(it.std)}</span></div>`;
   $('hint').textContent=ok&&S.streak>1?`Streak: ${S.streak} in a row`:'';
   document.querySelector('.dots').innerHTML=dotsHTML();
@@ -295,7 +305,6 @@ function answer(o){
 }
 function next(){
   const it=run.items[run.n];
-  if(it.qi===4){const p=run.g.passages[it.pi];const got=run.perBook[p.id]||0;if(S.best[p.id]===undefined||got>S.best[p.id])S.best[p.id]=got;save();hud('sStars')}
   run.n++;run.picked=null;if(run.n<run.items.length)renderQ(false);else finish();
 }
 function finish(){
