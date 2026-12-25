@@ -236,9 +236,9 @@ const starsFor=n=>n>=18?3:n>=14?2:n>=10?1:0;
 const starRow=n=>'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';
 
 /* saved progress (this device only) */
-let S={grade:null,score:0,streak:0,best:{},seen:{},miss:{},read:false,prog:{}};
+let S={grade:null,score:0,streak:0,best:{},seen:{},miss:{},read:false,prog:{},last:{}};
 try{const s=JSON.parse(localStorage.getItem('sciTrip')||'null');if(s&&typeof s==='object')S={...S,...s}}catch(e){}
-if(!S.prog||typeof S.prog!=='object')S.prog={};
+if(!S.prog||typeof S.prog!=='object')S.prog={};if(!S.last||typeof S.last!=='object')S.last={};
 const save=()=>{try{localStorage.setItem('sciTrip',JSON.stringify(S))}catch(e){}};
 const totalStars=()=>Object.values(S.best).reduce((n,b)=>n+starsFor(b),0);
 function hud(b){$('sScore').textContent=S.score;$('sStreak').textContent=S.streak;$('sBadges').textContent=totalStars();if(b){const el=$(b);el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}}
@@ -252,7 +252,7 @@ function renderMap(){
   const gbtns=GRADES.map(x=>{const st=gradeStars(x);return `<button class="gr${x.id==='HS'?' hs':''}" style="--c:${GCOL[GRADES.indexOf(x)]}" data-g="${x.id}" aria-pressed="${g&&g.id===x.id}" aria-label="${esc(x.name)}">${x.id==='HS'?'High School':esc(x.id)}${st?`<span class="dot">${st}★</span>`:''}</button>`}).join('');
   let trail='';
   if(g){
-    const stops=g.topics.map((t,i)=>{const b=S.best[t.id];const done=b!==undefined;const pg=S.prog[t.id];const np=pg&&pg.res?pg.res.length:0;const inprog=np>0?`<span class="prog">In progress: ${np}/${pg.order.length} answered</span><span class="go">Keep going →</span>`:'';return `<button class="stop${done?' done':''}" style="--c:${COLORS[i%COLORS.length]}" data-t="${i}"><span class="mark"><span class="num">${i+1}</span>${flask(COLORS[i%COLORS.length],t.icon)}</span><span class="info"><h3>${esc(t.name)}</h3><small>${esc(t.sub)}</small>${done?`<div class="stars" aria-label="${starsFor(b)} of 3 stars">${starRow(starsFor(b))}</div>${inprog||`<span class="go">Best: ${b}/${PER_TRIP} · go again →</span>`}`:(inprog||`<span class="go">Start this experiment →</span>`)}</span></button>`}).join('');
+    const stops=g.topics.map((t,i)=>{const b=S.best[t.id];const done=b!==undefined;const pg=S.prog[t.id];const np=pg&&pg.res?pg.res.length:0;const inprog=S.last[t.id]?`<span class="prog">Finished! Your score is waiting.</span><span class="go">See my score →</span>`:np>0?`<span class="prog">In progress: ${np}/${pg.order.length} answered</span><span class="go">Keep going →</span>`:'';return `<button class="stop${done?' done':''}" style="--c:${COLORS[i%COLORS.length]}" data-t="${i}"><span class="mark"><span class="num">${i+1}</span>${flask(COLORS[i%COLORS.length],t.icon)}</span><span class="info"><h3>${esc(t.name)}</h3><small>${esc(t.sub)}</small>${done?`<div class="stars" aria-label="${starsFor(b)} of 3 stars">${starRow(starsFor(b))}</div>${inprog||`<span class="go">Best: ${b}/${PER_TRIP} · go again →</span>`}`:(inprog||`<span class="go">Start this experiment →</span>`)}</span></button>`}).join('');
     trail=`<section class="g"><div class="w"><div class="trailhead"><h2>${esc(g.name)} lab</h2><p>${g.id==='HS'?'Pick a course. ':'Pick any experiment, in any order. '}20 questions each.</p></div>
     <div class="tmap" id="tmap"><svg id="tsvg" aria-hidden="true"><path class="tube" id="p1"/><path class="tube2" id="p2"/><path class="bub" id="p3"/></svg><div class="stops" id="stops">${stops}</div></div></div></section>`;
   }
@@ -286,6 +286,7 @@ function pickQuestions(t){
 }
 function startTopic(g,ti){
   const t=g.topics[ti];
+  if(S.last[t.id]){run={g,ti,t,order:[],res:[],picked:null,missed:[]};$('quiz').hidden=false;document.body.style.overflow='hidden';finish();return}
   const pg=S.prog[t.id];let resumed=false;
   if(pg&&Array.isArray(pg.order)&&pg.order.length&&Array.isArray(pg.res)&&pg.res.length&&pg.res.length<pg.order.length&&pg.order.every(o=>t.qs[o.i])){
     const order=pg.order.map(o=>{const q=t.qs[o.i];return {i:o.i,q:q[0],a:q[1][0],opts:o.opts&&o.opts.length===q[1].length?o.opts:shuffle(q[1]),why:q[2],art:q[3],review:!!o.review}});
@@ -328,7 +329,7 @@ function answer(o){
   S.seen[t.id]=[...new Set([...(S.seen[t.id]||[]),it.i])];
   let miss=new Set(S.miss[t.id]||[]);
   if(ok){S.streak++;S.score+=10+Math.min(S.streak-1,5)*2;miss.delete(it.i)}else{S.streak=0;miss.add(it.i);run.missed.push(it)}
-  S.miss[t.id]=[...miss];if(run.res.length<run.order.length)saveProg();else{delete S.prog[t.id];save()}hud(ok?'sScore':'sStreak');if(ok)bubbles(document.querySelector('.opt.right'));
+  S.miss[t.id]=[...miss];if(run.res.length<run.order.length)saveProg();else commitResult();hud(ok?'sScore':'sStreak');if(ok)bubbles(document.querySelector('.opt.right'));
   $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}" role="status"><b>${ok?pick(['Nailed it!','Right on!','Yes!','Exactly right.','You got it!']):'Not quite. The answer is '+esc(it.a)+'.'}</b> ${esc(it.why)}</div>`;
   $('hint').textContent=ok&&S.streak>1?`Streak: ${S.streak} in a row`:'';
   const n=$('nextBtn');n.hidden=false;n.focus({preventScroll:true});
@@ -337,17 +338,23 @@ function answer(o){
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 function bubbles(el){if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=el.getBoundingClientRect();for(let i=0;i<14;i++){const s=document.createElement('span');s.className='pop';const z=8+Math.random()*14;s.style.cssText=`left:${r.left+r.width*Math.random()}px;top:${r.top+r.height/2}px;width:${z}px;height:${z}px;background:${COLORS[i%COLORS.length]};--dx:${(Math.random()-.5)*120}px;--dy:${-40-Math.random()*110}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}}
 function next(){run.q++;run.picked=null;if(run.q<run.order.length)renderQ();else finish()}
-function finish(){
+function commitResult(){
   const t=run.t;const right=run.res.filter(Boolean).length;
   const prev=S.best[t.id];const better=prev===undefined||right>prev;
-  if(better)S.best[t.id]=right;delete S.prog[t.id];save();hud('sBadges');
+  if(better)S.best[t.id]=right;delete S.prog[t.id];
+  S.last[t.id]={right,total:run.order.length,better,hadPrev:prev!==undefined,missed:run.missed.map(m=>[m.q,m.a])};save();
+}
+function finish(){
+  const t=run.t;if(!S.last[t.id])commitResult();
+  const L=S.last[t.id];delete S.last[t.id];save();hud('sBadges');
+  const right=L.right,better=L.better,prev=L.hadPrev?0:undefined;
   const s=starsFor(right);
   const msg=s===3?'Top of the class. The science fair judges are nervous.':s===2?'Solid trip. One more and that third star is yours.':s===1?'Good start. The ones you missed will come back next time.':'Every scientist has a rough day. Go again and the missed ones will look familiar.';
   $('qin').innerHTML=`<div class="qtop"><h2 id="qTitle">${icon(t.icon)}${esc(t.name)}</h2><button class="x" id="xBtn">Back to the lab</button></div>
-  <div class="note end"><div class="big">${right}/${run.order.length}</div><div class="stars" aria-label="${s} of 3 stars">${starRow(s)}</div>
+  <div class="note end"><div class="big">${right}/${L.total}</div><div class="stars" aria-label="${s} of 3 stars">${starRow(s)}</div>
   <p>${msg}${better&&prev!==undefined?' New best!':''}</p>
   <div class="row"><button class="btn" id="again">Go again</button><button class="btn ghost" id="back">Back to the lab</button></div>
-  ${run.missed.length?`<div class="miss"><h3>Worth another look</h3><ul>${run.missed.map(m=>`<li>${esc(m.q)} <b>${esc(m.a)}</b></li>`).join('')}</ul></div>`:''}</div>`;
+  ${L.missed.length?`<div class="miss"><h3>Worth another look</h3><ul>${L.missed.map(m=>`<li>${esc(m[0])} <b>${esc(m[1])}</b></li>`).join('')}</ul></div>`:''}</div>`;
   $('xBtn').onclick=closeQuiz;$('back').onclick=closeQuiz;$('again').onclick=()=>startTopic(run.g,run.ti);
 }
 
