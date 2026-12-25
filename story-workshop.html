@@ -75,7 +75,7 @@ h1,h2,h3{margin:0;line-height:1.1}
 .bskRow::after{content:"";position:absolute;left:-10px;right:-10px;bottom:-12px;height:14px;background:var(--pine2);border-top:3px solid var(--pineEdge);border-bottom:3px solid var(--pineEdge)}
 .bsk{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative;z-index:1}
 .bsk svg{width:100%;max-width:120px;display:block;transition:transform .15s}
-.bsk:hover svg,.bsk:focus-visible svg{transform:translateY(-4px)}
+button.bsk:hover svg,.bsk:focus-visible svg{transform:translateY(-4px)}
 .bsk .lab{font:900 14px/1.1 Nunito,Verdana,serif;background:#fff;border:3px solid var(--dark);border-radius:8px;padding:3px 8px;margin-top:-6px;text-align:center}
 .bsk.soon .lab{background:#f3f0e8;color:#6b6280;border-style:dashed}
 /* floor */
@@ -1181,8 +1181,8 @@ function basketSVG(n,open){const c=['#d9a35f','#c98d4e'];
   for(let x=24;x<100;x+=12)s+=`<path d="M${x} 42 L${x+(x<60?-2:2)} 90" stroke="#b9854a" stroke-width="3"/>`;
   s+=`<path d="M30 40 Q60 -4 90 40" fill="none" stroke="#8b5a2b" stroke-width="5"/></svg>`;return s}
 const BASKETS=[{n:1,name:'Babe Ruth Baseball Coding',open:true}].concat([2,3,4,5,6].map(n=>({n,name:'Coming Soon',open:false})));
-$('bskTop').innerHTML=BASKETS.slice(0,3).map(bk=>`<button class="bsk ${bk.open?'':'soon'}" data-basket="${bk.n}" aria-label="${bk.open?'Basket 1: '+bk.name:'Basket '+bk.n+': Coming soon'}">${basketSVG(bk.n,bk.open)}<span class="lab">${bk.open?'⚾ Baseball Coding':'Coming Soon'}</span></button>`).join('');
-$('bskBot').innerHTML=BASKETS.slice(3).map(bk=>`<button class="bsk soon" data-basket="${bk.n}" aria-label="Basket ${bk.n}: Coming soon">${basketSVG(bk.n,false)}<span class="lab">Coming Soon</span></button>`).join('');
+$('bskTop').innerHTML=BASKETS.slice(0,3).map(bk=>bk.open?`<button class="bsk" data-basket="${bk.n}" aria-label="Basket 1: ${bk.name}">${basketSVG(bk.n,true)}<span class="lab">⚾ Baseball Coding</span></button>`:`<div class="bsk soon" role="img" aria-label="Basket ${bk.n}: coming soon">${basketSVG(bk.n,false)}<span class="lab">Coming Soon</span></div>`).join('');
+$('bskBot').innerHTML=BASKETS.slice(3).map(bk=>`<div class="bsk soon" role="img" aria-label="Basket ${bk.n}: coming soon">${basketSVG(bk.n,false)}<span class="lab">Coming Soon</span></div>`).join('');
 
 $('chair').innerHTML=`<svg viewBox="0 0 160 190" aria-hidden="true"><path d="M30 20 Q30 6 44 6 H96 Q110 6 110 20 V110 H30Z" fill="#5b3a24" stroke="#3e2615" stroke-width="4"/>
  ${[46,62,78,94].map(x=>`<rect x="${x-4}" y="22" width="8" height="80" rx="3" fill="#7a4e30"/>`).join('')}
