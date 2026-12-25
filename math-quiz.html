@@ -79,6 +79,7 @@ main{padding-block:24px 48px}
 .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
 .btn{min-height:46px;padding:0 20px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:700 17px "Atkinson Hyperlegible Next",Verdana,serif}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.confirmbox{margin-top:14px;padding:14px 16px;border:3px solid var(--red);border-radius:12px;background:var(--paper);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}.confirmbox p{margin:0;font-size:18px}.confirmbox[hidden]{display:none}
 .btn.sm{min-height:38px;font-size:15px;padding:0 14px}
 .btn:disabled{opacity:.35;cursor:default}
 .hint{font-size:14px;color:var(--muted)}
@@ -211,6 +212,10 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
           <button class="btn ghost" id="restart">New round</button>
           <button class="btn" id="next" disabled>Next question</button>
         </span>
+      </div>
+      <div class="confirmbox" id="newConfirm" role="alertdialog" aria-labelledby="ncText" hidden>
+        <p id="ncText"><b>Start a new round?</b> The answers you gave in this round will be cleared. Your best scores stay safe.</p>
+        <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="ncKeep">Keep going</button><button class="btn" id="ncYes">Yes, new round</button></span>
       </div>
     </section>
 
@@ -1257,8 +1262,8 @@ async function saveRound(g){
   catch(e){p.saved=e&&e.code==='quota_exceeded'?'full':'no'}
   render();
 }
-function newRound(){stopSay();showSayMsg('');S.prog[S.grade]=fresh(S.grade);S.streak=0;render()}
-function setGrade(g){stopSay();showSayMsg('');S.picked=true;if(g==='HS')g=S.lastHS||'A1';if(COURSE[g])S.lastHS=g;S.grade=g;S.streak=0;render()}
+function newRound(){if($('newConfirm'))$('newConfirm').hidden=true;stopSay();showSayMsg('');S.prog[S.grade]=fresh(S.grade);S.streak=0;render()}
+function setGrade(g){if($('newConfirm'))$('newConfirm').hidden=true;stopSay();showSayMsg('');S.picked=true;if(g==='HS')g=S.lastHS||'A1';if(COURSE[g])S.lastHS=g;S.grade=g;S.streak=0;render()}
 
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-g],[data-slot],[data-act],[data-view]');if(!t)return;
@@ -1271,7 +1276,10 @@ document.addEventListener('click',e=>{
   else if(t.dataset.g&&!t.closest('#classView'))setGrade(t.dataset.g);
 });
 $('next').onclick=next;
-$('restart').onclick=newRound;
+$('restart').onclick=()=>{const p=S.prog[S.grade];const started=p&&p.picks.some(v=>v!==null),done=p&&p.picks.every(v=>v!==null);
+  if(started&&!done){$('newConfirm').hidden=false;$('ncKeep').focus()}else newRound()};
+$('ncKeep').onclick=()=>{$('newConfirm').hidden=true;$('restart').focus()};
+$('ncYes').onclick=()=>{$('newConfirm').hidden=true;newRound()};
 $('cmin').onclick=()=>{S.calcMin=!S.calcMin;render()};
 $('player').onchange=e=>{S.player=e.target.value;render()};
 $('timerOn').onchange=e=>{S.timer=e.target.checked;render()};
