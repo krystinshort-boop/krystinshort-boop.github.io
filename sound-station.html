@@ -69,6 +69,9 @@ section.part{margin-top:28px;scroll-margin-top:calc(var(--tbh,90px) + 14px)}
 .ph{display:flex;align-items:center;gap:12px;color:#fff;margin-bottom:12px}
 .ph .n{width:44px;height:44px;border-radius:50%;background:var(--sun);color:#3a2a00;display:grid;place-items:center;font-weight:800;font-size:22px;flex:none}
 .ph h2{font-size:clamp(24px,3.4vw,32px)}
+.labgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:12px}
+.labcard{background:#fffaf0;color:#2a1a08;border:3px solid #ffe45c;border-radius:16px;padding:14px 16px}
+.labcard h3{margin:0 0 4px;font-size:20px}.labcard p{margin:0 0 10px}.labcard .row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}.labcard summary{cursor:pointer;font-weight:800;min-height:32px}.labcard details p{margin:8px 0 0}
 .ph p{margin:2px 0 0;color:#e2dbff;font-size:17px}
 
 .beats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
@@ -216,6 +219,18 @@ section.part{margin-top:28px;scroll-margin-top:calc(var(--tbh,90px) + 14px)}
       </div>
       <div class="played"><div class="now" id="nowNote" aria-live="polite">♪</div><div class="hint" id="pianoHint">Press a key. The note you play shows up here.</div></div>
       <div class="piano" id="piano"></div>
+    </div>
+  </section>
+
+  <section class="part" id="labSec">
+    <div class="ph"><span class="n">4</span><div><h2>Sound lab: high or low? loud or soft?</h2><p>A 30-second experiment. No score, no wrong answers. Just listen.</p></div></div>
+    <div class="labgrid">
+      <div class="labcard"><h3>Same loudness, different pitch</h3><p>Play both. Which one sounds higher?</p>
+        <div class="row"><button class="sbtn" data-lab="low">🔊 Note 1</button><button class="sbtn" data-lab="high">🔊 Note 2</button></div>
+        <details><summary>What's going on?</summary><p>Note 2 is higher. Its sound wiggles the air twice as fast as Note 1. Faster wiggles sound higher, slower wiggles sound lower. That's called <b>pitch</b>.</p></details></div>
+      <div class="labcard"><h3>Same pitch, different loudness</h3><p>Play both. What changed, and what stayed the same?</p>
+        <div class="row"><button class="sbtn" data-lab="soft">🔉 Note A</button><button class="sbtn" data-lab="loud">🔊 Note B</button></div>
+        <details><summary>What's going on?</summary><p>Both notes have the same pitch. Note B is louder because its wiggles are bigger, not faster. Bigger wiggles sound louder. That's called <b>volume</b>.</p></details></div>
     </div>
   </section>
   <p class="foot">Psst: everything here is in the same musical key, so any instrument, pattern or pad you pick will fit with the rest. Go wild.</p>
@@ -366,6 +381,8 @@ $('drumVol').oninput=e=>{S.drumVol=e.target.value/100;if(ctx)layerOut.drums.gain
 $('tempo').oninput=e=>{S.bpm=+e.target.value;$('tempoN').textContent=S.bpm};
 
 /* ---------------- UI: instruments ---------------- */
+function labTone(f,vol){initAudio();const t=ctx.currentTime+.03,g=ctx.createGain();g.connect(master);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+.04);g.gain.setValueAtTime(vol,t+.9);g.gain.linearRampToValueAtTime(.0001,t+1.1);const o=ctx.createOscillator();o.type='sine';o.frequency.value=f;o.connect(g);o.start(t);o.stop(t+1.15)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lab]');if(!b)return;const L={low:[262,.32],high:[523,.32],soft:[392,.08],loud:[392,.42]}[b.dataset.lab];labTone(L[0],L[1])});
 function noteName(m){return LET[m%12]}
 function paintInsts(){
   $('insts').innerHTML=INSTS.map(i=>{const L=S.layers[i.id];
