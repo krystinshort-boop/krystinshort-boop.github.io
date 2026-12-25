@@ -99,6 +99,8 @@ header.bar::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:
 .info small{display:block;color:var(--soft);font-size:15px;margin-top:2px}
 .stars{color:var(--mustard);letter-spacing:.12em;font-size:20px;margin-top:4px}
 .stars i{font-style:normal;color:var(--line)}
+.prog{display:block;margin-top:8px;font:800 15px "Atkinson Hyperlegible Next",Verdana,serif;color:var(--ink,#1d2340)}
+.linkbtn{background:none;border:0;padding:0 2px;font:inherit;font-weight:800;color:var(--navy);text-decoration:underline;min-height:32px}
 .go{display:inline-block;margin-top:8px;font-weight:800;font-size:15px;color:#fff;background:var(--navy);border-radius:999px;padding:3px 12px}
 .empty{margin-top:30px;color:var(--soft);font-size:18px}
 footer{padding-block:10px 20px;color:var(--soft);font-size:15px;text-align:center}
@@ -225,8 +227,9 @@ const starsFor=n=>n>=18?3:n>=14?2:n>=10?1:0;
 const starRow=n=>'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';
 
 /* saved progress (this device only) */
-let S={grade:null,score:0,streak:0,best:{},seen:{},miss:{},read:false};
+let S={grade:null,score:0,streak:0,best:{},seen:{},miss:{},read:false,prog:{},last:{}};
 try{const s=JSON.parse(localStorage.getItem('geoTrip')||'null');if(s&&typeof s==='object')S={...S,...s}}catch(e){}
+if(!S.prog||typeof S.prog!=='object')S.prog={};if(!S.last||typeof S.last!=='object')S.last={};
 const save=()=>{try{localStorage.setItem('geoTrip',JSON.stringify(S))}catch(e){}};
 const totalStars=()=>Object.values(S.best).reduce((n,b)=>n+starsFor(b),0);
 function hud(b){$('sScore').textContent=S.score;$('sStreak').textContent=S.streak;$('sBadges').textContent=totalStars();if(b){const el=$(b);el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}}
@@ -259,9 +262,18 @@ function labelPt(n,V){const rs=ringsOf(n);const big=rs.reduce((a,b)=>b.length>a.
 /* names the student must work out (in the answer choices but not the question) never get a label */
 function hiddenNames(it){if(!it)return '';return (it.opts||[]).join(' | ').toLowerCase()}
 function shows(name,it){if(!it)return true;const re=new RegExp('\\b'+name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i');return re.test(it.q||'')||!re.test(hiddenNames(it))}
+function mapDesc(o,it){const h=(o.hl||[]).length,p=(o.pins||[]).length,parts=[];
+  if(h)parts.push(h===1?'one place colored in':h+' places colored in');if(p)parts.push(p===1?'one pin':p+' pins');
+  const full=parts.concat(o.route?['a road drawn on it']:[],o.t==='us'?['a river drawn as a blue line']:[]);
+  const kind=o.t==='us'?(o.vb?'Close-up map of part of the United States':'Map of the United States'):(o.vb?'Close-up world map':'World map');
+  const tail='. Names that would give away the answer are left off.';
+  const opts=((it&&it.opts)||[]).map(x=>String(x).toLowerCase()).filter(x=>x.length>=4);
+  const safe=d=>!opts.some(x=>d.toLowerCase().includes(x));
+  const tries=[kind+(full.length?' with '+full.join(' and '):''),kind+(parts.length?' with '+parts.join(' and '):''),'Map for this question'+(parts.length?' with '+parts.join(' and '):'')];
+  return (tries.find(safe)||'Map for this question')+tail}
 function drawMap(o,it){ if(!o)return ''; const hl=new Set(o.hl||[]);const hlo=[...(o.hl||[])];
  if(o.t==='us'){ const vb=o.vb||'0 0 975 610';const k=o.vb?(+vb.split(' ')[2]/975):1;
-  let s=`<svg class="map us" viewBox="${vb}" role="img" aria-label="Map for this question"><rect x="-300" y="-300" width="1600" height="1300" fill="var(--sea)"/>`;
+  let s=`<svg class="map us" viewBox="${vb}" role="img" aria-label="${esc(mapDesc(o,it))}"><rect x="-300" y="-300" width="1600" height="1300" fill="var(--sea)"/>`;
   for(const n in MD.US)if(!hl.has(n))s+=`<path d="${MD.US[n]}" class="st" stroke-width="${(1.2*k).toFixed(2)}"/>`;
   hlo.forEach((n,i)=>{if(MD.US[n])s+=`<path d="${MD.US[n]}" class="${i%2?'hl2':'hl'}" stroke-width="${(2.4*k).toFixed(2)}"/>`});
   const V={x:+vb.split(' ')[0],y:+vb.split(' ')[1],w:+vb.split(' ')[2],h:+vb.split(' ')[3]};
@@ -275,7 +287,7 @@ function drawMap(o,it){ if(!o)return ''; const hl=new Set(o.hl||[]);const hlo=[.
   if(o.route){const pts=o.route.map(p=>p.join(',')).join(' ');s+=`<polyline points="${pts}" class="r66" stroke-width="${(7*k).toFixed(1)}"/><polyline points="${pts}" class="r66d" stroke-width="${(2.2*k).toFixed(1)}" stroke-dasharray="${(8*k).toFixed(1)} ${(7*k).toFixed(1)}"/>`}
   for(const p of o.pins||[])s+=pinSVG(p[0],p[1],k*(o.vb?1.9:1.3)); return s+'</svg>'; }
  const vb=o.vb||'0 0 960 500';const k=o.vb?(+vb.split(' ')[2]/960):1;
- let s=`<svg class="map w" viewBox="${vb}" role="img" aria-label="Map for this question"><rect x="-300" y="-300" width="1600" height="1100" fill="var(--sand2)"/><path d="${MD.sphere}" fill="var(--sea)"/>`;
+ let s=`<svg class="map w" viewBox="${vb}" role="img" aria-label="${esc(mapDesc(o,it))}"><rect x="-300" y="-300" width="1600" height="1100" fill="var(--sand2)"/><path d="${MD.sphere}" fill="var(--sea)"/>`;
  for(const n in MD.W)s+=`<path d="${MD.W[n].d}" class="${hl.has(n)?'hl':'st'}" stroke-width="${(.6*k).toFixed(2)}"/>`;
  for(const p of o.pins||[])s+=pinSVG(p[0],p[1],k*(o.vb?1.8:1.1)); return s+'</svg>'; }
 const WIKI={};
@@ -310,8 +322,8 @@ function renderMap(){
   const gbtns=GRADES.map((x,i)=>{const st=gradeStars(x);return `<button class="plate${x.id==='HS'?' hs':''}" data-g="${x.id}" aria-pressed="${!!(g&&g.id===x.id)}" aria-label="${esc(x.name)}"><span class="st">${x.id==='HS'?'GRADES 9–12':'GRADE'}</span><span class="n">${x.id==='HS'?'HIGH SCHOOL':esc(x.id)}</span>${st?`<span class="dot">${st}★</span>`:''}</button>`}).join('');
   let trail='';
   if(g){
-    const stops=g.topics.map((t,i)=>{const b=S.best[t.id];const done=b!==undefined;const c=NEON[i%4];
-      return `<button class="stop" style="--c:${c}" data-t="${i}"><span class="mark">${signSVG(c,'66',i+1)}</span><span class="info"><span class="city">Route 66 · Stop ${i+1}</span><h3>${esc(t.name)}</h3><small>${esc(t.sub)}</small>${done?`<div class="stars" aria-label="${starsFor(b)} of 3 stars">${starRow(starsFor(b))}</div><span class="go">Best: ${b}/${PER_TRIP} · drive it again →</span>`:`<span class="go">Pull in here →</span>`}</span></button>`}).join('');
+    const stops=g.topics.map((t,i)=>{const b=S.best[t.id];const done=b!==undefined;const c=NEON[i%4];const pg=S.prog[t.id];const np=pg&&pg.res?pg.res.length:0;const inprog=S.last[t.id]?'<span class="prog">Finished! Your score is waiting.</span><span class="go">See my score →</span>':np?`<span class="prog">In progress: ${np}/${pg.order.length} answered</span><span class="go">Keep driving →</span>`:'';
+      return `<button class="stop" style="--c:${c}" data-t="${i}"><span class="mark">${signSVG(c,'66',i+1)}</span><span class="info"><span class="city">Route 66 · Stop ${i+1}</span><h3>${esc(t.name)}</h3><small>${esc(t.sub)}</small>${done?`<div class="stars" aria-label="${starsFor(b)} of 3 stars">${starRow(starsFor(b))}</div>${inprog||`<span class="go">Best: ${b}/${PER_TRIP} · drive it again →</span>`}`:(inprog||`<span class="go">Pull in here →</span>`)}</span></button>`}).join('');
     trail=`<section class="g"><div class="w"><div class="trailhead"><h2>${esc(g.name)}</h2><p>Four stops on the Mother Road. Take them in any order. 20 questions each.</p></div>
     <div class="tmap" id="tmap"><svg aria-hidden="true"><path class="rd1" id="p1"/><path class="rd2" id="p2"/><path class="rd3" id="p3"/><path class="rd4" id="p4"/></svg><div class="stops" id="stops">${stops}</div></div></div></section>`;
   }
@@ -339,12 +351,20 @@ function pickQuestions(t){
   if(fresh.length<PER_TRIP-missed.length){S.seen[t.id]=[];fresh=fresh.concat(shuffle(all.filter(x=>!chosen.has(x.i)&&!fresh.includes(x))))}
   return shuffle(missed.map(i=>({...all[i],review:true})).concat(fresh.slice(0,PER_TRIP-missed.length)));
 }
-function startTopic(g,ti){
-  const t=g.topics[ti];
-  run={g,ti,t,order:pickQuestions(t),q:0,res:[],picked:null,missed:[]};
-  $('quiz').hidden=false;document.body.style.overflow='hidden';renderQ();
+function startTopic(g,ti,fresh){
+  const t=g.topics[ti];$('quiz').hidden=false;document.body.style.overflow='hidden';
+  if(!fresh&&S.last[t.id]){run={g,ti,t,order:[],res:[],picked:null,missed:[]};finish();return}
+  const pg=S.prog[t.id];
+  if(!fresh&&pg&&Array.isArray(pg.order)&&Array.isArray(pg.res)&&pg.res.length&&pg.res.length<pg.order.length&&pg.order.every(o=>t.qs[o.i])){
+    const order=pg.order.map(o=>{const q=t.qs[o.i];return {i:o.i,q:q[0],a:q[1][0],opts:o.opts&&o.opts.length===q[1].length?o.opts:shuffle(q[1]),why:q[2],art:q[3],review:!!o.review}});
+    run={g,ti,t,order,q:pg.res.length,res:pg.res.slice(),picked:null,missed:(pg.missed||[]).map(i=>order.find(x=>x.i===i)).filter(Boolean),back:true};
+  }else{delete S.prog[t.id];save();run={g,ti,t,order:pickQuestions(t),q:0,res:[],picked:null,missed:[]}}
+  renderQ();
   run.order.forEach(it=>{if(it.art&&it.art.t==='wiki')loadWiki(it.art.v)});
 }
+function saveProg(){S.prog[run.t.id]={order:run.order.map(x=>({i:x.i,opts:x.opts,review:!!x.review})),res:run.res.slice(),missed:run.missed.map(x=>x.i)};save()}
+function commitResult(){const t=run.t;const right=run.res.filter(Boolean).length;const prev=S.best[t.id];const better=prev===undefined||right>prev;
+  if(better)S.best[t.id]=right;delete S.prog[t.id];S.last[t.id]={right,total:run.order.length,better,hadPrev:prev!==undefined,missed:run.missed.map(m=>[m.q,m.a])};save()}
 function closeQuiz(){stopSpeech();$('quiz').hidden=true;document.body.style.overflow='';run=null;renderMap()}
 function dotsHTML(){return run.order.map((_,i)=>`<i class="${i<run.res.length?(run.res[i]?'ok':'bad'):i===run.q?'cur':''}"></i>`).join('')}
 function topHTML(t){return `<div class="qtop"><h2 id="qTitle">${shield('66')}${esc(t.name)}</h2><button class="x" id="xBtn">Back to the road</button></div>`}
@@ -360,9 +380,9 @@ function renderQ(){
   <p class="qt" id="qText">${esc(it.q)}</p>
   <div class="opts" id="opts">${it.opts.map((o,i)=>`<button class="opt" data-o="${esc(o)}"><span class="l">${L[i]}</span><span>${esc(o)}</span></button>`).join('')}</div>
   <div id="fb"></div>
-  <div class="row"><span class="hint" id="hint">Tap an answer.</span><button class="btn" id="nextBtn" hidden>${run.q+1<run.order.length?'Next question':'See my score'}</button></div></div>`;
+  <div class="row"><span class="hint" id="hint">${run.back&&run.q===run.res.length?`Welcome back! You were on question ${run.q+1}. <button class="linkbtn" id="overBtn">Start this stop over</button>`:'Tap an answer.'}</span><button class="btn" id="nextBtn" hidden>${run.q+1<run.order.length?'Next question':'See my score'}</button></div></div>`;
   if(it.art&&it.art.t==='wiki')fillWiki(it.art,run.q);
-  $('xBtn').onclick=closeQuiz;
+  $('xBtn').onclick=closeQuiz;if($('overBtn'))$('overBtn').onclick=()=>{delete S.prog[run.t.id];save();stopSpeech();startTopic(run.g,run.ti,true)};
   $('sayBtn').onclick=()=>speakQ(it);
   $('opts').onclick=e=>{const b=e.target.closest('.opt');if(b&&run.picked===null)answer(b.dataset.o)};
   $('nextBtn').onclick=next;
@@ -379,7 +399,7 @@ function answer(o){
   S.seen[t.id]=[...new Set([...(S.seen[t.id]||[]),it.i])];
   const miss=new Set(S.miss[t.id]||[]);
   if(ok){S.streak++;S.score+=10+Math.min(S.streak-1,5)*2;miss.delete(it.i)}else{S.streak=0;miss.add(it.i);run.missed.push(it)}
-  S.miss[t.id]=[...miss];save();hud(ok?'sScore':'sStreak');if(ok)confetti(document.querySelector('.opt.right'));
+  S.miss[t.id]=[...miss];run.back=false;if(run.res.length<run.order.length)saveProg();else commitResult();hud(ok?'sScore':'sStreak');if(ok)confetti(document.querySelector('.opt.right'));
   $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}" role="status"><b>${ok?pick(['Nailed it!','Right on!','Yes!','You got it!','Smooth driving.','Exactly right.']):'Wrong turn. The answer is '+esc(it.a)+'.'}</b> ${esc(it.why)}</div>`;
   $('hint').textContent=ok&&S.streak>1?`Streak: ${S.streak} in a row`:'';
   const n=$('nextBtn');n.hidden=false;n.focus({preventScroll:true});
@@ -388,17 +408,16 @@ function answer(o){
 function confetti(el){if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=el.getBoundingClientRect();const E=['⭐','🚗','🌵','✨'];for(let i=0;i<12;i++){const s=document.createElement('span');s.className='pop';s.textContent=E[i%4];s.style.cssText=`left:${r.left+r.width*Math.random()}px;top:${r.top+r.height/2}px;--dx:${(Math.random()-.5)*140}px;--dy:${-40-Math.random()*110}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}}
 function next(){run.q++;run.picked=null;if(run.q<run.order.length)renderQ();else finish()}
 function finish(){
-  const t=run.t;const right=run.res.filter(Boolean).length;
-  const prev=S.best[t.id];const better=prev===undefined||right>prev;
-  if(better)S.best[t.id]=right;save();hud('sBadges');
+  const t=run.t;if(!S.last[t.id])commitResult();const L=S.last[t.id];delete S.last[t.id];save();hud('sBadges');
+  const right=L.right,better=L.better,prev=L.hadPrev?0:undefined;
   const s=starsFor(right);
   const msg=s===3?'Three stars. You could drive this road without a map. Please still use a map.':s===2?'Solid drive. One more trip and that third star is yours.':s===1?'Made it to the next town. The ones you missed will ride along next time.':'Every road trip has a wrong turn or twelve. Go again and the missed ones will look familiar.';
   $('qin').innerHTML=`${topHTML(t)}
-  <div class="note end"><div class="big">${right}/${run.order.length}</div><div class="stars" aria-label="${s} of 3 stars">${starRow(s)}</div>
+  <div class="note end"><div class="big">${right}/${L.total}</div><div class="stars" aria-label="${s} of 3 stars">${starRow(s)}</div>
   <p>${msg}${better&&prev!==undefined?' New best!':''}</p>
   <div class="row"><button class="btn" id="again">Drive it again</button><button class="btn ghost" id="back">Back to the road</button></div>
-  ${run.missed.length?`<div class="miss"><h3>Worth another look</h3><ul>${run.missed.map(m=>`<li>${esc(m.q)} <b>${esc(m.a)}</b></li>`).join('')}</ul></div>`:''}</div>`;
-  $('xBtn').onclick=closeQuiz;$('back').onclick=closeQuiz;$('again').onclick=()=>startTopic(run.g,run.ti);
+  ${L.missed.length?`<div class="miss"><h3>Worth another look</h3><ul>${L.missed.map(m=>`<li>${esc(m[0])} <b>${esc(m[1])}</b></li>`).join('')}</ul></div>`:''}</div>`;
+  $('xBtn').onclick=closeQuiz;$('back').onclick=closeQuiz;$('again').onclick=()=>startTopic(run.g,run.ti,true);
 }
 
 /* ---------- read aloud (shared Quiz Quarters voice) ---------- */
