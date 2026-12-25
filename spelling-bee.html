@@ -72,6 +72,8 @@ header.bar{position:sticky;top:0;z-index:20;background:var(--black);color:#fff;p
 .cell .hx{width:min(170px,100%);aspect-ratio:1/1.12;background:var(--honey);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:grid;place-items:center;padding:18% 12%;transition:transform .15s;position:relative}
 .cell .hx::before{content:"";position:absolute;inset:6px;background:var(--comb);clip-path:inherit}
 .cell .hx>*{position:relative}
+.cell .prog{font:800 14px/1.3 "Atkinson Hyperlegible Next",Verdana,serif;color:var(--ink,#2b2416);background:#fff3c4;border:2px solid #2b2416;border-radius:999px;padding:3px 10px}
+.welcome{margin:6px 0 0;font-weight:700}
 .cell:hover .hx{transform:translateY(-4px) rotate(-2deg)}
 .cell.done .hx{background:var(--honey2)}
 .cell.done .hx::before{background:var(--honey)}
@@ -200,8 +202,9 @@ const starRow=n=>'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';
 const PIC_GRADES=['K','1','2','3','4','5'];
 const TILE_GRADES=['K','1','2'];
 
-let S={grade:null,score:0,streak:0,best:{},miss:{},seen:{},tiles:{},voice:'',rate:1};
+let S={grade:null,score:0,streak:0,best:{},miss:{},seen:{},tiles:{},voice:'',rate:1,prog:{},last:{}};
 try{const s=JSON.parse(localStorage.getItem('spellBee')||'null');if(s&&typeof s==='object')S={...S,...s}}catch(e){}
+if(!S.prog||typeof S.prog!=='object')S.prog={};if(!S.last||typeof S.last!=='object')S.last={};
 const save=()=>{try{localStorage.setItem('spellBee',JSON.stringify(S))}catch(e){}};
 const totalStars=()=>Object.values(S.best).reduce((n,b)=>n+starsFor(b),0);
 function hud(b){$('sScore').textContent=S.score;$('sStreak').textContent=S.streak;$('sStars').textContent=totalStars();if(b){const el=$(b);el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}}
@@ -223,7 +226,7 @@ function renderHome(){
   let hives='';
   if(g){
     hives=`<section class="g"><div class="w"><div class="hiveshead"><h2>${esc(g.name)} hive</h2><p>Pick a honeycomb. 10 words a round. ${PIC_GRADES.includes(g.id)?'You hear the word, see a picture and read a sentence with a blank. Then spell it.':'Listen closely: sound only, just like a real bee.'}</p></div>
-    <div class="comb" id="comb">${g.hives.map((h,i)=>{const b=S.best[h.id];return `<button class="cell${b!==undefined?' done':''}" data-h="${i}"><span class="hx"><span><span class="num">${i+1}</span><h3>${esc(h.name)}</h3>${b!==undefined?`<span class="stars" aria-label="${starsFor(b)} of 3 stars">${starRow(starsFor(b))}</span>`:''}</span></span><small>${esc(h.sub)}</small></button>`}).join('')}</div></div></section>`;
+    <div class="comb" id="comb">${g.hives.map((h,i)=>{const b=S.best[h.id];return `<button class="cell${b!==undefined?' done':''}" data-h="${i}"><span class="hx"><span><span class="num">${i+1}</span><h3>${esc(h.name)}</h3>${b!==undefined?`<span class="stars" aria-label="${starsFor(b)} of 3 stars">${starRow(starsFor(b))}</span>`:''}</span></span><small>${esc(h.sub)}</small>${S.last[h.id]?'<span class="prog">Finished! See my score →</span>':S.prog[h.id]&&S.prog[h.id].res&&S.prog[h.id].res.length?`<span class="prog">In progress: ${S.prog[h.id].res.length} of ${S.prog[h.id].order.length} words · keep going →</span>`:''}</button>`}).join('')}</div></div></section>`;
   }
   $('app').innerHTML=`<section class="g"><div class="w hero"><div>
    <h1>Spelling Bee <span class="buzz">Buzz</span></h1>
@@ -247,13 +250,22 @@ function pickWords(h){
   if(fresh.length<PER-missed.length){S.seen[h.id]=[];fresh=fresh.concat(shuffle(all.filter(x=>!ch.has(x.i)&&!fresh.includes(x))))}
   return shuffle(missed.map(i=>({...all[i],review:true})).concat(fresh.slice(0,PER-missed.length)));
 }
-function startHive(g,hi){const h=g.hives[hi];run={g,hi,h,order:pickWords(h),q:0,res:[],done:false,missed:[]};$('play').hidden=false;document.body.style.overflow='hidden';renderQ(true)}
+function startHive(g,hi,fresh){const h=g.hives[hi];$('play').hidden=false;document.body.style.overflow='hidden';
+  if(!fresh&&S.last[h.id]){run={g,hi,h,order:[],res:[],done:false,missed:[]};finish();return}
+  const pg=S.prog[h.id];
+  if(!fresh&&pg&&Array.isArray(pg.order)&&Array.isArray(pg.res)&&pg.res.length&&pg.res.length<pg.order.length&&pg.order.every(o=>h.w[o.i])){
+    const order=pg.order.map(o=>{const e=h.w[o.i];return {i:o.i,w:e[0],s:e[1],p:e[2]||'',review:!!o.review}});
+    run={g,hi,h,order,q:pg.res.length,res:pg.res.slice(),done:false,missed:(pg.missed||[]).map(i=>order.find(x=>x.i===i)).filter(Boolean),back:true};renderQ(true);return}
+  delete S.prog[h.id];save();run={g,hi,h,order:pickWords(h),q:0,res:[],done:false,missed:[]};renderQ(true)}
+function saveProg(){S.prog[run.h.id]={order:run.order.map(x=>({i:x.i,review:!!x.review})),res:run.res.slice(),missed:run.missed.map(x=>x.i)};save()}
+function commitResult(){const h=run.h;const right=run.res.filter(Boolean).length;const prev=S.best[h.id];const better=prev===undefined||right>prev;
+  if(better)S.best[h.id]=right;delete S.prog[h.id];S.last[h.id]={right,total:run.order.length,better,hadPrev:prev!==undefined,missed:run.missed.map(m=>m.w)};save()}
 function closePlay(){stopSpeech();$('play').hidden=true;document.body.style.overflow='';run=null;renderHome()}
 const PICSVG={dodge:'<svg viewBox="0 0 160 100" aria-hidden="true"><rect x="4" y="86" width="152" height="6" rx="3" fill="#e8c27a"/><line x1="80" y1="10" x2="80" y2="86" stroke="#e8c27a" stroke-width="2" stroke-dasharray="5 5"/><g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M44 60 L34 74 L40 84" stroke="#3a4a8c" stroke-width="7"/><path d="M48 60 L58 72 L54 84" stroke="#3a4a8c" stroke-width="7"/><path d="M50 34 L46 60" stroke="#2f7cf6" stroke-width="13"/><path d="M50 38 L34 26 L30 14" stroke="#2f7cf6" stroke-width="6"/><path d="M50 38 L64 30 L70 18" stroke="#2f7cf6" stroke-width="6"/></g><circle cx="52" cy="24" r="9" fill="#f1c27d"/><path d="M44 21 q8 -10 16 0" fill="#5a3a1a"/><circle cx="55" cy="24" r="1.4" fill="#2b2f4a"/><path d="M53 29 q3 2 5 0" stroke="#2b2f4a" stroke-width="1.4" fill="none" stroke-linecap="round"/><g stroke="#9aa3c7" stroke-width="3" stroke-linecap="round"><line x1="128" y1="62" x2="152" y2="62"/><line x1="124" y1="70" x2="146" y2="70"/><line x1="128" y1="78" x2="150" y2="78"/></g><circle cx="112" cy="70" r="13" fill="#e63b2e"/><path d="M101 66 q11 6 22 0" stroke="#b02218" stroke-width="2" fill="none"/><circle cx="107" cy="64" r="3.5" fill="#ff8c80"/><g stroke="#f0b400" stroke-width="2.5" stroke-linecap="round"><line x1="72" y1="70" x2="80" y2="66"/><line x1="72" y1="78" x2="82" y2="78"/></g></svg>'};
 const picHTML=p=>p.startsWith('@')?(PICSVG[p.slice(1)]||''):p;
 const jarLbl=()=>{const d=run.res.length,ok=run.res.filter(Boolean).length;return `One hexagon per word · ${d} of ${run.order.length} words done${d?` · ${ok} right`:''}`};
 const jarHTML=()=>run.order.map((_,i)=>`<i class="${i<run.res.length?(run.res[i]?'ok':'bad'):i===run.q?'cur':''}"></i>`).join('');
-function blankSentence(s,w){const re=new RegExp('(^|[^A-Za-z\\u2019\'])('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[A-Za-z]*)','gi');return esc(s).replace(re,(m,a)=>a+'<b>____</b>')}
+function blankSentence(s,w){const pat=w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/['\u2019]/g,"(?:&#39;|\u2019|')");const re=new RegExp('(^|[^A-Za-z\\u2019\'])('+pat+'[A-Za-z]*)','gi');return esc(s).replace(re,(m,a)=>a+'<b>____</b>')}
 function useTiles(){const g=run.g.id;return S.tiles[g]!==undefined?S.tiles[g]:TILE_GRADES.includes(g)}
 function renderQ(first){
   const it=run.order[run.q],g=run.g,pics=PIC_GRADES.includes(g.id);run.done=false;
@@ -262,6 +274,7 @@ function renderQ(first){
   $('pin').innerHTML=`<div class="ptop"><h2 id="pTitle">${esc(run.h.name)}</h2><button class="x" id="xBtn">Back to the hive</button></div>
   <div class="jar" aria-hidden="true">${jarHTML()}</div><p class="jarlbl" id="jarlbl">${jarLbl()}</p>
   <div class="stage"><div class="qhead"><span>Word ${run.q+1} of ${run.order.length}${it.review?'<span class="tag">Buzzed back</span>':''}</span></div>
+  ${run.back&&run.q===run.res.length&&first!==false?`<p class="welcome">Welcome back! You were on word ${run.q+1}. <button class="link" id="overBtn">Start this honeycomb over</button></p>`:''}
   ${pics&&it.p?`<div class="pic" aria-hidden="true">${picHTML(it.p)}</div>`:`<div class="mic">${MIC}</div>`}
   <div class="sounds"><button class="say" id="sWord">${SPK}<span class="lg">Say the word</span><span class="sm">Word</span></button><button class="say alt" id="sSent">${SPK}<span class="lg">Use it in a sentence</span><span class="sm">Sentence</span></button><button class="say slow" id="sSlow">${SPK}<span class="lg">Say it slowly</span><span class="sm">Slowly</span></button></div>
   ${pics?`<p class="sent">${blankSentence(it.s,it.w)}</p>`:''}
@@ -269,14 +282,14 @@ function renderQ(first){
   <div id="fb"></div>
   <div class="row"><button class="link" id="tilesTog">${tiles?'Use my own keyboard':'Use letter buttons'}</button><button class="btn" id="go">Check my spelling</button></div>
   ${tiles?`<div class="keys" id="keys">${keys.map(k=>`<button class="key" data-k="${k}">${k}</button>`).join('')}<button class="key wide" data-k="back">⌫ Back</button></div>`:''}</div>`;
-  $('xBtn').onclick=closePlay;
+  $('xBtn').onclick=closePlay;if($('overBtn'))$('overBtn').onclick=()=>{delete S.prog[run.h.id];save();startHive(run.g,run.hi,true)};
   $('sWord').onclick=()=>speak(it.w,.95);
   $('sSent').onclick=()=>speak(it.s,1);
   $('sSlow').onclick=()=>speak(it.w,.7);
   const ans=$('ans');
   ans.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('go').click()}});
   const k=$('keys');if(k)k.onclick=e=>{const b=e.target.closest('.key');if(!b||run.done)return;if(b.dataset.k==='back')ans.value=ans.value.slice(0,-1);else ans.value+=b.dataset.k};
-  $('tilesTog').onclick=()=>{S.tiles[g.id]=!tiles;save();const v=ans.value;renderQ();$('ans').value=v};
+  $('tilesTog').onclick=()=>{if(run.done)return;S.tiles[g.id]=!tiles;save();const v=ans.value;renderQ();$('ans').value=v};
   $('go').onclick=()=>{if(run.done)next();else check()};
   if(!tiles)ans.focus({preventScroll:true});
   $('play').scrollTop=0;
@@ -285,13 +298,14 @@ function renderQ(first){
 const norm=s=>s.trim().toLowerCase().replace(/[‘’ʼ]/g,"'").replace(/\s+/g,' ');
 function check(){
   const it=run.order[run.q];const typed=$('ans').value;
+  if(run.done||run.res.length>run.q)return;
   if(!typed.trim()){$('ans').focus();speak(it.w,.95);return}
   const ok=norm(typed)===norm(it.w);run.done=true;run.res.push(ok);
   $('ans').readOnly=true;
   const h=run.h;S.seen[h.id]=[...new Set([...(S.seen[h.id]||[]),it.i])];
   const miss=new Set(S.miss[h.id]||[]);
   if(ok){S.streak++;S.score+=10+Math.min(S.streak-1,5)*2;miss.delete(it.i)}else{S.streak=0;miss.add(it.i);run.missed.push(it)}
-  S.miss[h.id]=[...miss];save();hud(ok?'sScore':'sStreak');
+  S.miss[h.id]=[...miss];if(run.res.length<run.order.length)saveProg();else commitResult();hud(ok?'sScore':'sStreak');run.back=false;$('tilesTog').hidden=true;
   const letters=w=>[...w].map(c=>`<span>${esc(c)}</span>`).join('');
   if(ok){
     $('fb').innerHTML=`<div class="fb ok" role="status"><span class="h">${pick(['Bee-utiful!','Buzz-worthy!','You nailed it!','Sweet as honey!','Perfect spelling!'])}</span><div class="spell">${letters(it.w)}</div></div>`;
@@ -310,15 +324,15 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 function bees(el){if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=el.getBoundingClientRect();for(let i=0;i<8;i++){const s=document.createElement('span');s.className='pop';s.textContent=i%2?'🐝':'🍯';s.style.cssText=`left:${r.left+r.width*Math.random()}px;top:${r.top}px;--dx:${(Math.random()-.5)*160}px;--dy:${-60-Math.random()*120}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),1100)}}
 function next(){stopSpeech();run.q++;if(run.q<run.order.length)renderQ();else finish()}
 function finish(){
-  const h=run.h;const right=run.res.filter(Boolean).length;const prev=S.best[h.id];const better=prev===undefined||right>prev;
-  if(better)S.best[h.id]=right;save();hud('sStars');
+  const h=run.h;if(!S.last[h.id])commitResult();const L=S.last[h.id];delete S.last[h.id];save();hud('sStars');run.done=false;
+  const right=L.right,better=L.better,prev=L.hadPrev?0:undefined;
   const s=starsFor(right);
   const msg=s===3?'Queen Bee spelling. The whole hive is impressed.':s===2?'Sweet round. One more and that third star is yours.':s===1?'Good buzz. The words you missed will fly back next round.':'Every bee starts small. Go again and those words will look familiar.';
   $('pin').innerHTML=`<div class="ptop"><h2 id="pTitle">${esc(h.name)}</h2><button class="x" id="xBtn">Back to the hive</button></div>
-  <div class="stage end"><div class="big">${right}/${run.order.length}</div><div class="stars" aria-label="${s} of 3 stars">${starRow(s)}</div><p>${msg}${better&&prev!==undefined?' New best!':''}</p>
+  <div class="stage end"><div class="big">${right}/${L.total}</div><div class="stars" aria-label="${s} of 3 stars">${starRow(s)}</div><p>${msg}${better&&prev!==undefined?' New best!':''}</p>
   <div class="row"><button class="btn" id="again">Go again</button><button class="btn ghost" id="back">Back to the hive</button></div>
-  ${run.missed.length?`<div class="miss"><h3>Practice these</h3><ul>${run.missed.map(m=>`<li><b>${esc(m.w)}</b></li>`).join('')}</ul></div>`:''}</div>`;
-  $('xBtn').onclick=closePlay;$('back').onclick=closePlay;$('again').onclick=()=>startHive(run.g,run.hi);
+  ${L.missed.length?`<div class="miss"><h3>Practice these</h3><ul>${L.missed.map(m=>`<li><b>${esc(m)}</b></li>`).join('')}</ul></div>`:''}</div>`;
+  $('xBtn').onclick=closePlay;$('back').onclick=closePlay;$('again').onclick=()=>startHive(run.g,run.hi,true);
 }
 
 /* ---------- speech ---------- */
