@@ -292,6 +292,7 @@ nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
       <p class="hint">Your newest piece is picked for you, so these work right away. Tap any other piece to pick it instead. The red ✕ takes just that one off the table.</p>
       <div class="range"><label for="coRot">Turn</label><input type="range" id="coRot" min="-180" max="180" value="0"></div>
       <div class="range"><label for="coScale">Size</label><input type="range" id="coScale" min="30" max="260" value="100"></div>
+      <div class="btns comove" role="group" aria-label="Move the picked piece"><span class="hint" style="margin:0">Move it:</span><button class="b sq" data-mv="-1,0" aria-label="Move piece left">◀</button><button class="b sq" data-mv="0,-1" aria-label="Move piece up">▲</button><button class="b sq" data-mv="0,1" aria-label="Move piece down">▼</button><button class="b sq" data-mv="1,0" aria-label="Move piece right">▶</button></div>
       <div class="btns"><button class="b" id="coUp">Bring to top</button><button class="b" id="coDown">Send under</button><button class="b main" id="coGlue">🧴 Glue down</button><button class="b" id="coDel">🗑 Remove this piece</button></div>
       <h3>Stickers</h3>
       <div class="btns" id="coStickers"></div>
@@ -1344,7 +1345,7 @@ function pieceSVG(p){
 function selBox(){if(!sel)return'';const g=layer.querySelector(`[data-id="${sel.id}"]`);if(!g)return'';const b=g.getBBox();const sc=sel.scale;
   return `<g transform="translate(${sel.x} ${sel.y}) rotate(${sel.rot}) scale(${sc})" pointer-events="none"><rect x="${b.x-8}" y="${b.y-8}" width="${b.width+16}" height="${b.height+16}" rx="10" fill="none" stroke="${sel.glued?'#888':'#21b573'}" stroke-width="${3/sc}" stroke-dasharray="${10/sc} ${7/sc}"/><g data-del="1" pointer-events="all" style="cursor:pointer" transform="translate(${b.x+b.width+8} ${b.y-8}) scale(${1/sc})" aria-label="Remove this piece"><circle r="20" fill="#e2433b" stroke="#fff" stroke-width="4"/><path d="M-7-7L7 7M7-7L-7 7" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></g></g>`}
 function render(){layer.innerHTML=pieces.map(pieceSVG).join('');let s=layer.querySelector('#coSel');layer.insertAdjacentHTML('beforeend',`<g id="coSel">${selBox()}</g>`);syncPanel()}
-function syncPanel(){const on=!!sel;['coRot','coScale','coUp','coDown','coGlue','coDel'].forEach(id=>$(id).disabled=!on||(sel.glued&&['coRot','coScale','coGlue'].includes(id)));
+function syncPanel(){const on=!!sel;['coRot','coScale','coUp','coDown','coGlue','coDel'].forEach(id=>$(id).disabled=!on||(sel.glued&&['coRot','coScale','coGlue'].includes(id)));document.querySelectorAll('[data-mv]').forEach(b=>b.disabled=!on||sel.glued);
   if(sel){$('coRot').value=sel.rot;$('coScale').value=Math.round(sel.scale*100);$('coGlue').textContent=sel.glued?'Glued ✓':'🧴 Glue down'}}
 function select(p){sel=p}
 const posOnly=p=>{const g=layer.querySelector(`[data-id="${p.id}"]`);if(g)g.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${p.rot}) scale(${p.scale})`);const s=layer.querySelector('#coSel');if(s)s.innerHTML=selBox()};
@@ -1356,7 +1357,9 @@ $('coDown').onclick=()=>{if(!sel)return;snap();pieces=[sel].concat(pieces.filter
 $('coGlue').onclick=()=>{if(!sel||sel.glued)return;snap();sel.glued=true;render();toast('coToast','Glued down. Changed your mind? ↶ Undo peels it back up.')};
 function removeSel(){if(!sel)return;snap();pieces=pieces.filter(p=>p!==sel);sel=null;render();toast('coToast','Removed. Everything else stays put.')}
 $('coDel').onclick=removeSel;
-document.addEventListener('keydown',e=>{if(location.hash!=='#collage'||!sel||/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.type!=='range')return;if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();removeSel()}});
+let mvAt=0;function movePiece(dx,dy){if(!sel||sel.glued)return;if(performance.now()-mvAt>800)snap();mvAt=performance.now();sel.x=Math.max(0,Math.min(1000,sel.x+dx*24));sel.y=Math.max(0,Math.min(680,sel.y+dy*24));posOnly(sel)}
+document.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const [x,y]=b.dataset.mv.split(',').map(Number);movePiece(x,y)});
+document.addEventListener('keydown',e=>{if(location.hash!=='#collage'||!sel||/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.type!=='range')return;if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();removeSel()}else if(document.activeElement.type!=='range'){const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(m&&(document.activeElement===document.body||document.activeElement.closest('#coStage,[data-mv]'))){e.preventDefault();movePiece(m[0],m[1])}}});
 $('coGlueAll').onclick=()=>{if(!pieces.length){toast('coToast','Nothing to glue yet.');return}snap();pieces.forEach(p=>p.glued=true);render();toast('coToast','Everything is glued. Nice collage!')};
 $('coClear').onclick=()=>{if(!pieces.length)return;snap();pieces=[];sel=null;render();toast('coToast','Table cleared. ↶ Undo brings it all back.')};
 $('coUndo').onclick=()=>{const s=hist.pop();if(!s){toast('coToast','Nothing to undo yet.');return}const o=JSON.parse(s);
