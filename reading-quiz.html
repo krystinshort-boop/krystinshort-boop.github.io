@@ -131,6 +131,7 @@ footer{padding-block:16px 20px;color:var(--soft);font-size:15px;text-align:cente
 .btn{min-height:52px;padding:0 26px;border-radius:999px;border:0;background:var(--book);color:#fff;font:900 19px "Nunito",Verdana,serif;box-shadow:0 5px 0 #9e3020}
 .btn:hover{filter:brightness(1.08)}
 .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #9e3020}
+.confirmbox{margin:14px 0 0;padding:14px 16px;border:3px solid var(--book);border-radius:16px;background:var(--card);color:var(--ink)}.confirmbox p{margin:0 0 10px;font-size:18px}.confirmbox[hidden]{display:none}
 .btn.ghost{background:var(--card);color:var(--book);border:3px solid var(--book);box-shadow:none}
 .hint{color:var(--soft);font-size:15px;font-weight:700}
 .sizer{display:inline-flex;gap:4px}
@@ -191,7 +192,7 @@ const bookStars=n=>n>=5?3:n>=4?2:n>=3?1:0;
 const roundStars=n=>n>=18?3:n>=14?2:n>=10?1:0;
 const starRow=n=>'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';
 
-let S={grade:null,pages:0,streak:0,best:{},miss:{},seen:{},fs:19,prog:null};
+let S={grade:null,pages:0,streak:0,best:{},miss:{},seen:{},fs:19,prog:null,done:null};
 try{const s=JSON.parse(localStorage.getItem('readNook')||'null');if(s&&typeof s==='object')S={...S,...s}}catch(e){}
 const save=()=>{try{localStorage.setItem('readNook',JSON.stringify(S))}catch(e){}};
 const totalStars=()=>Object.values(S.best).reduce((n,b)=>n+bookStars(b),0);
@@ -218,14 +219,14 @@ function sceneSVG(){return `<svg viewBox="0 0 420 250" aria-hidden="true">
 
 /* ---------- home ---------- */
 function renderHome(){
-  const g=S.grade?gradeOf(S.grade):null;const pr=g?progFor(g):null;
+  const g=S.grade?gradeOf(S.grade):null;const pr=g?progFor(g):null;const dn=g&&S.done&&S.done.g===g.id?S.done:null;
   const gb=GRADES.map((x,i)=>{const st=gradeStars(x);return `<button class="pillow" style="--c:${GCOL[i]}" data-g="${x.id}" aria-pressed="${!!(g&&g.id===x.id)}" aria-label="${esc(x.name)}">${x.id==='HS'?'High School':esc(x.id)}${st?`<span class="dot">${st}★</span>`:''}</button>`}).join('');
   let shelf='';
   if(g){
     const books=g.passages.map((p,i)=>{const b=S.best[p.id];const read=b!==undefined;const ip=pr?pr.answeredIn(i):0;const inp=ip>0&&ip<5;return `<button class="bk${inp?' inprog':''}" style="--c:${BCOL[i%BCOL.length]}" data-p="${i}" aria-label="${esc(p.title)}${inp?`, in progress, ${ip} of 5 answered`:read?`, ${bookStars(b)} of 3 stars`:', not read yet'}"><span class="em" aria-hidden="true">${p.art}</span><b>${esc(p.title)}</b><span>${inp?`<span class="ipt">In progress: ${ip} of 5 answered</span>`:read?`<span class="st">${starRow(bookStars(b))}</span>`:`<small>${esc(p.genre)}</small>`}</span>${inp?'<span class="new">Reading</span>':read?'':'<span class="new">New</span>'}</button>`}).join('');
     shelf=`<section class="g"><div class="w"><div class="shelfhead"><h2>${esc(g.name)} bookshelf</h2><p>${g.passages.length} stories. Each round is 4 stories with 5 questions each.</p></div>
-    <div class="start">${pr?`<button class="btn" id="go">Keep reading: question ${pr.n+1} of ${pr.items.length}</button><button class="btn ghost" id="fresh">Start a new round</button>`:`<button class="btn" id="go">Start a reading round</button><span class="hint">New stories come first. Missed questions come back later.</span>`}</div>
-    <div class="books" id="books">${books}</div><p class="hint" style="margin-top:8px">Want a certain story? Tap a book to read just that one.</p></div></section>`;
+    <div class="start">${dn?`<button class="btn" id="seeDone">Your round is finished! See my results</button>`:''}${pr?`<button class="btn" id="go">Keep reading: question ${pr.n+1} of ${pr.items.length}</button><button class="btn ghost" id="fresh">Start a new round</button>`:`<button class="btn" id="go">Start a reading round</button><span class="hint">New stories come first. Missed questions come back later.</span>`}</div>
+    <div class="confirmbox" id="bookAsk" hidden></div><div class="books" id="books">${books}</div><p class="hint" style="margin-top:8px">Want a certain story? Tap a book to read just that one.</p></div></section>`;
   }
   $('app').innerHTML=`<section class="g"><div class="w hero"><div>
     <h1>Couch Potato<span>Reading Club</span></h1>
@@ -235,7 +236,8 @@ function renderHome(){
   ${shelf||`<section class="g"><div class="w"><p class="empty">Pick a grade and your bookshelf will appear. The couch is already warm.</p></div></section>`}
   <footer class="g">Your stars and pages are saved on this device. Every story was written for this club, except a few famous historical speeches and poems that are free for anyone to share.</footer>`;
   document.querySelectorAll('.pillow').forEach(b=>b.onclick=()=>{S.grade=b.dataset.g;save();renderHome();const t=document.querySelector('.shelfhead');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
-  if(g){$('go').onclick=()=>pr?resumeRound(g):startRound(g);if($('fresh'))$('fresh').onclick=()=>{S.prog=null;save();startRound(g)};$('books').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const i=+b.dataset.p;if(pr&&pr.idx.includes(i)&&pr.answeredIn(i)<5)resumeRound(g);else startRound(g,[i])}}
+  if(g){$('go').onclick=()=>pr?resumeRound(g):startRound(g);if($('fresh'))$('fresh').onclick=()=>{S.prog=null;save();startRound(g)};$('books').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const i=+b.dataset.p;if(pr&&pr.idx.includes(i)&&pr.answeredIn(i)<5)resumeRound(g);else if(pr){const a=$('bookAsk');a.hidden=false;a.innerHTML=`<p><b>You have a reading round in progress</b> (question ${pr.n+1} of ${pr.items.length}). Keep reading it, or read just “${esc(g.passages[i].title)}”? Reading this book will clear the unfinished round.</p><span class="row"><button class="btn" id="askKeep">Keep my round</button><button class="btn ghost" id="askBook">Read just this book</button></span>`;$('askKeep').onclick=()=>resumeRound(g);$('askBook').onclick=()=>startRound(g,[i]);$('askKeep').focus();a.scrollIntoView({behavior:'smooth',block:'center'})}else startRound(g,[i])}
+  if($('seeDone'))$('seeDone').onclick=()=>{run={g,idx:[],items:[],n:0,res:[],picked:null,missed:[],perBook:{}};$('quiz').hidden=false;document.body.style.overflow='hidden';finish()}}
 }
 
 /* ---------- round ---------- */
@@ -247,7 +249,7 @@ function choosePassages(g){
 }
 function progFor(g){const P=S.prog;if(!P||P.g!==g.id||!Array.isArray(P.items)||!Array.isArray(P.res)||!P.res.length||P.res.length>=P.items.length)return null;if(!P.items.every(x=>g.passages[x.pi]&&g.passages[x.pi].qs[x.qi]))return null;
   return {idx:P.idx,items:P.items,n:P.res.length,answeredIn:i=>P.items.filter((x,k)=>x.pi===i&&k<P.res.length).length}}
-function saveProg(){if(!run)return;if(run.res.length>=run.items.length){S.prog=null}else S.prog={g:run.g.id,idx:run.idx,items:run.items.map(x=>({pi:x.pi,k:x.k,qi:x.qi,opts:x.opts,review:x.review})),res:run.res.slice(),perBook:run.perBook,missed:run.items.map((x,k)=>run.missed.includes(x)?k:-1).filter(k=>k>=0)};save()}
+function saveProg(){if(!run)return;if(run.res.length>=run.items.length){S.prog=null;S.done={g:run.g.id,idx:run.idx,right:run.res.filter(Boolean).length,tot:run.items.length,perBook:{...run.perBook},missed:run.missed.map(m=>[m.q,m.a])}}else S.prog={g:run.g.id,idx:run.idx,items:run.items.map(x=>({pi:x.pi,k:x.k,qi:x.qi,opts:x.opts,review:x.review})),res:run.res.slice(),perBook:run.perBook,missed:run.items.map((x,k)=>run.missed.includes(x)?k:-1).filter(k=>k>=0)};save()}
 function resumeRound(g){const P=S.prog;
   const items=P.items.map(x=>{const q=g.passages[x.pi].qs[x.qi];return {pi:x.pi,k:x.k,qi:x.qi,q:q[0],a:q[1][0],opts:x.opts&&x.opts.length===q[1].length?x.opts:shuffle(q[1]),why:q[2],std:q[3],review:!!x.review}});
   run={g,idx:P.idx,items,n:P.res.length,res:P.res.slice(),picked:null,missed:(P.missed||[]).map(k=>items[k]).filter(Boolean),perBook:{...(P.perBook||{})}};
@@ -308,14 +310,15 @@ function next(){
   run.n++;run.picked=null;if(run.n<run.items.length)renderQ(false);else finish();
 }
 function finish(){
-  const right=run.res.filter(Boolean).length,tot=run.items.length,s=roundStars(Math.round(right*20/tot));
+  if(!S.done||S.done.g!==run.g.id)saveProg();const D=S.done;S.done=null;save();run.idx=D.idx;run.perBook=D.perBook;
+  const right=D.right,tot=D.tot,s=roundStars(Math.round(right*20/tot));
   const msg=s===3?'Top reader on the couch. Somebody get this kid a bigger blanket.':s===2?'Great reading. One more round and that third star is yours.':s===1?'Nice work. The ones you missed will come back so you can try again.':'Every reader has a sleepy day. Grab a pillow and try another round.';
   const books=run.idx.map(i=>{const p=run.g.passages[i];return `<li>${p.art} ${esc(p.title)}: ${run.perBook[p.id]||0} of 5</li>`}).join('');
   $('qin').innerHTML=`<div class="qtop"><h2 id="qTitle">📖 Round finished</h2><button class="x" id="xBtn">Back to the couch</button></div>
    <div class="open" style="grid-template-columns:1fr"><div class="end"><div class="big">${right}/${tot}</div><div class="stars" aria-label="${s} of 3 stars">${starRow(s)}</div><p>${msg}</p>
    <ul style="list-style:none;padding:0;margin:10px 0;font-size:17px">${books}</ul>
    <div class="row"><button class="btn" id="again">Read another round</button><button class="btn ghost" id="back">Back to the couch</button></div>
-   ${run.missed.length?`<div class="miss"><h3>Worth another look</h3><ul>${run.missed.map(m=>`<li>${esc(m.q)} <b>${esc(m.a)}</b></li>`).join('')}</ul></div>`:''}</div></div>`;
+   ${D.missed.length?`<div class="miss"><h3>Worth another look</h3><ul>${D.missed.map(m=>`<li>${esc(m[0])} <b>${esc(m[1])}</b></li>`).join('')}</ul></div>`:''}</div></div>`;
   $('xBtn').onclick=closeQuiz;$('back').onclick=closeQuiz;$('again').onclick=()=>startRound(run.g);
   $('quiz').scrollTop=0;
 }
