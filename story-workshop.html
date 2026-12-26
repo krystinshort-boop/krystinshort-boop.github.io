@@ -155,6 +155,34 @@ button.bsk:hover svg,.bsk:focus-visible svg{transform:translateY(-4px)}
 .chip i{font-style:normal;color:#8a83a8;font-size:11px}
 .chip.on{background:#ffd21f;transform:scale(1.12)}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.vb-intro{margin:4px 0 10px;color:var(--soft);font-weight:700}
+.vb-top{display:flex;flex-wrap:wrap;gap:8px 18px;font:800 18px Nunito,Verdana,serif;margin-bottom:8px}.vb-top b{color:#be123c}
+.vb-sceneWrap{position:relative;border:5px solid #2b2140;border-radius:16px;overflow:hidden;background:#ffe4ec}
+.vb-svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.vb-seat.arrive{animation:vbIn .7s ease-out}@keyframes vbIn{from{transform:translateX(60px);opacity:0}}
+.vb-seat.leave{animation:vbOut 1.2s ease-in forwards}@keyframes vbOut{60%{opacity:1}to{transform:translateX(-80px);opacity:0}}
+.vb-float{animation:vbFl 1.2s ease-out forwards}@keyframes vbFl{to{transform:translateY(-40px);opacity:0}}
+.vb-ph{transition:opacity .4s}
+.vb-over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(43,33,64,.45);padding:12px}.vb-over[hidden]{display:none}
+.vb-card{background:#fff;color:#24203d;border:5px solid #2b2140;border-radius:18px;padding:16px 22px;text-align:center;max-width:430px;box-shadow:0 6px 0 #2b2140;animation:tgIn .4s ease}.vb-card h3{margin:0 0 6px;font:900 28px Nunito,Verdana,serif;color:#be123c}.vb-card p{margin:6px 0;font:700 18px Nunito,Verdana,serif}.vb-big{font:900 30px Nunito,Verdana,serif!important}
+.vb-go{font:900 22px Nunito,Verdana,serif;min-height:64px;padding:6px 24px;border-radius:999px;border:4px solid #2b2140;background:linear-gradient(#fb7185,#e11d48);color:#fff;box-shadow:0 5px 0 #881337;cursor:pointer}.vb-go:active{transform:translateY(3px);box-shadow:0 2px 0 #881337}.vb-go[disabled]{opacity:.5;cursor:default}
+.vb-queue{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;min-height:56px;align-items:center}
+.vb-q{min-height:56px;min-width:120px;border-radius:14px;border:3px solid var(--ink);background:var(--card);color:var(--ink);font:900 17px Nunito,Verdana,serif;cursor:pointer;display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:6px 12px}.vb-q.on{background:#7c3aed;color:#fff}
+.vb-qbar{height:8px;border-radius:9px;background:#fecdd3;overflow:hidden}.vb-qm{display:block;height:100%;background:#e11d48;transition:width .3s}
+.vb-qe{color:var(--soft);font-weight:700}
+.vb-msg{min-height:1.6em;font:800 19px Nunito,Verdana,serif;margin:8px 0}.vb-msg.fix{color:#b45309}.vb-msg.good{color:#15803d}
+.vb-area{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:14px;align-items:start}
+.vb-order,.vb-mine,.vb-bins{border:4px solid #2b2140;border-radius:16px;background:var(--card);padding:10px}.vb-mine{margin-top:10px;text-align:center}
+.vb-oh{margin:0 0 6px;font:800 18px Nunito,Verdana,serif;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vb-orow{display:flex;gap:8px;align-items:center}.vb-orow .vb-cup{width:96px;flex:none}
+.vb-olist{list-style:none;margin:0;padding:0;font:800 16px/1.25 Nunito,Verdana,serif}.vb-olist li{margin:0 0 6px}.vb-olist span{display:block;font-size:13px;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+.vb-preview .vb-cup{width:min(200px,60%);height:auto}
+.vb-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}.vb-acts .btn{min-height:56px}
+.vb-bins h5{margin:6px 0;font:900 18px Nunito,Verdana,serif}.vb-bins h5 small{font-weight:700;color:var(--soft);font-size:14px}
+.vb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-bottom:6px}
+.vb-opt{border:3px solid #cbd5e1;border-radius:14px;background:#fff;color:#24203d;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font:800 15px/1.1 Nunito,Verdana,serif;cursor:pointer;min-height:104px}.vb-opt .vb-cup{width:62px;height:72px}.vb-opt.on{border-color:#e11d48;box-shadow:0 0 0 3px #fda4af;background:#fff1f2}
+@media (max-width:860px){.vb-area{grid-template-columns:1fr;gap:10px}.vb-left{display:contents}.vb-order{order:1}.vb-bins{order:2}.vb-mine{order:3;position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:96px 1fr;align-items:center;gap:6px 10px;margin-top:0;box-shadow:0 -6px 16px rgba(43,33,64,.25)}.vb-mine .vb-oh{grid-column:1/-1;margin:0;font-size:15px}.vb-preview .vb-cup{width:96px}.vb-acts{flex-direction:column;align-items:stretch;margin:0}.vb-go{width:100%;font-size:19px;min-height:56px}
+.vb-grid{grid-template-columns:repeat(4,1fr);gap:6px}.vb-opt{min-height:82px;font-size:13px;padding:4px 2px}.vb-opt .vb-cup{width:44px;height:52px}.vb-orow .vb-cup{width:80px}.vb-q{min-width:96px}}
 .ny-intro{margin:4px 0 10px;color:var(--soft);font-weight:700}
 .ny-area{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:14px;align-items:start}
 .ny-sceneWrap{position:relative;border:5px solid #2b2140;border-radius:16px;overflow:hidden;background:#070b2b}
@@ -1639,7 +1667,107 @@ const NY_BOOK={id:'b-ny',grade:'4',basket:'newyear',title:'Happy New Year! Count
   {t:'Now it is your turn to celebrate! In this basket you can design your very own New Year\u2019s ball. Choose its colors, add patterns, stickers, and sparkly lights, then press the big button to start the countdown. Count down from ten as your ball slowly drops, and when it reaches the bottom, shout it loud: Happy New Year!'}
  ]};
 
-const ALL=BOOKS.concat([BABE_BOOK,ELEC_BOOK,SM_BOOK,GV_BOOK,TG_BOOK,CH_BOOK,NY_BOOK]),BYID=Object.fromEntries(ALL.map(b=>[b.id,b]));
+/* ---------- Valentine's Day holiday basket: book (hand-drawn cartoon-realistic, shares the kit from basket 5) ---------- */
+const VDPIC=(()=>{
+const{page,kid,lg,rg,T,OL,INK,hatch,shadow}=CHPIC.kit;
+const heart=(x,y,s,c,extra='')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 8 C-4 2 -14 -2 -14 -10 C-14 -17 -8 -20 -4 -20 C-1 -20 0 -18 0 -16 C0 -18 1 -20 4 -20 C8 -20 14 -17 14 -10 C14 -2 4 2 0 8Z" fill="${c}" ${OL} ${extra}/>`;
+const shine=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M-9 -12 Q-8 -16 -4 -16" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>`;
+const bunting=(y,w,n,cols)=>{let s=`<path d="M0 ${y} Q${w/2} ${y+26} ${w} ${y}" stroke="${INK}" stroke-width="2" fill="none"/>`;for(let i=0;i<n;i++){const x=(i+.5)*w/n,yy=y+Math.sin((i+.5)/n*Math.PI)*24;s+=heart(x,yy+14,.9,cols[i%cols.length])}return s};
+const floor=(y,w,h,c1,c2)=>`<rect y="${y}" width="${w}" height="${h}" fill="${c1}" ${OL}/>${[...Array(8)].map((_,i)=>`<path d="M0 ${y+12+i*14} C${w*.3} ${y+8+i*14} ${w*.7} ${y+18+i*14} ${w} ${y+10+i*14}" stroke="${c2}" stroke-width="1.3" fill="none" opacity=".45"/>`).join('')}`;
+const card=(x,y,w,h,c,r=0,inner='')=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="4" fill="${c}" ${OL}/>${inner}</g>`;
+const lace=(cx,cy,rx,ry)=>{let s='';const n=28;for(let i=0;i<n;i++){const a=i/n*Math.PI*2;s+=`<circle cx="${(cx+Math.cos(a)*rx).toFixed(1)}" cy="${(cy+Math.sin(a)*ry).toFixed(1)}" r="5" fill="#fff" stroke="#e5d9c8" stroke-width="1"/>`}return s};
+const box=(x,y,c)=>`<g transform="translate(${x} ${y})"><path d="M-34 0 L-34 -52 L34 -52 L34 0Z" fill="${c}" ${OL}/><path d="M-34 -52 L-24 -62 L44 -62 L34 -52Z" fill="#fff" opacity=".55" ${OL}/><path d="M34 0 L44 -10 L44 -62 L34 -52Z" fill="#000" opacity=".18" ${OL}/><rect x="-14" y="-60" width="28" height="5" rx="2" fill="${INK}" transform="skewX(-30)"/>${heart(0,-22,1.1,'#fff')}</g>`;
+const cupcake=(x,y,s,wrap,fro,top)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-18 0 L-22 -24 L22 -24 L18 0Z" fill="${wrap}" ${OL}/>${[-12,-4,4,12].map(v=>`<path d="M${v} -1 L${v*1.15} -23" stroke="#000" stroke-opacity=".18" stroke-width="1.5"/>`).join('')}<path d="M-25 -24 Q-28 -38 -14 -40 Q-14 -52 0 -52 Q14 -52 14 -40 Q28 -38 25 -24Z" fill="${fro}" ${OL}/><path d="M-14 -34 Q-8 -44 2 -44" stroke="#fff" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round"/>${top||''}</g>`;
+const window_=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#cfe8ff" ${OL}/><path d="M${x} ${y+h*.72} Q${x+w*.3} ${y+h*.62} ${x+w*.55} ${y+h*.7} T${x+w} ${y+h*.66} V${y+h} H${x}Z" fill="#fff"/>${[...Array(14)].map((_,i)=>`<circle cx="${x+8+(i*37)%(w-16)}" cy="${y+8+(i*23)%(h*.6)}" r="2.2" fill="#fff"/>`).join('')}<path d="M${x+w/2} ${y} V${y+h} M${x} ${y+h/2} H${x+w}" stroke="${INK}" stroke-width="5"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="none" ${OL}/>`;
+return{
+ cover:page(300,400,`${lg('vdCs','#ffe4ef','#fb7185')}${lg('vdCt','#be123c','#881337')}`,
+  `<rect width="300" height="400" fill="url(#vdCs)"/>${[...Array(18)].map((_,i)=>heart(20+(i*61)%280,30+(i*47)%180,.5+(i%3)*.25,['#fff','#fda4af','#fecdd3'][i%3],'opacity=".7"')).join('')}${bunting(18,300,7,['#e11d48','#fff','#f472b6'])}
+  <rect x="30" y="300" width="240" height="100" fill="#fde7c7" ${OL}/><rect x="30" y="292" width="240" height="14" rx="4" fill="#f9a8c9" ${OL}/>
+  ${kid(95,282,.82,{pose:'hold',shirt:'#e11d48',skin:'#8d5524',sk2:'#6b3e1c',hair:'#1b1b1b',hairStyle:'curly',pants:'#1e3a8a'})}
+  ${kid(210,284,.8,{pose:'wave',shirt:'#f9a8d4',skin:'#f1c27d',sk2:'#d9a066',hair:'#a0522d',hairStyle:'long',pants:'#6d28d9'})}
+  ${card(150,240,70,54,'#fff',-6,`${heart(0,6,1.3,'#e11d48')}${shine(0,6,1.3)}`)}
+  ${cupcake(70,350,1.2,'#f9a8c9','#fff',heart(0,-56,.55,'#e11d48'))}${cupcake(150,354,1.25,'#7a4a2a','#f472b6','<circle cy="-56" r="6" fill="#dc2626" '+OL+'/>')}${cupcake(230,350,1.2,'#c81e3a','#fffaf3','')}`),
+ p1:`<svg viewBox="0 0 800 500" role="img" aria-label="Classmates trade valentine cards and drop them into decorated boxes on their desks">${page(800,500,`${lg('v1w','#fff1f5','#ffe4e6')}${lg('v1d','#d6a35f','#a8733a')}`,
+  `<rect width="800" height="500" fill="url(#v1w)"/>${bunting(16,800,12,['#e11d48','#fda4af','#fff','#be123c'])}<rect x="60" y="70" width="300" height="160" rx="6" fill="#1f4d3a" ${OL}/><rect x="52" y="226" width="316" height="10" rx="3" fill="#a8733a" ${OL}/>${heart(160,150,2.2,'none','stroke="#fff" stroke-width="3" stroke-dasharray="6 5"')}<path d="M240 120 q20 -20 40 0 t40 0" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/>${window_(470,70,250,170)}
+  ${floor(390,800,110,'#e9c79c','#b98a55')}
+  ${kid(170,330,1,{pose:'hold',shirt:'#e11d48',skin:'#c68642',sk2:'#9c6232',hair:'#1b1b1b',hairStyle:'curly',pants:'#334155'})}
+  ${kid(400,334,1,{pose:'push',shirt:'#22c55e',skin:'#ffdbac',sk2:'#e8b98b',hair:'#d9a441',pants:'#1e3a8a'})}
+  ${kid(630,330,1,{pose:'wave',shirt:'#a855f7',skin:'#8d5524',sk2:'#6b3e1c',hair:'#111',hairStyle:'long',pants:'#be185d'})}
+  <rect x="60" y="360" width="680" height="26" rx="4" fill="url(#v1d)" ${OL}/>${box(150,360,'#f43f5e')}${box(400,360,'#fb7185')}${box(650,360,'#e11d48')}
+  ${card(300,330,54,40,'#fff',-10,heart(0,5,1,'#e11d48'))}${card(520,320,54,40,'#fecdd3',12,heart(0,5,1,'#be123c'))}`,
+  `${T(400,480,'Cards for everyone in the class',26)}`)}</svg>`,
+ p3:`<svg viewBox="0 0 800 500" role="img" aria-label="Long ago, a poet writes by candlelight with a feather pen while birds sing outside the window">${page(800,500,`${lg('v3w','#d6c3a0','#a88b5e')}${rg('v3g','#fde68a','#f59e0b')}${lg('v3t','#7c4a24','#4a2a12')}`,
+  `<rect width="800" height="500" fill="url(#v3w)"/>${[...Array(7)].map((_,r)=>[...Array(9)].map((_,c)=>`<rect x="${(c*100)-(r%2)*50}" y="${r*40}" width="96" height="36" rx="3" fill="#c4ae86" stroke="#8a7350" stroke-width="1.5" opacity=".7"/>`).join('')).join('')}
+  <path d="M520 60 h180 v190 h-180Z M610 60 v190" fill="#9fd3ff" ${OL}/><path d="M520 60 Q610 10 700 60" fill="#9fd3ff" ${OL}/><path d="M540 200 Q600 170 680 205 V250 H540Z" fill="#86c46b"/>
+  <g transform="translate(580 120)"><ellipse rx="14" ry="10" fill="#ef4444" ${OL}/><circle cx="12" cy="-6" r="7" fill="#ef4444" ${OL}/><path d="M18 -6 l7 2 -7 2Z" fill="#f59e0b"/></g><g transform="translate(650 140) scale(-1 1)"><ellipse rx="14" ry="10" fill="#60a5fa" ${OL}/><circle cx="12" cy="-6" r="7" fill="#60a5fa" ${OL}/><path d="M18 -6 l7 2 -7 2Z" fill="#f59e0b"/></g>${heart(615,100,.8,'#f472b6')}
+  <circle cx="200" cy="230" r="90" fill="url(#v3g)" opacity=".35"/>
+  <g transform="translate(330 300)"><path d="M-70 40 Q-80 -60 -40 -90 Q0 -110 40 -90 Q80 -60 70 40Z" fill="#7f1d1d" ${OL}/><path d="M-40 -90 Q0 -70 40 -90" stroke="#fde68a" stroke-width="4" fill="none"/><ellipse cy="-130" rx="34" ry="38" fill="#f1c27d" ${OL}/><path d="M-36 -140 Q-40 -176 0 -178 Q40 -176 36 -140 Q30 -160 0 -160 Q-30 -160 -36 -140Z" fill="#7c2d12" ${OL}/><path d="M-36 -150 Q-44 -120 -30 -104 M36 -150 Q44 -120 30 -104" stroke="#7c2d12" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M-14 -136 q4 -4 8 0 M6 -136 q4 -4 8 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-2 -126 q3 6 -2 8" stroke="#b07b4f" stroke-width="2.4" fill="none"/><path d="M-10 -112 q10 7 20 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+  <rect x="80" y="330" width="560" height="170" fill="url(#v3t)" ${OL}/>${[0,1,2,3,4].map(i=>`<path d="M80 ${350+i*30} C300 ${344+i*30} 420 ${356+i*30} 640 ${348+i*30}" stroke="#2a160a" stroke-width="1.4" fill="none" opacity=".45"/>`).join('')}
+  <g transform="rotate(-6 360 360)"><rect x="270" y="320" width="190" height="80" rx="3" fill="#f5ecd4" ${OL}/>${[0,1,2,3].map(i=>`<path d="M286 ${338+i*14} q40 -4 80 0 t70 0" stroke="#6b4a2a" stroke-width="2" fill="none" opacity=".7"/>`).join('')}</g>
+  <path d="M430 330 Q470 270 500 236 Q470 290 440 334Z" fill="#fff" ${OL}/><path d="M436 332 L470 284" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="180" y="290" width="40" height="46" fill="#fef9c3" ${OL}/><path d="M200 290 Q190 270 200 252 Q212 272 200 290Z" fill="#f59e0b" ${OL}/><path d="M200 286 Q196 276 200 266 Q205 276 200 286Z" fill="#fef08a"/><rect x="170" y="334" width="60" height="10" rx="3" fill="#a16207" ${OL}/>`,
+  `${T(400,482,'A poem from the 1380s links Valentine\u2019s Day with love',24)}`)}</svg>`,
+ p5:`<svg viewBox="0 0 800 500" role="img" aria-label="In the 1840s, Esther Howland and her helpers make lacy paper valentines around a big table">${page(800,500,`${lg('v5w','#f5e6d3','#e8cdb0')}${lg('v5t','#9a6a3a','#6b4423')}`,
+  `<rect width="800" height="500" fill="url(#v5w)"/>${[...Array(12)].map((_,i)=>`<path d="M${i*70+20} 0 V320" stroke="#d9b99a" stroke-width="10" opacity=".45"/>`).join('')}${[...Array(12)].map((_,i)=>heart(i*70+55,60+(i%2)*30,.5,'#d97a8c','opacity=".55"')).join('')}
+  <rect x="40" y="60" width="160" height="200" fill="#8b5a2b" ${OL}/>${[0,1,2,3].map(i=>`<rect x="48" y="${72+i*46}" width="144" height="8" fill="#5c3a1a"/>${[0,1,2,3,4].map(j=>`<rect x="${54+j*27}" y="${84+i*46}" width="20" height="30" fill="${['#fecdd3','#fff','#fde68a','#f9a8d4','#bfdbfe'][(i+j)%5]}" stroke="${INK}" stroke-width="1.5"/>`).join('')}`).join('')}
+  <g transform="translate(400 270)"><path d="M-60 60 Q-70 -40 -40 -62 Q0 -76 40 -62 Q70 -40 60 60Z" fill="#4c1d95" ${OL}/><path d="M-20 -64 L0 -40 L20 -64" fill="#fff" ${OL}/><ellipse cy="-100" rx="30" ry="34" fill="#ffdbac" ${OL}/><path d="M-32 -104 Q-34 -140 0 -140 Q34 -140 32 -104 Q28 -124 0 -124 Q-28 -124 -32 -104Z" fill="#6b3e1c" ${OL}/><circle cx="0" cy="-138" r="14" fill="#6b3e1c" ${OL}/><path d="M-12 -104 q4 -3 8 0 M6 -104 q4 -3 8 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-9 -84 q9 6 18 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="-16" cy="-92" r="5" fill="#f9a8a8" opacity=".6"/><circle cx="16" cy="-92" r="5" fill="#f9a8a8" opacity=".6"/></g>
+  <g transform="translate(610 280)"><path d="M-54 50 Q-62 -36 -34 -56 Q0 -68 34 -56 Q62 -36 54 50Z" fill="#0f766e" ${OL}/><ellipse cy="-92" rx="28" ry="32" fill="#c68642" ${OL}/><path d="M-30 -96 Q-32 -130 0 -130 Q32 -130 30 -96 Q20 -114 0 -114 Q-20 -114 -30 -96Z" fill="#1b1b1b" ${OL}/><path d="M-30 -96 Q-38 -70 -26 -58 M30 -96 Q38 -70 26 -58" stroke="#1b1b1b" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M-10 -96 q4 -3 8 0 M4 -96 q4 -3 8 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-8 -78 q8 5 16 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+  <rect x="60" y="320" width="680" height="180" fill="url(#v5t)" ${OL}/>${[0,1,2,3,4].map(i=>`<path d="M60 ${340+i*30} C300 ${334+i*30} 500 ${346+i*30} 740 ${338+i*30}" stroke="#3b2410" stroke-width="1.4" fill="none" opacity=".4"/>`).join('')}
+  <g transform="translate(300 400) rotate(-8)"><rect x="-60" y="-44" width="120" height="88" rx="4" fill="#fdf2f8" ${OL}/>${lace(0,0,48,34)}${heart(0,10,1.8,'#e11d48')}${shine(0,10,1.8)}</g>
+  <g transform="translate(520 405) rotate(7)"><rect x="-56" y="-40" width="112" height="80" rx="4" fill="#fff" ${OL}/>${lace(0,0,44,30)}${heart(0,8,1.5,'#f472b6')}<path d="M-30 -24 q10 -10 20 0 M10 -24 q10 -10 20 0" stroke="#16a34a" stroke-width="3" fill="none"/></g>
+  <path d="M660 360 l40 -6 M664 372 l30 10" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/><circle cx="660" cy="366" r="8" fill="none" stroke="#94a3b8" stroke-width="3"/><rect x="120" y="356" width="70" height="44" rx="3" fill="#fecdd3" ${OL}/><rect x="128" y="350" width="70" height="44" rx="3" fill="#fff" ${OL}/>`,
+  `${T(400,482,'Esther Howland\u2019s lacy valentines, 1840s',26)}`)}</svg>`,
+ p7:`<svg viewBox="0 0 800 500" role="img" aria-label="Two kids at a kitchen table make kindness cards with markers, glue and paper hearts">${page(800,500,`${lg('v7w','#fef3c7','#fde2e4')}${lg('v7t','#f8fafc','#e2e8f0')}`,
+  `<rect width="800" height="500" fill="url(#v7w)"/><rect x="0" y="0" width="800" height="28" fill="#fda4af"/>${window_(300,50,200,150)}<rect x="40" y="70" width="180" height="160" rx="6" fill="#fff" ${OL}/><rect x="40" y="70" width="180" height="32" rx="6" fill="#f472b6" ${OL}/>${[...Array(4)].map((_,i)=>`<path d="M60 ${124+i*26} H200" stroke="#cbd5e1" stroke-width="3"/>`).join('')}${heart(180,200,1,'#e11d48')}
+  <rect x="580" y="60" width="170" height="210" rx="8" fill="#e2e8f0" ${OL}/><rect x="588" y="70" width="154" height="86" rx="4" fill="#f8fafc" ${OL}/><rect x="588" y="164" width="154" height="96" rx="4" fill="#f8fafc" ${OL}/><rect x="600" y="120" width="10" height="26" rx="4" fill="#94a3b8"/><rect x="600" y="174" width="10" height="26" rx="4" fill="#94a3b8"/>${card(665,110,40,30,'#fecdd3',8,heart(0,4,.7,'#e11d48'))}
+  ${kid(230,320,1.05,{pose:'push',shirt:'#f97316',skin:'#e0ac69',sk2:'#b8864d',hair:'#111',pants:'#334155'})}
+  ${kid(560,322,1.05,{pose:'push',shirt:'#3b82f6',skin:'#8d5524',sk2:'#6b3e1c',hair:'#1b1b1b',hairStyle:'long',pants:'#a21caf'})}
+  <path d="M40 360 H760 L720 500 H80Z" fill="url(#v7t)" ${OL}/>
+  ${card(330,410,120,86,'#fff',-5,`${heart(-26,-6,1.2,'#f472b6')}${[0,1,2].map(i=>`<path d="M0 ${-20+i*16} h40" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>`).join('')}`)}
+  ${card(470,412,120,86,'#fde68a',6,`${heart(0,0,2,'#e11d48')}${shine(0,0,2)}`)}
+  ${[['#ef4444',180],['#22c55e',200],['#3b82f6',220],['#a855f7',240]].map(([c,x],i)=>`<g transform="translate(${x} 430) rotate(${-20+i*12})"><rect x="-5" y="-34" width="10" height="56" rx="4" fill="${c}" ${OL}/><rect x="-5" y="-34" width="10" height="14" rx="4" fill="#fff" opacity=".6"/></g>`).join('')}
+  <g transform="translate(620 440)"><rect x="-16" y="-30" width="32" height="44" rx="6" fill="#fff" ${OL}/><rect x="-10" y="-46" width="20" height="18" rx="4" fill="#f97316" ${OL}/></g>${heart(680,420,.8,'#f9a8d4')}${heart(700,450,.7,'#e11d48')}${heart(560,470,.6,'#fda4af')}`,
+  `${T(400,486,'Be specific: say exactly what you like about them',24)}`)}</svg>`,
+ p9:`<svg viewBox="0 0 800 500" role="img" aria-label="Friends in winter coats trade cards on a snowy street for Friend's Day, while a candy shop window shows heart-shaped boxes">${page(800,500,`${lg('v9s','#c7d2fe','#eef2ff')}${lg('v9b','#9a3412','#7c2d12')}`,
+  `<rect width="800" height="500" fill="url(#v9s)"/>${[...Array(40)].map((_,i)=>`<circle cx="${(i*71)%800}" cy="${(i*43)%330}" r="${2+(i%3)}" fill="#fff" opacity=".9"/>`).join('')}
+  <rect x="420" y="60" width="380" height="300" fill="url(#v9b)" ${OL}/>${[...Array(9)].map((_,r)=>`<path d="M420 ${80+r*30} H800" stroke="#5a1f0a" stroke-width="2" opacity=".5"/>`).join('')}<path d="M420 60 L800 60 L800 92 L420 92Z" fill="#be123c" ${OL}/>${[...Array(8)].map((_,i)=>`<path d="M${420+i*48} 92 q24 22 48 0" fill="${i%2?'#fff':'#fda4af'}" ${OL}/>`).join('')}
+  <rect x="460" y="140" width="300" height="170" rx="6" fill="#fff7ed" ${OL}/><rect x="460" y="290" width="300" height="20" fill="#fde68a" ${OL}/>${heart(540,250,2.6,'#e11d48')}${shine(540,250,2.6)}${heart(660,262,2.1,'#be123c')}<rect x="590" y="210" width="40" height="70" fill="#fda4af" ${OL}/>${[0,1,2].map(i=>`<circle cx="610" cy="${222+i*20}" r="6" fill="${['#f472b6','#fff','#a855f7'][i]}" ${OL}/>`).join('')}
+  <path d="M0 360 Q200 340 400 362 T800 356 V500 H0Z" fill="#fff" ${OL}/><path d="M0 400 Q300 390 800 404" stroke="#cbd5e1" stroke-width="3" fill="none"/>
+  ${kid(170,340,1.05,{pose:'hold',shirt:'#2563eb',skin:'#ffdbac',sk2:'#e8b98b',hair:'#d9a441',hairStyle:'long',pants:'#334155',shoe:'#1e293b'})}<path d="M138 252 h64 v14 h-64Z" fill="#ef4444" ${OL}/>
+  ${kid(330,342,1.05,{pose:'wave',shirt:'#16a34a',skin:'#c68642',sk2:'#9c6232',hair:'#2a1a10',hairStyle:'curly',pants:'#1e3a8a',shoe:'#1e293b'})}<path d="M298 254 h64 v14 h-64Z" fill="#facc15" ${OL}/>
+  ${card(250,300,56,42,'#fff',-8,heart(0,4,1,'#e11d48'))}`,
+  `${T(400,486,'In Finland and Estonia, February 14 is Friend\u2019s Day',24)}`)}</svg>`,
+ p11:`<svg viewBox="0 0 800 500" role="img" aria-label="A busy bakery counter full of Valentine cupcakes, with a baker handing a cupcake to a smiling customer">${page(800,500,`${lg('v11w','#ffe4ec','#fecdd3')}${lg('v11c','#f9fafb','#e5e7eb')}${lg('v11f','#be185d','#831843')}`,
+  `<rect width="800" height="500" fill="url(#v11w)"/>${[...Array(17)].map((_,i)=>`<rect x="${i*50}" y="0" width="25" height="300" fill="#fff" opacity=".45"/>`).join('')}${bunting(14,800,11,['#e11d48','#fff','#f472b6'])}
+  <rect x="40" y="90" width="260" height="14" fill="#a16207" ${OL}/>${[0,1,2,3].map(i=>`<g transform="translate(${70+i*64} 90)"><rect x="-18" y="-46" width="36" height="46" rx="8" fill="#fff" opacity=".7" ${OL}/><circle cy="-22" r="10" fill="${['#f472b6','#fde68a','#a16207','#ef4444'][i]}"/></g>`).join('')}
+  ${window_(520,60,220,150)}
+  ${kid(200,320,1.05,{pose:'hold',shirt:'#fff',skin:'#8d5524',sk2:'#6b3e1c',hair:'#1b1b1b',pants:'#334155'})}<g transform="translate(0 34)"><path d="M166 218 Q200 186 234 218 Q240 204 226 196 Q200 172 174 196 Q160 204 166 218Z" fill="#fff" ${OL}/><rect x="168" y="212" width="64" height="12" rx="3" fill="#fff" ${OL}/></g>
+  ${kid(600,320,1.05,{pose:'wave',shirt:'#7c3aed',skin:'#f1c27d',sk2:'#d9a066',hair:'#a0522d',hairStyle:'curly',pants:'#1e3a8a'})}
+  <rect x="20" y="330" width="760" height="170" fill="url(#v11f)" ${OL}/><rect x="10" y="318" width="780" height="20" rx="6" fill="#fdf2f8" ${OL}/>${[...Array(8)].map((_,i)=>heart(70+i*95,420,1.2,'#fda4af','opacity=".8"')).join('')}
+  <rect x="290" y="230" width="240" height="90" rx="8" fill="url(#v11c)" opacity=".9" ${OL}/>
+  ${cupcake(330,312,1.1,'#f9a8c9','#fff',heart(0,-56,.5,'#e11d48'))}${cupcake(385,312,1.1,'#7a4a2a','#f472b6','<circle cy="-56" r="6" fill="#dc2626" '+OL+'/>')}${cupcake(440,312,1.1,'#c81e3a','#fffaf3','')}${cupcake(495,312,1.1,'#fdf6e3','#6b3e26',[...Array(6)].map((_,i)=>`<rect x="${-14+i*5}" y="${-40+(i%2)*6}" width="6" height="2.5" fill="${['#ef4444','#fff','#f472b6'][i%3]}" transform="rotate(${i*30} ${-14+i*5} -40)"/>`).join(''))}
+  ${cupcake(430,214,1.05,'#f9a8c9','#e11d48',heart(0,-56,.5,'#fff'))}`,
+  `${T(400,470,'Bakeries are extra busy before February 14',26)}`)}</svg>`
+};
+})();
+const VD_BOOK={id:'b-val',grade:'4',basket:'valentines',title:'Be Mine, Be Kind: The Story of Valentine\u2019s Day',color:'#be123c',
+ coverSpec:{bg:'#ffe4ef',raw:VDPIC.cover},
+ pages:[
+  {h:'A Day for Kindness',t:'Every year on February 14, people celebrate Valentine\u2019s Day. Classmates trade cards, families share treats, and friends tell each other why they matter. In many classrooms, students decorate a box on their desk and bring a card for every person in the class, so nobody is left out.',pic:{raw:VDPIC.p1}},
+  {t:'The holiday is named after a man called Valentine who lived in ancient Rome about 1,700 years ago. Historians do not know very much about him. There may even have been more than one Valentine! Over hundreds of years, people told stories about a kind man who helped others, and February 14 became known as Saint Valentine\u2019s Day.'},
+  {h:'Birds, Poems, and Love',t:'For a long time, February 14 was not about cards at all. Then, in the 1380s, an English poet named Geoffrey Chaucer wrote a poem that said birds choose their partners on Saint Valentine\u2019s Day. People loved the idea. Soon, writing poems and sweet notes on February 14 became a popular thing to do.',pic:{raw:VDPIC.p3}},
+  {t:'One of the oldest valentines that still exists was written in 1415. A French duke named Charles was being held prisoner in the Tower of London, far from home. He wrote poems to his wife and called her his valentine. By the 1700s, people in England were handing out handwritten notes, poems, and little gifts on Valentine\u2019s Day.'},
+  {h:'The Mother of the American Valentine',t:'In the 1840s, a young woman named Esther Howland lived in Worcester, Massachusetts. She saw a fancy valentine from England and thought, \u201cI can make those!\u201d She hired friends to help, and they built cards from lace, colored paper, and ribbon, one careful layer at a time. Her lacy valentines became so popular that she is called the Mother of the American Valentine.',pic:{raw:VDPIC.p5}},
+  {t:'Around the same time, mailing a letter got much cheaper, and printing machines could make cards quickly. Suddenly, almost anyone could send a valentine. Today, people in the United States send more than one hundred million valentine cards every year, and that does not even count the little cards kids trade at school!'},
+  {h:'Writing a Kindness Card',t:'A kindness card does not need to be fancy. What matters is what you say. Instead of just writing \u201cYou are nice,\u201d try to be specific: \u201cThanks for helping me with math,\u201d or \u201cYou always make me laugh at lunch.\u201d Specific words show that you really noticed the person, and that makes them feel great.',pic:{raw:VDPIC.p7}},
+  {t:'Valentine\u2019s Day has its own symbols. The heart stands for caring. Red and pink are the holiday colors. Cupid, a winged boy from old Roman stories, is said to shoot arrows that make people fall in love. Roses, doves, and the word \u201cXOXO,\u201d which means hugs and kisses, show up on valentines everywhere.'},
+  {h:'Valentine\u2019s Day Around the World',t:'People celebrate February 14 in many different ways. In Finland and Estonia, it is called Friend\u2019s Day, and people send cards to all their friends. In Ghana, February 14 is also National Chocolate Day, because Ghana grows a lot of the world\u2019s cocoa beans. In Wales, people have their own sweetheart day on January 25.',pic:{raw:VDPIC.p9}},
+  {t:'Sweets have been part of Valentine\u2019s Day for a long time. In the 1800s, a British candy maker named Richard Cadbury began selling chocolates in pretty heart-shaped boxes. In 1866, an American candy maker figured out how to print words on candy, and little candy hearts with messages became a classroom favorite.'},
+  {h:'The Busiest Bakery Day',t:'Bakeries are extra busy before February 14. Bakers mix pink and red frosting, add sprinkles and candy hearts, and box up cupcakes as fast as they can. Each customer wants something a little different, so a good baker listens carefully and checks every order before handing it over.',pic:{raw:VDPIC.p11}},
+  {t:'Now it is your turn to run the bakery! In this basket, customers will walk up to your counter with an order ticket. Look closely at each order. Choose the right cake, frosting, and toppings, and build the cupcake exactly the way they asked. Serve it with a smile, and earn heart coins from every happy customer.'}
+ ]};
+
+const ALL=BOOKS.concat([BABE_BOOK,ELEC_BOOK,SM_BOOK,GV_BOOK,TG_BOOK,CH_BOOK,NY_BOOK,VD_BOOK]),BYID=Object.fromEntries(ALL.map(b=>[b.id,b]));
 let toastT=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -1690,7 +1818,7 @@ const LIST=[
  {id:'halloween',name:'Halloween',emoji:'🎃',date:y=>new Date(y,9,31),open:false},
  {id:'thanksgiving',name:'Thanksgiving',emoji:'🦃',date:thanksgiving,open:false},
  {id:'christmas',name:'Christmas',emoji:'🎄',date:y=>new Date(y,11,25),open:false},
- {id:'valentines',name:"Valentine's Day",emoji:'💝',date:y=>new Date(y,1,14),open:false},
+ {id:'valentines',name:"Valentine's Day",emoji:'💝',date:y=>new Date(y,1,14),open:true},
  {id:'stpatricks',name:"St. Patrick's Day",emoji:'🍀',date:y=>new Date(y,2,17),open:false},
  {id:'easter',name:'Easter',emoji:'🐣',date:easter,open:false},
  {id:'july4',name:'Fourth of July',emoji:'🎆',date:y=>new Date(y,6,4),open:false},
@@ -1733,9 +1861,10 @@ drawClock();setInterval(drawClock,15000);
 /* ---------- views + routing ---------- */
 const VIEWS=['room','reader','basket'];let backTo='',lastFocus=null;
 function show(v){VIEWS.forEach(x=>$(x).hidden=x!==v);window.scrollTo(0,0)}
-function route(){const h=decodeURIComponent(location.hash.slice(1));READ.stop();if(!/^basket\/2/.test(h))LAB.closeLab();if(!/^basket\/3/.test(h))STUDIO.closeStudio();if(!/^basket\/4/.test(h))MRUN.closeRun();if(!/^basket\/6/.test(h))TANG.closeTang();if(!/^basket\/5/.test(h))CHAIN.closeChain();if(!/^basket\/newyear/.test(h))NYBALL.closeBall();
+function route(){const h=decodeURIComponent(location.hash.slice(1));READ.stop();if(!/^basket\/2/.test(h))LAB.closeLab();if(!/^basket\/3/.test(h))STUDIO.closeStudio();if(!/^basket\/4/.test(h))MRUN.closeRun();if(!/^basket\/6/.test(h))TANG.closeTang();if(!/^basket\/5/.test(h))CHAIN.closeChain();if(!/^basket\/newyear/.test(h))NYBALL.closeBall();if(!/^basket\/valentines/.test(h))VBAKE.closeBake();
   let m;if((m=h.match(/^book\/([\w-]+)(?:\/from\/(\w+))?/))&&BYID[m[1]]){openBook(BYID[m[1]],m[2]);return}
   if(h==='basket/newyear'){openNewYear();return}
+  if(h==='basket/valentines'){openValentine();return}
   if((m=h.match(/^basket\/(\d)/))){openBasket(+m[1]);return}
   show('room');if(lastFocus){const el=document.querySelector(lastFocus);if(el){el.focus({preventScroll:true});el.scrollIntoView({block:'center'})}}}
 addEventListener('hashchange',route);
@@ -2802,10 +2931,170 @@ function openNewYear(){curBasket='newyear';show('basket');$('bTitle').textConten
   $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div><div class="game" id="nyGame"></div></div>`;
   const read=()=>{location.hash='book/b-ny/from/basket'};$('bOpen').onclick=read;$('bOpen2').onclick=read;
   NYBALL.openBall($('nyGame'))}
-addEventListener('pagehide',()=>{STUDIO.closeStudio();MRUN.closeRun();TANG.closeTang();CHAIN.closeChain();NYBALL.closeBall()});
+/* ---------- Valentine's basket activity: Sweetheart Cupcake Bakery (order matching, Diner Dash style; never ends in failure) ---------- */
+const VBAKE=(()=>{
+const{page,OL,INK}=CHPIC.kit;
+const KEY='swValBake';
+const CAKE={vanilla:{name:'Vanilla',wrap:'#fdf6e3',cake:'#f3d9a4'},chocolate:{name:'Chocolate',wrap:'#7a4a2a',cake:'#5b3420'},strawberry:{name:'Strawberry',wrap:'#f9a8c9',cake:'#f7b7c8'},redvelvet:{name:'Red velvet',wrap:'#c81e3a',cake:'#a3172e'}};
+const FROST={pink:{name:'Pink',c:'#f472b6'},red:{name:'Cherry red',c:'#e11d48'},white:{name:'Vanilla white',c:'#fffaf3'},chocolate:{name:'Chocolate',c:'#6b3e26'},strawberry:{name:'Strawberry',c:'#fbcfe8',fleck:'#e11d48'}};
+const TOPS={sprinkles:'Sprinkles',hearts:'Candy hearts',drizzle:'Chocolate drizzle',topper:'Heart topper',cherry:'Cherry'};
+const TOPORDER=['drizzle','sprinkles','hearts','topper','cherry'];
+const PEOPLE=[
+ {n:'Maya',skin:'#8d5524',hair:'#1b1b1b',st:'puffs',shirt:'#f97316'},{n:'Jamal',skin:'#6b3e1c',hair:'#111',st:'short',shirt:'#2563eb'},
+ {n:'Sofia',skin:'#e0ac69',hair:'#2a1a10',st:'long',shirt:'#a855f7'},{n:'Ben',skin:'#ffdbac',hair:'#d9a441',st:'short',shirt:'#16a34a'},
+ {n:'Priya',skin:'#c68642',hair:'#111',st:'pony',shirt:'#e11d48'},{n:'Carlos',skin:'#e0ac69',hair:'#1b1b1b',st:'curly',shirt:'#0891b2'},
+ {n:'Grace',skin:'#ffdbac',hair:'#a0522d',st:'long',shirt:'#facc15'},{n:'Malik',skin:'#8d5524',hair:'#111',st:'curly',shirt:'#7c3aed'},
+ {n:'Hana',skin:'#f1c27d',hair:'#111',st:'bun',shirt:'#f472b6'},{n:'Mr. Patel',skin:'#c68642',hair:'#555',st:'short',shirt:'#334155',adult:1},
+ {n:'Mrs. Lopez',skin:'#e0ac69',hair:'#3b2414',st:'bun',shirt:'#be123c',adult:1},{n:'Grandpa Joe',skin:'#ffdbac',hair:'#ddd',st:'short',shirt:'#65a30d',adult:1},
+ {n:'Ms. Kim',skin:'#f1c27d',hair:'#1b1b1b',st:'long',shirt:'#0d9488',adult:1},{n:'Zoe',skin:'#ffdbac',hair:'#3b2414',st:'pony',shirt:'#ec4899'},
+ {n:'Mr. Brooks',skin:'#6b3e1c',hair:'#1b1b1b',st:'short',shirt:'#ca8a04',adult:1},{n:'Lily',skin:'#c68642',hair:'#2a1a10',st:'puffs',shirt:'#22c55e'}];
+const SEATX=[150,400,650],ROUND=10,W=800,H=380,CT=268;
+let root=null,timer=0,last=0,running=false,paused=false,seats=[null,null,null],sel=-1,spawned=0,served=0,left=0,coins=0,streak=0,bestStreak=0,nextArrive=0,cur=null,used=[],ended=false,msgT=0;
+const $q=s=>root&&root.querySelector(s);
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+function save(o){try{localStorage.setItem(KEY,JSON.stringify(Object.assign(load(),o)))}catch(e){}}
+function say(t){try{if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t));u.rate=1.02;u.pitch=1.1;speechSynthesis.speak(u)}}catch(e){}}
+function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+/* ---------- cupcake drawing (shared by tickets, preview and buttons) ---------- */
+const hp=(x,y,s,c)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 8 C-4 2 -14 -2 -14 -10 C-14 -17 -8 -20 -4 -20 C-1 -20 0 -18 0 -16 C0 -18 1 -20 4 -20 C8 -20 14 -17 14 -10 C14 -2 4 2 0 8Z" fill="${c}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;
+function cupcake(o,x=0,y=0,s=1){
+ const ck=CAKE[o.cake],fr=FROST[o.frost],t=o.tops||[];let g='';
+ if(ck){g+=`<ellipse cx="0" cy="4" rx="44" ry="7" fill="#3b2a18" opacity=".18"/><path d="M-38 0 L-46 -50 L46 -50 L38 0Z" fill="${ck.wrap}" ${OL}/>`+[-30,-18,-6,6,18,30].map(v=>`<path d="M${v} -2 L${(v*1.2).toFixed(1)} -48" stroke="#000" stroke-opacity=".16" stroke-width="2.4"/>`).join('')+`<path d="M-46 -50 L38 0 L30 0Z" fill="#000" opacity=".06"/><path d="M-44 -46 L-36 -4" stroke="#fff" stroke-width="4" opacity=".35" stroke-linecap="round"/><path d="M-48 -50 Q-50 -66 0 -68 Q50 -66 48 -50Z" fill="${ck.cake}" ${OL}/>`}
+ else g+=`<path d="M-38 0 L-46 -50 L46 -50 L38 0Z" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="7 6"/>`;
+ if(fr){const c=fr.c;
+  g+=`<path d="M-54 -52 Q-62 -70 -44 -76 Q-50 -96 -26 -98 Q-24 -118 0 -118 Q24 -118 26 -98 Q50 -96 44 -76 Q62 -70 54 -52 Q30 -44 0 -46 Q-30 -44 -54 -52Z" fill="${c}" ${OL}/>`
+   +`<path d="M-44 -76 Q0 -64 44 -76 M-26 -98 Q0 -88 26 -98" stroke="#000" stroke-opacity=".14" stroke-width="3" fill="none"/>`
+   +`<path d="M0 -118 Q6 -130 -2 -138 Q10 -132 8 -118Z" fill="${c}" ${OL}/>`
+   +`<path d="M-40 -64 Q-30 -72 -18 -70 M-22 -88 Q-14 -96 -4 -96 M-10 -110 Q-4 -116 4 -114" stroke="#fff" stroke-width="4" fill="none" opacity=".55" stroke-linecap="round"/>`;
+  if(fr.fleck)g+=[[-30,-62],[-10,-58],[16,-64],[34,-60],[-18,-84],[8,-80],[24,-90],[-6,-104]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="2.4" fill="${fr.fleck}"/>`).join('')}
+ if(fr){
+  if(t.includes('drizzle'))g+=`<path d="M-50 -58 Q-36 -50 -26 -66 Q-14 -80 0 -62 Q14 -48 24 -70 Q36 -86 50 -60" stroke="#4a2511" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-26 -66 v12 M24 -70 v14 M0 -62 v8" stroke="#4a2511" stroke-width="5" stroke-linecap="round"/>`;
+  if(t.includes('sprinkles'))g+=[[-36,-60,20],[-20,-70,80],[-4,-58,140],[14,-68,30],[30,-60,110],[40,-72,60],[-28,-86,150],[-10,-92,40],[10,-88,100],[24,-94,10],[-4,-106,70],[8,-110,130]].map(([a,b,r],i)=>`<rect x="${a-5}" y="${b-1.8}" width="10" height="3.6" rx="1.8" fill="${['#ef4444','#facc15','#3b82f6','#22c55e','#fff','#a855f7'][i%6]}" transform="rotate(${r} ${a} ${b})"/>`).join('');
+  if(t.includes('hearts'))g+=hp(-28,-62,.62,'#fde68a')+hp(26,-66,.62,'#bbf7d0')+hp(-2,-90,.62,'#ddd6fe');
+  if(t.includes('topper'))g+=`<path d="M-14 -104 L-26 -152" stroke="#e2e8f0" stroke-width="4"/><path d="M-14 -104 L-26 -152" stroke="${INK}" stroke-width="1.4" fill="none"/>`+hp(-27,-152,1.25,'#e11d48')+`<path d="M-35 -164 q3 -5 8 -5" stroke="#fff" stroke-width="2.4" fill="none" opacity=".8"/>`;
+  if(t.includes('cherry'))g+=`<path d="M4 -132 Q8 -148 20 -154" stroke="#15803d" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="4" cy="-126" r="11" fill="#dc2626" ${OL}/><circle cx="0" cy="-130" r="3.2" fill="#fff" opacity=".8"/>`}
+ return `<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`}
+function cupSVG(o,label,size=1){return `<svg viewBox="-70 -186 140 196" class="vb-cup" role="img" aria-label="${label||describe(o)}">${cupcake(o,0,0,size)}</svg>`}
+function describe(o){const p=[];if(o.cake)p.push(CAKE[o.cake].name+' cake');if(o.frost)p.push(FROST[o.frost].name.toLowerCase()+' frosting');const t=TOPORDER.filter(k=>(o.tops||[]).includes(k)).map(k=>TOPS[k].toLowerCase());if(t.length)p.push(t.length>1?t.slice(0,-1).join(', ')+' and '+t[t.length-1]:t[0]);return p.join(', ')||'an empty cupcake liner'}
+/* ---------- customers ---------- */
+function hair(p){const h=p.hair;switch(p.st){
+ case'long':return{back:`<path d="M-33 -100 Q-36 -142 0 -142 Q36 -142 33 -100 L36 -60 Q26 -54 24 -72 L-24 -72 Q-26 -54 -36 -60Z" fill="${h}" ${OL}/>`,front:`<path d="M-31 -104 Q-30 -136 0 -138 Q30 -136 31 -104 Q22 -122 4 -122 Q-4 -114 -18 -118 Q-26 -114 -31 -104Z" fill="${h}" ${OL}/>`};
+ case'curly':return{back:'',front:`<path d="M-32 -102 Q-42 -116 -30 -126 Q-32 -146 -12 -142 Q0 -156 14 -144 Q34 -148 32 -126 Q42 -116 32 -102 Q26 -118 0 -120 Q-26 -118 -32 -102Z" fill="${h}" ${OL}/>`};
+ case'puffs':return{back:`<circle cx="-34" cy="-132" r="17" fill="${h}" ${OL}/><circle cx="34" cy="-132" r="17" fill="${h}" ${OL}/>`,front:`<path d="M-31 -104 Q-32 -138 0 -138 Q32 -138 31 -104 Q24 -124 0 -124 Q-24 -124 -31 -104Z" fill="${h}" ${OL}/>`};
+ case'pony':return{back:`<path d="M24 -126 Q52 -120 46 -86 Q42 -70 34 -66 Q40 -92 26 -110Z" fill="${h}" ${OL}/>`,front:`<path d="M-31 -104 Q-32 -138 0 -138 Q32 -138 31 -104 Q20 -122 -2 -118 Q-20 -122 -31 -104Z" fill="${h}" ${OL}/>`};
+ case'bun':return{back:`<circle cx="0" cy="-148" r="15" fill="${h}" ${OL}/>`,front:`<path d="M-31 -104 Q-32 -138 0 -138 Q32 -138 31 -104 Q26 -124 0 -126 Q-26 -124 -31 -104Z" fill="${h}" ${OL}/>`};
+ default:return{back:'',front:`<path d="M-31 -106 Q-32 -140 0 -140 Q34 -140 31 -106 Q26 -122 8 -120 Q12 -128 -2 -124 Q-20 -124 -31 -106Z" fill="${h}" ${OL}/>`}}}
+function face(mood){
+ const eyes=mood==='joy'?`<path d="M-17 -100 q5 -6 10 0 M7 -100 q5 -6 10 0" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`:`<ellipse cx="-12" cy="-100" rx="5" ry="6" fill="#fff" stroke="${INK}" stroke-width="1.6"/><ellipse cx="12" cy="-100" rx="5" ry="6" fill="#fff" stroke="${INK}" stroke-width="1.6"/><circle cx="-11" cy="-99" r="3" fill="${INK}"/><circle cx="13" cy="-99" r="3" fill="${INK}"/><circle cx="-10" cy="-100.5" r="1" fill="#fff"/><circle cx="14" cy="-100.5" r="1" fill="#fff"/>`;
+ const brows=mood==='worried'?`<path d="M-18 -110 l10 -3 M18 -110 l-10 -3" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>`:`<path d="M-18 -111 q6 -4 12 -1 M6 -112 q6 -3 12 1" stroke="${INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+ const mouth=mood==='joy'?`<path d="M-11 -82 Q0 -70 11 -82Z" fill="#9f1239" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/><path d="M-6 -76 q6 3 12 0" stroke="#fda4af" stroke-width="2.4" fill="none"/>`:mood==='worried'?`<path d="M-8 -78 q8 -5 16 0" stroke="${INK}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`:mood==='think'?`<path d="M-7 -79 h12" stroke="${INK}" stroke-width="2.8" stroke-linecap="round"/>`:`<path d="M-9 -81 q9 7 18 0" stroke="${INK}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`;
+ return eyes+brows+`<path d="M-1 -94 q4 6 -1 9" stroke="#000" stroke-opacity=".35" stroke-width="2.2" fill="none" stroke-linecap="round"/>`+mouth+`<circle cx="-20" cy="-86" r="5" fill="#fb7185" opacity=".35"/><circle cx="20" cy="-86" r="5" fill="#fb7185" opacity=".35"/>`}
+function person(p,mood){const s=p.skin,hr=hair(p),sc=p.adult?1.12:.96;
+ return `<g transform="scale(${sc})" class="vb-pp">${hr.back}<path d="M-56 2 Q-60 -44 -24 -54 Q0 -60 24 -54 Q60 -44 56 2Z" fill="${p.shirt}" ${OL}/><path d="M28 -52 Q56 -42 56 2 L36 2 Q40 -30 28 -52Z" fill="#000" opacity=".14"/><path d="M-14 -56 Q0 -44 14 -56" fill="none" stroke="${INK}" stroke-width="2.4"/>${p.adult?`<path d="M-14 -55 L0 -36 L14 -55" fill="#fff" opacity=".9" ${OL}/>`:''}<path d="M-9 -70 h18 v16 q-9 6 -18 0Z" fill="${s}" ${OL}/><path d="M-9 -64 q9 6 18 0" stroke="#000" stroke-opacity=".15" stroke-width="5"/><ellipse cx="-31" cy="-96" rx="6" ry="8" fill="${s}" ${OL}/><ellipse cx="31" cy="-96" rx="6" ry="8" fill="${s}" ${OL}/><path d="M-30 -96 Q-32 -132 0 -132 Q32 -132 30 -96 Q28 -66 0 -64 Q-28 -66 -30 -96Z" fill="${s}" ${OL}/><path d="M14 -128 Q30 -116 28 -92 Q26 -74 10 -68 Q24 -88 14 -128Z" fill="#000" opacity=".08"/>${hr.front}${p.n.startsWith('Grandpa')?`<path d="M-16 -96 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 M2 -96 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 M-2 -97 h4" stroke="${INK}" stroke-width="2.2" fill="none"/>`:''}${face(mood)}<ellipse cx="-34" cy="0" rx="13" ry="8" fill="${s}" ${OL}/><ellipse cx="34" cy="0" rx="13" ry="8" fill="${s}" ${OL}/></g>`}
+/* ---------- scene ---------- */
+function bgArt(){
+ let s=`<rect width="${W}" height="${H}" fill="#ffe4ec"/>`+[...Array(17)].map((_,i)=>`<rect x="${i*50}" width="25" height="${CT}" fill="#fff" opacity=".5"/>`).join('');
+ s+=`<rect x="24" y="124" width="150" height="10" fill="#a16207" ${OL}/>`+[0,1,2].map(i=>`<g transform="translate(${52+i*46} 124)"><rect x="-15" y="-36" width="30" height="36" rx="7" fill="#fff" opacity=".75" ${OL}/><circle cy="-17" r="8" fill="${['#f472b6','#fde68a','#a16207'][i]}"/></g>`).join('');
+ s+=`<rect x="626" y="124" width="150" height="10" fill="#a16207" ${OL}/><g transform="translate(700 124)"><path d="M-30 0 h60 l-6 -6 h-48Z" fill="#fff" ${OL}/><rect x="-3" y="-20" width="6" height="16" fill="#fff" ${OL}/><path d="M-26 -20 Q-26 -44 0 -46 Q26 -44 26 -20Z" fill="#f9a8d4" ${OL}/><path d="M-26 -20 h52" stroke="${INK}" stroke-width="2"/></g>`;
+ s+=`<path d="M0 12 Q200 40 400 14 T800 14" stroke="${INK}" stroke-width="2" fill="none"/>`+[...Array(13)].map((_,i)=>{const x=30+i*62,y=24+Math.sin(i*.9)*6;return hp(x,y+12,.8,['#e11d48','#fff','#f472b6'][i%3])}).join('');
+ s+=`<rect x="290" y="34" width="220" height="40" rx="10" fill="#be123c" ${OL}/><text x="400" y="62" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" font-size="22" fill="#fff">Sweetheart Bakery</text>`;
+ return s}
+function counterArt(){return `<rect x="0" y="${CT}" width="${W}" height="${H-CT}" fill="#be185d" ${OL}/><rect x="-4" y="${CT-12}" width="${W+8}" height="18" rx="5" fill="#fdf2f8" ${OL}/>`+[...Array(9)].map((_,i)=>hp(50+i*88,CT+70,1.1,'#fda4af')).join('')+`<path d="M0 ${CT+30} H${W}" stroke="#9d174d" stroke-width="3" opacity=".6"/>`}
+function ticket(c,i){const L=i===2,x=L?SEATX[i]-146:SEATX[i]+44,y=78,o=c.order;
+ return `<g class="vb-tk${sel===i?' on':''}" data-seat="${i}" transform="translate(${x} ${y})"><path d="${L?'M96 96 L120 120 L84 98Z':'M-4 96 L-22 120 L14 98Z'}" fill="#fff" ${OL}/><rect x="-6" y="0" width="104" height="104" rx="12" fill="#fff" ${OL} ${sel===i?'stroke-width="5" stroke="#7c3aed"':''}/>${cupcake(o,46,98,.47)}<g transform="translate(-4 112)">${[0,1,2,3,4].map(k=>`<g class="vb-ph" data-k="${k}">${hp(10+k*20,6,.55,'#e11d48')}</g>`).join('')}</g></g>`}
+function seatArt(c,i){if(!c)return '';const x=SEATX[i];const mood=c.mood||(c.pat<.3?'worried':'happy');
+ return `<g class="vb-seat${c.state==='in'?' arrive':''}${c.state==='out'?' leave':''}" data-seat="${i}" style="cursor:pointer"><g transform="translate(${x} ${CT-6})">${sel===i?`<ellipse cx="0" cy="-60" rx="72" ry="92" fill="#fff" opacity=".55"/>`:''}${person(c.p,mood)}</g>${c.state!=='out'?ticket(c,i):''}${c.float?`<text x="${x}" y="120" text-anchor="middle" class="vb-float" font-family="Nunito,Verdana,serif" font-weight="900" font-size="34" fill="#be123c" stroke="#fff" stroke-width="6" paint-order="stroke">+${c.float}</text>`:''}</g>`}
+function drawScene(){const sv=$q('.vb-svg');if(!sv)return;
+ sv.innerHTML=page(W,H,'',bgArt()+seats.map(seatArt).join('')+counterArt());
+ sv.querySelectorAll('[data-seat]').forEach(g=>g.addEventListener('click',e=>{e.stopPropagation();pick(+g.dataset.seat)}));
+ updMeters();drawQueue()}
+function updMeters(){seats.forEach((c,i)=>{if(!c||!root)return;const n=Math.ceil(c.pat*5);root.querySelectorAll(`.vb-tk[data-seat="${i}"] .vb-ph`).forEach(h=>{h.style.opacity=(+h.dataset.k<n)?1:.18})});
+ root&&root.querySelectorAll('.vb-q').forEach(b=>{const c=seats[+b.dataset.seat];if(c){const m=b.querySelector('.vb-qm');if(m)m.style.width=Math.max(0,c.pat*100)+'%'}})}
+function drawQueue(){const q=$q('.vb-queue');if(!q)return;
+ q.innerHTML=seats.map((c,i)=>c&&c.state!=='out'?`<button class="vb-q${sel===i?' on':''}" data-seat="${i}" aria-pressed="${sel===i}"><b>${c.p.n}</b><span class="vb-qbar"><span class="vb-qm" style="width:${c.pat*100}%"></span></span></button>`:'').join('')||`<span class="vb-qe">${ended?'':'Waiting for the next customer…'}</span>`;
+ q.querySelectorAll('.vb-q').forEach(b=>b.onclick=()=>pick(+b.dataset.seat))}
+/* ---------- orders ---------- */
+function level(){return served+left}
+function makeOrder(){const n=level(),k=n<2?0:n<4?1:n<7?2:3;return{cake:rnd(Object.keys(CAKE)),frost:rnd(Object.keys(FROST)),tops:shuffle(TOPORDER).slice(0,k)}}
+function allowed(){const n=level();return n<2?1:n<5?2:3}
+function spawn(){const free=seats.map((c,i)=>c?-1:i).filter(i=>i>=0);if(!free.length)return;const i=free[Math.floor(free.length/2)];
+ const pool=PEOPLE.filter(p=>!used.includes(p.n));if(!pool.length)used=[];const p=rnd(pool.length?pool:PEOPLE);used.push(p.n);
+ const order=makeOrder(),dur=55+order.tops.length*16;
+ seats[i]={p,order,pat:1,dur,state:'in'};spawned++;
+ setTimeout(()=>{if(seats[i]&&seats[i].state==='in'){seats[i].state='wait';drawScene()}},700);
+ if(sel<0)sel=i;drawScene();showOrder()}
+function pick(i){const c=seats[i];if(!c||c.state==='out'||ended)return;sel=i;drawScene();showOrder();say(`${c.p.n} would like ${describe(c.order)}.`)}
+function showOrder(){const box=$q('.vb-order');if(!box)return;const c=seats[sel];
+ if(!c||c.state==='out'){box.innerHTML=`<p class="vb-oh">Tap a customer to see their order.</p>`;$q('.vb-serve').disabled=true;$q('.vb-serve').textContent='🧁 Serve';return}
+ const o=c.order;box.innerHTML=`<p class="vb-oh">Order for <b>${c.p.n}</b> <button class="btn sm vb-read" aria-label="Read the order out loud">🔊</button></p><div class="vb-orow">${cupSVG(o,c.p.n+' wants '+describe(o))}<ul class="vb-olist"><li><span>Cake</span>${CAKE[o.cake].name}</li><li><span>Frosting</span>${FROST[o.frost].name}</li><li><span>Toppings</span>${o.tops.length?TOPORDER.filter(k=>o.tops.includes(k)).map(k=>TOPS[k]).join(', '):'None, just frosting'}</li></ul></div>`;
+ box.querySelector('.vb-read').onclick=()=>say(`${c.p.n} would like ${describe(o)}.`);$q('.vb-serve').disabled=false;$q('.vb-serve').textContent=`🧁 Serve to ${c.p.n}`}
+function drawBuild(){const pv=$q('.vb-preview');if(pv)pv.innerHTML=cupSVG(cur,'Your cupcake: '+describe(cur));
+ root.querySelectorAll('[data-cake]').forEach(b=>{b.classList.toggle('on',cur.cake===b.dataset.cake);b.setAttribute('aria-pressed',cur.cake===b.dataset.cake)});
+ root.querySelectorAll('[data-frost]').forEach(b=>{b.classList.toggle('on',cur.frost===b.dataset.frost);b.setAttribute('aria-pressed',cur.frost===b.dataset.frost)});
+ root.querySelectorAll('[data-top]').forEach(b=>{const on=cur.tops.includes(b.dataset.top);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+function diff(want,got){const d=[];
+ if(got.cake!==want.cake)d.push(got.cake?`I asked for ${CAKE[want.cake].name.toLowerCase()} cake, not ${CAKE[got.cake].name.toLowerCase()}.`:`I need ${CAKE[want.cake].name.toLowerCase()} cake.`);
+ if(got.frost!==want.frost)d.push(got.frost?`I wanted ${FROST[want.frost].name.toLowerCase()} frosting, not ${FROST[got.frost].name.toLowerCase()}.`:`Please add ${FROST[want.frost].name.toLowerCase()} frosting.`);
+ TOPORDER.forEach(k=>{if(want.tops.includes(k)&&!got.tops.includes(k))d.push(`Can you add ${TOPS[k].toLowerCase()}?`);else if(!want.tops.includes(k)&&got.tops.includes(k))d.push(`No ${TOPS[k].toLowerCase()} on mine, please.`)});return d}
+function msg(t,kind){const m=$q('.vb-msg');if(!m)return;m.textContent=t;m.className='vb-msg'+(kind?' '+kind:'');clearTimeout(msgT);msgT=setTimeout(()=>{if(m.textContent===t)m.textContent=''},6000)}
+function serve(){const c=seats[sel];if(!c||c.state!=='wait'&&c.state!=='in'||ended)return;
+ const d=diff(c.order,cur);
+ if(d.length){c.mood='think';drawScene();const t=`Almost! ${d.slice(0,3).join(' ')}`;msg(`${c.p.n}: ${t}`,'fix');say(t);
+  setTimeout(()=>{if(seats[sel]===c&&c.mood==='think'){c.mood=null;drawScene()}},1800);return}
+ const earn=2+c.order.tops.length+(c.pat>.6?2:c.pat>.3?1:0);coins+=earn;served++;streak++;bestStreak=Math.max(bestStreak,streak);
+ c.mood='joy';c.float=earn;c.state='out';const i=sel;const line=rnd(['Perfect! Thank you!','Yum, that is exactly right!','It looks amazing. Thanks!','Just what I wanted!']);msg(`${c.p.n}: ${line}`,'good');say(line);
+ cur={cake:null,frost:null,tops:[]};drawBuild();sel=-1;updTop();drawScene();showOrder();
+ setTimeout(()=>{if(seats[i]===c){seats[i]=null;autoSel();drawScene();showOrder();checkEnd()}},1300)}
+function autoSel(){if(sel>=0&&seats[sel]&&seats[sel].state!=='out')return;let best=-1,lo=2;seats.forEach((c,i)=>{if(c&&c.state!=='out'&&c.pat<lo){lo=c.pat;best=i}});sel=best}
+function leave(i){const c=seats[i];c.state='out';c.mood='happy';left++;streak=0;msg(`${c.p.n}: I have to go, but I will come back another day!`,'');
+ if(sel===i)sel=-1;drawScene();showOrder();setTimeout(()=>{if(seats[i]===c){seats[i]=null;autoSel();drawScene();showOrder();checkEnd()}},1100)}
+function updTop(){const a=$q('.vb-coins');if(a)a.textContent=coins;const b=$q('.vb-count');if(b)b.textContent=`${Math.min(served+left,ROUND)} / ${ROUND}`}
+function checkEnd(){if(ended)return;if(spawned>=ROUND&&seats.every(c=>!c)){ended=true;running=false;setTimeout(summary,500)}}
+function summary(){if(!root)return;const st=load(),best=Math.max(st.best||0,coins);save({best,plays:(st.plays||0)+1});
+ const ov=$q('.vb-over');ov.hidden=false;ov.innerHTML=`<div class="vb-card"><h3>Bakery closed for the day!</h3><p class="vb-big">❤️ ${coins} heart coins</p><p>You served <b>${served}</b> happy customer${served===1?'':'s'}${left?` and ${left} had to head home early`:''}.</p><p>Longest streak of perfect orders: <b>${bestStreak}</b></p><p>Best day so far: <b>${best}</b> heart coins</p><button class="vb-go" id="vbAgain">🧁 Open the bakery again</button></div>`;
+ $q('#vbAgain').onclick=()=>start();try{const r=$q('.vb-sceneWrap').getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)$q('.vb-sceneWrap').scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}say(`Bakery closed for the day! You earned ${coins} heart coins.`);drawQueue()}
+/* ---------- loop ---------- */
+function tick(){if(!root){clearInterval(timer);return}const now=performance.now(),dt=Math.min(.5,(now-last)/1000);last=now;
+ if(!running||paused||document.hidden)return;
+ let ch=false;seats.forEach((c,i)=>{if(c&&c.state==='wait'){c.pat-=dt/c.dur;if(c.pat<=0){c.pat=0;leave(i);ch=true}}});
+ nextArrive-=dt;const active=seats.filter(c=>c&&c.state!=='out').length;
+ if(spawned<ROUND&&nextArrive<=0&&active<allowed()&&seats.some(c=>!c)){spawn();nextArrive=7+Math.random()*4}
+ else if(spawned<ROUND&&active===0&&nextArrive>1.2)nextArrive=1.2;
+ if(!ch)updMeters()}
+function start(){seats=[null,null,null];sel=-1;spawned=0;served=0;left=0;coins=0;streak=0;bestStreak=0;used=[];ended=false;nextArrive=.6;cur={cake:null,frost:null,tops:[]};
+ const ov=$q('.vb-over');ov.hidden=true;ov.innerHTML='';running=true;paused=false;last=performance.now();updTop();drawBuild();drawScene();showOrder();msg('','')}
+function openBake(el){closeBake();root=el;cur={cake:null,frost:null,tops:[]};const st=load();
+ const btn=(attr,k,label,o)=>`<button class="vb-opt" ${attr}="${k}" aria-pressed="false">${cupSVG(o,label)}<span>${label}</span></button>`;
+ el.innerHTML=`<span class="step">Step 2: Run the bakery</span><h3>Sweetheart Cupcake Bakery</h3><p class="vb-intro">Customers bring order tickets. Build each cupcake to match, then serve it. Keep an eye on the hearts: if they run out, the customer heads home, but you can always keep baking.</p>
+ <div class="vb-top"><span>❤️ <b class="vb-coins">0</b> heart coins</span><span>Customers: <b class="vb-count">0 / ${ROUND}</b></span>${st.best?`<span>Best day: <b>${st.best}</b></span>`:''}</div>
+ <div class="vb-sceneWrap"><svg class="vb-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The bakery counter with customers waiting"></svg><div class="vb-over"></div></div>
+ <div class="vb-queue" aria-label="Customers waiting"></div><p class="vb-msg" role="status" aria-live="polite"></p>
+ <div class="vb-area"><div class="vb-left"><div class="vb-order"></div><div class="vb-mine"><p class="vb-oh">Your cupcake</p><div class="vb-preview"></div><div class="vb-acts"><button class="vb-go vb-serve" disabled>🧁 Serve</button><button class="btn vb-clear">↺ Start over</button></div></div></div>
+ <div class="vb-bins"><h5>1. Cake</h5><div class="vb-grid">${Object.keys(CAKE).map(k=>btn('data-cake',k,CAKE[k].name,{cake:k})).join('')}</div>
+ <h5>2. Frosting</h5><div class="vb-grid">${Object.keys(FROST).map(k=>btn('data-frost',k,FROST[k].name,{cake:'vanilla',frost:k})).join('')}</div>
+ <h5>3. Toppings <small>(tap again to take one off)</small></h5><div class="vb-grid">${TOPORDER.map(k=>btn('data-top',k,TOPS[k],{cake:'vanilla',frost:'white',tops:[k]})).join('')}</div></div></div>`;
+ el.querySelectorAll('[data-cake]').forEach(b=>b.onclick=()=>{cur.cake=b.dataset.cake;drawBuild()});
+ el.querySelectorAll('[data-frost]').forEach(b=>b.onclick=()=>{cur.frost=b.dataset.frost;drawBuild()});
+ el.querySelectorAll('[data-top]').forEach(b=>b.onclick=()=>{const k=b.dataset.top;cur.tops=cur.tops.includes(k)?cur.tops.filter(x=>x!==k):cur.tops.concat(k);drawBuild()});
+ el.querySelector('.vb-serve').onclick=serve;el.querySelector('.vb-clear').onclick=()=>{cur={cake:null,frost:null,tops:[]};drawBuild()};
+ drawBuild();drawScene();showOrder();
+ const ov=$q('.vb-over');ov.innerHTML=`<div class="vb-card"><h3>Ready to open?</h3><p>Ten customers are coming today. Match every order and earn heart coins!</p><button class="vb-go" id="vbOpen">🔑 Open the bakery</button></div>`;$q('#vbOpen').onclick=start;
+ last=performance.now();timer=setInterval(tick,200)}
+function closeBake(){clearInterval(timer);running=false;try{speechSynthesis.cancel()}catch(e){}root=null}
+return{openBake,closeBake,start,serve,pick,diff,describe,cupcake,CAKE,FROST,TOPS,
+ get state(){return{seats,sel,spawned,served,left,coins,ended,running,cur}},set(o){cur=Object.assign({cake:null,frost:null,tops:[]},o);drawBuild()},
+ _tick(sec){if(!running)return;const steps=Math.ceil(sec/.2);for(let i=0;i<steps;i++){last=performance.now()-200;tick()}},_pause(v){paused=v}};
+})();
+
+function openValentine(){curBasket='valentines';show('basket');$('bTitle').textContent="Holiday Basket: Valentine's Day";const b=VD_BOOK;
+  $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div><div class="game" id="vbGame"></div></div>`;
+  const read=()=>{location.hash='book/b-val/from/basket'};$('bOpen').onclick=read;$('bOpen2').onclick=read;
+  VBAKE.openBake($('vbGame'))}
+addEventListener('pagehide',()=>{STUDIO.closeStudio();MRUN.closeRun();TANG.closeTang();CHAIN.closeChain();NYBALL.closeBall();VBAKE.closeBake()});
 $('bBack').onclick=()=>{location.hash=''};
 
-window.__sw={NYBALL,HOLIDAY,standOrder,BOOKS:ALL,GAME,READ,LAB,STUDIO,MRUN,TANG,CHAIN,newPuzzle,minSteps,go:n=>go(n),get pi(){return pi},get pages(){return pages}};
+window.__sw={VBAKE,NYBALL,HOLIDAY,standOrder,BOOKS:ALL,GAME,READ,LAB,STUDIO,MRUN,TANG,CHAIN,newPuzzle,minSteps,go:n=>go(n),get pi(){return pi},get pages(){return pages}};
 route();
 })();
 
