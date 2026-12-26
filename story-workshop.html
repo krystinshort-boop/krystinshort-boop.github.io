@@ -154,6 +154,31 @@ button.bsk:hover svg,.bsk:focus-visible svg{transform:translateY(-4px)}
 .chip i{font-style:normal;color:#8a83a8;font-size:11px}
 .chip.on{background:#ffd21f;transform:scale(1.12)}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sm-pick h4,.sm-h{margin:12px 0 8px;font:900 19px Nunito,Verdana,serif}.sm-pick h4 small{font-weight:700;color:var(--soft);font-size:15px}
+.sm-bgs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.sm-bg{border:3px solid #2b2140;border-radius:12px;background:#fff;padding:4px;display:flex;flex-direction:column;gap:3px;font:800 14px/1.1 Nunito,Verdana,serif;color:#2b2140}
+.sm-bg svg{width:100%;height:auto;border-radius:7px;display:block;border:1px solid #ddd}.sm-bg[aria-pressed="true"]{background:#7c3aed;color:#fff;box-shadow:0 0 0 3px #c4b5fd}
+.sm-bin{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.sm-pcb{border:3px solid #2b2140;border-radius:12px;background:#fff;padding:4px 2px;display:flex;flex-direction:column;align-items:center;font:800 15px Nunito,Verdana,serif;color:#2b2140;min-height:88px}
+.sm-pcb svg{width:56px;height:56px}.sm-pcb:active{transform:scale(.95)}
+.sm-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:52px;background:var(--page);border-radius:12px;padding:6px 10px;margin-bottom:8px;font:800 16px Nunito,Verdana,serif}
+.sm-tools .btn.sm{min-height:44px}.sm-tilt{color:var(--soft)}.sm-tip{color:var(--soft);font-weight:700}
+.btn.red{background:#fee2e2;border-color:#b91c1c;color:#7f1d1d}
+.sm-stageWrap{position:relative}.sm-stage{position:relative;border:5px solid #2b2140;border-radius:14px;overflow:hidden;background:#fff}
+.sm-svg{width:100%;height:auto;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+.sm-pc{cursor:grab;outline:none}.sm-pc:focus-visible{filter:drop-shadow(0 0 6px #2563eb)}.sm-rot{cursor:grab}
+.sm-flash{position:absolute;inset:0;border-radius:14px;background:#fff;opacity:0;pointer-events:none}.sm-flash.on{animation:smflash .35s ease-out}
+@keyframes smflash{0%{opacity:.95}100%{opacity:0}}
+.sm-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.sm-shot{font:900 24px Nunito,Verdana,serif;min-height:72px;padding:6px 26px;border-radius:999px;border:4px solid #2b2140;background:#ef4444;color:#fff;box-shadow:0 6px 0 #7f1d1d;display:inline-flex;align-items:center;gap:10px}
+.sm-shot span{font-size:32px}.sm-shot:active{transform:translateY(4px);box-shadow:0 2px 0 #7f1d1d}.sm-shot:disabled{opacity:.5}
+.sm-count{font:900 26px Nunito,Verdana,serif;background:#2b2140;color:#ffd21f;border-radius:12px;padding:8px 16px;min-width:130px;text-align:center}
+.sm-count.pop{animation:smpop .3s}@keyframes smpop{50%{transform:scale(1.15)}}
+.sm-speed,.sm-onion{font:800 16px Nunito,Verdana,serif;display:inline-flex;align-items:center;gap:6px}.sm-speed select{font:800 16px Nunito,Verdana,serif;min-height:44px;border-radius:10px;border:3px solid #2b2140;padding:0 6px}.sm-onion input{width:24px;height:24px}
+.sm-strip{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:4px}.sm-strip figure{margin:0;flex:0 0 110px;text-align:center;font:800 14px Nunito,Verdana,serif}.sm-strip svg{width:110px;height:auto;border:3px solid #2b2140;border-radius:8px;display:block}
+.sm-over{margin-top:14px}.sm-confirm{margin-top:8px;background:#fff4f4;border:3px solid #b91c1c;border-radius:12px;padding:10px 12px}.sm-confirm p{margin:0 0 8px;font:800 17px Nunito,Verdana,serif}.sm-confirm .btn{margin-right:6px}
+@media (max-width:640px){.sm-bgs{grid-template-columns:repeat(3,minmax(0,1fr))}.sm-shot{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.sm-flash.on,.sm-count.pop{animation:none}}
 .lb-area{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,290px);gap:14px;align-items:start}
 .lb-svg{width:100%;height:auto;display:block;touch-action:manipulation;user-select:none}
 .lb-svg .lb-pegs{pointer-events:none}.lb-svg.placing .lb-pegs{pointer-events:auto}.lb-svg.placing .lb-pcs{pointer-events:none}
@@ -1216,7 +1241,65 @@ const ELEC_BOOK={id:'b-elec',grade:'4',basket:2,title:'Spark! How Electricity Ma
   {t:'Now it\u2019s your turn to be an inventor. In the basket, you will snap pieces onto a circuit board to make a lamp glow, a fan spin, and a buzzer buzz. Try putting lots of things in one line and watch them share the battery. Then see if you can wire them side by side so every one gets full power!',pic:{raw:EZ.board}}]};
 
 
-const ALL=BOOKS.concat([BABE_BOOK,ELEC_BOOK]),BYID=Object.fromEntries(ALL.map(b=>[b.id,b]));
+/* ---------- basket 3: stop motion book + Stop Motion Studio ---------- */
+/* Shared drawings: 6 backgrounds (800 x 500) and 13 pieces (drawn around 0,0, about 120 units tall) */
+const SMART=(()=>{
+const O='stroke="#2b2140" stroke-width="3" stroke-linejoin="round"';
+const BG={
+ park:{name:'Park',svg:`<rect width="800" height="500" fill="#9fdcff"/><circle cx="690" cy="80" r="44" fill="#ffe066"/><ellipse cx="180" cy="90" rx="70" ry="24" fill="#fff"/><ellipse cx="460" cy="70" rx="56" ry="20" fill="#fff"/><path d="M0 300 Q200 250 400 290 T800 280 V500 H0Z" fill="#7bcf5a"/><path d="M0 330 Q400 300 800 330 V500 H0Z" fill="#62b84a"/><path d="M300 500 Q380 420 560 340 L620 340 Q470 430 420 500Z" fill="#e8d3a0"/><g transform="translate(110 330)"><rect x="-8" y="-20" width="16" height="70" fill="#8b5a2b"/><circle cy="-60" r="50" fill="#2f9e44"/></g><g transform="translate(660 360)"><rect x="-60" y="-26" width="120" height="12" rx="4" fill="#b5651d" ${O}/><rect x="-60" y="-6" width="120" height="12" rx="4" fill="#b5651d" ${O}/><path d="M-50 6 v26 M50 6 v26" stroke="#555" stroke-width="6"/></g><ellipse cx="220" cy="440" rx="90" ry="24" fill="#5aa9e6"/>`},
+ street:{name:'Street',svg:`<rect width="800" height="500" fill="#bfe6ff"/><ellipse cx="620" cy="70" rx="70" ry="22" fill="#fff"/>${[[40,'#ffb3a8'],[220,'#ffe08a'],[400,'#b9e3a5'],[580,'#c7b8ff']].map(([x,c])=>`<g transform="translate(${x} 150)"><rect width="150" height="150" fill="${c}" ${O}/><path d="M-10 0 L75 -60 L160 0Z" fill="#c0392b" ${O}/><rect x="58" y="80" width="34" height="70" fill="#8b5a2b" ${O}/><rect x="16" y="30" width="34" height="30" fill="#fff" ${O}/><rect x="100" y="30" width="34" height="30" fill="#fff" ${O}/></g>`).join('')}<rect y="300" width="800" height="40" fill="#cfcfcf"/><rect y="340" width="800" height="130" fill="#555"/><path d="M0 405 H800" stroke="#ffd21f" stroke-width="8" stroke-dasharray="40 30"/><rect y="470" width="800" height="30" fill="#cfcfcf"/>`},
+ house:{name:'Inside a house',svg:`<rect width="800" height="500" fill="#fdebd3"/>${[...Array(16)].map((_,i)=>`<path d="M${i*50+25} 0 V340" stroke="#f6dcbc" stroke-width="16"/>`).join('')}<rect y="340" width="800" height="160" fill="#c98d4e"/>${[...Array(8)].map((_,i)=>`<path d="M${i*100} 340 V500" stroke="#b07a3f" stroke-width="3"/>`).join('')}<rect x="300" y="60" width="200" height="150" fill="#9fdcff" stroke="#fff" stroke-width="12"/><path d="M400 60 V210 M300 135 H500" stroke="#fff" stroke-width="8"/><path d="M290 60 h40 v170 h-40Z M470 60 h40 v170 h-40Z" fill="#e2433b" opacity=".85"/><g transform="translate(620 300)"><rect x="-110" y="-60" width="220" height="70" rx="20" fill="#2f80ed" ${O}/><rect x="-125" y="-20" width="250" height="50" rx="16" fill="#3b8ff0" ${O}/><path d="M-100 30 v16 M100 30 v16" stroke="#2b2140" stroke-width="8"/></g><ellipse cx="280" cy="440" rx="170" ry="40" fill="#ff8fa8" opacity=".8"/><g transform="translate(110 260)"><rect x="-8" y="0" width="16" height="80" fill="#555"/><path d="M-40 0 L40 0 L24 -60 L-24 -60Z" fill="#ffe066" ${O}/></g>`},
+ farm:{name:'Farm',svg:`<rect width="800" height="500" fill="#a9ddff"/><circle cx="110" cy="80" r="40" fill="#ffe066"/><path d="M0 270 Q160 200 330 260 T800 240 V500 H0Z" fill="#a8dc7b"/><path d="M0 320 Q400 290 800 320 V500 H0Z" fill="#7bcf5a"/><g transform="translate(560 140)"><rect width="180" height="150" fill="#c0392b" ${O}/><path d="M-14 0 L90 -70 L194 0Z" fill="#8e2b20" ${O}/><rect x="60" y="70" width="60" height="80" fill="#fff" ${O}/><path d="M60 70 L120 150 M120 70 L60 150" stroke="#c0392b" stroke-width="6"/><rect x="72" y="14" width="36" height="30" fill="#fff" ${O}/></g>${[...Array(9)].map((_,i)=>`<rect x="${20+i*56}" y="300" width="12" height="60" fill="#fff" ${O}/>`).join('')}<path d="M20 316 H490 M20 342 H490" stroke="#fff" stroke-width="8"/><path d="M20 316 H490 M20 342 H490" stroke="#2b2140" stroke-width="1"/><g transform="translate(470 230)"><rect x="-20" y="-120" width="40" height="120" fill="#ccc" ${O}/><path d="M-20 -120 Q0 -150 20 -120Z" fill="#aaa" ${O}/></g>`},
+ classroom:{name:'Classroom',svg:`<rect width="800" height="500" fill="#e6f3ff"/><rect y="360" width="800" height="140" fill="#c9d6e3"/>${[...Array(9)].map((_,i)=>`<path d="M${i*100} 360 L${i*100-60} 500" stroke="#b7c6d6" stroke-width="3"/>`).join('')}<rect x="180" y="50" width="440" height="200" rx="8" fill="#2b5c43" stroke="#8b5a2b" stroke-width="14"/><text x="400" y="130" font-size="40" text-anchor="middle" fill="#fff" font-family="Nunito,Verdana,serif" font-weight="800" opacity=".9">2 + 3 = 5</text><path d="M230 190 h120 M230 215 h80" stroke="#fff" stroke-width="4" opacity=".7"/><rect x="200" y="252" width="400" height="10" fill="#8b5a2b"/><g transform="translate(700 120)"><circle r="40" fill="#fff" ${O}/><path d="M0 0 V-26 M0 0 L18 8" stroke="#2b2140" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(70 110)"><rect x="-40" y="-50" width="80" height="100" fill="#ffd21f" ${O}/><text y="12" font-size="40" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" fill="#2b2140">A</text></g>`},
+ blank:{name:'Blank screen',svg:`<rect width="800" height="500" fill="#ffffff"/>`}};
+const kid=(skin,hair,shirt,pants,girl)=>`<g>${girl?`<path d="M-26 -78 Q-34 -40 -22 -20 L22 -20 Q34 -40 26 -78Z" fill="${hair}"/>`:''}<rect x="-8" y="10" width="7" height="44" rx="3" fill="${pants}" ${O}/><rect x="1" y="10" width="7" height="44" rx="3" fill="${pants}" ${O}/><rect x="-12" y="50" width="12" height="8" rx="3" fill="#2b2140"/><rect x="0" y="50" width="12" height="8" rx="3" fill="#2b2140"/>${girl?`<path d="M-20 -26 H20 L28 18 H-28Z" fill="${shirt}" ${O}/>`:`<rect x="-18" y="-26" width="36" height="42" rx="8" fill="${shirt}" ${O}/>`}<path d="M-18 -20 L-30 10 M18 -20 L30 10" stroke="${skin}" stroke-width="8" stroke-linecap="round"/><circle cy="-50" r="24" fill="${skin}" ${O}/>${girl?`<path d="M-24 -56 Q0 -84 24 -56 Q10 -66 -24 -56Z" fill="${hair}"/>`:`<path d="M-24 -54 Q-22 -80 0 -78 Q22 -80 24 -54 Q10 -66 -24 -54Z" fill="${hair}"/>`}<circle cx="-8" cy="-50" r="3" fill="#222"/><circle cx="8" cy="-50" r="3" fill="#222"/><path d="M-8 -38 q8 7 16 0" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"/></g>`;
+const PC={
+ boy:{name:'Boy',svg:kid('#c68642','#2b1a0e','#2f80ed','#33415c')},
+ girl:{name:'Girl',svg:kid('#f1c27d','#8a4b17','#e2433b','#5b3a8f',1)},
+ car:{name:'Car',svg:`<g><path d="M-70 10 V-14 Q-66 -22 -50 -24 L-30 -50 H30 L50 -24 Q66 -22 70 -14 V10Z" fill="#e2433b" ${O}/><path d="M-24 -44 H-2 V-24 H-40Z M4 -44 H24 L38 -24 H4Z" fill="#bfe6ff" ${O}/><circle cx="-40" cy="12" r="16" fill="#2b2140"/><circle cx="-40" cy="12" r="6" fill="#ccc"/><circle cx="40" cy="12" r="16" fill="#2b2140"/><circle cx="40" cy="12" r="6" fill="#ccc"/><rect x="60" y="-16" width="10" height="8" fill="#ffe066"/></g>`},
+ house:{name:'House',svg:`<g><rect x="-60" y="-40" width="120" height="100" fill="#ffd9a8" ${O}/><path d="M-74 -40 L0 -100 L74 -40Z" fill="#c0392b" ${O}/><rect x="-14" y="10" width="28" height="50" fill="#8b5a2b" ${O}/><rect x="-46" y="-24" width="26" height="24" fill="#bfe6ff" ${O}/><rect x="20" y="-24" width="26" height="24" fill="#bfe6ff" ${O}/></g>`},
+ dog:{name:'Dog',svg:`<g><ellipse cx="0" cy="0" rx="40" ry="22" fill="#c68642" ${O}/><path d="M-30 14 v22 M-14 16 v22 M14 16 v22 M30 14 v22" stroke="#2b2140" stroke-width="8" stroke-linecap="round"/><path d="M38 -6 q20 -20 22 -34" fill="none" stroke="#c68642" stroke-width="8" stroke-linecap="round"/><circle cx="-42" cy="-24" r="20" fill="#c68642" ${O}/><path d="M-56 -36 q-12 14 -2 30" fill="#8b5a2b" ${O}/><circle cx="-46" cy="-28" r="3" fill="#222"/><circle cx="-60" cy="-20" r="4" fill="#222"/></g>`},
+ cat:{name:'Cat',svg:`<g><ellipse cx="4" cy="8" rx="32" ry="20" fill="#f59e0b" ${O}/><path d="M34 4 q24 -6 22 -36" fill="none" stroke="#f59e0b" stroke-width="7" stroke-linecap="round"/><path d="M-18 22 v16 M-4 24 v16 M12 24 v16 M26 22 v16" stroke="#2b2140" stroke-width="7" stroke-linecap="round"/><circle cx="-30" cy="-18" r="20" fill="#f59e0b" ${O}/><path d="M-46 -30 L-44 -50 L-30 -36Z M-14 -30 L-16 -50 L-28 -36Z" fill="#f59e0b" ${O}/><circle cx="-36" cy="-20" r="3" fill="#222"/><circle cx="-24" cy="-20" r="3" fill="#222"/><path d="M-36 -10 q6 4 12 0" fill="none" stroke="#222" stroke-width="2"/></g>`},
+ tree:{name:'Tree',svg:`<g><rect x="-10" y="0" width="20" height="60" fill="#8b5a2b" ${O}/><circle cx="0" cy="-30" r="44" fill="#2f9e44" ${O}/><circle cx="-26" cy="-6" r="26" fill="#3fa34d" ${O}/><circle cx="26" cy="-6" r="26" fill="#3fa34d" ${O}/></g>`},
+ ball:{name:'Ball',svg:`<g><circle r="24" fill="#e2433b" ${O}/><path d="M-24 0 H24 M0 -24 Q14 0 0 24" fill="none" stroke="#fff" stroke-width="4"/></g>`},
+ sun:{name:'Sun',svg:`<g>${[...Array(12)].map((_,i)=>`<path d="M0 -46 V-62" stroke="#f59e0b" stroke-width="7" stroke-linecap="round" transform="rotate(${i*30})"/>`).join('')}<circle r="38" fill="#ffd21f" ${O}/><circle cx="-12" cy="-6" r="4" fill="#2b2140"/><circle cx="12" cy="-6" r="4" fill="#2b2140"/><path d="M-12 10 q12 10 24 0" fill="none" stroke="#2b2140" stroke-width="3" stroke-linecap="round"/></g>`},
+ cloud:{name:'Cloud',svg:`<g><path d="M-60 20 Q-80 20 -76 0 Q-72 -20 -50 -16 Q-46 -44 -16 -40 Q0 -62 26 -44 Q56 -48 58 -18 Q82 -14 76 8 Q72 22 56 20Z" fill="#fff" ${O}/></g>`},
+ flower:{name:'Flower',svg:`<g><path d="M0 0 V60" stroke="#2f9e44" stroke-width="6"/><path d="M0 36 q20 -16 30 -4 q-14 14 -30 4Z" fill="#3fa34d"/>${[...Array(6)].map((_,i)=>`<ellipse cy="-18" rx="11" ry="18" fill="#ff6fa8" ${O} transform="rotate(${i*60})"/>`).join('')}<circle r="12" fill="#ffd21f" ${O}/></g>`},
+ bike:{name:'Bicycle',svg:`<g><circle cx="-38" cy="14" r="26" fill="none" stroke="#2b2140" stroke-width="6"/><circle cx="38" cy="14" r="26" fill="none" stroke="#2b2140" stroke-width="6"/><path d="M-38 14 L-8 14 L22 -20 L-18 -20 Z M-8 14 L-22 -30 M22 -20 L38 14 M22 -20 L18 -36 H32" fill="none" stroke="#2f80ed" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M-32 -32 H-12" stroke="#2b2140" stroke-width="7" stroke-linecap="round"/></g>`},
+ rocket:{name:'Rocket',svg:`<g><path d="M0 -70 Q26 -40 22 20 H-22 Q-26 -40 0 -70Z" fill="#eef2f7" ${O}/><path d="M-22 -6 L-40 30 L-22 22Z M22 -6 L40 30 L22 22Z" fill="#e2433b" ${O}/><circle cy="-24" r="11" fill="#5aa9e6" ${O}/><path d="M-12 22 Q0 56 12 22Z" fill="#ff8a1f" ${O}/></g>`}};
+return{BG,PC}})();
+
+/* ---------- the book (pictures on every other page) ---------- */
+const SMPIC=(()=>{const{BG,PC}=SMART;
+ const sc=(bg,items,alt,extra='')=>`<svg viewBox="0 0 800 500" role="img" aria-label="${alt}" preserveAspectRatio="xMidYMid slice">${BG[bg].svg}${items.map(([k,x,y,s=1,r=0,op=1])=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" opacity="${op}">${PC[k].svg}</g>`).join('')}${extra}</svg>`;
+ const T=(x,y,t,sz=34,c='#2b2140')=>`<text x="${x}" y="${y}" font-size="${sz}" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" fill="${c}" stroke="#fff" stroke-width="7" paint-order="stroke">${t}</text>`;
+ const film=(n,cb)=>`<rect width="800" height="500" fill="#2b2140"/>${[...Array(n)].map((_,i)=>{const w=760/n;return `<g transform="translate(${20+i*w} 120)"><rect width="${w-16}" height="${(w-16)*.62}" fill="#fff8e6" stroke="#ffd21f" stroke-width="4"/>${cb(i,w-16)}</g>`}).join('')}${[...Array(20)].map((_,i)=>`<rect x="${10+i*40}" y="70" width="20" height="24" rx="4" fill="#fff8e6"/><rect x="${10+i*40}" y="${150+ (760/n-16)*.62}" width="20" height="24" rx="4" fill="#fff8e6"/>`).join('')}`;
+ return{
+  cover:`<g transform="translate(150 290)"><rect x="-120" y="-70" width="240" height="160" rx="14" fill="#2b2140"/><rect x="-104" y="-56" width="208" height="132" rx="8" fill="#9fdcff"/><path d="M-104 30 Q0 0 104 30 V76 H-104Z" fill="#7bcf5a"/>${[[-70,.35],[-30,.6],[16,1]].map(([x,o])=>`<g transform="translate(${x} 34) scale(.42)" opacity="${o}">${PC.dog.svg}</g>`).join('')}<circle cx="-112" cy="-90" r="30" fill="#e2433b" stroke="#2b2140" stroke-width="4"/><circle cx="-112" cy="-90" r="12" fill="#fff"/><rect x="60" y="-110" width="64" height="44" rx="8" fill="#555" stroke="#2b2140" stroke-width="4"/><circle cx="92" cy="-88" r="14" fill="#9fdcff" stroke="#2b2140" stroke-width="4"/></g>`,
+  p1:sc('classroom',[['girl',260,370,1.4],['boy',540,370,1.4]],'Two kids in a classroom with a camera, ready to make a movie',`<g transform="translate(400 300)"><rect x="-50" y="-34" width="100" height="68" rx="10" fill="#555" stroke="#2b2140" stroke-width="4"/><circle r="22" fill="#9fdcff" stroke="#2b2140" stroke-width="4"/><path d="M-30 34 L-50 110 M30 34 L50 110 M0 34 V110" stroke="#2b2140" stroke-width="6"/></g>`),
+  p3:`<svg viewBox="0 0 800 500" role="img" aria-label="A strip of film: five pictures of a ball, each one a little farther along">${film(5,(i,w)=>`<g transform="translate(${18+i*((w-36)/4)} ${w*.62-22})">${PC.ball.svg.replace('<g>','<g transform="scale(.7)">')}</g>`)}${T(400,450,'Five pictures. One small move each.',36,'#fff8e6').replace('stroke="#fff"','stroke="#2b2140"')}</svg>`,
+  p5:sc('park',[['dog',200,400,1,0,.25],['dog',300,400,1,0,.45],['dog',400,400,1,0,.7],['dog',500,400,1]],'A dog drawn four times, faint to dark, running a little farther each time',T(400,250,'Play them fast and the dog runs!')),
+  p7:sc('street',[['car',160,400,1],['car',650,400,1,0,.5]],'A car that jumps a long way between two pictures looks jerky',T(400,250,'Big jump = jumpy movie')+`<path d="M250 380 Q400 300 560 380" fill="none" stroke="#e2433b" stroke-width="6" stroke-dasharray="14 10"/><path d="M548 366 l14 16 -20 6" fill="none" stroke="#e2433b" stroke-width="6"/>`),
+  p9:sc('farm',[['tree',220,330,1.6,-14],['tree',420,330,1.6,0],['tree',620,330,1.6,14]],'A tree tilted left, straight and tilted right, like it is swaying in the wind',T(400,90,'Tilt, snap, tilt, snap!')+`<path d="M90 120 q30 -14 60 0 t60 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`),
+  p11:sc('blank',[['rocket',400,330,1.8,0],['cloud',180,420,1.2],['cloud',620,410,1]],'A rocket lifting off from the bottom of the screen',T(400,80,'Your turn, director!',44)+`<path d="M400 470 v-40" stroke="#ff8a1f" stroke-width="16" stroke-linecap="round"/>`)};})();
+const SM_BOOK={id:'b-stop',grade:'4',basket:3,title:'Frame by Frame: The Secret of Stop Motion',color:'#0f766e',
+ coverSpec:{bg:'#ffe9a8',raw:SMPIC.cover},
+ pages:[
+  {h:'Lights, Camera, Click!',t:'Jada and Luis had a big idea for the class movie day. They wanted to make a movie where a toy dog runs across the park all by itself. "But the dog is just a toy," said Luis. "It can\u2019t run." Jada grinned. "It can if we use stop motion."',pic:{raw:SMPIC.p1}},
+  {t:'Stop motion is a way to make still things look like they are moving. You don\u2019t need a robot or magic. All you need is something to move, a camera, and a lot of patience. Here is the secret: a movie is really just a bunch of pictures shown one after another, very fast.'},
+  {h:'One Picture Is a Frame',t:'Each picture in a movie is called a frame. To make a stop motion movie, you set your toy in place and take one picture. Then you move the toy a tiny bit, just a little step, and take another picture. Then you move it a tiny bit more and take another picture.',pic:{raw:SMPIC.p3}},
+  {t:'You keep going. Move, click. Move, click. Move, click. It can feel slow, and that is okay. Every click adds one more frame to your movie. Movie makers who use stop motion sometimes work for a whole day just to make a few seconds of film!'},
+  {h:'Why It Looks Like Moving',t:'When you play the frames fast, something amazing happens. Your eyes and your brain blend the pictures together. Instead of seeing lots of separate pictures, you see one toy dog running across the park. The dog never moved by itself, but it sure looks like it did.',pic:{raw:SMPIC.p5}},
+  {t:'Many stop motion movies show about twelve frames every second. That means a movie that lasts ten seconds needs about one hundred twenty pictures! The more frames you take, the longer your movie will be.'},
+  {h:'Tiny Moves Are Smooth Moves',t:'Jada and Luis tried moving a toy car all the way across the table in one jump. When they played it back, the car just blinked from one side to the other. "That looks jumpy," said Luis. So they tried again, moving the car only a finger-width each time. This time the car rolled smoothly.',pic:{raw:SMPIC.p7}},
+  {t:'Here are some tips the movie makers learned. Keep the camera still, so the background doesn\u2019t jiggle. Make small moves, especially when something is going fast. Look at your last picture before you take the next one, so you can see how far you moved. And if you make a mistake, just take back that one frame and try again.'},
+  {h:'Tilt, Bend and Bounce',t:'Moving things across the screen is only the beginning. You can tilt a tree a little at a time so it sways in the wind. You can tip a car as it rolls over a hill. You can make a ball squash and bounce. Every little change, captured one frame at a time, brings your scene to life.',pic:{raw:SMPIC.p9}},
+  {t:'People have been making stop motion movies for more than one hundred years. In 1933, a movie called King Kong used small models, moved a tiny bit at a time, to make a giant gorilla look like it was climbing a tall building. Today, people make stop motion movies with clay, building bricks, paper cut-outs and even food.'},
+  {h:'Your Turn, Director!',t:'On movie day, Jada and Luis played their film. The toy dog ran, jumped over a ball, and chased a car down the street. The whole class cheered. "How did you do that?" asked their friends. Jada smiled. "One frame at a time."',pic:{raw:SMPIC.p11}},
+  {t:'Now you can be the director. In the basket, you will pick a place, add characters, and snap one picture at a time. Move things just a little between each picture. When you press play, watch your story come to life. Remember the secret: tiny moves, lots of frames, and lots of patience!'}]};
+
+
+const ALL=BOOKS.concat([BABE_BOOK,ELEC_BOOK,SM_BOOK]),BYID=Object.fromEntries(ALL.map(b=>[b.id,b]));
 let toastT=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -1246,13 +1329,14 @@ $('shelfB').insertAdjacentHTML('beforeend',shelfRows(['3','4','5','6']));
 function basketSVG(n,open){const c=['#d9a35f','#c98d4e'];
   let s=`<svg viewBox="0 0 120 96" aria-hidden="true">`;
   if(open&&n===2){s+=`<rect x="30" y="6" width="30" height="40" rx="3" fill="#c2410c" stroke="#2b2140" stroke-width="2" transform="rotate(-10 45 26)"/><path d="M47 12 l-7 12 h6 l-4 12 10 -15 h-6z" fill="#ffd21f" stroke="#2b2140" stroke-width="1.5" transform="rotate(-10 45 26)"/><circle cx="80" cy="26" r="13" fill="#fff3a0" stroke="#2b2140" stroke-width="2"/><path d="M75 28 l2 -5 3 5 2 -5 2 5" fill="none" stroke="#f59e0b" stroke-width="1.5"/><rect x="73" y="38" width="14" height="7" rx="2" fill="#9aa3ad" stroke="#2b2140" stroke-width="2"/>`}
+  else if(open&&n===3){s+=`<rect x="28" y="6" width="30" height="40" rx="3" fill="#0f766e" stroke="#2b2140" stroke-width="2" transform="rotate(-10 43 26)"/><rect x="32" y="14" width="22" height="14" fill="#fff8e6" transform="rotate(-10 43 26)"/><rect x="64" y="14" width="38" height="28" rx="5" fill="#555" stroke="#2b2140" stroke-width="2"/><circle cx="83" cy="28" r="9" fill="#9fdcff" stroke="#2b2140" stroke-width="2"/><rect x="68" y="9" width="10" height="6" rx="2" fill="#e2433b"/>`}
   else if(open){s+=`<rect x="34" y="6" width="30" height="40" rx="3" fill="#1d2b5c" stroke="#2b2140" stroke-width="2" transform="rotate(-10 49 26)"/><rect x="38" y="14" width="22" height="6" fill="#fff" opacity=".8" transform="rotate(-10 49 26)"/><circle cx="80" cy="30" r="12" fill="#fff" stroke="#2b2140" stroke-width="2"/><path d="M73 22q5 8 0 16M87 22q-5 8 0 16" stroke="#e2433b" stroke-width="2" fill="none"/>`}
   else s+=`<path d="M18 40 Q30 18 60 24 Q90 18 102 40 Z" fill="#ffd9e8" stroke="#c9789f" stroke-width="2"/><path d="M30 34 l6 -6 6 6 6 -6 6 6 6 -6 6 6 6 -6 6 6 6 -6 6 6" fill="none" stroke="#fff" stroke-width="2"/>`;
   s+=`<path d="M10 40 H110 L100 92 H20 Z" fill="${c[0]}" stroke="#8b5a2b" stroke-width="3"/>`;
   for(let y=50;y<90;y+=10)s+=`<path d="M${12+(y-40)*.2} ${y} H${108-(y-40)*.2}" stroke="#a8743c" stroke-width="2"/>`;
   for(let x=24;x<100;x+=12)s+=`<path d="M${x} 42 L${x+(x<60?-2:2)} 90" stroke="#b9854a" stroke-width="3"/>`;
   s+=`<path d="M30 40 Q60 -4 90 40" fill="none" stroke="#8b5a2b" stroke-width="5"/></svg>`;return s}
-const BASKETS=[{n:1,name:'Babe Ruth Baseball Coding',lab:'⚾ Baseball Coding',open:true},{n:2,name:'Spark! Electricity and the Snap Circuit Lab',lab:'⚡ Circuit Lab',open:true}].concat([3,4,5,6].map(n=>({n,name:'Coming Soon',open:false})));
+const BASKETS=[{n:1,name:'Babe Ruth Baseball Coding',lab:'⚾ Baseball Coding',open:true},{n:2,name:'Spark! Electricity and the Snap Circuit Lab',lab:'⚡ Circuit Lab',open:true},{n:3,name:'Frame by Frame: Stop Motion Studio',lab:'🎬 Stop Motion',open:true}].concat([4,5,6].map(n=>({n,name:'Coming Soon',open:false})));
 $('bskTop').innerHTML=BASKETS.slice(0,3).map(bk=>bk.open?`<button class="bsk" data-basket="${bk.n}" aria-label="Basket ${bk.n}: ${bk.name}">${basketSVG(bk.n,true)}<span class="lab">${bk.lab}</span></button>`:`<div class="bsk soon" role="img" aria-label="Basket ${bk.n}: coming soon">${basketSVG(bk.n,false)}<span class="lab">Coming Soon</span></div>`).join('');
 $('bskBot').innerHTML=BASKETS.slice(3).map(bk=>`<div class="bsk soon" role="img" aria-label="Basket ${bk.n}: coming soon">${basketSVG(bk.n,false)}<span class="lab">Coming Soon</span></div>`).join('');
 
@@ -1280,7 +1364,7 @@ drawClock();setInterval(drawClock,15000);
 /* ---------- views + routing ---------- */
 const VIEWS=['room','reader','basket'];let backTo='',lastFocus=null;
 function show(v){VIEWS.forEach(x=>$(x).hidden=x!==v);window.scrollTo(0,0)}
-function route(){const h=decodeURIComponent(location.hash.slice(1));READ.stop();if(!/^basket\/2/.test(h))LAB.closeLab();
+function route(){const h=decodeURIComponent(location.hash.slice(1));READ.stop();if(!/^basket\/2/.test(h))LAB.closeLab();if(!/^basket\/3/.test(h))STUDIO.closeStudio();
   let m;if((m=h.match(/^book\/([\w-]+)(?:\/from\/(\w+))?/))&&BYID[m[1]]){openBook(BYID[m[1]],m[2]);return}
   if((m=h.match(/^basket\/(\d)/))){openBasket(+m[1]);return}
   show('room');if(lastFocus){const el=document.querySelector(lastFocus);if(el){el.focus({preventScroll:true});el.scrollIntoView({block:'center'})}}}
@@ -1364,7 +1448,7 @@ function fieldSVG(P,runner,touched,trail){let s=`<svg viewBox="0 0 ${N*CELL} ${N
   return s+'</svg>'}
 const ARR={U:['⬆','Up',[0,-1]],D:['⬇','Down',[0,1]],L:['⬅','Left',[-1,0]],R:['➡','Right',[1,0]]};
 let curBasket=0;
-function openBasket(n){if(n===2){openBasket2();return}if(n!==1){location.hash='';return}curBasket=1;show('basket');$('bTitle').textContent='Basket 1: Babe Ruth Baseball Coding';
+function openBasket(n){if(n===2){openBasket2();return}if(n===3){openBasket3();return}if(n!==1){location.hash='';return}curBasket=1;show('basket');$('bTitle').textContent='Basket 1: Babe Ruth Baseball Coding';
   const b=BABE_BOOK;
   $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div>
    <div class="game"><span class="step" style="background:var(--green)">Step 2: Code the bases</span><h3>Run the Bases Like Babe</h3>
@@ -1578,9 +1662,112 @@ function openBasket2(){curBasket=2;show('basket');$('bTitle').textContent='Baske
   $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div><div class="game" id="lbGame"></div></div>`;
   const read=()=>{location.hash='book/b-elec/from/basket'};$('bOpen').onclick=read;$('bOpen2').onclick=read;
   LAB.openLab($('lbGame'))}
+/* ---------- Stop Motion Studio ---------- */
+const STUDIO=(()=>{const{BG,PC}=SMART;
+const MAXF=600,MAXP=60;
+let S={bg:'park',pcs:[],frames:[],uid:1,fps:6,onion:true};
+try{const s=JSON.parse(localStorage.getItem('swStopMotion')||'null');if(s&&Array.isArray(s.pcs)&&Array.isArray(s.frames))S=Object.assign(S,s)}catch(e){}
+if(!BG[S.bg])S.bg='park';
+let saveT=0;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('swStopMotion',JSON.stringify(S))}catch(e){toastMsg('This computer is out of room to save more frames.')}},150)};
+let sel=null,play=null,drag=null,open=false;
+const snap=()=>({bg:S.bg,p:S.pcs.map(p=>({t:p.t,x:Math.round(p.x),y:Math.round(p.y),r:p.r,s:p.s}))});
+const pieceG=(p,extra='')=>`<g transform="translate(${p.x} ${p.y}) rotate(${p.r}) scale(${p.s})" ${extra}>${PC[p.t].svg}</g>`;
+const sceneSVG=f=>BG[f.bg].svg+f.p.map(p=>pieceG(p)).join('');
+function toastMsg(t){const m=$('smMsg');if(m)m.textContent=t}
+function selHTML(){const sp=S.pcs.find(p=>p.id===sel);if(!sp)return'';const rad=(sp.r-90)*Math.PI/180,R=80*sp.s+26,hx=sp.x+Math.cos(rad)*R,hy=sp.y+Math.sin(rad)*R;
+  return `<g pointer-events="none"><circle cx="${sp.x}" cy="${sp.y}" r="${74*sp.s}" fill="none" stroke="#7c3aed" stroke-width="4" stroke-dasharray="10 8"/><line x1="${sp.x}" y1="${sp.y}" x2="${hx}" y2="${hy}" stroke="#7c3aed" stroke-width="4"/></g><g class="sm-rot" data-rot="${sp.id}" aria-hidden="true"><circle cx="${hx}" cy="${hy}" r="28" fill="#7c3aed" stroke="#fff" stroke-width="4"/><text x="${hx}" y="${hy+9}" font-size="26" text-anchor="middle" fill="#fff" font-weight="900" pointer-events="none">⟳</text></g>`}
+function markSel(){document.querySelectorAll('.sm-pc').forEach(g=>{const on=+g.dataset.id===sel;g.classList.toggle('sel',on);g.setAttribute('aria-label',`${PC[S.pcs.find(p=>p.id===+g.dataset.id).t].name}${on?', selected':''}. Drag to move.`)});const o=$('smSel');if(o)o.innerHTML=selHTML();tools()}
+const cap=(el,id)=>{try{el.setPointerCapture(id)}catch(e){}};
+function stage(){if(!$('smStage'))return;
+  let s=BG[S.bg].svg;
+  if(S.onion&&S.frames.length&&!play){const f=S.frames[S.frames.length-1];s+=`<g opacity=".28" pointer-events="none">${f.p.map(p=>pieceG(p)).join('')}</g>`}
+  s+=S.pcs.map(p=>pieceG(p,`class="sm-pc${sel===p.id?' sel':''}" data-id="${p.id}" role="button" tabindex="0" aria-label="${PC[p.t].name}${sel===p.id?', selected':''}. Drag to move."`)).join('');
+  s+=`<g id="smSel">${selHTML()}</g>`;
+  $('smStage').innerHTML=`<svg viewBox="0 0 800 500" class="sm-svg" id="smSvg" role="group" aria-label="Movie stage, ${BG[S.bg].name}">${s}</svg>`;
+  wireStage();tools()}
+function tools(){const sp=S.pcs.find(p=>p.id===sel);const t=$('smTools');if(!t)return;
+  t.innerHTML=sp?`<b>${PC[sp.t].name}</b><button class="btn sm" data-a="tl" aria-label="Tilt left">↺ Tilt left</button><button class="btn sm" data-a="tr" aria-label="Tilt right">↻ Tilt right</button><button class="btn sm" data-a="t0">Straighten</button><button class="btn sm" data-a="big" aria-label="Make bigger">➕ Bigger</button><button class="btn sm" data-a="small" aria-label="Make smaller">➖ Smaller</button><button class="btn sm" data-a="front">Bring to front</button><button class="btn sm red" data-a="del">🗑 Remove</button><span class="sm-tilt">Tilt: ${Math.round(sp.r)}°</span>`:`<span class="sm-tip">Tap a piece on the stage to move it, tilt it, or change its size.</span>`}
+function counter(){const n=S.frames.length;$('smCount').textContent=play?`Playing frame ${play.i+1} of ${n}`:`Frame ${n}`;$('smCount').setAttribute('aria-label',play?`Playing frame ${play.i+1} of ${n}`:`${n} frames captured`);
+  $('smUndo').disabled=!n||!!play;$('smPlay').disabled=!n;$('smPlay').textContent=play&&!play.paused?'⏸ Pause':play?'▶ Resume':'▶ Play';$('smStop').disabled=!play;$('smReplay').disabled=!n;$('smShot').disabled=!!play||S.frames.length>=MAXF;
+  document.querySelectorAll('#smBgs [data-bg],#smBin [data-pc]').forEach(b=>b.disabled=!!play);
+  const strip=$('smStrip');const last=S.frames.slice(-6);const base=S.frames.length-last.length;
+  strip.innerHTML=last.length?last.map((f,i)=>`<figure><svg viewBox="0 0 800 500" aria-hidden="true">${sceneSVG(f)}</svg><figcaption>${base+i+1}</figcaption></figure>`).join(''):'<p class="sm-tip">Your frames will show up here.</p>'}
+function draw(){stage();counter()}
+function pt(e){const svg=$('smSvg');const m=svg.getScreenCTM().inverse();const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(m);return[q.x,q.y]}
+function wireStage(){const svg=$('smSvg');if(!svg||play)return;
+  svg.addEventListener('pointerdown',e=>{const rot=e.target.closest('.sm-rot'),pc=e.target.closest('.sm-pc');
+    if(rot){const p=S.pcs.find(x=>x.id===+rot.dataset.rot);drag={mode:'rot',p};cap(svg,e.pointerId);e.preventDefault();return}
+    if(pc){const p=S.pcs.find(x=>x.id===+pc.dataset.id);const[x,y]=pt(e);drag={mode:'move',p,dx:p.x-x,dy:p.y-y,moved:false};if(sel!==p.id){sel=p.id;markSel()}cap(svg,e.pointerId);e.preventDefault();return}
+    if(sel){sel=null;markSel()}});
+  svg.addEventListener('pointermove',e=>{if(!drag)return;const[x,y]=pt(e);const p=drag.p;
+    if(drag.mode==='move'){p.x=Math.max(0,Math.min(800,x+drag.dx));p.y=Math.max(0,Math.min(500,y+drag.dy));drag.moved=true}
+    else{let a=Math.atan2(y-p.y,x-p.x)*180/Math.PI+90;if(a>180)a-=360;p.r=Math.round(a)}
+    const g=document.querySelector(`.sm-pc[data-id="${p.id}"]`);if(g)g.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${p.r}) scale(${p.s})`);const o=$('smSel');if(o)o.innerHTML=selHTML();const tt=document.querySelector('.sm-tilt');if(tt)tt.textContent='Tilt: '+Math.round(p.r)+'°'});
+  const end=()=>{if(drag){drag=null;save();stage()}};
+  svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+  svg.addEventListener('keydown',e=>{const pc=e.target.closest('.sm-pc');if(!pc)return;const p=S.pcs.find(x=>x.id===+pc.dataset.id);const st=e.shiftKey?20:6;
+    const k={ArrowLeft:[-st,0],ArrowRight:[st,0],ArrowUp:[0,-st],ArrowDown:[0,st]}[e.key];
+    if(k){p.x=Math.max(0,Math.min(800,p.x+k[0]));p.y=Math.max(0,Math.min(500,p.y+k[1]))}else if(e.key==='['||e.key===','){p.r=tilt(p.r,-10)}else if(e.key===']'||e.key==='.'){p.r=tilt(p.r,10)}else if(e.key==='Enter'||e.key===' '){}else if(e.key==='Delete'||e.key==='Backspace'){act('del');e.preventDefault();return}else return;
+    e.preventDefault();sel=p.id;save();stage();const g=document.querySelector(`.sm-pc[data-id="${p.id}"]`);if(g)g.focus()});
+  svg.addEventListener('focusin',e=>{const pc=e.target.closest('.sm-pc');if(pc&&sel!==+pc.dataset.id){sel=+pc.dataset.id;markSel()}})}
+const tilt=(r,d)=>{let a=r+d;if(a>180)a-=360;if(a<-180)a+=360;return a};
+function act(a){const p=S.pcs.find(x=>x.id===sel);if(!p)return;
+  if(a==='tl')p.r=tilt(p.r,-10);if(a==='tr')p.r=tilt(p.r,10);if(a==='t0')p.r=0;
+  if(a==='big')p.s=Math.min(2.6,+(p.s+.15).toFixed(2));if(a==='small')p.s=Math.max(.35,+(p.s-.15).toFixed(2));
+  if(a==='front'){S.pcs=S.pcs.filter(x=>x!==p);S.pcs.push(p)}
+  if(a==='del'){S.pcs=S.pcs.filter(x=>x!==p);sel=null;toastMsg(`Removed the ${PC[p.t].name.toLowerCase()}.`)}
+  save();stage();if(a!=='del'){const b=document.querySelector(`#smTools [data-a="${a}"]`);if(b)b.focus()}}
+function addPiece(t){if(S.pcs.length>=MAXP){toastMsg('That\u2019s a lot of pieces! Remove some before adding more.');return}
+  const n=S.pcs.length;const p={id:S.uid++,t,x:400+((n*37)%160)-80,y:300+((n*23)%80)-40,r:0,s:1};S.pcs.push(p);sel=p.id;save();stage();toastMsg(`Added a ${PC[t].name.toLowerCase()}. Drag it where you want it.`)}
+let ac=null;function shutter(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t=ac.currentTime;const b=ac.createBuffer(1,ac.sampleRate*.08,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=.25;s.buffer=b;s.connect(g).connect(ac.destination);s.start(t)}catch(e){}}
+function shoot(){if(play||S.frames.length>=MAXF)return;S.frames.push(snap());save();shutter();
+  const f=$('smFlash');if(f&&!reduce){f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
+  const c=$('smCount');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');
+  toastMsg(S.frames.length===1?'📸 Frame 1 captured! Now move something a tiny bit and take the next picture.':`📸 Frame ${S.frames.length} captured.`);stage();counter()}
+function undo(){if(!S.frames.length||play)return;S.frames.pop();save();toastMsg(S.frames.length?`Deleted the last frame. You\u2019re back to frame ${S.frames.length}.`:'Deleted the last frame. No frames yet.');draw()}
+function showFrame(i){const f=S.frames[i];$('smStage').innerHTML=`<svg viewBox="0 0 800 500" class="sm-svg playing" role="img" aria-label="Playing frame ${i+1} of ${S.frames.length}">${sceneSVG(f)}</svg>`;counter()}
+function tick(){if(!play||play.paused)return;showFrame(play.i);play.t=setTimeout(()=>{if(!play)return;if(play.i>=S.frames.length-1){stop(true);return}play.i++;tick()},1000/S.fps)}
+function startPlay(from0){if(!S.frames.length)return;if(play){clearTimeout(play.t)}sel=null;play={i:0,paused:false,t:0};if(!from0&&false)play.i=0;tick();toastMsg('🎬 Playing your movie!')}
+function togglePlay(){if(!play){startPlay(true);return}if(play.paused){play.paused=false;toastMsg('🎬 Playing.');tick()}else{play.paused=true;clearTimeout(play.t);toastMsg('⏸ Paused on frame '+(play.i+1)+'.');counter()}}
+function stop(ended){if(!play)return;clearTimeout(play.t);play=null;if(open){toastMsg(ended?'🎬 The end! Press Replay to watch again, or keep adding frames.':'⏹ Stopped. Keep building your movie.');draw()}}
+function openStudio(el){open=true;sel=null;
+  el.innerHTML=`<span class="step" style="background:var(--green)">Step 2: Make a movie</span><h3>Stop Motion Studio</h3>
+   <p class="how">Pick a place, add pieces, and press the camera. Then move or tilt something <b>just a little</b> and press the camera again. Press <b>Play</b> to watch your movie!</p>
+   <div class="sm-pick"><h4>1. Pick a place</h4><div class="sm-bgs" id="smBgs">${Object.entries(BG).map(([k,b])=>`<button class="sm-bg" data-bg="${k}" aria-pressed="${S.bg===k}"><svg viewBox="0 0 800 500" aria-hidden="true">${b.svg}</svg><span>${b.name}</span></button>`).join('')}</div></div>
+   <div class="sm-pick"><h4>2. Add pieces <small>(as many as you want)</small></h4><div class="sm-bin" id="smBin">${Object.entries(PC).map(([k,p])=>`<button class="sm-pcb" data-pc="${k}" aria-label="Add a ${p.name.toLowerCase()}"><svg viewBox="-80 -90 160 160" aria-hidden="true">${p.svg}</svg><span>${p.name}</span></button>`).join('')}</div></div>
+   <h4 class="sm-h">3. Move, tilt, snap!</h4>
+   <div class="sm-tools" id="smTools"></div>
+   <div class="sm-stageWrap"><div class="sm-stage" id="smStage"></div><div class="sm-flash" id="smFlash"></div></div>
+   <div class="sm-bar"><button class="sm-shot" id="smShot" aria-label="Take a picture. Captures one frame."><span aria-hidden="true">📷</span> Take picture</button><div class="sm-count" id="smCount" role="status">Frame 0</div>
+    <button class="btn" id="smUndo">⌫ Delete last frame</button></div>
+   <div class="sm-bar"><button class="btn go" id="smPlay">▶ Play</button><button class="btn" id="smStop">⏹ Stop</button><button class="btn" id="smReplay">🔁 Replay</button>
+    <label class="sm-speed">Speed <select id="smFps"><option value="3">Slow</option><option value="6">Medium</option><option value="10">Fast</option></select></label>
+    <label class="sm-onion"><input type="checkbox" id="smOnion" ${S.onion?'checked':''}> Show last frame (faint)</label></div>
+   <div class="msg" id="smMsg" role="status" aria-live="polite">Tip: tiny moves make smooth movies.</div>
+   <div class="sm-strip" id="smStrip" aria-label="Your last frames"></div>
+   <div class="sm-over" id="smOverWrap"><button class="btn sm red" id="smOver">Start over</button><div class="sm-confirm" id="smConfirm" hidden role="alertdialog" aria-labelledby="smConfirmT"><p id="smConfirmT"></p><button class="btn sm red" id="smYes">Yes, erase my movie</button><button class="btn sm" id="smNo">No, keep it</button></div></div>`;
+  $('smFps').value=String(S.fps);
+  $('smBgs').onclick=e=>{const b=e.target.closest('[data-bg]');if(!b||play)return;S.bg=b.dataset.bg;save();document.querySelectorAll('#smBgs [data-bg]').forEach(x=>x.setAttribute('aria-pressed',x===b));stage();toastMsg(`Now filming at the ${BG[S.bg].name.toLowerCase()}.`)};
+  $('smBin').onclick=e=>{const b=e.target.closest('[data-pc]');if(!b||play)return;addPiece(b.dataset.pc)};
+  $('smTools').onclick=e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a)};
+  $('smShot').onclick=shoot;$('smUndo').onclick=undo;$('smPlay').onclick=togglePlay;$('smStop').onclick=()=>stop(false);$('smReplay').onclick=()=>startPlay(true);
+  $('smFps').onchange=e=>{S.fps=+e.target.value;save()};
+  $('smOnion').onchange=e=>{S.onion=e.target.checked;save();stage()};
+  $('smOver').onclick=()=>{const c=$('smConfirm');if(!S.frames.length&&!S.pcs.length){toastMsg('Nothing to erase yet!');return}$('smConfirmT').textContent=S.frames.length?`Erase all ${S.frames.length} frame${S.frames.length>1?'s':''} and clear the stage? This can\u2019t be undone.`:'Clear all the pieces off the stage?';c.hidden=false;$('smNo').focus()};
+  $('smNo').onclick=()=>{$('smConfirm').hidden=true;$('smOver').focus();toastMsg('Phew! Your movie is safe.')};
+  $('smYes').onclick=()=>{stop(false);S.frames=[];S.pcs=[];sel=null;save();$('smConfirm').hidden=true;draw();toastMsg('All clear. Pick a place and start a new movie!')};
+  draw()}
+function closeStudio(){open=false;if(play){clearTimeout(play.t);play=null}drag=null}
+return{openStudio,closeStudio,S:()=>S,shoot,undo,stopPlay:()=>stop(false)}})();
+
+function openBasket3(){curBasket=3;show('basket');$('bTitle').textContent='Basket 3: Frame by Frame';const b=SM_BOOK;
+  $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div><div class="game" id="smGame"></div></div>`;
+  const read=()=>{location.hash='book/b-stop/from/basket'};$('bOpen').onclick=read;$('bOpen2').onclick=read;
+  STUDIO.openStudio($('smGame'))}
+addEventListener('pagehide',()=>STUDIO.closeStudio());
 $('bBack').onclick=()=>{location.hash=''};
 
-window.__sw={BOOKS:ALL,GAME,READ,LAB,newPuzzle,minSteps,go:n=>go(n),get pi(){return pi},get pages(){return pages}};
+window.__sw={BOOKS:ALL,GAME,READ,LAB,STUDIO,newPuzzle,minSteps,go:n=>go(n),get pi(){return pi},get pages(){return pages}};
 route();
 })();
 
