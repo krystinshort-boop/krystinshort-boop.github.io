@@ -78,6 +78,7 @@ h1,h2,h3{margin:0;line-height:1.1}
 button.bsk:hover svg,.bsk:focus-visible svg{transform:translateY(-4px)}
 .bsk .lab{font:900 14px/1.1 Nunito,Verdana,serif;background:#fff;border:3px solid var(--dark);border-radius:8px;padding:3px 8px;margin-top:-6px;text-align:center}
 .bsk.soon .lab{background:#f3f0e8;color:#6b6280;border-style:dashed}
+.bsk.hol .lab small{display:block;font-size:12px;font-weight:800;margin-top:2px}.bsk.soon.hol{cursor:pointer}.bsk.hol .lab{border-color:#c2410c}
 /* floor */
 .floor{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:0;padding:26px 10px 22px;min-height:170px;border-top:12px solid #c98a4b;background:repeating-linear-gradient(90deg,#e6bb7f 0 70px,#ddb072 70px 72px,#ebc48c 72px 140px,#ddb072 140px 142px)}
 .rug{width:min(560px,70%)}
@@ -1582,8 +1583,34 @@ function basketSVG(n,open){const c=['#d9a35f','#c98d4e'];
   for(let x=24;x<100;x+=12)s+=`<path d="M${x} 42 L${x+(x<60?-2:2)} 90" stroke="#b9854a" stroke-width="3"/>`;
   s+=`<path d="M30 40 Q60 -4 90 40" fill="none" stroke="#8b5a2b" stroke-width="5"/></svg>`;return s}
 const BASKETS=[{n:1,name:'Babe Ruth Baseball Coding',lab:'⚾ Baseball Coding',open:true},{n:2,name:'Spark! Electricity and the Snap Circuit Lab',lab:'⚡ Circuit Lab',open:true},{n:3,name:'Frame by Frame: Stop Motion Studio',lab:'🎬 Stop Motion',open:true},{n:4,name:'Down It Goes! Gravity Marble Run',lab:'⚪ Marble Run',open:true},{n:5,name:'One Thing Leads to Another: Chain Reaction',lab:'🚩 Chain Reaction',open:true},{n:6,name:'Tangram Tales',lab:'🔺 Tangrams',open:true}];
-$('bskTop').innerHTML=BASKETS.slice(0,3).map(bk=>bk.open?`<button class="bsk" data-basket="${bk.n}" aria-label="Basket ${bk.n}: ${bk.name}">${basketSVG(bk.n,true)}<span class="lab">${bk.lab}</span></button>`:`<div class="bsk soon" role="img" aria-label="Basket ${bk.n}: coming soon">${basketSVG(bk.n,false)}<span class="lab">Coming Soon</span></div>`).join('');
-$('bskBot').innerHTML=BASKETS.slice(3).map(bk=>bk.open?`<button class="bsk" data-basket="${bk.n}" aria-label="Basket ${bk.n}: ${bk.name}">${basketSVG(bk.n,true)}<span class="lab">${bk.lab}</span></button>`:`<div class="bsk soon" role="img" aria-label="Basket ${bk.n}: coming soon">${basketSVG(bk.n,false)}<span class="lab">Coming Soon</span></div>`).join('');
+/* ---------- holiday basket rotation: only spot #1 changes ---------- */
+const HOLIDAY=(()=>{
+const DAY=864e5,mid=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
+function thanksgiving(y){const first=new Date(y,10,1),off=(4-first.getDay()+7)%7;return new Date(y,10,1+off+21)}
+/* open:false = Coming Soon until that holiday's own prompt adds its book and activity */
+const LIST=[
+ {id:'halloween',name:'Halloween',emoji:'🎃',date:y=>new Date(y,9,31),open:false},
+ {id:'thanksgiving',name:'Thanksgiving',emoji:'🦃',date:thanksgiving,open:false},
+ {id:'christmas',name:'Christmas',emoji:'🎄',date:y=>new Date(y,11,25),open:false},
+ {id:'valentines',name:"Valentine's Day",emoji:'💝',date:y=>new Date(y,1,14),open:false},
+ {id:'stpatricks',name:"St. Patrick's Day",emoji:'🍀',date:y=>new Date(y,2,17),open:false},
+ {id:'easter',name:'Easter',emoji:'🐣',date:easter,open:false},
+ {id:'july4',name:'Fourth of July',emoji:'🎆',date:y=>new Date(y,6,4),open:false},
+ {id:'newyear',name:"New Year's",emoji:'🎉',date:y=>new Date(y,0,1),start:y=>new Date(y-1,11,26),open:false}];
+function windows(y){return LIST.map(h=>{const d=h.date(y);return{h,day:d,start:h.start?h.start(y):new Date(d.getFullYear(),d.getMonth(),d.getDate()-21),end:d}})}
+function today(){try{const q=new URLSearchParams(location.search).get('date');if(q&&/^\d{4}-\d{2}-\d{2}$/.test(q)){const[a,b,c]=q.split('-').map(Number);return new Date(a,b-1,c)}}catch(e){}return mid(new Date())}
+/* the holiday whose window contains the date; if two windows overlap (an early Easter and St. Patrick's Day), the sooner holiday wins */
+function active(d){d=mid(d||today());const y=d.getFullYear();let best=null;[y-1,y,y+1].forEach(yy=>windows(yy).forEach(w=>{if(d>=w.start&&d<=w.end&&(!best||w.end<best.end))best=w}));return best}
+return{LIST,easter,thanksgiving,windows,active,today}})();
+function holidaySVG(h){return basketSVG(0,false).replace('</svg>',`<text x="60" y="36" font-size="30" text-anchor="middle">${h.emoji}</text></svg>`)}
+function basketTile(bk,pos){if(bk.holiday){const h=bk.holiday;return h.open?`<button class="bsk hol" data-holiday="${h.id}" aria-label="Basket ${pos}: ${esc(h.name)} holiday basket">${holidaySVG(h)}<span class="lab">${h.emoji} ${esc(h.name)}</span></button>`:`<button class="bsk soon hol" data-holiday="${h.id}" aria-label="Basket ${pos}: ${esc(h.name)} holiday basket, coming soon">${holidaySVG(h)}<span class="lab">${h.emoji} ${esc(h.name)}<small>Coming Soon</small></span></button>`}
+  return bk.open?`<button class="bsk" data-basket="${bk.n}" aria-label="Basket ${pos}: ${bk.name}">${basketSVG(bk.n,true)}<span class="lab">${bk.lab}</span></button>`:`<div class="bsk soon" role="img" aria-label="Basket ${pos}: coming soon">${basketSVG(bk.n,false)}<span class="lab">Coming Soon</span></div>`}
+/* stand order: #1 Tangram Tales (or the holiday basket), #2-#5 unchanged, #6 Babe Ruth */
+function standOrder(){const by=n=>BASKETS.find(b=>b.n===n),w=HOLIDAY.active();return[w?{holiday:w.h}:by(6),by(2),by(3),by(4),by(5),by(1)]}
+function drawStand(){const o=standOrder();$('bskTop').innerHTML=o.slice(0,3).map((bk,i)=>basketTile(bk,i+1)).join('');$('bskBot').innerHTML=o.slice(3).map((bk,i)=>basketTile(bk,i+4)).join('');drawStand.key=HOLIDAY.today().toDateString()}
+drawStand();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&drawStand.key!==HOLIDAY.today().toDateString())drawStand()});
 
 $('chair').innerHTML=`<svg viewBox="0 0 160 190" aria-hidden="true"><path d="M30 20 Q30 6 44 6 H96 Q110 6 110 20 V110 H30Z" fill="#5b3a24" stroke="#3e2615" stroke-width="4"/>
  ${[46,62,78,94].map(x=>`<rect x="${x-4}" y="22" width="8" height="80" rx="3" fill="#7a4e30"/>`).join('')}
@@ -1615,6 +1642,7 @@ function route(){const h=decodeURIComponent(location.hash.slice(1));READ.stop();
   show('room');if(lastFocus){const el=document.querySelector(lastFocus);if(el){el.focus({preventScroll:true});el.scrollIntoView({block:'center'})}}}
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(b){lastFocus=`[data-book="${b.dataset.book}"]`;location.hash='book/'+b.dataset.book;return}
+  const hk=e.target.closest('[data-holiday]');if(hk){const h=HOLIDAY.LIST.find(x=>x.id===hk.dataset.holiday);if(h&&!h.open){toast(`The ${h.name} basket is coming soon! Check back for a holiday book and activity.`);return}}
   const k=e.target.closest('[data-basket]');if(k){const n=+k.dataset.basket;if(!BASKETS.some(b=>b.n===n&&b.open)){toast('Basket '+n+' is coming soon! New makerspace ideas are on the way.');return}lastFocus=`[data-basket="${n}"]`;location.hash='basket/'+n}});
 
 /* ---------- reader ---------- */
@@ -1693,7 +1721,7 @@ function fieldSVG(P,runner,touched,trail){let s=`<svg viewBox="0 0 ${N*CELL} ${N
   return s+'</svg>'}
 const ARR={U:['⬆','Up',[0,-1]],D:['⬇','Down',[0,1]],L:['⬅','Left',[-1,0]],R:['➡','Right',[1,0]]};
 let curBasket=0;
-function openBasket(n){if(n===2){openBasket2();return}if(n===3){openBasket3();return}if(n===4){openBasket4();return}if(n===6){openBasket6();return}if(n===5){openBasket5();return}if(n!==1){location.hash='';return}curBasket=1;show('basket');$('bTitle').textContent='Basket 1: Babe Ruth Baseball Coding';
+function openBasket(n){if(n===2){openBasket2();return}if(n===3){openBasket3();return}if(n===4){openBasket4();return}if(n===6){openBasket6();return}if(n===5){openBasket5();return}if(n!==1){location.hash='';return}curBasket=1;show('basket');$('bTitle').textContent='Basket 6: Babe Ruth Baseball Coding';
   const b=BABE_BOOK;
   $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div>
    <div class="game"><span class="step" style="background:var(--green)">Step 2: Code the bases</span><h3>Run the Bases Like Babe</h3>
@@ -2335,7 +2363,7 @@ function solveOne(){const n=S.slots.findIndex(s=>s.by<0);if(n<0)return false;con
   for(let f=0;f<2;f++)for(let k=0;k<8;k++)if(sameShape(local(PCS[i].t,k,f),s.rel)){Object.assign(S.pcs[i],{k,f,x:s.c[0]+.2,y:s.c[1]-.2});place(i);trySnap(i);save();return i}return false}
 return{openTang,closeTang,PUZ,PCS,S:()=>S,sel:()=>sel,pts,local,sameShape,solveOne,slots:()=>S.slots,go}})();
 
-function openBasket6(){curBasket=6;show('basket');$('bTitle').textContent='Basket 6: Tangram Tales';const b=TG_BOOK;
+function openBasket6(){curBasket=6;show('basket');$('bTitle').textContent='Basket 1: Tangram Tales';const b=TG_BOOK;
   $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div><div class="game" id="tgGame"></div></div>`;
   const read=()=>{location.hash='book/b-tan/from/basket'};$('bOpen').onclick=read;$('bOpen2').onclick=read;
   TANG.openTang($('tgGame'))}
@@ -2565,7 +2593,7 @@ function openBasket5(){curBasket=5;show('basket');$('bTitle').textContent='Baske
 addEventListener('pagehide',()=>{STUDIO.closeStudio();MRUN.closeRun();TANG.closeTang();CHAIN.closeChain()});
 $('bBack').onclick=()=>{location.hash=''};
 
-window.__sw={BOOKS:ALL,GAME,READ,LAB,STUDIO,MRUN,TANG,CHAIN,newPuzzle,minSteps,go:n=>go(n),get pi(){return pi},get pages(){return pages}};
+window.__sw={HOLIDAY,standOrder,BOOKS:ALL,GAME,READ,LAB,STUDIO,MRUN,TANG,CHAIN,newPuzzle,minSteps,go:n=>go(n),get pi(){return pi},get pages(){return pages}};
 route();
 })();
 
