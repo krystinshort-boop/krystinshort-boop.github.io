@@ -154,6 +154,28 @@ button.bsk:hover svg,.bsk:focus-visible svg{transform:translateY(-4px)}
 .chip i{font-style:normal;color:#8a83a8;font-size:11px}
 .chip.on{background:#ffd21f;transform:scale(1.12)}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lb-area{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,290px);gap:14px;align-items:start}
+.lb-svg{width:100%;height:auto;display:block;touch-action:manipulation;user-select:none}
+.lb-svg .lb-pegs{pointer-events:none}.lb-svg.placing .lb-pegs{pointer-events:auto}.lb-svg.placing .lb-pcs{pointer-events:none}
+.lb-peg .dot{fill:transparent}.lb-svg.placing .lb-peg .dot{fill:#7c3aed;opacity:.3}.lb-peg.sel .dot{fill:#7c3aed!important;opacity:1!important}
+.lb-peg,.lb-pc{cursor:pointer;outline:none}.lb-peg:focus-visible .dot{fill:#2563eb!important;opacity:1!important}.lb-pc:focus-visible>g:first-child{filter:drop-shadow(0 0 5px #2563eb) drop-shadow(0 0 3px #2563eb)}
+.lb-pc.fixed{cursor:default}
+.lb-hint{font-weight:800;color:var(--soft);margin:6px 0 0;min-height:1.4em}
+.lb-side h4,.lb-mis h4{margin:0 0 8px;font:900 17px Nunito,Verdana,serif}
+.lb-tray{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.lb-part{min-height:48px;border:3px solid var(--pc,#2b2140);border-radius:12px;background:#fff;font:800 15px/1.1 Nunito,Verdana,serif;display:flex;align-items:center;gap:6px;padding:4px 8px;text-align:left;color:#2b2140}
+.lb-part[aria-pressed="true"]{background:var(--pc);color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.lb-part.pick{grid-column:1/-1;--pc:#2b2140}.lb-part .ic{font-size:20px}
+.lb-side .ctl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.lb-mis{margin-top:12px}.lb-mis ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px}
+.lb-mis li{background:var(--page);border-radius:10px;padding:6px 10px;font-weight:800}.lb-mis li small{display:block;font-weight:600;color:var(--soft)}.lb-mis li.done{background:#e8f8ec}
+@keyframes lbspin{to{transform:rotate(360deg)}}.lb-spin{animation:lbspin linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes lbring{50%{opacity:.15}}.lb-ring{animation:lbring ease-in-out infinite}
+@keyframes lbnote{from{transform:translateY(0);opacity:1}to{transform:translateY(-22px);opacity:0}}.lb-note{animation:lbnote linear infinite}
+@keyframes lbflash{50%{fill:#ffe4ea}}.lb-flash{animation:lbflash steps(2) infinite}
+@media (prefers-reduced-motion:reduce){.lb-spin,.lb-ring,.lb-note,.lb-flash{animation:none}}
+@media (max-width:860px){.lb-area{grid-template-columns:1fr}}
+@media (max-width:520px){#lbGame{padding:10px 6px}#lbGame>h3,#lbGame>.how,#lbGame>.step,.lb-side,.lb-mis,#lbGame .msg,.lb-hint{margin-left:6px;margin-right:6px}#bBody .bWrap{margin-left:-6px;margin-right:-6px}}
 .msg{margin-top:10px;font:800 18px Nunito,Verdana,serif;min-height:1.5em;border-radius:12px;padding:8px 12px;background:var(--page)}
 .msg.good{background:#d9f7e4;color:#0f5d2c}
 .msg.oops{background:#ffe8d6;color:#8a3b00}
@@ -494,6 +516,7 @@ function pic(spec,W=400,H=260){if(!spec)return'';let s=bg(spec.bg,W,H);
 function wrap(t,max){const w=t.split(' '),out=[];let l='';w.forEach(x=>{if((l+' '+x).trim().length>max){out.push(l.trim());l=x}else l+=' '+x});if(l.trim())out.push(l.trim());return out}
 function cover(b,small){const W=300,H=400,c=b.coverSpec;let s=bg(c.bg,W,H);
   (c.items||[]).forEach(it=>{const[k,x,y,sc=1,o={},flip]=it;const f=PART[k];if(f)s+=g(x,y,sc,f(o),flip)});
+  if(c.raw)s+=c.raw;
   const lines=wrap(b.title,b.title.length>26?16:14),sz=lines.length>2?30:36,band=lines.length*sz*1.05+26;
   s+=R(14,14,W-28,band,b.color||'#2f74d0','rx="16" stroke="#fff" stroke-width="5"');
   lines.forEach((l,i)=>s+=`<text x="${W/2}" y="${14+20+sz*.82+i*sz*1.05}" font-size="${sz}" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" fill="#fff">${l}</text>`);
@@ -1145,7 +1168,55 @@ const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const GRADES=[['K','Kindergarten','#ef4444'],['1','1st Grade','#ff8a1f'],['2','2nd Grade','#e0a800'],['3','3rd Grade','#22b45a'],['4','4th Grade','#2f80ed'],['5','5th Grade','#8b5cf6'],['6','6th Grade','#ff4fa3']];
 const GNAME=Object.fromEntries(GRADES.map(g=>[g[0],g[1]])),GCOL=Object.fromEntries(GRADES.map(g=>[g[0],g[2]]));
-const ALL=BOOKS.concat([BABE_BOOK]),BYID=Object.fromEntries(ALL.map(b=>[b.id,b]));
+/* ---------- basket 2: electricity book + Snap Circuit Lab ---------- */
+/* Book pictures: plain SVG, 400 x 260 */
+const EZ=(()=>{
+const OLs='stroke="#2b2140" stroke-width="3"';
+const svg=(alt,inner,bgc='#fff8e6')=>`<svg viewBox="0 0 400 260" role="img" aria-label="${alt}" preserveAspectRatio="xMidYMid meet"><rect width="400" height="260" fill="${bgc}"/>${inner}</svg>`;
+const T=(x,y,t,sz=16,c='#2b2140',ex='')=>`<text x="${x}" y="${y}" font-size="${sz}" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" fill="${c}" stroke="#fff" stroke-width="4" paint-order="stroke" ${ex}>${t}</text>`;
+const bat=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-46" y="-18" width="86" height="36" rx="8" fill="#2b2140"/><rect x="-46" y="-18" width="30" height="36" rx="8" fill="#ffb400"/><rect x="-26" y="-18" width="10" height="36" fill="#ffb400"/><rect x="40" y="-8" width="9" height="16" rx="3" fill="#9aa3ad" ${OLs}/><text x="22" y="7" font-size="20" fill="#fff" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900">+</text><text x="-32" y="8" font-size="22" fill="#2b2140" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900">−</text></g>`;
+const bulb=(x,y,on=1,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${on?`<circle cy="-16" r="${18+16*on}" fill="#ffe14d" opacity="${.25+.35*on}"/>`:''}<circle cy="-16" r="18" fill="${on?(on>.6?'#fff3a0':'#fde68a'):'#eef2f7'}" ${OLs}/><path d="M-6 -12 l3 -8 3 8 3 -8 3 8" fill="none" stroke="${on?'#f59e0b':'#8b8fa0'}" stroke-width="2"/><rect x="-10" y="0" width="20" height="14" rx="3" fill="#9aa3ad" ${OLs}/></g>`;
+const wire=(d,c='#e2433b')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+const sw=(x,y,closed)=>`<g transform="translate(${x} ${y})"><circle cx="-18" r="6" fill="#9aa3ad" ${OLs}/><circle cx="18" r="6" fill="#9aa3ad" ${OLs}/><path d="M-18 0 L${closed?'18 0':'14 -22'}" stroke="#2b2140" stroke-width="5" stroke-linecap="round"/></g>`;
+const fan=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle r="30" fill="#dff1ff" ${OLs}/>${[0,120,240].map(a=>`<ellipse rx="8" ry="22" cy="-14" fill="#2f80ed" transform="rotate(${a})"/>`).join('')}<circle r="6" fill="#2b2140"/></g>`;
+const buzz=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle r="22" fill="#2b2140"/><circle r="9" fill="#555"/><path d="M30 -16 q10 16 0 32 M40 -24 q16 24 0 48" fill="none" stroke="#e2433b" stroke-width="4" stroke-linecap="round"/></g>`;
+const bolt=(x,y,s=1,c='#ffd21f')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M6 -40 L-14 6 L0 6 L-8 40 L18 -8 L4 -8 Z" fill="${c}" stroke="#2b2140" stroke-width="3" stroke-linejoin="round"/>`;
+const P={
+ what:svg('Storm clouds with lightning, and a balloon making hair stand up',`<rect width="400" height="150" fill="#5b6787"/><ellipse cx="120" cy="60" rx="90" ry="34" fill="#cfd6e6"/><ellipse cx="190" cy="46" rx="70" ry="30" fill="#e6ebf5"/>${bolt(150,120,1.3)}${bolt(230,112,1)}<rect y="150" width="400" height="110" fill="#bfe8a8"/><circle cx="310" cy="190" r="26" fill="#ffd2a8" ${OLs}/>${[...Array(9)].map((_,i)=>`<path d="M${292+i*4.5} 170 l${(i-4)*2} -22" stroke="#7a4a20" stroke-width="3" stroke-linecap="round"/>`).join('')}<ellipse cx="320" cy="112" rx="22" ry="27" fill="#e2433b" ${OLs}/><path d="M320 139 q-6 10 2 16" stroke="#2b2140" stroke-width="2" fill="none"/>${T(310,245,'Static: a balloon pulls on your hair!',15)}`,'#bfe8a8'),
+ dam:svg('Water rushing through a dam makes electricity that travels on power lines to houses',`<rect width="400" height="260" fill="#cdeeff"/><path d="M0 70 H120 L150 230 H0Z" fill="#2f86d6"/><path d="M120 60 H160 L190 230 H150Z" fill="#b8b2a6" stroke="#6b6458" stroke-width="3"/><path d="M190 200 q30 -10 60 0 t60 0 t60 0 V230 H190Z" fill="#5aa9e6"/><rect x="0" y="230" width="400" height="30" fill="#7bcf5a"/>${[240,320].map(x=>`<path d="M${x} 230 V120 M${x-18} 130 H${x+18}" stroke="#555" stroke-width="5"/>`).join('')}<path d="M168 110 Q204 140 240 130 Q280 140 320 130 Q350 140 370 150" fill="none" stroke="#2b2140" stroke-width="2"/><path d="M350 230 V180 L372 162 L394 180 V230Z" fill="#ffd9a8" ${OLs}/><rect x="364" y="196" width="14" height="14" fill="#ffe14d" ${OLs}/>${bolt(204,96,.5)}${T(200,30,'Moving water spins a machine that makes electricity',15)}`),
+ battery:svg('A battery with a plus end and a minus end',`${bat(200,130,2.4)}${T(96,215,'− end',20)}${T(312,215,'+ end',20)}${T(200,40,'Energy is stored inside',18)}`),
+ loop:svg('A closed circuit: wires go from the battery, through a bulb, and back to the battery, so the bulb lights',`${wire('M90 190 H60 V70 H185')}${wire('M215 70 H340 V190 H310','#2b2140')}${bat(200,190,1.6)}${bulb(200,84,1,1.4)}${T(200,245,'A complete loop: the bulb lights!',17)}`),
+ sw:svg('Two circuits with switches. The open switch leaves a gap and the bulb is off. The closed switch completes the loop and the bulb is on.',`<line x1="200" y1="10" x2="200" y2="250" stroke="#d6c9a8" stroke-width="3" stroke-dasharray="8 8"/>${[[0,0],[200,1]].map(([dx,on])=>`<g transform="translate(${dx} 0)">${wire('M60 190 H30 V70 H85')}${wire('M115 70 H170 V130','#2b2140')}${wire('M170 160 V190 H140','#2b2140')}${bat(100,190,1.1)}${bulb(100,84,on,1.1)}<g transform="translate(170 145) rotate(90)">${sw(0,0,on)}</g>${T(100,240,on?'Closed: ON':'Open: OFF',17)}</g>`).join('')}`),
+ conduct:svg('Inside a wire is copper metal, which lets electricity flow. Outside is plastic, which keeps it in.',`<rect x="40" y="70" width="320" height="44" rx="22" fill="#e2433b" ${OLs}/><rect x="250" y="80" width="140" height="24" rx="12" fill="#d98b3a" ${OLs}/>${T(150,60,'Plastic outside = insulator',15)}${T(320,140,'Copper inside = conductor',15)}<g transform="translate(70 200)"><rect x="-20" y="-14" width="70" height="12" rx="6" fill="#b8c0cc" ${OLs}/><circle cx="-24" cy="-8" r="12" fill="#b8c0cc" ${OLs}/></g><rect x="140" y="182" width="40" height="22" rx="5" fill="#ff9ec4" ${OLs}/><rect x="220" y="178" width="70" height="18" rx="4" fill="#c9965a" ${OLs}/><circle cx="330" cy="190" r="14" fill="#c9a36a" ${OLs}/><circle cx="330" cy="190" r="4" fill="#2b2140"/>${T(70,240,'spoon: yes',14)}${T(160,240,'eraser: no',14)}${T(255,240,'wood: no',14)}${T(330,240,'key ring: yes',14)}`),
+ loads:svg('Electricity can make light, motion and sound',`${bulb(80,140,1,1.6)}${fan(200,120,1.2)}${buzz(310,120,1.2)}${T(80,210,'light',18)}${T(200,210,'motion',18)}${T(320,210,'sound',18)}${T(200,40,'Energy changes form',18)}`),
+ series:svg('A series circuit: three bulbs in one line share the battery, so each glows dimly',`${wire('M120 210 H40 V80 H90')}${wire('M114 80 H170')}${wire('M194 80 H250')}${wire('M274 80 H360 V210 H170','#2b2140')}${bat(145,210,1.3)}${bulb(102,92,.33,1.1)}${bulb(182,92,.33,1.1)}${bulb(262,92,.33,1.1)}${T(200,150,'One path. Three bulbs share it.',16)}`),
+ parallel:svg('A parallel circuit: each bulb has its own path to the battery, so each glows brightly',`${wire('M60 215 H30 V50 H370')}${wire('M110 215 H370','#2b2140')}${[130,230,330].map(x=>wire(`M${x} 50 V80`)+wire(`M${x} 112 V215`,'#2b2140')).join('')}${bat(85,215,1.2)}${[130,230,330].map(x=>bulb(x,110,1,1.05)).join('')}${T(230,175,'Each bulb has its own path.',16)}`),
+ short:svg('A short circuit: a wire goes straight from one end of the battery to the other, and the battery gets hot',`${wire('M110 150 H60 V80 H340 V150 H290')}${bat(200,150,2)}${[0,1,2].map(i=>`<path d="M${170+i*30} 112 q-8 -14 0 -28" stroke="#e2433b" stroke-width="4" fill="none" stroke-linecap="round"/>`).join('')}<circle cx="330" cy="200" r="24" fill="#e2433b"/>${T(330,210,'!',30,'#fff','stroke="none"')}${T(170,225,'No bulb, just a shortcut. HOT!',17)}`),
+ safety:svg('Safety: never poke wall outlets, keep electricity away from water, and stay away from fallen power lines',`<rect x="40" y="60" width="90" height="120" rx="14" fill="#fff" ${OLs}/><rect x="66" y="90" width="8" height="24" rx="3" fill="#2b2140"/><rect x="96" y="90" width="8" height="24" rx="3" fill="#2b2140"/><path d="M40 60 L130 180 M130 60 L40 180" stroke="#e2433b" stroke-width="8" stroke-linecap="round"/><path d="M200 70 q-30 50 0 80 q30 -30 0 -80Z" fill="#5aa9e6" ${OLs}/>${bolt(232,120,.7)}<path d="M180 60 L260 180" stroke="#e2433b" stroke-width="8" stroke-linecap="round"/><path d="M300 180 V70 M282 80 H318" stroke="#555" stroke-width="6"/><path d="M318 80 Q340 140 370 180" fill="none" stroke="#2b2140" stroke-width="3"/>${T(85,215,'Outlets',16)}${T(215,215,'Water',16)}${T(330,215,'Power lines',16)}${T(200,35,'Stay safe around electricity',18)}`),
+ history:svg('A timeline: 1752 kite, 1879 light bulb, 1882 longer-lasting bulb',`<line x1="40" y1="150" x2="360" y2="150" stroke="#2b2140" stroke-width="5"/>${[[80,'1752'],[200,'1879'],[320,'1882']].map(([x,y])=>`<circle cx="${x}" cy="150" r="10" fill="#ffd21f" ${OLs}/>${T(x,190,y,20)}`).join('')}<path d="M62 60 l18 -24 18 24 -18 30Z" fill="#e2433b" ${OLs}/><path d="M80 90 q-10 20 4 50" stroke="#2b2140" stroke-width="2" fill="none"/>${bulb(200,110,1,1.2)}${bulb(320,110,1,1.2)}${T(80,230,'kite test',14)}${T(200,230,'Edison',14)}${T(320,230,'Latimer',14)}`),
+ board:svg('A snap-together circuit board with a battery, wires, a bulb and a fan',`<rect x="40" y="30" width="320" height="200" rx="16" fill="#f4f7fb" ${OLs}/>${[...Array(5)].map((_,r)=>[...Array(7)].map((_,c)=>`<circle cx="${70+c*43}" cy="${60+r*36}" r="5" fill="#c3cad6"/>`).join('')).join('')}<rect x="58" y="78" width="24" height="96" rx="10" fill="#2b2140"/><rect x="58" y="80" width="24" height="26" rx="10" fill="#ffb400"/><rect x="70" y="52" width="232" height="18" rx="9" fill="#3fa34d"/><rect x="70" y="168" width="232" height="18" rx="9" fill="#3fa34d"/>${bulb(156,126,1,1)}${fan(242,120,.7)}${T(200,250,'Now it is your turn!',17)}`)};
+return P})();
+
+const ELEC_BOOK={id:'b-elec',grade:'4',basket:2,title:'Spark! How Electricity Makes Things Go',color:'#c2410c',
+ coverSpec:{bg:'night',raw:`<g transform="translate(150 300)"><circle cy="-30" r="80" fill="#ffe14d" opacity=".25"/><circle cy="-30" r="52" fill="#ffe14d" opacity=".35"/><circle cy="-30" r="34" fill="#fff3a0" stroke="#2b2140" stroke-width="4"/><path d="M-12 -24 l6 -14 6 14 6 -14 6 14" fill="none" stroke="#f59e0b" stroke-width="3"/><rect x="-18" y="2" width="36" height="26" rx="5" fill="#9aa3ad" stroke="#2b2140" stroke-width="4"/><path d="M-60 60 H-120 V-10 M60 60 H120 V-10" fill="none" stroke="#e2433b" stroke-width="7" stroke-linecap="round"/><path d="M-18 28 V60 H-60 M18 28 V60 H60" fill="none" stroke="#e2433b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(-120 -30) scale(.8)" d="M6 -40 L-14 6 L0 6 L-8 40 L18 -8 L4 -8 Z" fill="#ffd21f" stroke="#2b2140" stroke-width="3"/><path transform="translate(120 -30) scale(.8)" d="M6 -40 L-14 6 L0 6 L-8 40 L18 -8 L4 -8 Z" fill="#ffd21f" stroke="#2b2140" stroke-width="3"/></g>`},
+ pages:[
+  {h:'What Is Electricity?',t:'Flip a switch and a light comes on. Press a button and a fan starts to spin. That is electricity at work. Electricity is a kind of energy. It comes from tiny, tiny bits called electrons that are inside everything, even you. When lots of electrons move along together, we get an electric current.',pic:{raw:EZ.what}},
+  {t:'You have seen electricity outside, too. Lightning is a giant spark of electricity jumping from the clouds. And if you have ever rubbed a balloon on your hair and watched your hair stand up, you made a little bit of electricity yourself. That kind is called static electricity.'},
+  {h:'Where Does It Come From?',t:'The electricity in your home is made at power plants. Some power plants burn fuel. Some use the wind or the sun. Some use rushing water. At Greers Ferry Lake near Heber Springs, water flows through the dam and spins big machines that make electricity. Power lines carry it all the way to houses and schools.',pic:{raw:EZ.dam}},
+  {h:'Batteries Store Energy',t:'A battery stores energy inside it, ready to use. Every battery has two ends. One end is marked with a plus sign. The other end is marked with a minus sign. Electricity can only flow when there is a path from one end of the battery all the way around to the other end.',pic:{raw:EZ.battery}},
+  {h:'Circuits Are Loops',t:'That path is called a circuit. A circuit is like a race track. Electricity leaves one end of the battery, travels through the wires, goes through a light bulb, and comes back to the other end of the battery. When the loop is complete, the bulb lights up. We call that a closed circuit.',pic:{raw:EZ.loop}},
+  {h:'Open and Closed',t:'If there is a gap anywhere in the loop, the electricity stops. That is an open circuit, and the bulb goes dark. A switch is a tiny bridge that opens and closes the gap. When you turn the switch on, you close the circuit. When you turn it off, you open it.',pic:{raw:EZ.sw}},
+  {h:'Conductors and Insulators',t:'Some materials let electricity flow through them easily. They are called conductors. Most metals, like copper, are good conductors. Other materials, like plastic, rubber, glass and wood, block electricity. They are called insulators. A wire has copper inside to carry the electricity and plastic outside to keep it where it belongs.',pic:{raw:EZ.conduct}},
+  {h:'Making Things Work',t:'When electricity flows through a light bulb, the energy changes into light. In a fan, a motor changes the energy into motion. In a buzzer, it changes into sound. Every one of these things uses some of the battery\u2019s push, so the more things you hook up, the more the battery has to share.',pic:{raw:EZ.loads}},
+  {h:'Series: All in One Line',t:'When you hook things up one after another in a single loop, it is called a series circuit. There is only one path, so everything has to share it. Put one bulb in the loop and it shines bright. Add a second bulb and both get dimmer. Add a third and all three get dimmer still. And if one bulb breaks, the path is broken and every bulb goes out.',pic:{raw:EZ.series}},
+  {h:'Parallel: Side by Side',t:'There is another way to hook things up. In a parallel circuit, each bulb gets its very own path to the battery. Now every bulb shines at full strength, and if one breaks, the others stay on. The houses on your street are wired this way. The catch? Each path uses energy, so the battery runs down faster.',pic:{raw:EZ.parallel}},
+  {h:'Short Circuits',t:'If a wire goes straight from one end of the battery to the other with nothing in between, the electricity takes that shortcut. This is a short circuit. Nothing lights up, and the battery and wires can get very hot. That is why grown-ups are careful with wires and why we never connect a battery\u2019s ends together.',pic:{raw:EZ.short}},
+  {h:'Be Safe',t:'Small batteries are safe for experiments with a grown-up nearby. The electricity in your walls is much stronger and can hurt you. Never poke anything into an outlet. Keep plugs and cords away from water. And if you ever see a power line on the ground, stay far away and tell a grown-up right away.',pic:{raw:EZ.safety}},
+  {h:'Bright Ideas',t:'People have studied electricity for hundreds of years. In 1752, Benjamin Franklin used a kite in a storm to show that lightning is electricity. That was very dangerous, so never try it! In 1879, Thomas Edison\u2019s team made a light bulb that could glow for many hours. A few years later, an inventor named Lewis Latimer found a better way to make the glowing part, so bulbs lasted even longer.',pic:{raw:EZ.history}},
+  {t:'Now it\u2019s your turn to be an inventor. In the basket, you will snap pieces onto a circuit board to make a lamp glow, a fan spin, and a buzzer buzz. Try putting lots of things in one line and watch them share the battery. Then see if you can wire them side by side so every one gets full power!',pic:{raw:EZ.board}}]};
+
+
+const ALL=BOOKS.concat([BABE_BOOK,ELEC_BOOK]),BYID=Object.fromEntries(ALL.map(b=>[b.id,b]));
 let toastT=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -1174,14 +1245,15 @@ $('shelfB').insertAdjacentHTML('beforeend',shelfRows(['3','4','5','6']));
 
 function basketSVG(n,open){const c=['#d9a35f','#c98d4e'];
   let s=`<svg viewBox="0 0 120 96" aria-hidden="true">`;
-  if(open){s+=`<rect x="34" y="6" width="30" height="40" rx="3" fill="#1d2b5c" stroke="#2b2140" stroke-width="2" transform="rotate(-10 49 26)"/><rect x="38" y="14" width="22" height="6" fill="#fff" opacity=".8" transform="rotate(-10 49 26)"/><circle cx="80" cy="30" r="12" fill="#fff" stroke="#2b2140" stroke-width="2"/><path d="M73 22q5 8 0 16M87 22q-5 8 0 16" stroke="#e2433b" stroke-width="2" fill="none"/>`}
+  if(open&&n===2){s+=`<rect x="30" y="6" width="30" height="40" rx="3" fill="#c2410c" stroke="#2b2140" stroke-width="2" transform="rotate(-10 45 26)"/><path d="M47 12 l-7 12 h6 l-4 12 10 -15 h-6z" fill="#ffd21f" stroke="#2b2140" stroke-width="1.5" transform="rotate(-10 45 26)"/><circle cx="80" cy="26" r="13" fill="#fff3a0" stroke="#2b2140" stroke-width="2"/><path d="M75 28 l2 -5 3 5 2 -5 2 5" fill="none" stroke="#f59e0b" stroke-width="1.5"/><rect x="73" y="38" width="14" height="7" rx="2" fill="#9aa3ad" stroke="#2b2140" stroke-width="2"/>`}
+  else if(open){s+=`<rect x="34" y="6" width="30" height="40" rx="3" fill="#1d2b5c" stroke="#2b2140" stroke-width="2" transform="rotate(-10 49 26)"/><rect x="38" y="14" width="22" height="6" fill="#fff" opacity=".8" transform="rotate(-10 49 26)"/><circle cx="80" cy="30" r="12" fill="#fff" stroke="#2b2140" stroke-width="2"/><path d="M73 22q5 8 0 16M87 22q-5 8 0 16" stroke="#e2433b" stroke-width="2" fill="none"/>`}
   else s+=`<path d="M18 40 Q30 18 60 24 Q90 18 102 40 Z" fill="#ffd9e8" stroke="#c9789f" stroke-width="2"/><path d="M30 34 l6 -6 6 6 6 -6 6 6 6 -6 6 6 6 -6 6 6 6 -6 6 6" fill="none" stroke="#fff" stroke-width="2"/>`;
   s+=`<path d="M10 40 H110 L100 92 H20 Z" fill="${c[0]}" stroke="#8b5a2b" stroke-width="3"/>`;
   for(let y=50;y<90;y+=10)s+=`<path d="M${12+(y-40)*.2} ${y} H${108-(y-40)*.2}" stroke="#a8743c" stroke-width="2"/>`;
   for(let x=24;x<100;x+=12)s+=`<path d="M${x} 42 L${x+(x<60?-2:2)} 90" stroke="#b9854a" stroke-width="3"/>`;
   s+=`<path d="M30 40 Q60 -4 90 40" fill="none" stroke="#8b5a2b" stroke-width="5"/></svg>`;return s}
-const BASKETS=[{n:1,name:'Babe Ruth Baseball Coding',open:true}].concat([2,3,4,5,6].map(n=>({n,name:'Coming Soon',open:false})));
-$('bskTop').innerHTML=BASKETS.slice(0,3).map(bk=>bk.open?`<button class="bsk" data-basket="${bk.n}" aria-label="Basket 1: ${bk.name}">${basketSVG(bk.n,true)}<span class="lab">⚾ Baseball Coding</span></button>`:`<div class="bsk soon" role="img" aria-label="Basket ${bk.n}: coming soon">${basketSVG(bk.n,false)}<span class="lab">Coming Soon</span></div>`).join('');
+const BASKETS=[{n:1,name:'Babe Ruth Baseball Coding',lab:'⚾ Baseball Coding',open:true},{n:2,name:'Spark! Electricity and the Snap Circuit Lab',lab:'⚡ Circuit Lab',open:true}].concat([3,4,5,6].map(n=>({n,name:'Coming Soon',open:false})));
+$('bskTop').innerHTML=BASKETS.slice(0,3).map(bk=>bk.open?`<button class="bsk" data-basket="${bk.n}" aria-label="Basket ${bk.n}: ${bk.name}">${basketSVG(bk.n,true)}<span class="lab">${bk.lab}</span></button>`:`<div class="bsk soon" role="img" aria-label="Basket ${bk.n}: coming soon">${basketSVG(bk.n,false)}<span class="lab">Coming Soon</span></div>`).join('');
 $('bskBot').innerHTML=BASKETS.slice(3).map(bk=>`<div class="bsk soon" role="img" aria-label="Basket ${bk.n}: coming soon">${basketSVG(bk.n,false)}<span class="lab">Coming Soon</span></div>`).join('');
 
 $('chair').innerHTML=`<svg viewBox="0 0 160 190" aria-hidden="true"><path d="M30 20 Q30 6 44 6 H96 Q110 6 110 20 V110 H30Z" fill="#5b3a24" stroke="#3e2615" stroke-width="4"/>
@@ -1208,13 +1280,13 @@ drawClock();setInterval(drawClock,15000);
 /* ---------- views + routing ---------- */
 const VIEWS=['room','reader','basket'];let backTo='',lastFocus=null;
 function show(v){VIEWS.forEach(x=>$(x).hidden=x!==v);window.scrollTo(0,0)}
-function route(){const h=decodeURIComponent(location.hash.slice(1));READ.stop();
+function route(){const h=decodeURIComponent(location.hash.slice(1));READ.stop();if(!/^basket\/2/.test(h))LAB.closeLab();
   let m;if((m=h.match(/^book\/([\w-]+)(?:\/from\/(\w+))?/))&&BYID[m[1]]){openBook(BYID[m[1]],m[2]);return}
   if((m=h.match(/^basket\/(\d)/))){openBasket(+m[1]);return}
   show('room');if(lastFocus){const el=document.querySelector(lastFocus);if(el){el.focus({preventScroll:true});el.scrollIntoView({block:'center'})}}}
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(b){lastFocus=`[data-book="${b.dataset.book}"]`;location.hash='book/'+b.dataset.book;return}
-  const k=e.target.closest('[data-basket]');if(k){const n=+k.dataset.basket;if(n!==1){toast('Basket '+n+' is coming soon! New makerspace ideas are on the way.');return}lastFocus=`[data-basket="${n}"]`;location.hash='basket/'+n}});
+  const k=e.target.closest('[data-basket]');if(k){const n=+k.dataset.basket;if(!BASKETS.some(b=>b.n===n&&b.open)){toast('Basket '+n+' is coming soon! New makerspace ideas are on the way.');return}lastFocus=`[data-basket="${n}"]`;location.hash='basket/'+n}});
 
 /* ---------- reader ---------- */
 let book=null,pages=[],pi=0;
@@ -1291,7 +1363,8 @@ function fieldSVG(P,runner,touched,trail){let s=`<svg viewBox="0 0 ${N*CELL} ${N
   if(runner){const[rx,ry]=runner;const X=rx*CELL+30,Y=ry*CELL+30;s+=`<g transform="translate(${X} ${Y})"><circle r="16" fill="#1d2b5c" stroke="#fff" stroke-width="3"/><path d="M-12 -4 Q-12 -16 0 -16 Q12 -16 12 -4Z" fill="#ef4444"/><rect x="0" y="-7" width="15" height="4" rx="2" fill="#ef4444"/><circle cx="-4" cy="3" r="2" fill="#fff"/><circle cx="5" cy="3" r="2" fill="#fff"/></g>`}
   return s+'</svg>'}
 const ARR={U:['⬆','Up',[0,-1]],D:['⬇','Down',[0,1]],L:['⬅','Left',[-1,0]],R:['➡','Right',[1,0]]};
-function openBasket(n){if(n!==1){location.hash='';return}show('basket');$('bTitle').textContent='Basket 1: Babe Ruth Baseball Coding';
+let curBasket=0;
+function openBasket(n){if(n===2){openBasket2();return}if(n!==1){location.hash='';return}curBasket=1;show('basket');$('bTitle').textContent='Basket 1: Babe Ruth Baseball Coding';
   const b=BABE_BOOK;
   $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div>
    <div class="game"><span class="step" style="background:var(--green)">Step 2: Code the bases</span><h3>Run the Bases Like Babe</h3>
@@ -1314,7 +1387,7 @@ function addStep(c){if(GAME.running)return;if(GAME.code.length>=40){msg('That\u2
 function drawGame(runner,touched,trail,on){const P=GAME.puzzle;$('field').innerHTML=fieldSVG(P,runner||P.home,touched,trail);
   $('code').innerHTML=GAME.code.map((c,i)=>`<span class="chip${i===on?' on':''}"><i>${i+1}</i>${ARR[c][0]} ${ARR[c][1]}</span>`).join('');
   $('bBody').querySelectorAll('.ctl .btn,[data-c]').forEach(b=>b.disabled=GAME.running)}
-document.addEventListener('keydown',e=>{if($('basket').hidden||GAME.running||e.target.closest('input,textarea'))return;const m={ArrowUp:'U',ArrowDown:'D',ArrowLeft:'L',ArrowRight:'R'}[e.key];if(m){e.preventDefault();addStep(m)}});
+document.addEventListener('keydown',e=>{if($('basket').hidden||curBasket!==1||GAME.running||e.target.closest('input,textarea'))return;const m={ArrowUp:'U',ArrowDown:'D',ArrowLeft:'L',ArrowRight:'R'}[e.key];if(m){e.preventDefault();addStep(m)}});
 function run(){const P=GAME.puzzle;if(!GAME.code.length){msg('Add some code first! Tap the arrows to plan the runner\u2019s path.','oops');return}
   GAME.running=true;let pos=P.home.slice(),next=0,step=0;const touched=[false,false,false],trail=[pos.slice()];msg('Play ball! Your code is running...');drawGame(pos,touched,trail);
   const tick=()=>{if(step>=GAME.code.length){finish();return}const d=ARR[GAME.code[step]][2];const np=[pos[0]+d[0],pos[1]+d[1]];
@@ -1330,9 +1403,184 @@ function run(){const P=GAME.puzzle;if(!GAME.code.length){msg('Add some code firs
 function cheer(){if(window.QQVoice)QQVoice.speak('Home run!');if(reduce)return;const f=$('field');f.style.position='relative';
   for(let i=0;i<26;i++){const s=document.createElement('span');s.textContent=['🎉','⭐','⚾','✨'][i%4];s.style.cssText=`position:absolute;left:${50+(Math.random()-.5)*20}%;top:55%;font-size:${18+Math.random()*16}px;pointer-events:none;transition:transform 1.1s ease-out,opacity 1.1s`;f.appendChild(s);
     requestAnimationFrame(()=>{s.style.transform=`translate(${(Math.random()-.5)*360}px,${-80-Math.random()*220}px) rotate(${Math.random()*360}deg)`;s.style.opacity='0'});setTimeout(()=>s.remove(),1200)}}
+/* ---------- Snap Circuit Lab ---------- */
+const LAB=(()=>{
+const COLS=7,ROWS=6,SP=80,OX=60,OY=60,W=OX*2+(COLS-1)*SP,H=OY*2+(ROWS-1)*SP;
+const MIN_ON=.15; // below this, a part is too weak to work
+const TYPES={
+ bat:{name:'Battery',fixed:true},
+ wire:{name:'Snap wire',col:'#2f9e44',tip:'Snaps to every peg it covers, 1 to 6 spaces long'},
+ sw:{name:'Switch',col:'#64748b',tip:'Tap it on the board to turn it on or off'},
+ lamp:{name:'Lamp',col:'#f59e0b',load:1,icon:'💡',did:'glowing'},
+ fan:{name:'Fan',col:'#2f80ed',load:1,icon:'🌀',did:'spinning'},
+ buzz:{name:'Buzzer',col:'#e2433b',load:1,icon:'🔔',did:'buzzing'},
+ music:{name:'Music box',col:'#8b5cf6',load:1,icon:'🎵',did:'playing a tune'},
+ top:{name:'Spinning top',col:'#14b8a6',load:1,icon:'🌪️',did:'spinning'},
+ beacon:{name:'Beacon',col:'#db2777',load:1,icon:'🚨',did:'flashing'}};
+const LOADS=Object.keys(TYPES).filter(k=>TYPES[k].load);
+const BAT={id:'bat',t:'bat',a:[0,1],b:[0,3]}; // + on top, − on bottom
+const MISSIONS=[
+ {id:'lamp',t:'Light the lamp',h:'Make a loop: battery + → lamp → back to battery −.'},
+ {id:'switch',t:'Use a switch to turn the fan on and off',h:'Put a switch in the same loop as the fan, then tap the switch.'},
+ {id:'buzz',t:'Make some noise with the buzzer',h:'The buzzer needs a complete loop too.'},
+ {id:'series',t:'Put 3 things in one line and watch them share',h:'Snap 3 parts one after another in a single loop. Each one gets weaker.'},
+ {id:'parallel',t:'Give 3 things full power at the same time',h:'Use long wires as rails across the top and bottom, then snap each part between the rails.'},
+ {id:'band',t:'Make all 6 things work at once',h:'Lamp, fan, buzzer, music box, spinning top and beacon. Side by side keeps them strong.'}];
+let S={p:[],stars:[],sound:true,uid:1};
+try{const s=JSON.parse(localStorage.getItem('swCircuitLab')||'null');if(s&&Array.isArray(s.p))S=Object.assign(S,s)}catch(e){}
+if(!Array.isArray(S.stars))S.stars=[];
+const save=()=>{try{localStorage.setItem('swCircuitLab',JSON.stringify(S))}catch(e){}};
+let tool=null,first=null,res=null,open=false;
+const px=([c,r])=>[OX+c*SP,OY+r*SP];
+const pk=p=>p[0]+','+p[1];
+const all=()=>[BAT].concat(S.p);
+const pegName=([c,r])=>`peg ${c+1} across, ${r+1} down`;
+const spanOf=(a,b)=>Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1]);
+function pegsAlong(a,b){const out=[],d=spanOf(a,b),dc=Math.sign(b[0]-a[0]),dr=Math.sign(b[1]-a[1]);for(let i=0;i<=d;i++)out.push([a[0]+dc*i,a[1]+dr*i]);return out}
+
+/* ----- the physics: real circuit math (every part = the same resistance) ----- */
+function solve(pieces,forceOpen){
+  const par={};const f=k=>{while(par[k]!==undefined&&par[k]!==k)k=par[k];return k};const uni=(a,b)=>{a=f(a);b=f(b);if(a!==b)par[a]=b};
+  const node=k=>{if(par[k]===undefined)par[k]=k;return k};
+  pieces.forEach(p=>{if(p.t==='wire'){const pts=pegsAlong(p.a,p.b).map(pk);pts.forEach(node);for(let i=1;i<pts.length;i++)uni(pts[0],pts[i])}else{node(pk(p.a));node(pk(p.b));if(p.t==='sw'&&p.on&&p.id!==forceOpen)uni(pk(p.a),pk(p.b))}});
+  const P=f(pk(BAT.a)),N=f(pk(BAT.b));const out={short:false,s:{},I:0};
+  const loads=pieces.filter(p=>TYPES[p.t].load);
+  if(P===N){out.short=true;loads.forEach(p=>out.s[p.id]=0);return out}
+  const ids=[...new Set(loads.flatMap(p=>[f(pk(p.a)),f(pk(p.b))]))].filter(k=>k!==P&&k!==N);
+  const ix=Object.fromEntries(ids.map((k,i)=>[k,i])),n=ids.length;
+  const V=k=>k===P?1:k===N?0:null;
+  const A=[...Array(n)].map(()=>Array(n+1).fill(0));
+  ids.forEach((k,i)=>A[i][i]+=1e-9);
+  loads.forEach(p=>{const a=f(pk(p.a)),b=f(pk(p.b));if(a===b)return;[[a,b],[b,a]].forEach(([u,v])=>{if(ix[u]===undefined)return;const i=ix[u];A[i][i]+=1;if(ix[v]!==undefined)A[i][ix[v]]-=1;else A[i][n]+=V(v)})});
+  for(let c=0;c<n;c++){let m=c;for(let r=c+1;r<n;r++)if(Math.abs(A[r][c])>Math.abs(A[m][c]))m=r;[A[c],A[m]]=[A[m],A[c]];const d=A[c][c]||1e-12;for(let r=0;r<n;r++){if(r===c)continue;const k=A[r][c]/d;if(k)for(let j=c;j<=n;j++)A[r][j]-=k*A[c][j]}}
+  const vol=k=>{const v=V(k);return v!==null?v:(A[ix[k]][n]/(A[ix[k]][ix[k]]||1e-12))};
+  loads.forEach(p=>{const a=f(pk(p.a)),b=f(pk(p.b));const s=a===b?0:Math.abs(vol(a)-vol(b));out.s[p.id]=s<1e-6?0:Math.min(1,s);});
+  // battery current = everything leaving the + node
+  loads.forEach(p=>{const a=f(pk(p.a)),b=f(pk(p.b));if(a===P&&b!==P)out.I+=1-vol(b);else if(b===P&&a!==P)out.I+=1-vol(a)});
+  return out}
+const works=s=>s>=MIN_ON;
+
+/* ----- drawing ----- */
+function pieceSVG(p,s){const T=TYPES[p.t],[x1,y1]=px(p.a),[x2,y2]=px(p.b);const L=Math.hypot(x2-x1,y2-y1),ang=Math.atan2(y2-y1,x2-x1)*180/Math.PI;const mx=(x1+x2)/2,my=(y1+y2)/2;
+  const on=works(s||0),pct=Math.round((s||0)*100);
+  let body;
+  if(p.t==='bat')body=`<rect x="-14" y="-30" width="${L+28}" height="60" rx="18" fill="#2b2140" stroke="#111" stroke-width="3"/><rect x="-14" y="-30" width="${L*.32}" height="60" rx="18" fill="#ffb400"/>`;
+  else if(p.t==='wire')body=`<rect x="-16" y="-16" width="${L+32}" height="32" rx="16" fill="${T.col}" stroke="#1d5f2b" stroke-width="3"/>`;
+  else body=`<rect x="-20" y="-26" width="${L+40}" height="52" rx="18" fill="#fff" stroke="${T.col}" stroke-width="5"/>`;
+  let snaps=p.t==='wire'?pegsAlong(p.a,p.b).map((_,i)=>`<circle cx="${i*SP}" r="11" fill="#d7dde6" stroke="#5b6472" stroke-width="3"/>`).join(''):`<circle r="12" fill="#d7dde6" stroke="#5b6472" stroke-width="3"/><circle cx="${L}" r="12" fill="#d7dde6" stroke="#5b6472" stroke-width="3"/>`;
+  let mid='';const sp=on?(.35/(s)).toFixed(2):'0';
+  if(p.t==='bat')mid=`<text y="-6" font-size="26" text-anchor="middle" fill="#fff" font-weight="900" font-family="Nunito,Verdana,serif">+</text><text y="50" font-size="15" text-anchor="middle" fill="#fff" font-weight="900" font-family="Nunito,Verdana,serif">3V</text><text y="${L+2}" font-size="30" text-anchor="middle" fill="#fff" font-weight="900" font-family="Nunito,Verdana,serif" transform="translate(0 ${-L/2})">−</text>`;
+  if(p.t==='wire')mid=`<text y="6" font-size="16" text-anchor="middle" fill="#fff" font-weight="900" font-family="Nunito,Verdana,serif">${spanOf(p.a,p.b)+1}</text>`;
+  if(p.t==='sw')mid=`<g><circle cx="-14" r="5" fill="#2b2140"/><circle cx="14" r="5" fill="#2b2140"/><path d="M-14 0 L${p.on?'14 0':'10 -18'}" stroke="#2b2140" stroke-width="5" stroke-linecap="round"/><text y="40" font-size="14" text-anchor="middle" font-weight="900" fill="${p.on?'#15803d':'#b91c1c'}" font-family="Nunito,Verdana,serif">${p.on?'ON':'OFF'}</text></g>`;
+  if(p.t==='lamp')mid=`${on?`<circle r="${26+22*s}" fill="#ffe14d" opacity="${.2+.45*s}"/>`:''}<circle cy="-2" r="17" fill="${on?`hsl(50,100%,${88-30*s}%)`:'#eef2f7'}" stroke="#2b2140" stroke-width="3"/><path d="M-6 0 l3 -8 3 8 3 -8 3 8" fill="none" stroke="${on?'#f59e0b':'#8b8fa0'}" stroke-width="2"/>`;
+  if(p.t==='fan')mid=`<circle r="21" fill="#dff1ff" stroke="#2b2140" stroke-width="2"/><g class="${on?'lb-spin':''}" style="animation-duration:${sp}s">${[0,120,240].map(a=>`<ellipse rx="6" ry="15" cy="-10" fill="#2f80ed" transform="rotate(${a})"/>`).join('')}</g><circle r="4" fill="#2b2140"/>`;
+  if(p.t==='buzz')mid=`<circle r="15" fill="#2b2140"/><circle r="6" fill="#666"/>${on?`<g class="lb-ring" style="animation-duration:${(0.9/s).toFixed(2)}s"><path d="M20 -12 q8 12 0 24 M28 -18 q12 18 0 36" fill="none" stroke="#e2433b" stroke-width="3" stroke-linecap="round"/></g>`:''}`;
+  if(p.t==='music')mid=`<rect x="-18" y="-14" width="36" height="28" rx="5" fill="#c4b5fd" stroke="#2b2140" stroke-width="2"/><text y="7" font-size="18" text-anchor="middle">🎵</text>${on?`<text class="lb-note" x="14" y="-18" font-size="16" style="animation-duration:${(1.4/s).toFixed(2)}s">♪</text>`:''}`;
+  if(p.t==='top')mid=`<g class="${on?'lb-spin':''}" style="animation-duration:${sp}s"><path d="M0 -20 L18 0 L0 20 L-18 0Z" fill="#14b8a6" stroke="#2b2140" stroke-width="2"/><path d="M0 -20 L0 20" stroke="#fff" stroke-width="3"/></g>`;
+  if(p.t==='beacon')mid=`<path d="M-14 12 V-4 Q-14 -18 0 -18 Q14 -18 14 -4 V12Z" fill="${on?'#ff4d6d':'#f3c6d2'}" stroke="#2b2140" stroke-width="2" class="${on?'lb-flash':''}" style="animation-duration:${(0.8/s).toFixed(2)}s"/><rect x="-18" y="12" width="36" height="7" rx="3" fill="#2b2140"/>`;
+  const label=T.load&&res?`<text x="${mx}" y="${my+(Math.abs(ang)%180===90?0:48)}" dx="${Math.abs(ang)%180===90?50:0}" font-size="21" text-anchor="middle" font-weight="900" font-family="Nunito,Verdana,serif" fill="${on?'#15803d':'#6b6280'}" stroke="#fff" stroke-width="4" paint-order="stroke">${on?pct+'%':pct?'too weak':'off'}</text>`:'';
+  const aria=p.t==='bat'?'Battery, plus on top, minus on the bottom':`${T.name} from ${pegName(p.a)} to ${pegName(p.b)}${p.t==='sw'?(p.on?', switched on':', switched off'):''}${T.load?(on?`, ${T.did} at ${pct} percent`:pct?', too weak to work':', not running'):''}`;
+  return `<g class="lb-pc${p.t==='bat'?' fixed':''}" data-id="${p.id}" ${p.t==='bat'?'':'role="button" tabindex="0"'} aria-label="${aria}"><g transform="translate(${x1} ${y1}) rotate(${ang})">${body}${snaps}${p.t==='bat'?'':''}</g><g transform="translate(${mx} ${my})">${p.t==='bat'?`<text y="-34" font-size="26" text-anchor="middle" fill="#fff" font-weight="900" font-family="Nunito,Verdana,serif">+</text><text y="54" font-size="30" text-anchor="middle" fill="#fff" font-weight="900" font-family="Nunito,Verdana,serif">−</text><text y="8" font-size="16" text-anchor="middle" fill="#fff" font-weight="900" font-family="Nunito,Verdana,serif">3V</text>`:mid}</g>${label}</g>`}
+function boardSVG(){const placing=tool&&tool!=='pick';
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="lb-svg${placing?' placing':''}" role="group" aria-label="Snap circuit board, 7 pegs across and 6 down"><rect x="6" y="6" width="${W-12}" height="${H-12}" rx="22" fill="#f4f7fb" stroke="#2b2140" stroke-width="4"/>`;
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const[x,y]=px([c,r]);s+=`<circle cx="${x}" cy="${y}" r="7" fill="#c3cad6"/>`}
+  s+=`<g class="lb-pcs">${all().map(p=>pieceSVG(p,res&&res.s[p.id])).join('')}</g>`;
+  s+=`<g class="lb-pegs">`;for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const[x,y]=px([c,r]);const sel=first&&first[0]===c&&first[1]===r;s+=`<g class="lb-peg${sel?' sel':''}" data-c="${c}" data-r="${r}" ${placing?'role="button" tabindex="0"':''} aria-label="${pegName([c,r])}${sel?', picked as the start':''}"><circle cx="${x}" cy="${y}" r="30" fill="transparent"/><circle cx="${x}" cy="${y}" r="${sel?15:11}" class="dot"/></g>`}
+  return s+`</g></svg>`}
+
+/* ----- status + missions ----- */
+function summary(){const r=res;const loads=S.p.filter(p=>TYPES[p.t].load);
+  if(!loads.length)return['Pick a part from the parts bin, then tap two pegs to snap it onto the board.',''];
+  if(r.short)return['⚠️ Short circuit! A wire goes straight from + to − with nothing in between. Nothing works and the battery gets hot. Take out that shortcut.','oops'];
+  const on=loads.filter(p=>works(r.s[p.id])),weak=loads.filter(p=>r.s[p.id]>0&&!works(r.s[p.id])),bypass=loads.filter(p=>r.s[p.id]===0&&S.p.length>1);
+  if(!on.length&&!weak.length)return['Nothing is running yet. Electricity needs a complete loop: from the battery\u2019s + end, through your parts, and back to the − end.'+(S.p.some(p=>p.t==='sw'&&!p.on)?' Is a switch turned off?':''),''];
+  const lvls=[...new Set(on.map(p=>Math.round(r.s[p.id]*100)))].sort((a,b)=>b-a);
+  let t='';if(on.length===1)t=`${TYPES[on[0].t].name} is ${TYPES[on[0].t].did} at ${lvls[0]}% power.`;
+  else if(lvls.length===1&&lvls[0]>=95)t=`${on.length} parts working, all at full power. Each one has its own path to the battery (parallel). The battery drains ${Math.round(r.I)}× as fast as with one part.`;
+  else if(lvls.length===1)t=`${on.length} parts in one line are sharing the battery (series), so each gets ${lvls[0]}%. Add more to the line and they all get weaker.`;
+  else t=`${on.length} parts working at different strengths: ${on.map(p=>TYPES[p.t].name+' '+Math.round(r.s[p.id]*100)+'%').join(', ')}.`;
+  if(weak.length)t+=` ${weak.map(p=>TYPES[p.t].name).join(', ')} ${weak.length>1?'are':'is'} too weak to work. The line is too long!`;
+  return[t,'good']}
+function checkMissions(){const r=res;if(!r||r.short)return[];const on=S.p.filter(p=>TYPES[p.t].load&&works(r.s[p.id]));const got=[];
+  const has=t=>on.some(p=>p.t===t);
+  if(has('lamp'))got.push('lamp');
+  if(has('buzz'))got.push('buzz');
+  if(has('fan')&&S.p.some(p=>p.t==='sw'&&p.on&&(()=>{const r2=solve(all(),p.id);return S.p.filter(q=>q.t==='fan').every(q=>!works(r2.s[q.id]))})()))got.push('switch');
+  const sh=on.filter(p=>r.s[p.id]<.45);if(sh.length>=3&&sh.every(p=>Math.abs(r.s[p.id]-r.s[sh[0].id])<.03))got.push('series');
+  if(on.filter(p=>r.s[p.id]>.95).length>=3)got.push('parallel');
+  if(LOADS.every(t=>has(t)))got.push('band');
+  const fresh=got.filter(m=>!S.stars.includes(m));fresh.forEach(m=>S.stars.push(m));return fresh}
+
+/* ----- sound (Web Audio, only while parts work) ----- */
+let ac=null,buzzOsc=null,buzzGain=null,tuneT=0,tuneI=0;
+const TUNE=[523,587,659,523,659,698,784,0,784,698,659,587,523];
+function audio(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume();return ac}
+function stopSound(){if(buzzOsc){try{buzzOsc.stop()}catch(e){}buzzOsc=null}clearTimeout(tuneT);tuneT=0}
+function sound(){stopSound();if(!S.sound||!res||res.short||!open)return;
+  const sb=Math.max(0,...S.p.filter(p=>p.t==='buzz').map(p=>works(res.s[p.id])?res.s[p.id]:0));
+  const sm=Math.max(0,...S.p.filter(p=>p.t==='music').map(p=>works(res.s[p.id])?res.s[p.id]:0));
+  if(!sb&&!sm)return;const a=audio();if(!a)return;
+  if(sb){buzzOsc=a.createOscillator();buzzGain=a.createGain();buzzOsc.type='square';buzzOsc.frequency.value=320+260*sb;buzzGain.gain.value=.035*sb;buzzOsc.connect(buzzGain).connect(a.destination);buzzOsc.start()}
+  if(sm){const step=()=>{const f=TUNE[tuneI++%TUNE.length];if(f){const o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.08*sm,a.currentTime);g.gain.exponentialRampToValueAtTime(.0005,a.currentTime+.35);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.4)}tuneT=setTimeout(step,260/sm)};step()}}
+
+/* ----- interaction ----- */
+function say(t,cls){const m=$('lbMsg');if(m){m.textContent=t;m.className='msg'+(cls?' '+cls:'')}}
+function trayHTML(){return Object.keys(TYPES).filter(k=>k!=='bat').map(k=>{const T=TYPES[k];return `<button class="lb-part" data-tool="${k}" aria-pressed="${tool===k}" style="--pc:${T.col}"><span class="ic" aria-hidden="true">${k==='wire'?'➖':k==='sw'?'🔘':T.icon}</span>${T.name}</button>`}).join('')+`<button class="lb-part pick" data-tool="pick" aria-pressed="${tool==='pick'}">✋ Pick up a part</button>`}
+function missionsHTML(){return MISSIONS.map(m=>`<li class="${S.stars.includes(m.id)?'done':''}"><b>${S.stars.includes(m.id)?'⭐':'☆'}</b> ${m.t}<small>${m.h}</small></li>`).join('')}
+function draw(msgOverride){res=solve(all());$('lbBoard').innerHTML=boardSVG();$('lbTray').innerHTML=trayHTML();
+  const fresh=checkMissions();$('lbMis').innerHTML=missionsHTML();$('lbStars').textContent=`${S.stars.length} of ${MISSIONS.length} stars`;save();
+  if(fresh.length){const m=MISSIONS.find(x=>x.id===fresh[0]);say(`⭐ Mission complete: ${m.t}! `+summary()[0],'good');if(window.QQVoice&&S.sound)QQVoice.speak('Mission complete!')}
+  else if(msgOverride&&msgOverride[0]==='__keep'){}else if(msgOverride)say(...msgOverride);else{const[t,c]=summary();say(t,c)}
+  $('lbHint').textContent=tool==='pick'?'Tap a part on the board to take it off.':tool?(first?`Now tap the end peg. ${tool==='wire'?'A snap wire can reach 1 to 6 spaces in a straight line.':'This part reaches exactly 2 spaces in a straight line.'}`:`Tap the peg where the ${TYPES[tool].name.toLowerCase()} should start.`):'Pick a part from the bin. Tap a switch on the board to flip it.';
+  sound()}
+function place(c,r){const pg=[c,r];if(!first){first=pg;draw();return}
+  if(first[0]===c&&first[1]===r){first=null;draw(['Okay, start peg cleared. Tap a new start peg.']);return}
+  const d=spanOf(first,pg),straight=first[0]===c||first[1]===r;
+  if(!straight){first=null;draw(['Pieces snap in straight lines only: across or up and down. Try again.','oops']);return}
+  if(tool==='wire'?(d<1||d>6):d!==2){const t=tool;first=null;draw([`${t==='wire'?'A snap wire reaches 1 to 6 spaces':TYPES[t].name+' pieces reach exactly 2 spaces'}. That was ${d}. Try again.`,'oops']);return}
+  const dup=S.p.find(p=>p.t===tool&&((pk(p.a)===pk(first)&&pk(p.b)===pk(pg))||(pk(p.a)===pk(pg)&&pk(p.b)===pk(first))));
+  if(dup){first=null;draw(['There\u2019s already one there. Snap it somewhere else.','oops']);return}
+  if(S.p.length>=24){first=null;draw(['The board is full! Pick up some parts first.','oops']);return}
+  S.p.push({id:'p'+(S.uid++),t:tool,a:first,b:pg,on:tool==='sw'?true:undefined});first=null;draw()}
+function clickPiece(id){const p=S.p.find(x=>x.id===id);if(!p)return;
+  if(tool==='pick'){S.p=S.p.filter(x=>x!==p);draw([`Took off the ${TYPES[p.t].name.toLowerCase()}.`]);return}
+  if(p.t==='sw'){p.on=!p.on;draw();return}
+  const s=res.s[p.id];if(TYPES[p.t].load)say(works(s)?`${TYPES[p.t].name}: ${TYPES[p.t].did} at ${Math.round(s*100)}% power.`:s?`${TYPES[p.t].name} is getting ${Math.round(s*100)}%. That\u2019s too weak to work.`:`${TYPES[p.t].name} isn\u2019t getting any electricity. Check the loop.`);}
+function demo(kind){const P=(t,a,b,o)=>({id:'p'+(S.uid++),t,a,b,...o});
+  if(kind==='series')S.p=[P('wire',[0,1],[1,1]),P('lamp',[1,1],[3,1]),P('fan',[3,1],[5,1]),P('buzz',[5,1],[5,3]),P('wire',[5,3],[0,3])];
+  else S.p=[P('wire',[0,1],[6,1]),P('wire',[0,3],[6,3]),P('lamp',[2,1],[2,3]),P('fan',[4,1],[4,3]),P('buzz',[6,1],[6,3])];
+  tool=null;first=null;draw([kind==='series'?'Here\u2019s a one-line (series) circuit. All three share the battery, so each gets 33%. Try picking one up!':'Here\u2019s a side-by-side (parallel) circuit. Long wires make rails, and each part gets full power.','good'])}
+function openLab(el){open=true;
+  el.innerHTML=`<span class="step" style="background:var(--green)">Step 2: Build circuits</span><h3>Snap Circuit Lab</h3>
+   <p class="how">Pick a part, then tap two pegs to snap it on. Make a loop from the battery\u2019s <b>+</b> end, through your parts, back to the <b>−</b> end. Hook lots of things in one line and watch them share the power!</p>
+   <div class="lb-area"><div class="lb-boardWrap"><div id="lbBoard"></div><p class="lb-hint" id="lbHint" aria-live="polite"></p></div>
+    <div class="lb-side"><h4>Parts bin</h4><div class="lb-tray" id="lbTray"></div>
+     <div class="ctl"><button class="btn sm" id="lbUndo">⌫ Undo last part</button><button class="btn sm" id="lbClear">Clear the board</button><button class="btn sm" id="lbSound" aria-pressed="${S.sound}">${S.sound?'🔊 Sound on':'🔇 Sound off'}</button></div>
+     <div class="ctl"><button class="btn sm yellow" id="lbDemoS">Show me: one line</button><button class="btn sm yellow" id="lbDemoP">Show me: side by side</button></div></div></div>
+   <div class="msg" id="lbMsg" role="status"></div>
+   <div class="lb-mis"><h4>Missions <span id="lbStars"></span></h4><ol id="lbMis"></ol></div>`;
+  $('lbTray').onclick=e=>{const b=e.target.closest('[data-tool]');if(!b)return;const t=b.dataset.tool;tool=tool===t?null:t;first=null;draw(['__keep']);const nb=document.querySelector(`[data-tool="${t}"]`);if(nb)nb.focus()};
+  const bd=$('lbBoard');
+  const act=e=>{const peg=e.target.closest('.lb-peg');if(peg&&tool&&tool!=='pick'){place(+peg.dataset.c,+peg.dataset.r);const again=document.querySelector(`.lb-peg[data-c="${peg.dataset.c}"][data-r="${peg.dataset.r}"]`);if(again&&e.type==='keydown')again.focus();return}
+    const pc=e.target.closest('.lb-pc');if(pc&&!pc.classList.contains('fixed')){const id=pc.dataset.id;clickPiece(id);const again=document.querySelector(`.lb-pc[data-id="${id}"]`);if(again&&e.type==='keydown')again.focus()}};
+  bd.onclick=act;bd.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(e)}};
+  $('lbUndo').onclick=()=>{const p=S.p.pop();first=null;draw([p?`Took off the ${TYPES[p.t].name.toLowerCase()}.`:'The board is already empty.'])};
+  let armed=0;$('lbClear').onclick=()=>{const b=$('lbClear');if(!S.p.length){draw(['The board is already empty.']);return}if(Date.now()-armed<4000){S.p=[];first=null;b.textContent='Clear the board';draw(['Board cleared. Only the battery is left.'])}else{armed=Date.now();b.textContent='Tap again to clear';setTimeout(()=>{b.textContent='Clear the board'},4000)}};
+  $('lbSound').onclick=()=>{S.sound=!S.sound;const b=$('lbSound');b.textContent=S.sound?'🔊 Sound on':'🔇 Sound off';b.setAttribute('aria-pressed',S.sound);if(S.sound)audio();draw()};
+  $('lbDemoS').onclick=()=>demo('series');$('lbDemoP').onclick=()=>demo('parallel');
+  draw()}
+function closeLab(){open=false;stopSound();tool=null;first=null}
+return{openLab,closeLab,hush:stopSound,solve,S:()=>S,BAT,TYPES,MISSIONS}})();
+addEventListener('pagehide',()=>LAB.closeLab());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)LAB.hush()});
+
+function openBasket2(){curBasket=2;show('basket');$('bTitle').textContent='Basket 2: Spark! Electricity';const b=ELEC_BOOK;
+  $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div><div class="game" id="lbGame"></div></div>`;
+  const read=()=>{location.hash='book/b-elec/from/basket'};$('bOpen').onclick=read;$('bOpen2').onclick=read;
+  LAB.openLab($('lbGame'))}
 $('bBack').onclick=()=>{location.hash=''};
 
-window.__sw={BOOKS:ALL,GAME,READ,newPuzzle,minSteps,go:n=>go(n),get pi(){return pi},get pages(){return pages}};
+window.__sw={BOOKS:ALL,GAME,READ,LAB,newPuzzle,minSteps,go:n=>go(n),get pi(){return pi},get pages(){return pages}};
 route();
 })();
 
