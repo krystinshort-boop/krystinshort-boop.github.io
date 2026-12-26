@@ -156,6 +156,29 @@ button.bsk:hover svg,.bsk:focus-visible svg{transform:translateY(-4px)}
 .chip i{font-style:normal;color:#8a83a8;font-size:11px}
 .chip.on{background:#ffd21f;transform:scale(1.12)}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.td-intro{margin:4px 0 10px;color:var(--soft);font-weight:700}
+.td-area{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:14px;align-items:start}
+.td-sceneWrap{position:relative;border:5px solid #2b2140;border-radius:16px;overflow:hidden;background:#bfdbfe}
+.td-sceneWrap.over{outline:6px dashed #16a34a;outline-offset:-12px}.td-sceneWrap.peel{outline:6px dashed #f87171;outline-offset:-12px}
+.td-svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.td-worn{cursor:grab}
+.td-turkey.hop{animation:tdHop .5s ease-in-out 2}@keyframes tdHop{50%{transform:translateY(-22px)}}
+.td-bubble{position:absolute;left:2.5%;top:4%;max-width:min(38%,300px);background:#fff;color:#24203d;border:4px solid #2b2140;border-radius:18px;padding:10px 14px;font:800 clamp(15px,2.1vw,20px)/1.25 Nunito,Verdana,serif;box-shadow:0 4px 0 #2b2140}
+.td-bubble:after{content:'';position:absolute;right:-18px;top:30px;border:10px solid transparent;border-left:16px solid #2b2140}
+.td-bubble.pop{animation:tgIn .35s ease}
+.td-count{margin:8px 0 6px;color:var(--soft);font-weight:700}
+.td-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.td-go{font:900 22px Nunito,Verdana,serif;min-height:64px;padding:6px 26px;border-radius:999px;border:4px solid #2b2140;background:linear-gradient(#fb923c,#c2410c);color:#fff;box-shadow:0 5px 0 #7c2d12;cursor:pointer}.td-go:active{transform:translateY(3px);box-shadow:0 2px 0 #7c2d12}
+.td-bar .btn{min-height:56px}
+.td-confirm{margin-top:8px;background:#fff4f4;color:#24203d;border:3px solid #b91c1c;border-radius:12px;padding:10px 12px}.td-confirm p{margin:0 0 8px;font:800 17px Nunito,Verdana,serif}.td-confirm .btn{margin:0 6px 6px 0;min-height:52px}.btn.td-red{background:#dc2626;color:#fff}
+.td-tray{border:4px solid #2b2140;border-radius:16px;background:var(--card);padding:10px}
+.td-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+.td-tab{min-height:50px;border-radius:12px;border:3px solid var(--ink);background:var(--card);color:var(--ink);font:900 15px Nunito,Verdana,serif;cursor:pointer;padding:4px}.td-tab.on{background:#c2410c;color:#fff}
+.td-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.td-opt{border:3px solid #cbd5e1;border-radius:14px;background:#fff;color:#24203d;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;font:800 14px/1.1 Nunito,Verdana,serif;cursor:pointer;min-height:104px;touch-action:none}.td-opt svg{width:78px;height:64px}.td-opt.on{border-color:#c2410c;box-shadow:0 0 0 3px #fdba74;background:#fff7ed}
+.td-bgopt svg{width:100%;height:auto;border-radius:8px;border:2px solid #cbd5e1}
+.td-ghost{position:fixed;width:90px;height:76px;margin:-38px 0 0 -45px;pointer-events:none;z-index:99;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}.td-ghost svg{width:100%;height:100%}
+@media (max-width:860px){.td-area{grid-template-columns:1fr}.td-go{width:100%}.td-tabs{grid-template-columns:repeat(5,1fr)}.td-tab{font-size:12px}.td-items{grid-template-columns:repeat(4,1fr)}.td-opt{min-height:88px;font-size:12px}.td-opt svg{width:58px;height:50px}.td-bubble{max-width:40%;font-size:13px;padding:5px 8px;border-width:3px}}
 .vb-intro{margin:4px 0 10px;color:var(--soft);font-weight:700}
 .vb-top{display:flex;flex-wrap:wrap;gap:8px 18px;font:800 18px Nunito,Verdana,serif;margin-bottom:8px}.vb-top b{color:#be123c}
 .vb-sceneWrap{position:relative;border:5px solid #2b2140;border-radius:16px;overflow:hidden;background:#ffe4ec}
@@ -1781,6 +1804,12 @@ const ART={
   6:L(1190,770,'wheel and axle')+A(1100,720,1010,610)+L(1250,470,'lever')+A(1320,440,1390,340)+L(330,890,'two levers')+A(360,840,410,780)+L(1010,900,'two wedges')+A(900,870,800,850)+L(768,1005,'Machines inside machines!',54),
   8:N(200,600,1)+N(520,700,2)+N(905,670,3)+N(1450,600,4)+L(900,150,'one thing leads to another'),
   10:L(770,990,'Gap! Move it closer.')+A(770,935,770,875)},
+ 'b-grav':{0:L(768,995,'What goes up comes back down!',56),
+  2:A(764,350,764,440)+A(764,672,764,582)+A(596,512,686,512)+A(932,512,842,512)+L(768,995,'Gravity pulls everything toward the center of the Earth',48),
+  4:L(768,995,'The Moon’s pull is weaker, so you can jump way higher!',48),
+  6:L(780,300,'Steep = FAST!',62)+L(1210,790,'Gentle = slow',58),
+  8:L(768,995,'Gravity pulls the coaster down the big first hill',50),
+  10:L(768,995,'Build a path, and gravity does the rest!',54)},
  'b-ny':{0:L(1010,110,'almost midnight!',54)+A(1180,110,1230,130)+L(1310,640,'10… 9… 8…',64),
   2:L(620,250,'down it slides…',58)+L(620,350,'…at midnight!',58),
   4:L(768,1000,'My resolution: read 20 books this year!',54),
@@ -1788,11 +1817,89 @@ const ART={
   8:L(700,110,'3… 2… 1… HAPPY NEW YEAR!',78),
   10:L(1190,410,'…in with the new!',52)+L(1260,790,'out with the old…',52)}
 };
-for(const b of [CH_BOOK,NY_BOOK]){const m=ART[b.id];b.coverSpec.img=`art/${b.id}/cover.jpg`;
+for(const b of [CH_BOOK,NY_BOOK,GV_BOOK]){const m=ART[b.id];b.coverSpec.img=`art/${b.id}/cover.jpg`;
  b.pages.forEach((p,i)=>{if(p.pic&&m[i]!==undefined){p.pic.img=`art/${b.id}/p${String(i+1).padStart(2,'0')}.jpg`;p.pic.lab=m[i]}})}
 })();
 
-const ALL=BOOKS.concat([BABE_BOOK,ELEC_BOOK,SM_BOOK,GV_BOOK,TG_BOOK,CH_BOOK,NY_BOOK,VD_BOOK]),BYID=Object.fromEntries(ALL.map(b=>[b.id,b]));
+/* ---------- Thanksgiving holiday basket: book (hand-drawn cartoon-realistic, shares the kit from basket 5) ---------- */
+const TKPIC=(()=>{
+const{page,kid,lg,rg,T,OL,INK}=CHPIC.kit;
+const leaf=(x,y,s,c,r=0)=>`<path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M0 -14 L4 -6 L12 -8 L8 0 L14 4 L4 6 L2 14 L0 8 L-2 14 L-4 6 L-14 4 L-8 0 L-12 -8 L-4 -6Z" fill="${c}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>`;
+const leaves=(n,w,h,seed=1)=>{let s='',k=seed*31;for(let i=0;i<n;i++){k=(k*9301+49297)%233280;const x=k%w;k=(k*9301+49297)%233280;const y=k%h;s+=leaf(x,y,.8+(i%3)*.3,['#ea580c','#facc15','#b91c1c','#d97706'][i%4],i*37)}return s};
+const pumpkin=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="-14" cy="0" rx="16" ry="20" fill="#ea7a1c" ${OL}/><ellipse cx="14" cy="0" rx="16" ry="20" fill="#ea7a1c" ${OL}/><ellipse cx="0" cy="0" rx="17" ry="22" fill="#f59e0b" ${OL}/><path d="M-2 -20 q2 -10 8 -12" stroke="#4d7c0f" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-8 -12 q-2 10 0 22" stroke="#fff" stroke-width="2.4" opacity=".4" fill="none"/></g>`;
+const corn=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 V-110" stroke="#65a30d" stroke-width="6"/><path d="M0 -30 Q-30 -40 -40 -70 M0 -55 Q28 -66 38 -96 M0 -80 Q-22 -92 -26 -116" stroke="#84cc16" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="8" cy="-62" rx="7" ry="18" fill="#facc15" ${OL}/><path d="M2 -48 Q8 -40 14 -48" stroke="#a3e635" stroke-width="4" fill="none"/></g>`;
+const table=(x,y,w)=>`<rect x="${x}" y="${y}" width="${w}" height="22" rx="6" fill="#a16207" ${OL}/><rect x="${x-10}" y="${y-8}" width="${w+20}" height="14" rx="5" fill="#fef3c7" ${OL}/>`;
+const turkeyDish=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="8" rx="56" ry="14" fill="#e2e8f0" ${OL}/><path d="M-40 4 Q-44 -30 0 -36 Q44 -30 40 4Z" fill="#c2662d" ${OL}/><path d="M-26 -16 Q0 -30 24 -18" stroke="#fde68a" stroke-width="5" fill="none" opacity=".6" stroke-linecap="round"/><path d="M36 -6 l16 -14 M-36 -6 l-16 -14" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><circle cx="54" cy="-22" r="6" fill="#fff" ${OL}/><circle cx="-54" cy="-22" r="6" fill="#fff" ${OL}/></g>`;
+const pie=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="34" ry="11" fill="#d97706" ${OL}/><ellipse cy="-3" rx="28" ry="8" fill="#ea580c"/><path d="M-30 0 Q0 14 30 0" stroke="#fde68a" stroke-width="4" fill="none"/></g>`;
+const wetu=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-50 0 Q-52 -60 0 -64 Q52 -60 50 0Z" fill="#a8835a" ${OL}/>${[-36,-18,0,18,36].map(v=>`<path d="M${v} 0 Q${v*1.05} -40 ${v*.4} -62" stroke="#6b4a2a" stroke-width="2" fill="none"/>`).join('')}<path d="M-46 -20 Q0 -28 46 -20 M-50 -40 Q0 -50 50 -40" stroke="#6b4a2a" stroke-width="2" fill="none"/><path d="M-10 0 V-26 Q0 -32 10 -26 V0Z" fill="#3b2410"/></g>`;
+const house=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-44" y="-44" width="88" height="44" fill="#8b6a46" ${OL}/>${[0,1,2,3].map(i=>`<path d="M-44 ${-34+i*10} H44" stroke="#5c4528" stroke-width="1.5"/>`).join('')}<path d="M-54 -44 L0 -84 L54 -44Z" fill="#c9a36b" ${OL}/><rect x="-8" y="-26" width="16" height="26" fill="#3b2410"/><rect x="18" y="-34" width="14" height="12" fill="#fde68a" ${OL}/></g>`;
+const fire=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-30 6 L30 -6 M-30 -6 L30 6" stroke="#6b4a2a" stroke-width="9" stroke-linecap="round"/><path d="M-20 0 Q-26 -30 -6 -50 Q-4 -30 4 -36 Q6 -56 20 -66 Q16 -40 26 -24 Q30 -6 20 0Z" fill="#f97316" ${OL}/><path d="M-10 -2 Q-12 -20 0 -30 Q4 -18 12 -22 Q14 -8 8 -2Z" fill="#fde047"/></g>`;
+return{
+ cover:page(300,400,`${lg('tkCs','#fde68a','#f97316')}${lg('tkCf','#a16207','#713f12')}`,
+  `<rect width="300" height="400" fill="url(#tkCs)"/>${leaves(16,300,220,3)}<rect y="300" width="300" height="100" fill="url(#tkCf)" ${OL}/>
+  ${kid(80,300,.78,{pose:'wave',shirt:'#b91c1c',skin:'#c68642',sk2:'#9c6232',hair:'#111',hairStyle:'curly',pants:'#1e3a8a'})}${kid(225,302,.78,{pose:'hold',shirt:'#ca8a04',skin:'#ffdbac',sk2:'#e8b98b',hair:'#a0522d',hairStyle:'long',pants:'#4d7c0f'})}
+  ${table(20,322,260)}${turkeyDish(150,318,1)}${pie(60,318,.9)}${pumpkin(250,312,.8)}${corn(24,300,.6)}`),
+ p1:`<svg viewBox="0 0 800 500" role="img" aria-label="A family gathers around a table full of food to give thanks">${page(800,500,`${lg('k1w','#fef3c7','#fed7aa')}${lg('k1f','#b45309','#78350f')}`,
+  `<rect width="800" height="500" fill="url(#k1w)"/><rect x="520" y="50" width="220" height="150" rx="6" fill="#bae6fd" ${OL}/><path d="M520 160 Q600 130 740 150 V200 H520Z" fill="#f59e0b"/>${leaves(8,200,100,2).replace(/translate\((\d+) (\d+)\)/g,(m,a,b)=>`translate(${+a+530} ${+b+60})`)}<path d="M630 50 V200 M520 125 H740" stroke="${INK}" stroke-width="5"/>
+  <path d="M60 40 Q200 70 360 40" stroke="${INK}" stroke-width="2" fill="none"/>${[0,1,2,3,4,5].map(i=>leaf(80+i*50,58+Math.sin(i)*6,1.3,['#ea580c','#facc15','#b91c1c'][i%3],i*20)).join('')}
+  ${kid(130,330,1,{pose:'wave',shirt:'#15803d',skin:'#8d5524',sk2:'#6b3e1c',hair:'#555',pants:'#334155'})}${kid(290,334,.9,{pose:'down',shirt:'#b91c1c',skin:'#c68642',sk2:'#9c6232',hair:'#111',hairStyle:'curly',pants:'#1e3a8a'})}${kid(510,334,.9,{pose:'down',shirt:'#ca8a04',skin:'#ffdbac',sk2:'#e8b98b',hair:'#a0522d',hairStyle:'long',pants:'#4d7c0f'})}${kid(670,330,1,{pose:'hold',shirt:'#7c3aed',skin:'#e0ac69',sk2:'#b8864d',hair:'#2a1a10',hairStyle:'long',pants:'#334155'})}
+  ${table(40,360,720)}<rect x="40" y="382" width="720" height="118" fill="url(#k1f)" ${OL}/>${turkeyDish(400,352,1.3)}${pie(220,352,1)}${pie(590,352,1)}${pumpkin(140,348,.7)}<ellipse cx="300" cy="352" rx="26" ry="9" fill="#fef9c3" ${OL}/><ellipse cx="510" cy="352" rx="26" ry="9" fill="#dc2626" ${OL}/><ellipse cx="680" cy="350" rx="22" ry="12" fill="#facc15" ${OL}/>`,
+  `${T(400,480,'Time to give thanks',28)}`)}</svg>`,
+ p3:`<svg viewBox="0 0 800 500" role="img" aria-label="A fall harvest field with tall corn, pumpkins and bundled cornstalks under an orange sky">${page(800,500,`${lg('k3s','#fde68a','#fb923c')}${lg('k3g','#a3a635','#65701e')}`,
+  `<rect width="800" height="500" fill="url(#k3s)"/><circle cx="640" cy="120" r="50" fill="#fff7ed" opacity=".8"/><path d="M0 270 Q200 230 400 262 T800 250 V500 H0Z" fill="#b45309" opacity=".55"/><path d="M0 300 Q300 270 800 300 V500 H0Z" fill="url(#k3g)" ${OL}/>
+  ${[...Array(14)].map((_,i)=>corn(40+i*30,320+(i%2)*6,1.1)).join('')}${[...Array(6)].map((_,i)=>`<path d="M0 ${360+i*24} Q400 ${350+i*24} 800 ${362+i*24}" stroke="#4d5716" stroke-width="2" fill="none" opacity=".4"/>`).join('')}
+  <g transform="translate(560 330)"><path d="M-30 0 L-10 -120 L10 -120 L30 0Z" fill="#d9a441" ${OL}/>${[-20,-8,4,16].map(v=>`<path d="M${v} 0 L${v*.4} -118" stroke="#a16207" stroke-width="2"/>`).join('')}<path d="M-18 -60 H18" stroke="#7c2d12" stroke-width="6"/></g><g transform="translate(680 336)"><path d="M-26 0 L-8 -100 L8 -100 L26 0Z" fill="#d9a441" ${OL}/><path d="M-14 -50 H14" stroke="#7c2d12" stroke-width="6"/></g>
+  ${pumpkin(520,420,1.5)}${pumpkin(620,440,1.9)}${pumpkin(720,418,1.3)}${pumpkin(470,460,1.1)}<g transform="translate(700 470)"><path d="M-40 0 h80 l-10 -30 h-60Z" fill="#a16207" ${OL}/>${[0,1,2].map(i=>`<circle cx="${-18+i*18}" cy="-34" r="11" fill="${['#dc2626','#16a34a','#dc2626'][i]}" ${OL}/>`).join('')}</g>`,
+  `${T(250,480,'Harvest time: gathering food from the fields',26)}`)}</svg>`,
+ p5:`<svg viewBox="0 0 800 500" role="img" aria-label="Autumn 1621: a Wampanoag wetu home and a small English house near a cooking fire and corn fields by the bay">${page(800,500,`${lg('k5s','#bfdbfe','#fde68a')}${lg('k5w','#3b82f6','#1e3a8a')}${lg('k5g','#a3a635','#6b7a1e')}`,
+  `<rect width="800" height="500" fill="url(#k5s)"/><path d="M0 200 Q200 180 400 196 T800 190 V240 H0Z" fill="url(#k5w)" ${OL}/>${[0,1,2,3].map(i=>`<path d="M${60+i*200} 214 q20 -6 40 0 t40 0" stroke="#bfdbfe" stroke-width="2" fill="none"/>`).join('')}
+  <path d="M0 230 Q300 216 800 236 V500 H0Z" fill="url(#k5g)" ${OL}/>${[...Array(30)].map((_,i)=>`<path d="M${(i*53)%800} ${260+(i*17)%200} q4 -10 8 0" stroke="#4d5716" stroke-width="2" fill="none"/>`).join('')}
+  <path d="M60 250 Q160 210 240 252" fill="#4d7c0f" opacity=".7"/>${[...Array(7)].map((_,i)=>corn(70+i*24,300,.8)).join('')}
+  ${wetu(330,330,1.4)}${house(640,320,1.3)}<path d="M560 330 H760" stroke="#6b4a2a" stroke-width="4"/>${[...Array(9)].map((_,i)=>`<path d="M${560+i*25} 330 V306" stroke="#6b4a2a" stroke-width="4"/>`).join('')}
+  ${fire(480,420,1.3)}<path d="M440 420 L470 360 M520 420 L490 360 M470 360 L490 360" stroke="#6b4a2a" stroke-width="5" stroke-linecap="round"/><path d="M450 300 Q470 260 450 220 Q440 200 460 180" stroke="#cbd5e1" stroke-width="10" fill="none" opacity=".6" stroke-linecap="round"/>
+  ${[...Array(6)].map((_,i)=>leaf(120+i*110,140+(i%3)*30,1.2,['#ea580c','#facc15','#b91c1c'][i%3],i*40)).join('')}`,
+  `${T(400,482,'Autumn 1621 at Patuxet, the place the English called Plymouth',24)}`)}</svg>`,
+ p7:`<svg viewBox="0 0 800 500" role="img" aria-label="Sarah Josepha Hale writes letters at her desk by a window, asking for a national Thanksgiving">${page(800,500,`${lg('k7w','#fef3c7','#e7d3b0')}${lg('k7d','#92400e','#5c2a0a')}`,
+  `<rect width="800" height="500" fill="url(#k7w)"/>${[...Array(10)].map((_,i)=>`<path d="M${i*80+40} 0 V330" stroke="#d6bf94" stroke-width="12" opacity=".4"/>`).join('')}<rect x="520" y="60" width="200" height="200" rx="4" fill="#bfdbfe" ${OL}/><path d="M620 60 V260 M520 160 H720" stroke="${INK}" stroke-width="5"/>${leaves(6,180,180,5).replace(/translate\((\d+) (\d+)\)/g,(m,a,b)=>`translate(${+a+530} ${+b+70})`)}
+  <g transform="translate(330 300)"><path d="M-70 60 Q-80 -40 -44 -64 Q0 -78 44 -64 Q80 -40 70 60Z" fill="#1e3a8a" ${OL}/><path d="M-22 -66 Q0 -50 22 -66" fill="#fff" ${OL}/><ellipse cy="-104" rx="30" ry="34" fill="#ffdbac" ${OL}/><path d="M-34 -100 Q-38 -142 0 -142 Q38 -142 34 -100 Q30 -90 32 -82 Q20 -120 0 -124 Q-20 -120 -32 -82 Q-30 -90 -34 -100Z" fill="#7c4a1e" ${OL}/><circle cx="-30" cy="-96" r="9" fill="#7c4a1e" ${OL}/><circle cx="30" cy="-96" r="9" fill="#7c4a1e" ${OL}/><path d="M-12 -108 q4 -3 8 0 M6 -108 q4 -3 8 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-8 -88 q8 5 16 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+  <rect x="100" y="330" width="600" height="170" fill="url(#k7d)" ${OL}/>${[0,1,2,3].map(i=>`<path d="M100 ${350+i*36} C300 ${344+i*36} 500 ${356+i*36} 700 ${348+i*36}" stroke="#3b1a05" stroke-width="1.5" fill="none" opacity=".4"/>`).join('')}
+  ${[0,1,2,3,4].map(i=>`<g transform="translate(${170+i*18} ${360-i*6}) rotate(${-8+i*4})"><rect x="-40" y="-26" width="80" height="52" fill="#fffdf5" ${OL}/><path d="M-40 -26 L0 4 L40 -26" fill="none" stroke="${INK}" stroke-width="2"/></g>`).join('')}
+  <g transform="rotate(-5 380 380)"><rect x="300" y="350" width="170" height="70" fill="#fdf6e3" ${OL}/>${[0,1,2].map(i=>`<path d="M314 ${370+i*16} q30 -4 60 0 t60 0" stroke="#4a3520" stroke-width="2" fill="none"/>`).join('')}</g><path d="M470 360 Q520 300 540 268 Q516 320 480 364Z" fill="#fff" ${OL}/><rect x="560" y="350" width="26" height="30" rx="4" fill="#1e293b" ${OL}/>`,
+  `${T(400,482,'Sarah Josepha Hale wrote letters for 17 years',26)}`)}</svg>`,
+ p9:`<svg viewBox="0 0 800 500" role="img" aria-label="A city parade with a giant balloon and a marching band, and a football game on a TV in the window">${page(800,500,`${lg('k9s','#bae6fd','#e0f2fe')}`,
+  `<rect width="800" height="500" fill="url(#k9s)"/>${[[60,200,90],[170,170,120],[620,190,110],[720,160,140]].map(([x,w,h],i)=>`<rect x="${x-40}" y="${330-h-60}" width="${w*.7}" height="${h+60}" fill="${['#94a3b8','#cbd5e1','#a8a29e','#94a3b8'][i]}" ${OL}/>`).join('')}
+  <g transform="translate(400 150)"><path d="M0 70 V250" stroke="#64748b" stroke-width="3"/><path d="M-30 70 L-80 260 M30 70 L80 260" stroke="#64748b" stroke-width="3"/><ellipse cx="0" cy="10" rx="80" ry="64" fill="#c2410c" ${OL}/>${[-60,-30,0,30,60].map((v,i)=>`<path d="M${v*.6} -40 Q${v*1.6} -120 ${v*1.9} -90" stroke="${['#b91c1c','#f59e0b','#ea580c','#facc15','#b91c1c'][i]}" stroke-width="26" fill="none" stroke-linecap="round"/>`).join('')}<circle cx="0" cy="-40" r="30" fill="#c2410c" ${OL}/><circle cx="-10" cy="-46" r="8" fill="#fff" ${OL}/><circle cx="-8" cy="-45" r="4" fill="${INK}"/><path d="M14 -40 l18 6 -18 6Z" fill="#facc15" ${OL}/><path d="M6 -26 q6 14 -2 22" stroke="#dc2626" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M-40 20 Q0 40 40 20" stroke="#fff" stroke-width="5" fill="none" opacity=".4"/></g>
+  <path d="M0 400 H800 V500 H0Z" fill="#9ca3af" ${OL}/><path d="M0 420 H800" stroke="#fff" stroke-width="4" stroke-dasharray="30 20"/>
+  ${[0,1,2,3,4,5].map(i=>`<g transform="translate(${130+i*110} 440)"><rect x="-14" y="-60" width="28" height="44" rx="6" fill="${i%2?'#1d4ed8':'#b91c1c'}" ${OL}/><circle cy="-72" r="13" fill="${['#ffdbac','#8d5524','#e0ac69','#c68642','#f1c27d','#6b3e1c'][i]}" ${OL}/><rect x="-14" y="-92" width="28" height="12" rx="3" fill="#fff" ${OL}/><path d="M-8 -16 v22 M8 -16 v22" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>${i===2?`<circle cx="22" cy="-40" r="14" fill="#facc15" ${OL}/>`:`<path d="M14 -48 l20 -8" stroke="#facc15" stroke-width="6" stroke-linecap="round"/>`}</g>`).join('')}
+  <rect x="610" y="230" width="110" height="80" rx="4" fill="#1e293b" ${OL}/><rect x="618" y="238" width="94" height="58" fill="#16a34a"/><path d="M640 280 h50 M665 250 v40" stroke="#fff" stroke-width="2"/><ellipse cx="660" cy="262" rx="9" ry="6" fill="#92400e"/>`,
+  `${T(400,488,'Parades, football, and a pardoned turkey',26)}`)}</svg>`,
+ p11:`<svg viewBox="0 0 800 500" role="img" aria-label="Kids write thank-you notes for a gratitude tree and pack cans for a food drive">${page(800,500,`${lg('k11w','#ffedd5','#fef3c7')}${lg('k11f','#d6a35f','#a8733a')}`,
+  `<rect width="800" height="500" fill="url(#k11w)"/><path d="M180 380 Q170 260 190 200 Q150 150 110 130 M190 200 Q230 140 280 120 M186 260 Q130 230 90 230 M188 250 Q250 220 300 220" stroke="#78350f" stroke-width="14" fill="none" stroke-linecap="round"/>${[[110,130],[150,150],[280,120],[240,150],[90,230],[300,220],[130,190],[260,190],[200,170]].map(([x,y],i)=>leaf(x,y,2.2,['#ea580c','#facc15','#b91c1c'][i%3],i*30)).join('')}<rect x="150" y="380" width="80" height="60" fill="#b45309" ${OL}/>
+  ${kid(400,330,1,{pose:'push',shirt:'#0f766e',skin:'#ffdbac',sk2:'#e8b98b',hair:'#d9a441',pants:'#334155'})}${kid(560,330,1,{pose:'hold',shirt:'#b91c1c',skin:'#8d5524',sk2:'#6b3e1c',hair:'#111',hairStyle:'curly',pants:'#1e3a8a'})}
+  <rect x="320" y="360" width="440" height="22" rx="6" fill="url(#k11f)" ${OL}/><rect x="330" y="382" width="420" height="118" fill="#a8733a" opacity=".5"/>
+  <g transform="translate(400 350) rotate(-6)"><rect x="-44" y="-26" width="88" height="52" fill="#fff" ${OL}/>${leaf(-26,-6,1.4,'#ea580c')}${[0,1,2].map(i=>`<path d="M-8 ${-12+i*12} h40" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>`).join('')}</g>
+  <g transform="translate(700 360)"><path d="M-60 0 L-50 -70 L50 -70 L60 0Z" fill="#c69c6d" ${OL}/><path d="M-50 -70 L-60 -84 M50 -70 L60 -84" stroke="${INK}" stroke-width="3"/>${[0,1,2].map(i=>`<rect x="${-36+i*26}" y="-96" width="20" height="30" rx="3" fill="${['#dc2626','#2563eb','#16a34a'][i]}" ${OL}/>`).join('')}</g>`,
+  `${T(400,482,'Thankful hearts, helping hands',28)}`)}</svg>`
+};
+})();
+const TK_BOOK={id:'b-tk',grade:'4',basket:'thanksgiving',title:'Giving Thanks: The Story of Thanksgiving',color:'#9a3412',
+ coverSpec:{bg:'#fde68a',raw:TKPIC.cover},
+ pages:[
+  {h:'A Day for Giving Thanks',t:'On the fourth Thursday of November, families across the United States gather for Thanksgiving. Grandparents, cousins, neighbors, and friends crowd around the table. Before they eat, many families take a moment to say what they are thankful for. It is a day for food, family, and saying thank you.',pic:{raw:TKPIC.p1}},
+  {t:'People have celebrated the harvest for thousands of years. A harvest is the time when farmers gather crops from the fields. Jewish families celebrate Sukkot in the fall. Korean families celebrate Chuseok with special rice cakes. In India, people celebrate Pongal by cooking rice with milk and sugar. Many cultures say thank you when the food is safely gathered.'},
+  {h:'Harvest Time',t:'In the fall, corn turns golden, pumpkins grow fat and orange, and apples hang heavy on the trees. Long ago, a good harvest meant a family would have enough food to last through the cold winter. That is why the harvest was such a happy time, and why so many Thanksgiving tables are filled with corn, squash, and pie.',pic:{raw:TKPIC.p3}},
+  {t:'For thousands of years, the Wampanoag people have lived in the land that is now Massachusetts. They fished in the bays, hunted deer, and grew corn, beans, and squash together in the same field. These three crops are sometimes called the Three Sisters, because they help each other grow. The Wampanoag still live there today.'},
+  {h:'The Harvest of 1621',t:'In 1620, a group of English colonists sailed across the ocean on a ship called the Mayflower. They built a settlement at a Wampanoag place called Patuxet, which they named Plymouth. Their first winter was terrible, and about half of them died. In the spring, a Wampanoag man named Tisquantum, who spoke English, showed them how to plant corn.',pic:{raw:TKPIC.p5}},
+  {t:'That fall, the colonists had a good harvest and held a celebration. The Wampanoag leader Ousamequin, also called Massasoit, came with about 90 men, and they brought five deer to share. The feast lasted three days. They probably ate deer, wild birds, corn, and seafood. There were no pies, because the colonists had no ovens or sugar for baking.'},
+  {h:'Becoming a National Holiday',t:'For many years, different states celebrated Thanksgiving on different days. A writer named Sarah Josepha Hale wanted one Thanksgiving for the whole country. She wrote letters to newspapers and presidents for 17 years! Finally, in 1863, President Abraham Lincoln announced a national day of Thanksgiving.',pic:{raw:TKPIC.p7}},
+  {t:'The story of Thanksgiving is not a happy one for everyone. After 1621, more and more settlers came and took Native land, and wars and sickness caused great suffering. Today, many Wampanoag and other Native Americans gather on Thanksgiving as a National Day of Mourning to remember their ancestors. Learning both sides of the story helps us understand our history.'},
+  {h:'Thanksgiving Traditions',t:'Thanksgiving has many traditions. In 1924, a department store in New York City held its first Thanksgiving parade. Today, giant balloons float above the streets while millions of people watch. Football games on Thanksgiving go back more than a hundred years. And every year, the President pardons a turkey, so it gets to live happily on a farm.',pic:{raw:TKPIC.p9}},
+  {t:'Turkeys are pretty amazing birds. Wild turkeys can run about 25 miles an hour and fly in short bursts to escape danger. They sleep high up in trees at night. A male turkey is called a tom, and he fans out his tail feathers to show off. Benjamin Franklin once wrote that the turkey was a more respectable bird than the bald eagle!'},
+  {h:'Thankful Hearts, Helping Hands',t:'Scientists have found that people who stop to notice what they are thankful for often feel happier. You can keep a gratitude list, write a thank-you note, or make a thankful tree with paper leaves. Many families also help others on Thanksgiving by giving food to food banks or serving meals to people who need them.',pic:{raw:TKPIC.p11}},
+  {t:'Now it is your turn to help a turkey! In this basket, there is a turkey who is very nervous about Thanksgiving dinner. Help it hide by choosing a disguise. Add hats, glasses, costumes, and props, then pick the perfect hiding place. Press the button to ask the turkey how its disguise looks. Do not worry, nobody is getting eaten!'}
+ ]};
+
+const ALL=BOOKS.concat([BABE_BOOK,ELEC_BOOK,SM_BOOK,GV_BOOK,TG_BOOK,CH_BOOK,NY_BOOK,VD_BOOK,TK_BOOK]),BYID=Object.fromEntries(ALL.map(b=>[b.id,b]));
 let toastT=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -1841,7 +1948,7 @@ function thanksgiving(y){const first=new Date(y,10,1),off=(4-first.getDay()+7)%7
 /* open:false = Coming Soon until that holiday's own prompt adds its book and activity */
 const LIST=[
  {id:'halloween',name:'Halloween',emoji:'🎃',date:y=>new Date(y,9,31),open:false},
- {id:'thanksgiving',name:'Thanksgiving',emoji:'🦃',date:thanksgiving,open:false},
+ {id:'thanksgiving',name:'Thanksgiving',emoji:'🦃',date:thanksgiving,open:true},
  {id:'christmas',name:'Christmas',emoji:'🎄',date:y=>new Date(y,11,25),open:false},
  {id:'valentines',name:"Valentine's Day",emoji:'💝',date:y=>new Date(y,1,14),open:true},
  {id:'stpatricks',name:"St. Patrick's Day",emoji:'🍀',date:y=>new Date(y,2,17),open:false},
@@ -1886,10 +1993,11 @@ drawClock();setInterval(drawClock,15000);
 /* ---------- views + routing ---------- */
 const VIEWS=['room','reader','basket'];let backTo='',lastFocus=null;
 function show(v){VIEWS.forEach(x=>$(x).hidden=x!==v);window.scrollTo(0,0)}
-function route(){const h=decodeURIComponent(location.hash.slice(1));READ.stop();if(!/^basket\/2/.test(h))LAB.closeLab();if(!/^basket\/3/.test(h))STUDIO.closeStudio();if(!/^basket\/4/.test(h))MRUN.closeRun();if(!/^basket\/6/.test(h))TANG.closeTang();if(!/^basket\/5/.test(h))CHAIN.closeChain();if(!/^basket\/newyear/.test(h))NYBALL.closeBall();if(!/^basket\/valentines/.test(h))VBAKE.closeBake();
+function route(){const h=decodeURIComponent(location.hash.slice(1));READ.stop();if(!/^basket\/2/.test(h))LAB.closeLab();if(!/^basket\/3/.test(h))STUDIO.closeStudio();if(!/^basket\/4/.test(h))MRUN.closeRun();if(!/^basket\/6/.test(h))TANG.closeTang();if(!/^basket\/5/.test(h))CHAIN.closeChain();if(!/^basket\/newyear/.test(h))NYBALL.closeBall();if(!/^basket\/valentines/.test(h))VBAKE.closeBake();if(!/^basket\/thanksgiving/.test(h))TDIS.closeDisguise();
   let m;if((m=h.match(/^book\/([\w-]+)(?:\/from\/(\w+))?/))&&BYID[m[1]]){openBook(BYID[m[1]],m[2]);return}
   if(h==='basket/newyear'){openNewYear();return}
   if(h==='basket/valentines'){openValentine();return}
+  if(h==='basket/thanksgiving'){openThanksgiving();return}
   if((m=h.match(/^basket\/(\d)/))){openBasket(+m[1]);return}
   show('room');if(lastFocus){const el=document.querySelector(lastFocus);if(el){el.focus({preventScroll:true});el.scrollIntoView({block:'center'})}}}
 addEventListener('hashchange',route);
@@ -3117,10 +3225,140 @@ function openValentine(){curBasket='valentines';show('basket');$('bTitle').textC
   $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div><div class="game" id="vbGame"></div></div>`;
   const read=()=>{location.hash='book/b-val/from/basket'};$('bOpen').onclick=read;$('bOpen2').onclick=read;
   VBAKE.openBake($('vbGame'))}
-addEventListener('pagehide',()=>{STUDIO.closeStudio();MRUN.closeRun();TANG.closeTang();CHAIN.closeChain();NYBALL.closeBall();VBAKE.closeBake()});
+/* ---------- Thanksgiving basket activity: Turkey Disguise (free play, no score) ---------- */
+const TDIS=(()=>{
+const{page,OL,INK}=CHPIC.kit;
+const KEY='swTkDisguise',W=800,H=600,OX=490,OY=318,SC=1.12;
+const SLOTS=['hat','hair','eyes','face','body','back','prop'];
+const P=[
+ {id:'cowboy',n:'Cowboy hat',s:'hat'},{id:'santa',n:'Santa hat',s:'hat'},{id:'cap',n:'Baseball cap',s:'hat'},{id:'crown',n:'Crown',s:'hat'},{id:'pirate',n:'Pirate hat',s:'hat'},
+ {id:'shades',n:'Sunglasses',s:'eyes'},{id:'stache',n:'Mustache',s:'face'},{id:'wig',n:'Curly wig',s:'hair'},
+ {id:'cape',n:'Superhero cape',s:'back'},{id:'dress',n:'Princess dress',s:'body'},{id:'jersey',n:'Football jersey',s:'body'},{id:'doctor',n:'Doctor coat',s:'body'},{id:'overalls',n:'Farmer overalls',s:'body'},
+ {id:'guitar',n:'Guitar',s:'prop'},{id:'ball',n:'Basketball',s:'prop'},{id:'umbrella',n:'Umbrella',s:'prop'},{id:'bag',n:'Shopping bag',s:'prop'}];
+const BYID=Object.fromEntries(P.map(p=>[p.id,p]));
+const BG=[{id:'farm',n:'Farm',at:'on the farm'},{id:'beach',n:'Beach',at:'at the beach'},{id:'field',n:'Football field',at:'on the football field'},{id:'class',n:'Classroom',at:'in the classroom'},{id:'snow',n:'Snow',at:'in the snow'}];
+const TABS=[['hat','🎩 Hats'],['face','🕶️ Face & hair'],['body','👗 Outfits'],['prop','🎸 Props'],['bg','🏞️ Places']];
+const TABOF={hat:'hat',hair:'face',eyes:'face',face:'face',body:'body',back:'body',prop:'prop'};
+let root=null,D={worn:{},bg:'farm'},tab='hat',drag=null,talkT=0;
+const $q=s=>root&&root.querySelector(s);
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.worn){D={worn:{},bg:BG.some(b=>b.id===o.bg)?o.bg:'farm'};for(const s in o.worn)if(BYID[o.worn[s]]&&BYID[o.worn[s]].s===s)D.worn[s]=o.worn[s]}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function say(t){try{if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t));u.rate=1.02;u.pitch=1.25;speechSynthesis.speak(u)}}catch(e){}}
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+/* ---------- pieces (drawn in turkey coordinates: 0,0 = middle of the body) ---------- */
+const sh=(d,c='#000',o=.14)=>`<path d="${d}" fill="${c}" opacity="${o}"/>`;
+const hl=(d,w=5,o=.45)=>`<path d="${d}" stroke="#fff" stroke-width="${w}" fill="none" opacity="${o}" stroke-linecap="round"/>`;
+const ART={
+ cowboy:`<g transform="translate(0 -188)"><path d="M-92 4 Q-96 -14 -76 -8 Q-40 6 0 6 Q40 6 76 -8 Q96 -14 92 4 Q60 24 0 24 Q-60 24 -92 4Z" fill="#a16207" ${OL}/><path d="M-46 0 Q-50 -52 -24 -56 Q-10 -46 0 -52 Q10 -46 24 -56 Q50 -52 46 0Z" fill="#b97a2a" ${OL}/><path d="M-46 -6 Q0 6 46 -6 L46 2 Q0 14 -46 2Z" fill="#7c2d12" ${OL}/>${hl('M-34 -40 Q-30 -48 -20 -50')}${sh('M20 -52 Q46 -50 46 0 L30 0Z')}</g>`,
+ santa:`<g transform="translate(0 -186)"><path d="M-50 0 Q-40 -60 10 -78 Q58 -86 86 -40 Q60 -54 40 -46 Q48 -20 50 0Z" fill="#dc2626" ${OL}/>${sh('M20 -70 Q50 -76 70 -50 Q50 -52 40 -46Z')}<rect x="-58" y="-10" width="116" height="24" rx="12" fill="#fff" ${OL}/><circle cx="88" cy="-34" r="16" fill="#fff" ${OL}/>${hl('M-30 -30 Q-20 -54 4 -64')}</g>`,
+ cap:`<g transform="translate(0 -184)"><path d="M-46 0 Q-48 -54 0 -56 Q48 -54 46 0Z" fill="#2563eb" ${OL}/><path d="M0 -56 V0 M-24 -50 Q-30 -24 -28 0 M24 -50 Q30 -24 28 0" stroke="#1e3a8a" stroke-width="2.4" fill="none"/><circle cy="-56" r="6" fill="#1e3a8a" ${OL}/><path d="M-50 -2 Q0 12 50 -2 Q92 0 104 12 Q60 22 0 14 Q-40 10 -50 -2Z" fill="#1d4ed8" ${OL}/>${hl('M-30 -36 Q-24 -46 -12 -48')}</g>`,
+ crown:`<g transform="translate(0 -186)"><path d="M-46 0 L-52 -50 L-28 -26 L-14 -62 L0 -30 L14 -62 L28 -26 L52 -50 L46 0Z" fill="#facc15" ${OL}/><rect x="-48" y="-12" width="96" height="16" rx="4" fill="#eab308" ${OL}/>${[-30,0,30].map((x,i)=>`<circle cx="${x}" cy="-4" r="6" fill="${['#dc2626','#2563eb','#16a34a'][i]}" ${OL}/>`).join('')}${[-52,-14,14,52].map(x=>`<circle cx="${x}" cy="${x%28?-64:-52}" r="5" fill="#fff" ${OL}/>`).join('')}${hl('M-38 -10 L-42 -40',4)}</g>`,
+ pirate:`<g transform="translate(0 -184)"><path d="M-96 0 Q-70 -70 0 -74 Q70 -70 96 0 Q50 -16 0 -16 Q-50 -16 -96 0Z" fill="#1f2937" ${OL}/><path d="M-96 0 Q0 -26 96 0" stroke="#facc15" stroke-width="5" fill="none"/><g transform="translate(0 -42)"><circle r="12" fill="#fff" ${OL}/><circle cx="-4" cy="-2" r="2.5" fill="${INK}"/><circle cx="4" cy="-2" r="2.5" fill="${INK}"/><path d="M-16 12 L16 22 M16 12 L-16 22" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>${hl('M-60 -24 Q-40 -56 -10 -62')}</g>`,
+ shades:`<g transform="translate(0 -162)"><path d="M-44 -10 Q-26 -14 -6 -8 L-8 8 Q-24 20 -40 10Z" fill="#111827" ${OL}/><path d="M44 -10 Q26 -14 6 -8 L8 8 Q24 20 40 10Z" fill="#111827" ${OL}/><path d="M-6 -6 Q0 -10 6 -6" stroke="${INK}" stroke-width="4" fill="none"/><path d="M-44 -8 L-52 -4 M44 -8 L52 -4" stroke="${INK}" stroke-width="4"/><path d="M-36 -4 L-22 -6 M14 -6 L30 -4" stroke="#fff" stroke-width="3" opacity=".7" stroke-linecap="round"/></g>`,
+ stache:`<g transform="translate(0 -127)"><path d="M0 -4 Q-14 -12 -30 -6 Q-44 0 -50 -10 Q-48 8 -30 10 Q-12 10 0 2 Q12 10 30 10 Q48 8 50 -10 Q44 0 30 -6 Q14 -12 0 -4Z" fill="#3b2412" ${OL}/>${hl('M-36 0 Q-22 -6 -10 -2',3,.35)}</g>`,
+ wig:`<g transform="translate(0 -150)">${[[-46,-30],[-54,0],[-50,32],[-30,52],[46,-30],[54,0],[50,32],[30,52],[-34,-54],[0,-66],[34,-54]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="24" fill="#f59e0b" ${OL}/>`).join('')}${[[-40,-30],[40,-30],[-20,-58],[20,-58]].map(([x,y])=>`<path d="M${x-10} ${y} q10 -10 20 0" stroke="#fde68a" stroke-width="3" fill="none"/>`).join('')}</g>`,
+ cape:`<g><path d="M-60 -96 Q-140 0 -150 130 Q-60 150 0 140 Q60 150 150 130 Q140 0 60 -96Z" fill="#dc2626" ${OL}/>${sh('M60 -96 Q140 0 150 130 Q110 140 90 136 Q100 20 40 -90Z')}${hl('M-70 -60 Q-120 20 -126 110',6,.3)}<path d="M-60 -96 Q0 -80 60 -96" stroke="#facc15" stroke-width="8" fill="none"/></g>`,
+ dress:`<g><path d="M-62 -60 Q0 -76 62 -60 Q70 -10 60 20 Q120 110 130 150 Q0 176 -130 150 Q-120 110 -60 20 Q-70 -10 -62 -60Z" fill="#f472b6" ${OL}/><path d="M-60 20 Q0 34 60 20" stroke="#be185d" stroke-width="5" fill="none"/>${[-90,-45,0,45,90].map(x=>`<path d="M${x*.55} 34 Q${x} 100 ${x*1.3} 152" stroke="#be185d" stroke-width="2.4" fill="none" opacity=".6"/>`).join('')}${[-100,-60,-20,20,60,100].map(x=>`<path d="M${x-20} 152 q20 16 40 0" stroke="#fff" stroke-width="4" fill="none"/>`).join('')}${hl('M-44 -40 Q-50 0 -40 18',6,.4)}${sh('M30 -64 Q66 -40 60 20 Q110 100 128 150 L90 156 Q70 80 30 30Z')}</g>`,
+ jersey:`<g><path d="M-66 -64 Q0 -80 66 -64 L110 -30 L90 10 L70 -6 Q76 60 70 110 Q0 126 -70 110 Q-76 60 -70 -6 L-90 10 L-110 -30Z" fill="#16a34a" ${OL}/><path d="M-22 -72 Q0 -54 22 -72" fill="#fff" ${OL}/><path d="M-110 -30 L-90 10 M110 -30 L90 10" stroke="#fff" stroke-width="8"/><text x="0" y="60" text-anchor="middle" font-size="72" font-weight="900" font-family="Nunito,Verdana,serif" fill="#fff" stroke="${INK}" stroke-width="3" paint-order="stroke">22</text>${sh('M30 -70 Q66 -64 70 -6 Q76 60 70 110 L40 116 Q50 30 30 -70Z')}</g>`,
+ doctor:`<g><path d="M-70 -62 Q0 -80 70 -62 Q86 40 80 130 L-80 130 Q-86 40 -70 -62Z" fill="#f8fafc" ${OL}/><path d="M-26 -70 L0 -10 L26 -70" fill="#93c5fd" ${OL}/><path d="M-26 -70 L-6 30 M26 -70 L6 30" stroke="${INK}" stroke-width="2.4" fill="none"/><path d="M0 -10 V130" stroke="#cbd5e1" stroke-width="3"/>${[20,60,100].map(y=>`<circle cx="10" cy="${y}" r="4" fill="#cbd5e1" ${OL}/>`).join('')}<rect x="-58" y="30" width="34" height="26" rx="3" fill="#f1f5f9" ${OL}/><path d="M-50 30 v-10 M-38 30 v-14" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/><path d="M-40 -58 Q-60 20 -20 46 Q10 60 30 30" stroke="#334155" stroke-width="5" fill="none"/><circle cx="30" cy="28" r="10" fill="#94a3b8" ${OL}/>${sh('M40 -66 Q80 -50 80 130 L54 130 Q62 20 40 -66Z')}</g>`,
+ overalls:`<g><path d="M-74 10 Q0 24 74 10 Q86 70 80 130 L14 130 L10 96 L-10 96 L-14 130 L-80 130 Q-86 70 -74 10Z" fill="#3b82f6" ${OL}/><rect x="-42" y="-40" width="84" height="56" rx="6" fill="#3b82f6" ${OL}/><rect x="-22" y="-26" width="44" height="26" rx="4" fill="#2563eb" ${OL}/><path d="M-36 -40 L-58 -84 M36 -40 L58 -84" stroke="#2563eb" stroke-width="14" stroke-linecap="round"/><circle cx="-36" cy="-34" r="6" fill="#facc15" ${OL}/><circle cx="36" cy="-34" r="6" fill="#facc15" ${OL}/><path d="M-60 40 Q-40 44 -20 40 M20 60 q20 4 40 0" stroke="#bfdbfe" stroke-width="3" fill="none" stroke-dasharray="6 5"/>${sh('M40 14 Q80 20 80 130 L56 130 Q60 60 40 14Z')}<rect x="44" y="30" width="22" height="30" fill="#d97706" ${OL}/></g>`,
+ guitar:`<g transform="translate(112 34) rotate(-38)"><path d="M0 0 C-22 0 -34 20 -26 36 C-40 46 -40 74 -18 82 C0 90 22 90 34 80 C52 70 46 46 32 38 C40 22 26 0 0 0Z" fill="#c2410c" ${OL}/><circle cx="2" cy="44" r="10" fill="#3b2412"/><rect x="-6" y="-104" width="14" height="108" fill="#78350f" ${OL}/><rect x="-10" y="-130" width="22" height="28" rx="4" fill="#451a03" ${OL}/>${[-3,0,3].map(v=>`<path d="M${1+v} -104 V70" stroke="#e5e7eb" stroke-width="1.2"/>`).join('')}${hl('M-22 30 Q-24 50 -14 70',4,.35)}</g>`,
+ ball:`<g transform="translate(140 40)"><circle r="40" fill="#ea580c" ${OL}/><path d="M-40 0 H40 M0 -40 V40 M-28 -28 Q-6 0 -28 28 M28 -28 Q6 0 28 28" stroke="${INK}" stroke-width="3" fill="none"/>${hl('M-24 -22 Q-16 -32 -4 -34',5,.45)}</g>`,
+ umbrella:`<g transform="translate(118 30)"><path d="M0 40 V-150" stroke="#475569" stroke-width="6"/><path d="M0 40 q0 18 -16 16" stroke="#475569" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-110 -130 Q-100 -210 0 -216 Q100 -210 110 -130 Q92 -146 74 -130 Q56 -146 37 -130 Q18 -146 0 -130 Q-18 -146 -37 -130 Q-56 -146 -74 -130 Q-92 -146 -110 -130Z" fill="#7c3aed" ${OL}/>${[-74,-37,0,37,74].map(x=>`<path d="M0 -216 Q${x*.7} -180 ${x} -132" stroke="#5b21b6" stroke-width="2.4" fill="none"/>`).join('')}${hl('M-80 -150 Q-70 -190 -30 -204',5,.4)}<circle cy="-218" r="6" fill="#475569"/></g>`,
+ bag:`<g transform="translate(124 46)"><path d="M-36 0 L-30 80 L30 80 L36 0Z" fill="#ec4899" ${OL}/><path d="M-18 0 Q-18 -30 0 -30 Q18 -30 18 0" stroke="${INK}" stroke-width="5" fill="none"/><path d="M-36 0 H36" stroke="${INK}" stroke-width="2.6"/>${sh('M14 0 L36 0 L30 80 L18 80Z')}<path d="M-10 30 l10 -10 10 10 -10 10Z" fill="#fde68a" ${OL}/><rect x="-28" y="-12" width="22" height="16" fill="#fef9c3" ${OL} transform="rotate(-10)"/></g>`
+};
+const THUMB={hat:'-110 -280 220 130',hair:'-90 -235 180 170',eyes:'-60 -185 120 50',face:'-60 -150 120 45',body:'-150 -100 300 270',back:'-160 -110 320 270',prop:'-20 -200 260 300'};
+/* ---------- the turkey ---------- */
+function turkey(mood){const w=D.worn,has=s=>!!w[s];
+ const feathers=[...Array(11)].map((_,i)=>{const a=(-168+i*15.6)*Math.PI/180,L=210,x=Math.cos(a)*L,y=-30+Math.sin(a)*L,r=(-168+i*15.6)+90;
+  return `<g transform="translate(0 -30) rotate(${r})"><path d="M0 0 Q-36 -110 0 -${L} Q36 -110 0 0Z" fill="${['#7c2d12','#9a3412','#b45309','#7c2d12','#9a3412'][i%5]}" ${OL}/><path d="M0 -${L-6} Q-22 -${L-40} -16 -${L-64} Q0 -${L-54} 16 -${L-64} Q22 -${L-40} 0 -${L-6}Z" fill="#fde68a"/><path d="M-12 -${L-70} Q0 -${L-58} 12 -${L-70}" stroke="#ea580c" stroke-width="7" fill="none"/><path d="M0 -10 V-${L-20}" stroke="#451a03" stroke-width="2" opacity=".5"/></g>`}).join('');
+ const legs=[-34,34].map(x=>`<path d="M${x} 104 L${x*1.1} 176" stroke="#f59e0b" stroke-width="12" stroke-linecap="round"/><path d="M${x*1.1} 176 l-22 10 M${x*1.1} 176 l4 14 M${x*1.1} 176 l22 8" stroke="#f59e0b" stroke-width="9" stroke-linecap="round"/>`).join('');
+ const body=`<path d="M0 -112 C72 -112 122 -42 112 40 C102 112 52 132 0 132 C-52 132 -102 112 -112 40 C-122 -42 -72 -112 0 -112Z" fill="#8b4a1f" ${OL}/>${[0,1,2,3].map(r=>[...Array(5)].map((_,c)=>{const x=-56+c*28+(r%2)*14,y=-40+r*34;return `<path d="M${x-14} ${y} q14 18 28 0" stroke="#5b2a0c" stroke-width="2.6" fill="none" opacity=".55"/>`}).join('')).join('')}${hl('M-80 -50 Q-96 0 -86 50',8,.25)}${sh('M40 -100 C100 -70 120 0 104 60 C90 110 50 128 20 130 C80 90 96 10 40 -100Z')}`;
+ const wing=s=>`<path d="M${s*86} -40 Q${s*140} 0 ${s*128} 70 Q${s*120} 84 ${s*100} 76 Q${s*96} 20 ${s*80} -20Z" fill="#6b3410" ${OL}/>${[0,1,2].map(i=>`<path d="M${s*(100+i*8)} ${10+i*20} q${s*14} 10 ${s*20} 26" stroke="#3b1a05" stroke-width="2" fill="none" opacity=".6"/>`).join('')}`;
+ const talk=mood==='talk'||mood==='joy';
+ const head=`<path d="M-26 -96 Q-30 -130 -24 -150 L24 -150 Q30 -130 26 -96Z" fill="#9a5528" ${OL}/><circle cx="0" cy="-158" r="46" fill="#a8622e" ${OL}/>${sh('M20 -198 Q50 -170 40 -132 Q30 -118 14 -114 Q40 -150 20 -198Z')}
+  <ellipse cx="-17" cy="-166" rx="13" ry="15" fill="#fff" stroke="${INK}" stroke-width="2"/><ellipse cx="17" cy="-166" rx="13" ry="15" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="${mood==='look'?-12:-15}" cy="-163" r="7" fill="${INK}"/><circle cx="${mood==='look'?22:19}" cy="-163" r="7" fill="${INK}"/><circle cx="-13" cy="-166" r="2.4" fill="#fff"/><circle cx="21" cy="-166" r="2.4" fill="#fff"/>
+  <path d="${mood==='nervous'?'M-30 -186 l20 6 M30 -186 l-20 6':'M-30 -186 q12 -8 24 -2 M6 -188 q12 -6 24 2'}" stroke="${INK}" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+  <path d="M-12 -146 L12 -146 L0 ${talk?-128:-130}Z" fill="#f59e0b" ${OL}/>${talk?`<path d="M-9 -138 L9 -138 L0 -122Z" fill="#d97706" ${OL}/>`:''}
+  <path d="M4 -150 Q14 -136 10 -118 Q4 -108 -2 -116 Q2 -130 -4 -146Z" fill="#dc2626" ${OL}/><path d="M-6 -132 Q-16 -112 -4 -102 Q10 -104 8 -124Z" fill="#ef4444" ${OL}/>
+  <circle cx="-32" cy="-146" r="7" fill="#f87171" opacity=".45"/><circle cx="32" cy="-146" r="7" fill="#f87171" opacity=".45"/>${mood==='nervous'?`<path d="M44 -184 q6 10 0 16 q-6 -6 0 -16Z" fill="#7dd3fc" ${OL}/>`:''}`;
+ const pc=s=>has(s)?`<g class="td-worn" data-slot="${s}" data-id="${w[s]}">${ART[w[s]]}</g>`:'';
+ const propFront=has('prop')&&w.prop!=='umbrella';
+ return `<g transform="translate(${OX} ${OY}) scale(${SC})"><g class="td-turkey${mood==='joy'?' hop':''}"><ellipse cx="0" cy="188" rx="130" ry="16" fill="#000" opacity=".16"/>${feathers}${pc('back')}${legs}${body}${pc('body')}${has('prop')&&!propFront?pc('prop'):''}${wing(-1)}${propFront?pc('prop'):''}${wing(1)}${pc('hair')}${head}${pc('face')}${pc('eyes')}${pc('hat')}</g></g>`}
+/* ---------- places ---------- */
+function bgArt(id){const g=(y,c1,c2)=>`<rect y="${y}" width="${W}" height="${H-y}" fill="${c1}"/>`+[...Array(8)].map((_,i)=>`<path d="M${(i*137)%W} ${y+30+(i*53)%(H-y-40)} q6 -14 12 0 m10 0 q6 -12 12 0" stroke="${c2}" stroke-width="3" fill="none"/>`).join('');
+ switch(id){
+ case'beach':return `<rect width="${W}" height="${H}" fill="#7dd3fc"/><circle cx="660" cy="100" r="56" fill="#fde047" ${OL}/><path d="M0 330 Q400 316 800 330 V420 H0Z" fill="#0ea5e9" ${OL}/>${[0,1,2,3,4].map(i=>`<path d="M${40+i*170} 360 q20 -8 40 0 t40 0" stroke="#e0f2fe" stroke-width="3" fill="none"/>`).join('')}<path d="M0 410 Q300 386 800 412 V600 H0Z" fill="#fde68a" ${OL}/>${[...Array(18)].map((_,i)=>`<circle cx="${(i*89)%800}" cy="${440+(i*37)%150}" r="2.5" fill="#d97706" opacity=".5"/>`).join('')}<g transform="translate(110 470)"><path d="M0 0 V-170" stroke="#78350f" stroke-width="7"/><path d="M-90 -150 Q0 -230 90 -150Z" fill="#ef4444" ${OL}/><path d="M-30 -150 Q0 -220 30 -150" fill="#fff" ${OL}/></g><g transform="translate(680 520)"><path d="M-30 0 h60 l-8 -40 h-44Z" fill="#f97316" ${OL}/><path d="M-22 -40 q22 -20 44 0" stroke="${INK}" stroke-width="4" fill="none"/></g><path d="M560 160 q14 -10 28 0 q14 -10 28 0" stroke="${INK}" stroke-width="3" fill="none"/>`;
+ case'field':return `<rect width="${W}" height="${H}" fill="#bae6fd"/><rect y="90" width="${W}" height="150" fill="#64748b" ${OL}/>${[...Array(5)].map((_,r)=>[...Array(22)].map((_,c)=>`<circle cx="${18+c*37+(r%2)*18}" cy="${110+r*26}" r="9" fill="${['#ef4444','#facc15','#3b82f6','#f8fafc','#16a34a'][(r*3+c)%5]}"/>`).join('')).join('')}<rect y="240" width="${W}" height="${H-240}" fill="#22c55e" ${OL}/>${[...Array(7)].map((_,i)=>`<rect y="${260+i*50}" width="${W}" height="25" fill="#16a34a"/>`).join('')}${[...Array(7)].map((_,i)=>`<path d="M0 ${260+i*50} H${W}" stroke="#fff" stroke-width="3" opacity=".8"/>`).join('')}<g transform="translate(680 330)"><path d="M0 120 V0 M-60 0 H60 M-60 0 V-110 M60 0 V-110" stroke="#facc15" stroke-width="10" stroke-linecap="round"/></g>`;
+ case'class':return `<rect width="${W}" height="${H}" fill="#fef3c7"/><rect y="420" width="${W}" height="180" fill="#d6a35f" ${OL}/>${[...Array(6)].map((_,i)=>`<path d="M0 ${440+i*28} H${W}" stroke="#a8733a" stroke-width="2" opacity=".5"/>`).join('')}<rect x="60" y="70" width="320" height="190" rx="6" fill="#1f4d3a" ${OL}/><rect x="52" y="256" width="336" height="12" rx="3" fill="#a16207" ${OL}/><path d="M90 120 q30 -20 60 0 t60 0 M90 170 h140 M90 210 h90" stroke="#fff" stroke-width="4" fill="none" opacity=".8" stroke-linecap="round"/><rect x="560" y="80" width="170" height="130" rx="6" fill="#bae6fd" ${OL}/><path d="M645 80 V210 M560 145 H730" stroke="${INK}" stroke-width="5"/><circle cx="470" cy="110" r="34" fill="#fff" ${OL}/><path d="M470 110 V88 M470 110 L486 118" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>${[[100,500],[650,500]].map(([x,y])=>`<g transform="translate(${x} ${y})"><rect x="-70" y="-50" width="140" height="16" rx="4" fill="#f59e0b" ${OL}/><path d="M-60 -34 V40 M60 -34 V40" stroke="#475569" stroke-width="7"/></g>`).join('')}<rect x="20" y="300" width="160" height="110" fill="#b45309" ${OL}/>${[0,1].map(r=>[0,1,2,3,4].map(c=>`<rect x="${30+c*28}" y="${312+r*48}" width="20" height="38" fill="${['#ef4444','#3b82f6','#facc15','#16a34a','#a855f7'][(r+c)%5]}" ${OL}/>`).join('')).join('')}`;
+ case'snow':return `<rect width="${W}" height="${H}" fill="#cbd5e1"/><path d="M0 300 Q200 200 400 280 T800 240 V600 H0Z" fill="#f1f5f9" ${OL}/><path d="M0 420 Q300 380 800 430 V600 H0Z" fill="#fff" ${OL}/>${[[90,330],[180,300],[650,300],[730,330]].map(([x,y],i)=>`<g transform="translate(${x} ${y}) scale(${1+i%2*.2})"><rect x="-6" y="0" width="12" height="20" fill="#78350f"/><path d="M-40 0 L0 -60 L40 0Z M-32 -30 L0 -84 L32 -30Z M-24 -58 L0 -104 L24 -58Z" fill="#166534" ${OL}/><path d="M-34 -2 Q0 -12 34 -2 M-26 -32 Q0 -40 26 -32" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></g>`).join('')}<g transform="translate(680 500)"><circle r="40" fill="#fff" ${OL}/><circle cy="-60" r="28" fill="#fff" ${OL}/><circle cx="-8" cy="-66" r="3" fill="${INK}"/><circle cx="8" cy="-66" r="3" fill="${INK}"/><path d="M0 -58 l16 4 -16 4Z" fill="#f97316"/><path d="M-30 -36 H30" stroke="#dc2626" stroke-width="10" stroke-linecap="round"/></g>${[...Array(40)].map((_,i)=>`<circle cx="${(i*71)%800}" cy="${(i*43)%420}" r="${2+(i%3)}" fill="#fff"/>`).join('')}`;
+ default:return `<rect width="${W}" height="${H}" fill="#bfdbfe"/><circle cx="110" cy="90" r="44" fill="#fde047" ${OL}/><path d="M0 330 Q200 290 400 320 T800 310 V600 H0Z" fill="#86c46b" ${OL}/>${g(420,'#65a30d','#3f6212')}<g transform="translate(640 330)"><rect x="-90" y="-110" width="180" height="120" fill="#b91c1c" ${OL}/><path d="M-104 -110 L0 -190 L104 -110Z" fill="#7f1d1d" ${OL}/><rect x="-34" y="-60" width="68" height="70" fill="#fef3c7" ${OL}/><path d="M-34 -60 L34 10 M34 -60 L-34 10" stroke="#b91c1c" stroke-width="6"/><circle cy="-140" r="14" fill="#fef3c7" ${OL}/></g><path d="M0 440 H560" stroke="#a16207" stroke-width="8"/><path d="M0 470 H560" stroke="#a16207" stroke-width="8"/>${[...Array(9)].map((_,i)=>`<path d="M${20+i*66} 420 V490" stroke="#a16207" stroke-width="10"/>`).join('')}${[[150,360],[260,380]].map(([x,y])=>`<path transform="translate(${x} ${y})" d="M0 0 v-40 M0 -20 q-16 -14 -24 -30 M0 -26 q16 -12 22 -28" stroke="#ca8a04" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('')}`}}
+/* ---------- render ---------- */
+function draw(mood){const sv=$q('.td-svg');if(!sv)return;sv.innerHTML=page(W,H,'',bgArt(D.bg)+turkey(mood||'happy'));
+ sv.querySelectorAll('.td-worn').forEach(g=>g.addEventListener('pointerdown',e=>startWornDrag(e,g)));
+ root.querySelectorAll('[data-piece]').forEach(b=>{const on=D.worn[BYID[b.dataset.piece].s]===b.dataset.piece;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ root.querySelectorAll('[data-bg]').forEach(b=>{const on=D.bg===b.dataset.bg;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ const n=Object.keys(D.worn).length;const c=$q('.td-count');if(c)c.textContent=n?`Wearing ${n} piece${n===1?'':'s'}. Tap a piece on the turkey to take it off.`:'Pick a piece to put it on, or drag it onto the turkey.'}
+function bubble(t,mood,speak=true){const b=$q('.td-bubble');if(b){b.textContent=t;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}draw(mood);if(speak)say(t);clearTimeout(talkT);talkT=setTimeout(()=>{if(root)draw('happy')},2600)}
+function wear(id){const p=BYID[id];if(!p)return;const was=D.worn[p.s];D.worn[p.s]=id;save();
+ bubble(was&&was!==id?rnd([`Swapping the ${BYID[was].n.toLowerCase()} for a ${p.n.toLowerCase()}. Fancy!`,`Out with the ${BYID[was].n.toLowerCase()}, in with the ${p.n.toLowerCase()}!`]):rnd([`Ooh, a ${p.n.toLowerCase()}!`,`A ${p.n.toLowerCase()}? Gobble-tastic!`,`Yes! The ${p.n.toLowerCase()} is very me.`,`How do I look in this ${p.n.toLowerCase()}?`]),'talk',false)}
+function takeOff(slot){const id=D.worn[slot];if(!id)return;delete D.worn[slot];save();bubble(`Okay, the ${BYID[id].n.toLowerCase()} is off.`,'look',false)}
+function toggle(id){const p=BYID[id];if(D.worn[p.s]===id)takeOff(p.s);else wear(id)}
+function setBg(id){D.bg=id;save();const b=BG.find(x=>x.id===id);bubble(rnd([`${b.n}? Good place to hide.`,`Hiding ${b.at}. Shhh!`]),'look',false)}
+const ROLE=[['dress','a princess'],['jersey','a football star'],['doctor','a doctor'],['overalls','a farmer'],['cape','a superhero'],['santa','Santa Claus'],['pirate','a pirate'],['crown','royalty'],['cowboy','a cowboy'],['guitar','a rock star'],['ball','a basketball player'],['cap','a baseball fan'],['bag','a shopper'],['umbrella','someone waiting for rain'],['shades','a movie star'],['stache','a fancy gentleman'],['wig','a pop star']];
+const MATCH={farm:['overalls','cowboy','cap'],beach:['shades','umbrella','pirate'],field:['jersey','ball','cap'],class:['doctor','bag','stache','crown'],snow:['santa','cape','wig']};
+function judge(){const ids=Object.values(D.worn),n=ids.length,place=BG.find(b=>b.id===D.bg).at;
+ const role=(ROLE.find(([id])=>ids.includes(id))||[])[1];const matched=ids.some(id=>MATCH[D.bg].includes(id));
+ let t,mood='joy';
+ if(!n){t=rnd(['Um, I am still just a turkey. Everyone can see my feathers! Please give me a disguise.','Hello? I am wearing nothing but feathers. That is NOT a disguise!']);mood='nervous'}
+ else if(n===1){t=`I look a little like ${role}. It is a start, but my tail feathers are kind of a giveaway. Add more!`;mood='nervous'}
+ else if(n<4){t=rnd([`Ooh, I look like ${role}! Somebody might still spot my wattle, though.`,`Not bad! I am almost ${role}. Maybe one or two more pieces?`])}
+ else t=rnd([`Gobble-WHAT? I mean, hello! I am totally ${role}. Nobody will ever guess I am a turkey!`,`Who, me? A turkey? Never heard of one. I am just ${role}!`,`This disguise is so good, even my own mom would not recognize me. I am ${role}!`]);
+ if(n){if(matched)t+=` And hiding ${place}? That is genius!`;else if(n>=3)t+=` Although, ${role} ${place}? Hmm, a little suspicious.`}
+ bubble(t,mood,true)}
+/* ---------- drag and drop ---------- */
+function svgPt(x,y){const sv=$q('.td-svg');const m=sv.getScreenCTM();if(!m)return{x:0,y:0};const p=sv.createSVGPoint();p.x=x;p.y=y;const r=p.matrixTransform(m.inverse());return{x:r.x,y:r.y}}
+function onTurkey(x,y){const p=svgPt(x,y);return p.x>OX-190&&p.x<OX+210&&p.y>OY-280&&p.y<OY+220}
+function ghost(id,x,y){const g=document.createElement('div');g.className='td-ghost';const s=BYID[id].s;g.innerHTML=`<svg viewBox="${THUMB[s]}">${ART[id]}</svg>`;document.body.appendChild(g);g.style.left=x+'px';g.style.top=y+'px';return g}
+function startTrayDrag(e,b){if(e.button>0)return;const id=b.dataset.piece;drag={kind:'tray',id,x0:e.clientX,y0:e.clientY,moved:false,g:null};b.setPointerCapture&&b.setPointerCapture(e.pointerId)}
+function startWornDrag(e,g){e.stopPropagation();drag={kind:'worn',slot:g.dataset.slot,id:g.dataset.id,x0:e.clientX,y0:e.clientY,moved:false,g:null};try{$q('.td-svg').setPointerCapture(e.pointerId)}catch(_){}}
+function move(e){if(!drag)return;const dx=e.clientX-drag.x0,dy=e.clientY-drag.y0;if(!drag.moved&&Math.hypot(dx,dy)>10){drag.moved=true;drag.g=ghost(drag.id,e.clientX,e.clientY);if(drag.kind==='worn')$q('.td-sceneWrap').classList.add('peel')}
+ if(drag.g){drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px';$q('.td-sceneWrap').classList.toggle('over',drag.kind==='tray'&&onTurkey(e.clientX,e.clientY))}}
+function up(e){if(!drag)return;const d=drag;drag=null;if(d.g)d.g.remove();const w=$q('.td-sceneWrap');if(w){w.classList.remove('peel','over')}
+ if(d.kind==='tray'){if(!d.moved)toggle(d.id);else if(onTurkey(e.clientX,e.clientY))wear(d.id)}
+ else{if(!d.moved||!onTurkey(e.clientX,e.clientY))takeOff(d.slot)}}
+/* ---------- tray ---------- */
+function drawTray(){const t=$q('.td-tray');if(!t)return;
+ t.querySelectorAll('.td-tab').forEach(b=>{b.classList.toggle('on',b.dataset.tab===tab);b.setAttribute('aria-selected',b.dataset.tab===tab)});
+ const body=t.querySelector('.td-items');
+ if(tab==='bg')body.innerHTML=BG.map(b=>`<button class="td-opt td-bgopt" data-bg="${b.id}" aria-pressed="false"><svg viewBox="0 0 800 600">${bgArt(b.id)}</svg><span>${b.n}</span></button>`).join('');
+ else body.innerHTML=P.filter(p=>TABOF[p.s]===tab).map(p=>`<button class="td-opt" data-piece="${p.id}" aria-pressed="false"><svg viewBox="${THUMB[p.s]}">${ART[p.id]}</svg><span>${p.n}</span></button>`).join('');
+ body.querySelectorAll('[data-piece]').forEach(b=>{b.addEventListener('pointerdown',e=>startTrayDrag(e,b));b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(b.dataset.piece)}})});
+ body.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>setBg(b.dataset.bg));draw()}
+function openDisguise(el){closeDisguise();root=el;load();tab='hat';
+ el.innerHTML=`<span class="step">Step 2: Disguise the turkey</span><h3>Turkey Disguise</h3><p class="td-intro">This turkey does not want to be Thanksgiving dinner! Dress it up so nobody recognizes it. Tap a piece to put it on (or drag it onto the turkey), pick a hiding place, then ask the turkey how it looks.</p>
+ <div class="td-area"><div><div class="td-sceneWrap"><svg class="td-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The turkey in its disguise"></svg><div class="td-bubble" role="status" aria-live="polite">Psst! Thanksgiving is coming. Can you help me hide in a disguise?</div></div>
+ <p class="td-count"></p><div class="td-bar"><button class="td-go" id="tdAsk">🦃 How’s my disguise?</button><button class="btn" id="tdClear">↺ Start over</button></div><div class="td-confirm" id="tdConfirm" hidden><p>Take off the whole disguise?</p><button class="btn td-red" id="tdYes">Yes, start over</button><button class="btn" id="tdNo">No, keep it</button></div></div>
+ <div class="td-tray"><div class="td-tabs" role="tablist">${TABS.map(([k,n])=>`<button class="td-tab" role="tab" data-tab="${k}">${n}</button>`).join('')}</div><div class="td-items"></div></div></div>`;
+ el.querySelectorAll('.td-tab').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;drawTray()});
+ el.querySelector('#tdAsk').onclick=judge;
+ el.querySelector('#tdClear').onclick=()=>{if(!Object.keys(D.worn).length){bubble('I am not wearing anything yet!','look',false);return}el.querySelector('#tdConfirm').hidden=false;el.querySelector('#tdYes').focus()};
+ el.querySelector('#tdNo').onclick=()=>{el.querySelector('#tdConfirm').hidden=true};
+ el.querySelector('#tdYes').onclick=()=>{D.worn={};save();el.querySelector('#tdConfirm').hidden=true;bubble('Back to plain old turkey. Quick, let us try a new disguise!','nervous',false)};
+ addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up);
+ drawTray()}
+function closeDisguise(){removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(drag&&drag.g)drag.g.remove();drag=null;clearTimeout(talkT);try{speechSynthesis.cancel()}catch(e){}root=null}
+return{openDisguise,closeDisguise,wear,takeOff,toggle,setBg,judge,P,BG,get D(){return JSON.parse(JSON.stringify(D))}};
+})();
+
+function openThanksgiving(){curBasket='thanksgiving';show('basket');$('bTitle').textContent='Holiday Basket: Thanksgiving';const b=TK_BOOK;
+  $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div><div class="game" id="tdGame"></div></div>`;
+  const read=()=>{location.hash='book/b-tk/from/basket'};$('bOpen').onclick=read;$('bOpen2').onclick=read;
+  TDIS.openDisguise($('tdGame'))}
+addEventListener('pagehide',()=>{STUDIO.closeStudio();MRUN.closeRun();TANG.closeTang();CHAIN.closeChain();NYBALL.closeBall();VBAKE.closeBake();TDIS.closeDisguise()});
 $('bBack').onclick=()=>{location.hash=''};
 
-window.__sw={VBAKE,NYBALL,HOLIDAY,standOrder,BOOKS:ALL,GAME,READ,LAB,STUDIO,MRUN,TANG,CHAIN,newPuzzle,minSteps,go:n=>go(n),get pi(){return pi},get pages(){return pages}};
+window.__sw={TDIS,VBAKE,NYBALL,HOLIDAY,standOrder,BOOKS:ALL,GAME,READ,LAB,STUDIO,MRUN,TANG,CHAIN,newPuzzle,minSteps,go:n=>go(n),get pi(){return pi},get pages(){return pages}};
 route();
 })();
 
