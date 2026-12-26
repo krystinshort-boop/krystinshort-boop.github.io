@@ -154,6 +154,29 @@ button.bsk:hover svg,.bsk:focus-visible svg{transform:translateY(-4px)}
 .chip i{font-style:normal;color:#8a83a8;font-size:11px}
 .chip.on{background:#ffd21f;transform:scale(1.12)}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cr-intro{margin:4px 0 10px;color:var(--soft);font-weight:700}
+.cr-area{display:grid;grid-template-columns:1fr;gap:10px}
+.cr-side h4{margin:0 0 8px;font:900 19px Nunito,Verdana,serif}
+.cr-tray{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.cr-part{border:3px solid var(--pc);border-radius:12px;background:#fff;padding:4px;display:flex;flex-direction:column;align-items:center;gap:2px;font:800 14px/1.1 Nunito,Verdana,serif;color:#2b2140;min-height:96px;touch-action:none;cursor:grab;text-align:center}
+.cr-part svg{width:100%;height:58px}.cr-part:active{transform:scale(.96)}
+.cr-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:56px;background:var(--paper);color:#24203d;border:3px solid var(--line);border-radius:12px;padding:6px 10px;margin-bottom:8px;font:800 16px Nunito,Verdana,serif}
+.cr-tools .btn.sm{min-height:44px;min-width:48px}.cr-tip{color:#5b5676;font-weight:700}.cr-ang{color:#5b5676}
+.cr-benchWrap{position:relative}.cr-bench{border:5px solid #2b2140;border-radius:14px;overflow:hidden;background:#fdf3dc}
+.cr-svg{width:100%;height:auto;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+.cr-pc{cursor:grab;outline:none}.cr-selbox{fill:none;stroke:none;pointer-events:none}.cr-pc.sel .cr-selbox{stroke:#2563eb;stroke-width:4;stroke-dasharray:12 8}.cr-pc:focus-visible .cr-selbox{stroke:#2563eb;stroke-width:5}
+.cr-benchWrap.trash .cr-bench{border-color:#dc2626;box-shadow:0 0 0 4px #fecaca}.cr-benchWrap.trash::after{content:'🗑 Drop here to remove';position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#dc2626;color:#fff;font:900 18px Nunito,Verdana,serif;padding:6px 14px;border-radius:999px;pointer-events:none}
+.cr-startMk{animation:crBob 1.2s ease-in-out infinite}@keyframes crBob{50%{transform:translateY(-6px)}}
+.cr-stopMk circle{animation:crPulse 1s ease-in-out infinite}@keyframes crPulse{50%{opacity:.35}}
+.cr-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.cr-start{font:900 26px Nunito,Verdana,serif;min-height:70px;padding:6px 32px;border-radius:999px;border:4px solid #2b2140;background:#16a34a;color:#fff;box-shadow:0 6px 0 #14532d;cursor:pointer}.cr-start:active{transform:translateY(4px);box-shadow:0 2px 0 #14532d}.cr-start[disabled]{opacity:.55}
+.btn.cr-red{background:#dc2626;color:#fff}
+.cr-confirm{margin-top:8px;background:#fff4f4;color:#24203d;border:3px solid #b91c1c;border-radius:12px;padding:10px 12px}.cr-confirm p{margin:0 0 8px;font:800 17px Nunito,Verdana,serif}.cr-confirm .btn{margin-right:6px}
+.cr-msg{min-height:1.5em;font:800 18px Nunito,Verdana,serif;margin:10px 0 0}
+.cr-celebrate{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:14px}
+.cr-conf span{position:absolute;top:-16px;width:11px;height:15px;border-radius:3px;animation:crFall 2.6s ease-in forwards}@keyframes crFall{to{transform:translate(var(--dx),640px) rotate(600deg);opacity:.2}}
+.cr-win{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:#fff;color:#24203d;border:4px solid #2b2140;border-radius:16px;padding:8px 18px;font:900 24px Nunito,Verdana,serif;box-shadow:0 6px 0 #2b2140;animation:tgIn .45s ease;white-space:nowrap}
+@media (max-width:760px){.cr-area{grid-template-columns:1fr}.cr-tray{grid-template-columns:repeat(4,minmax(0,1fr))}.cr-part{min-height:82px;font-size:12px}.cr-part svg{height:42px}.cr-start{width:100%}.cr-win{font-size:19px}}
 .tg-intro{margin:4px 0 8px;color:var(--soft);font-weight:700}
 .tg-tabs{display:flex;gap:8px;margin:6px 0 10px}
 .tg-tab{flex:1;min-height:56px;border-radius:14px;border:3px solid var(--ink);background:var(--card);color:var(--ink);font:900 20px Nunito,Verdana,serif;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
@@ -1434,7 +1457,91 @@ const TG_BOOK={id:'b-tan',grade:'4',basket:6,title:'Tangram Tales: Shapes That F
   {t:'Every tangram builder gets stuck sometimes, and that is part of the fun. If a piece will not fit, try turning it, flipping it, or moving it to a new spot. Each picture you finish proves something cool: the same seven shapes can fit together in hundreds of surprising ways. Now go build something!'}
  ]};
 
-const ALL=BOOKS.concat([BABE_BOOK,ELEC_BOOK,SM_BOOK,GV_BOOK,TG_BOOK]),BYID=Object.fromEntries(ALL.map(b=>[b.id,b]));
+/* ---------- basket 5: simple machines book (hand-drawn cartoon-realistic pictures) ---------- */
+const CHPIC=(()=>{
+const INK='#2b2140';
+const OL=`stroke="${INK}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"`;
+const T=(x,y,t,sz=26)=>`<text x="${x}" y="${y}" font-size="${sz}" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" fill="${INK}" stroke="#fffaf0" stroke-width="7" paint-order="stroke">${t}</text>`;
+const lg=(id,a,b,v=1)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${v?0:1}" y2="${v?1:0}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const rg=(id,a,b)=>`<radialGradient id="${id}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`;
+/* shared hand-drawn look: wobbly ink, paper grain, pencil hatching */
+const FX=`<filter id="chHd" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="chPaper"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="2"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .36  0 0 0 0 .25  0 0 0 .55 0"/></filter><pattern id="chHatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0 V7" stroke="${INK}" stroke-width="1.1" opacity=".55"/></pattern><radialGradient id="chVig" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#5a3b1a" stop-opacity=".22"/></radialGradient>`;
+const page=(w,h,defs,body,labels='')=>`<defs>${FX}${defs}</defs><g filter="url(#chHd)">${body}</g><rect width="${w}" height="${h}" filter="url(#chPaper)" opacity=".5" style="mix-blend-mode:multiply" pointer-events="none"/><rect width="${w}" height="${h}" fill="url(#chVig)" pointer-events="none"/>${labels}`;
+const hatch=d=>`<path d="${d}" fill="url(#chHatch)" opacity=".35"/>`;
+const wood=id=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2ae72"/><stop offset=".5" stop-color="#c88a4c"/><stop offset="1" stop-color="#8f5a2c"/></linearGradient>`;
+const grain=(y0,y1,w)=>{let g='';for(let y=y0+10;y<y1;y+=15)g+=`<path d="M0 ${y} C${w*.2} ${y-6} ${w*.35} ${y+5} ${w*.55} ${y} S${w*.85} ${y-4} ${w} ${y+2}" stroke="#7a4a22" stroke-width="1.6" fill="none" opacity=".4"/>`;g+=`<ellipse cx="${w*.3}" cy="${(y0+y1)/2}" rx="14" ry="5" fill="none" stroke="#7a4a22" stroke-width="1.5" opacity=".45"/><ellipse cx="${w*.78}" cy="${y0+(y1-y0)*.7}" rx="10" ry="4" fill="none" stroke="#7a4a22" stroke-width="1.5" opacity=".45"/>`;return g};
+const shadow=(x,y,rx,ry=8)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#3b2a18" opacity=".18"/>`;
+/* a more realistic cartoon kid. pose angles are SVG rotations for [shoulder, elbow] of the left and right arm */
+const POSE={down:[[12,6],[-12,-6]],up:[[150,12],[-150,-12]],pull:[[168,-8],[-160,-22]],push:[[-78,-6],[-86,4]],wave:[[14,6],[-140,-38]],hold:[[-40,-70],[40,70]]};
+const kid=(x,y,sc,o={})=>{const skin=o.skin||'#f1c27d',sk2=o.sk2||'#d9a066',shirt=o.shirt||'#3b82f6',pants=o.pants||'#334155',hair=o.hair||'#5b3a1e',shoe=o.shoe||'#7c2d12',[L,R]=POSE[o.pose||'down'];
+ const arm=(sx,a,flip)=>`<g transform="translate(${sx} -2) rotate(${a[0]})"><path d="M-7 -2 Q-9 18 -6 30 L6 30 Q9 16 7 -2Z" fill="${shirt}" ${OL}/><g transform="translate(0 28) rotate(${a[1]})"><path d="M-5.5 0 Q-6.5 14 -4.5 26 L4.5 26 Q6.5 14 5.5 0Z" fill="${skin}" ${OL}/><path d="M-6 25 Q-8 34 -2 37 Q6 38 7 30 Q7 25 4 24Z" fill="${skin}" ${OL}/><path d="M${flip?-6:6} 27 q${flip?-4:4} 2 ${flip?-3:3} 6" fill="none" stroke="${INK}" stroke-width="1.6"/></g></g>`;
+ const hairP=o.hairStyle==='long'?`<path d="M-31 -44 Q-36 -86 0 -86 Q36 -86 31 -44 L34 -6 Q22 -2 22 -20 Q24 -58 0 -62 Q-24 -58 -22 -20 Q-22 -2 -34 -6Z" fill="${hair}" ${OL}/>`:o.hairStyle==='curly'?`<path d="M-30 -46 Q-40 -60 -28 -70 Q-30 -88 -10 -86 Q0 -98 14 -86 Q32 -90 32 -70 Q42 -58 30 -46 Q22 -62 0 -64 Q-22 -62 -30 -46Z" fill="${hair}" ${OL}/>`:`<path d="M-31 -46 Q-32 -84 0 -84 Q34 -86 31 -48 Q26 -64 8 -62 Q12 -70 -2 -66 Q-20 -64 -31 -46Z" fill="${hair}" ${OL}/>`;
+ return`<g transform="translate(${x} ${y}) scale(${o.flip?-sc:sc} ${sc})">${shadow(0,122,40,7)}
+ <path d="M-17 54 Q-19 88 -17 112 L-5 112 Q-3 86 -1 60Z M17 54 Q19 88 17 112 L5 112 Q3 86 1 60Z" fill="${pants}" ${OL}/><path d="M-8 76 q-3 10 -2 22 M8 76 q3 10 2 22" stroke="#000" stroke-width="1.5" opacity=".25" fill="none"/>
+ <path d="M-21 110 Q-24 122 -4 122 Q0 116 -4 110Z M21 110 Q24 122 4 122 Q0 116 4 110Z" fill="${shoe}" ${OL}/>
+ ${o.pose==='hold'||o.armsBehind?'':arm(-24,L,0)}
+ <path d="M-26 0 Q-30 -6 -18 -10 Q0 -14 18 -10 Q30 -6 26 0 L24 58 Q0 64 -24 58Z" fill="${shirt}" ${OL}/><path d="M6 -8 Q22 -6 24 10 L22 56 Q14 58 8 58Z" fill="#000" opacity=".12"/>${hatch('M8 -6 Q22 -4 23 10 L22 54 Q14 56 10 56Z')}<path d="M-10 -10 Q0 -2 10 -10" fill="none" stroke="${INK}" stroke-width="2"/>
+ ${o.pose==='hold'||o.armsBehind?'':arm(24,R,1)}
+ <path d="M-7 -20 L-7 -8 Q0 -4 7 -8 L7 -20Z" fill="${sk2}" ${OL}/>
+ <path d="M-28 -48 Q-30 -20 -14 -14 Q0 -10 14 -14 Q30 -20 28 -48 Q28 -80 0 -80 Q-28 -80 -28 -48Z" fill="${skin}" ${OL}/><path d="M10 -78 Q30 -72 28 -46 Q28 -24 14 -16 Q22 -36 10 -78Z" fill="${sk2}" opacity=".5"/>
+ <path d="M-29 -46 q-8 -2 -7 8 q1 9 8 7Z M29 -46 q8 -2 7 8 q-1 9 -8 7Z" fill="${skin}" ${OL}/>
+ ${hairP}
+ <path d="M-17 -56 q6 -4 12 -1 M5 -57 q6 -3 12 1" stroke="${INK}" stroke-width="2.4" fill="none"/>
+ <ellipse cx="-11" cy="-45" rx="5.5" ry="6.2" fill="#fff" stroke="${INK}" stroke-width="1.6"/><ellipse cx="11" cy="-45" rx="5.5" ry="6.2" fill="#fff" stroke="${INK}" stroke-width="1.6"/><circle cx="-10" cy="-44" r="3.6" fill="#5b3a1e"/><circle cx="12" cy="-44" r="3.6" fill="#5b3a1e"/><circle cx="-10" cy="-44" r="1.8" fill="#111"/><circle cx="12" cy="-44" r="1.8" fill="#111"/><circle cx="-8.8" cy="-45.6" r="1.1" fill="#fff"/><circle cx="13.2" cy="-45.6" r="1.1" fill="#fff"/>
+ <path d="M1 -40 Q-2 -31 2 -30 Q5 -30 5 -32" fill="none" stroke="${INK}" stroke-width="1.8"/>
+ <path d="M-9 -24 Q1 -16 11 -24 Q1 -20 -9 -24Z" fill="#9b2c2c" stroke="${INK}" stroke-width="1.8"/><path d="M-6 -23 Q1 -20 8 -23" stroke="#fff" stroke-width="2" fill="none"/>
+ <ellipse cx="-19" cy="-32" rx="6" ry="3.5" fill="#f08a7e" opacity=".45"/><ellipse cx="19" cy="-32" rx="6" ry="3.5" fill="#f08a7e" opacity=".45"/></g>`};
+const dom=(x,y,a,c)=>`<g transform="rotate(${a} ${x+8} ${y})"><rect x="${x-8}" y="${y-60}" width="16" height="60" rx="3" fill="${c}" ${OL}/><rect x="${x+3}" y="${y-58}" width="4" height="56" fill="#000" opacity=".15"/><path d="M${x-5} ${y-50} q3 12 0 24 q-3 12 1 22" stroke="#000" stroke-width="1" fill="none" opacity=".2"/><circle cx="${x}" cy="${y-44}" r="2.6" fill="#fff"/><circle cx="${x}" cy="${y-16}" r="2.6" fill="#fff"/><path d="M${x-5} ${y-30}h10" stroke="#fff" stroke-width="2"/></g>`;
+const flag=(x,y,h,up,id)=>`<rect x="${x-4}" y="${y-h}" width="8" height="${h}" fill="url(#${id}m)" ${OL}/><circle cx="${x}" cy="${y-h-6}" r="7" fill="url(#${id}g)" ${OL}/><path d="M${x-1} ${y-h} V${y-8}" stroke="#a16207" stroke-width="1.6"/><g transform="translate(${x+4} ${y-(up?h-6:70)})"><path d="M0 0 C24 -6 44 10 72 4 C66 16 68 26 72 34 C46 40 26 24 0 32Z" fill="url(#${id}f)" ${OL}/><path d="M16 8 C30 6 44 16 58 12" stroke="#c2410c" stroke-width="2" fill="none" opacity=".5"/><path d="M14 22 C30 20 42 30 60 26" stroke="#fff" stroke-width="2" fill="none" opacity=".5"/></g>`;
+const flagDefs=id=>`${lg(id+'m','#94a3b8','#f1f5f9',0)}${rg(id+'g','#fde047','#b45309')}${lg(id+'f','#fde047','#f59e0b')}`;
+const sky=(id,a,b)=>lg(id,a,b);
+const cloud=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 20 Q-4 0 18 2 Q26 -14 46 -4 Q66 -10 70 8 Q86 10 80 24 Z" fill="#fff" stroke="#b8d8ee" stroke-width="2"/></g>`;
+const grass=(y,w)=>{let g='';for(let x=6;x<w;x+=11)g+=`<path d="M${x} ${y+6} l3 -9 l2 9 M${x+5} ${y+7} l4 -7" stroke="#3f7d2a" stroke-width="1.6" fill="none" opacity=".7"/>`;return g};
+return{
+ cover:page(300,400,`${lg('ccB','#ffe3b8','#ffc9a8')}${wood('ccW')}${rg('ccBall','#60a5fa','#1e3a8a')}${lg('ccR','#e7b47a','#9a5f2a')}${flagDefs('ccF')}`,
+  `<rect width="300" height="400" fill="url(#ccB)"/>${Array.from({length:30},(_,i)=>`<circle cx="${12+(i%10)*31}" cy="${150+Math.floor(i/10)*34}" r="3" fill="#d4a06b" opacity=".6"/>`).join('')}<rect y="336" width="300" height="64" fill="url(#ccW)" ${OL}/>${grain(336,400,300)}<g transform="rotate(22 70 210)"><rect x="12" y="205" width="122" height="12" rx="3" fill="url(#ccR)" ${OL}/><path d="M18 210 h110" stroke="#7a4a22" stroke-width="1.2" opacity=".5"/></g><circle cx="34" cy="183" r="13" fill="url(#ccBall)" ${OL}/><circle cx="29" cy="178" r="4" fill="#fff" opacity=".85"/>${shadow(170,338,48,5)}${dom(140,336,0,'#ef4444')}${dom(168,336,0,'#f97316')}${dom(196,336,0,'#22c55e')}${flag(255,336,168,true,'ccF')}<path d="M44 196 q30 30 60 60" stroke="${INK}" stroke-width="2" stroke-dasharray="5 6" fill="none"/>`),
+ p1:`<svg viewBox="0 0 800 500" role="img" aria-label="A playground with kids on a seesaw, a slide, and a flagpole, each labeled as a simple machine">${page(800,500,`${sky('m1s','#8fd3ff','#eaf7ff')}${lg('m1g','#93d36e','#4c8f35')}${lg('m1sl','#fb7185','#be123c',0)}${lg('m1pl','#e7b47a','#9a5f2a')}${lg('m1st','#cbd5e1','#64748b',0)}${flagDefs('m1F')}`,
+  `<rect width="800" height="500" fill="url(#m1s)"/><circle cx="90" cy="80" r="38" fill="#ffd43b"/><circle cx="90" cy="80" r="56" fill="#ffd43b" opacity=".25"/>${cloud(250,60,1)}${cloud(470,90,.8)}<path d="M0 392 Q200 372 400 390 T800 384 V500 H0Z" fill="url(#m1g)" ${OL}/>${grass(395,800)}
+  ${shadow(135,406,110,9)}<path d="M108 404 L135 362 L162 404Z" fill="#dc2626" ${OL}/><circle cx="135" cy="372" r="4" fill="#fff" ${OL}/><g transform="rotate(-13 135 360)"><rect x="15" y="352" width="240" height="14" rx="5" fill="url(#m1pl)" ${OL}/><path d="M22 358 C80 354 140 362 248 357" stroke="#7a4a22" stroke-width="1.3" fill="none" opacity=".5"/></g>
+  ${kid(52,314,.55,{pose:'up',shirt:'#3b82f6',hair:'#3b2412'})}${kid(216,276,.55,{pose:'up',shirt:'#f59e0b',skin:'#8d5524',sk2:'#6b3e1e',hair:'#1b1b1b',hairStyle:'curly'})}
+  ${shadow(450,404,140,9)}<rect x="330" y="206" width="12" height="196" fill="url(#m1st)" ${OL}/><rect x="300" y="198" width="74" height="14" rx="3" fill="#475569" ${OL}/><path d="M374 212 C440 270 500 340 568 396" stroke="${INK}" stroke-width="30" stroke-linecap="round" fill="none"/><path d="M374 212 C440 270 500 340 568 396" stroke="url(#m1sl)" stroke-width="25" stroke-linecap="round" fill="none"/><path d="M380 210 C444 266 504 336 568 390" stroke="#fff" stroke-width="3" fill="none" opacity=".5"/>${[240,270,300,330,360].map(y=>`<path d="M330 ${y} h-16" stroke="#64748b" stroke-width="5"/>`).join('')}<path d="M314 212 V402" stroke="url(#m1st)" stroke-width="8"/>
+  ${shadow(680,404,40,6)}${flag(680,400,300,true,'m1F')}`,
+  `${T(135,330,'lever')}${T(480,280,'ramp')}${T(690,456,'pulley')}`)}</svg>`,
+ p3:`<svg viewBox="0 0 800 500" role="img" aria-label="A girl pulls a rope down to raise a flag up a flagpole using a pulley">${page(800,500,`${sky('m3s','#c7e9ff','#fff7e6')}${lg('m3g','#9ad57c','#5f9e42')}${lg('m3p','#94a3b8','#f1f5f9',0)}${rg('m3w','#7dd3fc','#0369a1')}${lg('m3f','#fde047','#f59e0b')}`,
+  `<rect width="800" height="500" fill="url(#m3s)"/>${cloud(560,50,1.1)}${cloud(120,90,.8)}<path d="M0 410 Q400 396 800 410 V500 H0Z" fill="url(#m3g)" ${OL}/>${grass(412,800)}<rect x="386" y="420" width="28" height="14" fill="#475569" ${OL}/>${shadow(400,432,60,7)}<rect x="393" y="62" width="14" height="360" fill="url(#m3p)" ${OL}/><circle cx="400" cy="58" r="22" fill="url(#m3w)" ${OL}/>${[0,45,90,135].map(a=>`<path d="M400 58 l${(18*Math.cos(a*Math.PI/180)).toFixed(1)} ${(18*Math.sin(a*Math.PI/180)).toFixed(1)} M400 58 l${(-18*Math.cos(a*Math.PI/180)).toFixed(1)} ${(-18*Math.sin(a*Math.PI/180)).toFixed(1)}" stroke="#0c4a6e" stroke-width="2"/>`).join('')}<circle cx="400" cy="58" r="5" fill="${INK}"/><path d="M378 58 V318" stroke="#a16207" stroke-width="4" stroke-dasharray="7 3"/><path d="M422 58 V118" stroke="#a16207" stroke-width="4" stroke-dasharray="7 3"/><g transform="translate(422 92)"><path d="M0 0 C40 -10 80 14 128 4 C118 24 120 40 128 56 C84 66 40 42 0 56Z" fill="url(#m3f)" ${OL}/><path d="M24 22 l16 10 -16 10" fill="none" stroke="#dc2626" stroke-width="5"/><path d="M30 12 C60 10 84 22 110 16" stroke="#fff" stroke-width="2.5" fill="none" opacity=".55"/></g>${kid(330,326,1,{pose:'pull',skin:'#c68642',sk2:'#9c6232',shirt:'#a855f7',pants:'#1e3a8a',hair:'#2b1a10',hairStyle:'long'})}<path d="M520 304 l0 -60 m-12 14 l12 -14 12 14" stroke="#16a34a" stroke-width="8" fill="none"/><path d="M264 238 l0 60 m-12 -14 l12 14 12 -14" stroke="#dc2626" stroke-width="8" fill="none"/>`,
+  `${T(262,224,'pull down')}${T(568,336,'flag goes up')}${T(400,24,'pulley wheel',24)}`)}</svg>`,
+ p5:`<svg viewBox="0 0 800 500" role="img" aria-label="A boy pushes a wagon of boxes up a long ramp into the back of a truck">${page(800,500,`${sky('m5s','#bde0fe','#f8fbff')}${lg('m5t','#60a5fa','#1d4ed8')}${lg('m5r','#e2ae72','#8f5a2c')}${lg('m5w','#f87171','#b91c1c')}${lg('m5bx','#f5d0a9','#c9925a')}`,
+  `<rect width="800" height="500" fill="url(#m5s)"/>${cloud(80,50,1)}${cloud(380,30,.7)}<rect y="420" width="800" height="80" fill="#9ca3af" ${OL}/><path d="M0 446 H800" stroke="#fff" stroke-width="4" stroke-dasharray="40 30"/>${shadow(675,428,140,10)}<path d="M560 196 H786 Q792 196 792 204 V372 H560Z" fill="url(#m5t)" ${OL}/><path d="M560 196 H792 V216 H560Z" fill="#1e3a8a" ${OL}/>${hatch('M740 216 H790 V370 H740Z')}<rect x="566" y="222" width="220" height="146" fill="#0f172a" opacity=".25"/>${[610,740].map(x=>`<circle cx="${x}" cy="400" r="30" fill="#1f2937" ${OL}/><circle cx="${x}" cy="400" r="12" fill="#cbd5e1" ${OL}/>`).join('')}<path d="M150 420 L560 300 L562 318 L172 432Z" fill="url(#m5r)" ${OL}/><path d="M180 418 L550 310" stroke="#7a4a22" stroke-width="1.5" opacity=".5"/><g transform="rotate(-16 400 340)">${shadow(400,346,56,5)}<rect x="350" y="300" width="100" height="34" rx="5" fill="url(#m5w)" ${OL}/><path d="M354 308 h92" stroke="#fff" stroke-width="2" opacity=".5"/><circle cx="370" cy="342" r="10" fill="#1f2937" ${OL}/><circle cx="430" cy="342" r="10" fill="#1f2937" ${OL}/><rect x="358" y="258" width="44" height="42" fill="url(#m5bx)" ${OL}/><path d="M358 270 h44 M380 258 v12" stroke="#a16207" stroke-width="2"/><rect x="404" y="270" width="38" height="30" fill="url(#m5bx)" ${OL}/><path d="M404 280 h38" stroke="#a16207" stroke-width="2"/><path d="M450 316 L476 300" stroke="${INK}" stroke-width="4"/></g>${kid(296,300,.95,{pose:'push',shirt:'#22c55e',pants:'#475569',hair:'#7a4b22'})}`,
+  `${T(330,478,'a ramp is an inclined plane',30)}`)}</svg>`,
+ p7:`<svg viewBox="0 0 800 500" role="img" aria-label="A wheelbarrow and a pair of scissors with labels showing the simple machines inside them">${page(800,500,`${lg('m7b','#fff4da','#ffe4ec')}${lg('m7wb','#34d399','#047857')}${lg('m7m','#f1f5f9','#64748b',0)}${lg('m7h','#e2ae72','#8f5a2c')}${lg('m7soil','#b07a4e','#7c4a26')}`,
+  `<rect width="800" height="500" fill="url(#m7b)"/><rect y="400" width="800" height="100" fill="#c8a27a" ${OL}/>${grain(400,500,800)}${shadow(190,404,170,10)}<path d="M80 296 Q200 290 334 298 L304 370 Q220 380 148 370Z" fill="url(#m7wb)" ${OL}/><path d="M96 302 Q200 296 318 304" stroke="#fff" stroke-width="3" fill="none" opacity=".45"/>${hatch('M250 300 L330 300 L300 368 L240 372Z')}<path d="M92 296 Q200 270 324 296Z" fill="url(#m7soil)" ${OL}/><path d="M334 300 L424 258" stroke="url(#m7h)" stroke-width="11" stroke-linecap="round"/><path d="M334 300 L424 258" stroke="${INK}" stroke-width="1.6" fill="none"/><path d="M60 330 H210" stroke="url(#m7h)" stroke-width="10" stroke-linecap="round"/><circle cx="110" cy="388" r="34" fill="#1f2937" ${OL}/><circle cx="110" cy="388" r="26" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="6 5"/><circle cx="110" cy="388" r="9" fill="#cbd5e1" ${OL}/><path d="M290 370 L298 404 M270 372 L276 404" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>
+  <g transform="translate(600 262) rotate(-20)">${shadow(60,60,90,6)}<path d="M0 0 C50 -10 110 -16 156 -18 L156 -4 C110 -2 50 2 0 0Z" fill="url(#m7m)" ${OL}/><path d="M0 0 C50 10 110 16 156 18 L156 4 C110 2 50 -2 0 0Z" fill="url(#m7m)" ${OL}/><path d="M20 -4 L150 -14" stroke="#fff" stroke-width="2" opacity=".7"/><path d="M-12 -14 C-30 -48 -74 -40 -68 -18 C-64 -2 -30 -2 -12 -10Z" fill="none" stroke="#dc2626" stroke-width="12"/><path d="M-12 14 C-30 48 -74 40 -68 18 C-64 2 -30 2 -12 10Z" fill="none" stroke="#dc2626" stroke-width="12"/><circle cx="4" cy="0" r="7" fill="#475569" ${OL}/></g>`,
+  `${T(110,452,'wheel and axle')}${T(390,232,'lever')}${T(640,368,'two levers')}${T(720,186,'two wedges')}${T(400,58,'Machines inside machines!',34)}`)}</svg>`,
+ p9:`<svg viewBox="0 0 800 500" role="img" aria-label="A chain reaction: a ball rolls down a ramp, knocks down dominoes, which tip a seesaw that raises a flag">${page(800,500,`${lg('m9b','#fbeccf','#f2d9a8')}${wood('m9w')}${rg('m9ball','#60a5fa','#1e3a8a')}${lg('m9r','#e7b47a','#9a5f2a')}${lg('m9s','#e7b47a','#9a5f2a')}${flagDefs('m9F')}`,
+  `<rect width="800" height="500" fill="url(#m9b)"/>${Array.from({length:60},(_,i)=>`<circle cx="${20+(i%20)*40}" cy="${30+Math.floor(i/20)*40}" r="4" fill="#9c7a4a" opacity=".45"/>`).join('')}<rect y="400" width="800" height="100" fill="url(#m9w)" ${OL}/>${grain(400,500,800)}<g transform="rotate(20 120 210)"><rect x="20" y="200" width="200" height="14" rx="3" fill="url(#m9r)" ${OL}/><path d="M26 206 C90 202 150 210 214 205" stroke="#7a4a22" stroke-width="1.3" fill="none" opacity=".5"/></g>${shadow(200,402,16,4)}<circle cx="200" cy="290" r="16" fill="url(#m9ball)" ${OL}/><circle cx="194" cy="284" r="5" fill="#fff" opacity=".85"/><path d="M60 170 Q140 200 196 270" stroke="${INK}" stroke-width="3" stroke-dasharray="6 7" fill="none"/>${shadow(350,404,90,5)}${dom(270,400,35,'#ef4444')}${dom(320,400,20,'#f97316')}${dom(370,400,5,'#eab308')}${dom(420,400,0,'#22c55e')}<path d="M520 400 L545 366 L570 400Z" fill="#dc2626" ${OL}/><circle cx="545" cy="374" r="4" fill="#fff" ${OL}/><g transform="rotate(-14 545 362)"><rect x="460" y="356" width="170" height="13" rx="4" fill="url(#m9s)" ${OL}/><path d="M466 362 C520 358 570 366 624 361" stroke="#7a4a22" stroke-width="1.2" fill="none" opacity=".5"/></g>${shadow(700,404,34,5)}${flag(700,400,280,false,'m9F')}<path d="M640 340 q20 -40 50 -60" stroke="${INK}" stroke-width="3" stroke-dasharray="6 7" fill="none"/>`,
+  `${[[150,250,'1'],[330,300,'2'],[545,320,'3'],[700,90,'4']].map(([x,y,n])=>`<circle cx="${x}" cy="${y}" r="20" fill="#fff" stroke="#dc2626" stroke-width="4"/><text x="${x}" y="${y+8}" font-size="22" text-anchor="middle" font-weight="900" font-family="Nunito,Verdana,serif" fill="#dc2626">${n}</text>`).join('')}${T(400,474,'one thing leads to another',32)}`)}</svg>`,
+ p11:`<svg viewBox="0 0 800 500" role="img" aria-label="Two kids test their chain reaction and write notes about where it stopped">${page(800,500,`${lg('m11b','#e6f4ff','#fff6e6')}${wood('m11w')}`,
+  `<rect width="800" height="500" fill="url(#m11b)"/><rect x="40" y="40" width="220" height="140" rx="6" fill="#fff" ${OL}/><path d="M60 80 h120 M60 110 h160 M60 140 h90" stroke="#94a3b8" stroke-width="5"/><path d="M190 70 l20 20 m0 -20 l-20 20" stroke="#dc2626" stroke-width="5"/>${kid(150,226,1.22,{pose:'down',skin:'#8d5524',sk2:'#6b3e1e',shirt:'#f97316',pants:'#1e293b',hair:'#1b1b1b',hairStyle:'curly'})}${kid(650,236,1.18,{pose:'wave',shirt:'#3b82f6',pants:'#475569',hair:'#c2853c',hairStyle:'long',flip:true})}<rect y="340" width="800" height="160" fill="url(#m11w)" ${OL}/>${grain(340,500,800)}${shadow(370,362,90,5)}${dom(300,360,0,'#22c55e')}${dom(345,360,0,'#3b82f6')}${dom(440,360,0,'#a855f7')}<circle cx="392" cy="350" r="34" fill="none" stroke="#f97316" stroke-width="5" stroke-dasharray="10 7"/><g transform="rotate(-6 260 425)"><rect x="200" y="380" width="124" height="92" rx="4" fill="#fffdf5" ${OL}/><path d="M214 404 h86 M214 424 h72 M214 444 h90" stroke="#94a3b8" stroke-width="4"/></g><g transform="rotate(30 540 410)"><rect x="500" y="404" width="90" height="12" rx="3" fill="#facc15" ${OL}/><path d="M590 404 l14 6 -14 6Z" fill="#f5d0a9" ${OL}/></g>`,
+  `${T(395,300,'Gap! Move it closer.',28)}`)}</svg>`
+}})();
+const CH_BOOK={id:'b-chain',grade:'4',basket:5,title:'One Thing Leads to Another: Simple Machines',color:'#b45309',
+ coverSpec:{bg:'#ffffff',raw:CHPIC.cover},
+ pages:[
+  {h:'Machines Make Work Easier',t:'When you hear the word machine, you might think of a car or a computer. But some of the most useful machines are so simple you hardly notice them. A simple machine has few or no moving parts, and it helps you push, pull, or lift with less effort. There are six of them, and you can find most of them on a playground!',pic:{raw:CHPIC.p1}},
+  {t:'The first simple machine is the lever. A lever is a stiff bar that rests on a turning point called a fulcrum. When you push one end down, the other end goes up. A seesaw is a lever. So are a bottle opener, a hammer pulling out a nail, and even your own arm. Moving the fulcrum closer to a heavy load makes it easier to lift.'},
+  {h:'Pulleys Lift Things Up',t:'A pulley is a wheel with a rope that runs around it. When you pull down on one side of the rope, the other side goes up. That is how a flag rises to the top of a flagpole every morning. Pulleys also open window blinds, lift buckets out of wells, and help giant cranes raise steel beams.',pic:{raw:CHPIC.p3}},
+  {t:'The wheel and axle is a wheel attached to a rod through its middle. When one turns, the other turns too. Doorknobs, bicycle wheels, rolling backpacks, and pencil sharpeners all use a wheel and axle. Rolling something on wheels is much easier than dragging it across the ground.'},
+  {h:'Ramps Are Machines Too',t:'A ramp is a flat surface that is higher at one end. Scientists call it an inclined plane. Pushing a heavy wagon up a long, gentle ramp takes less force than lifting it straight up. You have to travel farther, but each step is easier. Ramps help wheelchairs, delivery workers, and anyone with a heavy load.',pic:{raw:CHPIC.p5}},
+  {t:'A wedge is like two ramps back to back. It pushes things apart or holds them in place. An axe, a knife, a doorstop, and the teeth of a zipper are all wedges. A screw is a ramp wrapped around a post in a spiral. Jar lids, light bulbs, and the screws that hold your desk together all twist in along that spiral ramp.'},
+  {h:'Machines Working Together',t:'When two or more simple machines work together, they make a compound machine. A wheelbarrow uses a lever and a wheel and axle. A pair of scissors is two levers joined at a fulcrum, with two sharp wedges for blades. A bicycle is packed with wheels, axles, levers, and even screws!',pic:{raw:CHPIC.p7}},
+  {t:'Rube Goldberg was an American cartoonist who studied to be an engineer. He became famous for drawing silly machines that did a simple job, like wiping your mouth, in the most complicated way possible. One step would set off the next, then the next, then the next. Today, any machine built that way is called a Rube Goldberg machine.'},
+  {h:'One Thing Leads to Another',t:'In a chain reaction, each step sets off the step after it. A ball rolls down a ramp. The ball knocks over a row of dominoes. The last domino tips a seesaw. The seesaw tugs a rope, and up goes the flag! Each part passes its push along to the next part, like passing a baton in a relay race.',pic:{raw:CHPIC.p9}},
+  {t:'Here is the science. A ball at the top of a ramp has stored energy because gravity is pulling on it. When it rolls, that stored energy turns into moving energy. When it bumps a domino, it passes some of that energy along. A little energy is lost to rubbing and noise at every step, so builders put things up high to let gravity give the chain a boost.'},
+  {h:'Plan, Test, Fix',t:'Engineers almost never get a chain reaction right on the first try, and that is okay. They build it, test it, and watch closely. If the chain stops, they look at exactly where it stopped. Was there a gap between two dominoes? Did the ball miss the bucket? They fix that one spot and test again.',pic:{raw:CHPIC.p11}},
+  {t:'Now it is your turn. In this basket you can build your own chain reaction with dominoes, ramps, rolling balls, a seesaw lever, a pulley with a bucket, a funnel, and a little car. Line them up so each one sets off the next, and finish by raising the flag. If your chain stops early, that is not a mistake. It is a clue!'}
+ ]};
+
+const ALL=BOOKS.concat([BABE_BOOK,ELEC_BOOK,SM_BOOK,GV_BOOK,TG_BOOK,CH_BOOK]),BYID=Object.fromEntries(ALL.map(b=>[b.id,b]));
 let toastT=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -1464,6 +1571,7 @@ $('shelfB').insertAdjacentHTML('beforeend',shelfRows(['3','4','5','6']));
 function basketSVG(n,open){const c=['#d9a35f','#c98d4e'];
   let s=`<svg viewBox="0 0 120 96" aria-hidden="true">`;
   if(open&&n===2){s+=`<rect x="30" y="6" width="30" height="40" rx="3" fill="#c2410c" stroke="#2b2140" stroke-width="2" transform="rotate(-10 45 26)"/><path d="M47 12 l-7 12 h6 l-4 12 10 -15 h-6z" fill="#ffd21f" stroke="#2b2140" stroke-width="1.5" transform="rotate(-10 45 26)"/><circle cx="80" cy="26" r="13" fill="#fff3a0" stroke="#2b2140" stroke-width="2"/><path d="M75 28 l2 -5 3 5 2 -5 2 5" fill="none" stroke="#f59e0b" stroke-width="1.5"/><rect x="73" y="38" width="14" height="7" rx="2" fill="#9aa3ad" stroke="#2b2140" stroke-width="2"/>`}
+  else if(open&&n===5){s+=`<rect x="22" y="6" width="30" height="40" rx="3" fill="#b45309" stroke="#2b2140" stroke-width="2" transform="rotate(-10 37 26)"/><rect x="60" y="22" width="7" height="20" rx="2" fill="#ef4444" stroke="#2b2140" stroke-width="1.5" transform="rotate(20 67 42)"/><rect x="72" y="22" width="7" height="20" rx="2" fill="#22c55e" stroke="#2b2140" stroke-width="1.5"/><path d="M96 42 V4" stroke="#2b2140" stroke-width="3"/><path d="M97 5 L112 10 L97 15Z" fill="#facc15" stroke="#2b2140" stroke-width="1.5"/>`}
   else if(open&&n===6){s+=`<rect x="24" y="6" width="30" height="40" rx="3" fill="#0e7490" stroke="#2b2140" stroke-width="2" transform="rotate(-10 39 26)"/><path d="M60 40 L80 20 L80 40Z" fill="#ef4444" stroke="#2b2140" stroke-width="2" stroke-linejoin="round"/><path d="M82 40 L104 40 L93 29Z" fill="#a855f7" stroke="#2b2140" stroke-width="2" stroke-linejoin="round"/><rect x="84" y="10" width="13" height="13" fill="#22c55e" stroke="#2b2140" stroke-width="2" transform="rotate(45 90.5 16.5)"/><path d="M62 14 h12 l8 8 h-12z" fill="#ec4899" stroke="#2b2140" stroke-width="2" stroke-linejoin="round"/>`}
   else if(open&&n===4){s+=`<rect x="26" y="6" width="30" height="40" rx="3" fill="#7c3aed" stroke="#2b2140" stroke-width="2" transform="rotate(-10 41 26)"/><path d="M62 12 L100 22" stroke="#ef4444" stroke-width="7" stroke-linecap="round"/><path d="M100 30 L66 40" stroke="#2f9e44" stroke-width="7" stroke-linecap="round"/><circle cx="72" cy="8" r="5" fill="#3b82f6" stroke="#2b2140" stroke-width="1.5"/>`}
   else if(open&&n===3){s+=`<rect x="28" y="6" width="30" height="40" rx="3" fill="#0f766e" stroke="#2b2140" stroke-width="2" transform="rotate(-10 43 26)"/><rect x="32" y="14" width="22" height="14" fill="#fff8e6" transform="rotate(-10 43 26)"/><rect x="64" y="14" width="38" height="28" rx="5" fill="#555" stroke="#2b2140" stroke-width="2"/><circle cx="83" cy="28" r="9" fill="#9fdcff" stroke="#2b2140" stroke-width="2"/><rect x="68" y="9" width="10" height="6" rx="2" fill="#e2433b"/>`}
@@ -1473,7 +1581,7 @@ function basketSVG(n,open){const c=['#d9a35f','#c98d4e'];
   for(let y=50;y<90;y+=10)s+=`<path d="M${12+(y-40)*.2} ${y} H${108-(y-40)*.2}" stroke="#a8743c" stroke-width="2"/>`;
   for(let x=24;x<100;x+=12)s+=`<path d="M${x} 42 L${x+(x<60?-2:2)} 90" stroke="#b9854a" stroke-width="3"/>`;
   s+=`<path d="M30 40 Q60 -4 90 40" fill="none" stroke="#8b5a2b" stroke-width="5"/></svg>`;return s}
-const BASKETS=[{n:1,name:'Babe Ruth Baseball Coding',lab:'⚾ Baseball Coding',open:true},{n:2,name:'Spark! Electricity and the Snap Circuit Lab',lab:'⚡ Circuit Lab',open:true},{n:3,name:'Frame by Frame: Stop Motion Studio',lab:'🎬 Stop Motion',open:true},{n:4,name:'Down It Goes! Gravity Marble Run',lab:'⚪ Marble Run',open:true},{n:5,name:'Coming Soon',open:false},{n:6,name:'Tangram Tales',lab:'🔺 Tangrams',open:true}];
+const BASKETS=[{n:1,name:'Babe Ruth Baseball Coding',lab:'⚾ Baseball Coding',open:true},{n:2,name:'Spark! Electricity and the Snap Circuit Lab',lab:'⚡ Circuit Lab',open:true},{n:3,name:'Frame by Frame: Stop Motion Studio',lab:'🎬 Stop Motion',open:true},{n:4,name:'Down It Goes! Gravity Marble Run',lab:'⚪ Marble Run',open:true},{n:5,name:'One Thing Leads to Another: Chain Reaction',lab:'🚩 Chain Reaction',open:true},{n:6,name:'Tangram Tales',lab:'🔺 Tangrams',open:true}];
 $('bskTop').innerHTML=BASKETS.slice(0,3).map(bk=>bk.open?`<button class="bsk" data-basket="${bk.n}" aria-label="Basket ${bk.n}: ${bk.name}">${basketSVG(bk.n,true)}<span class="lab">${bk.lab}</span></button>`:`<div class="bsk soon" role="img" aria-label="Basket ${bk.n}: coming soon">${basketSVG(bk.n,false)}<span class="lab">Coming Soon</span></div>`).join('');
 $('bskBot').innerHTML=BASKETS.slice(3).map(bk=>bk.open?`<button class="bsk" data-basket="${bk.n}" aria-label="Basket ${bk.n}: ${bk.name}">${basketSVG(bk.n,true)}<span class="lab">${bk.lab}</span></button>`:`<div class="bsk soon" role="img" aria-label="Basket ${bk.n}: coming soon">${basketSVG(bk.n,false)}<span class="lab">Coming Soon</span></div>`).join('');
 
@@ -1501,7 +1609,7 @@ drawClock();setInterval(drawClock,15000);
 /* ---------- views + routing ---------- */
 const VIEWS=['room','reader','basket'];let backTo='',lastFocus=null;
 function show(v){VIEWS.forEach(x=>$(x).hidden=x!==v);window.scrollTo(0,0)}
-function route(){const h=decodeURIComponent(location.hash.slice(1));READ.stop();if(!/^basket\/2/.test(h))LAB.closeLab();if(!/^basket\/3/.test(h))STUDIO.closeStudio();if(!/^basket\/4/.test(h))MRUN.closeRun();if(!/^basket\/6/.test(h))TANG.closeTang();
+function route(){const h=decodeURIComponent(location.hash.slice(1));READ.stop();if(!/^basket\/2/.test(h))LAB.closeLab();if(!/^basket\/3/.test(h))STUDIO.closeStudio();if(!/^basket\/4/.test(h))MRUN.closeRun();if(!/^basket\/6/.test(h))TANG.closeTang();if(!/^basket\/5/.test(h))CHAIN.closeChain();
   let m;if((m=h.match(/^book\/([\w-]+)(?:\/from\/(\w+))?/))&&BYID[m[1]]){openBook(BYID[m[1]],m[2]);return}
   if((m=h.match(/^basket\/(\d)/))){openBasket(+m[1]);return}
   show('room');if(lastFocus){const el=document.querySelector(lastFocus);if(el){el.focus({preventScroll:true});el.scrollIntoView({block:'center'})}}}
@@ -1585,7 +1693,7 @@ function fieldSVG(P,runner,touched,trail){let s=`<svg viewBox="0 0 ${N*CELL} ${N
   return s+'</svg>'}
 const ARR={U:['⬆','Up',[0,-1]],D:['⬇','Down',[0,1]],L:['⬅','Left',[-1,0]],R:['➡','Right',[1,0]]};
 let curBasket=0;
-function openBasket(n){if(n===2){openBasket2();return}if(n===3){openBasket3();return}if(n===4){openBasket4();return}if(n===6){openBasket6();return}if(n!==1){location.hash='';return}curBasket=1;show('basket');$('bTitle').textContent='Basket 1: Babe Ruth Baseball Coding';
+function openBasket(n){if(n===2){openBasket2();return}if(n===3){openBasket3();return}if(n===4){openBasket4();return}if(n===6){openBasket6();return}if(n===5){openBasket5();return}if(n!==1){location.hash='';return}curBasket=1;show('basket');$('bTitle').textContent='Basket 1: Babe Ruth Baseball Coding';
   const b=BABE_BOOK;
   $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div>
    <div class="game"><span class="step" style="background:var(--green)">Step 2: Code the bases</span><h3>Run the Bases Like Babe</h3>
@@ -2231,10 +2339,233 @@ function openBasket6(){curBasket=6;show('basket');$('bTitle').textContent='Baske
   $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div><div class="game" id="tgGame"></div></div>`;
   const read=()=>{location.hash='book/b-tan/from/basket'};$('bOpen').onclick=read;$('bOpen2').onclick=read;
   TANG.openTang($('tgGame'))}
-addEventListener('pagehide',()=>{STUDIO.closeStudio();MRUN.closeRun();TANG.closeTang()});
+/* ---------- Chain Reaction (basket 5) ---------- */
+const CHAIN=(()=>{
+const W=1200,H=620,FL=560,G=1100,KEY='swChain';
+const INK2='#2b2140',OL='stroke="#2b2140" stroke-width="3" stroke-linejoin="round"';
+const DW=18,DH=72,RAMP=110,SEEH=30,SEEL=88,PH=330,TRAV=170,BB=200,FPH=320;
+const DCOL=['#ef4444','#f97316','#eab308','#22c55e','#3b82f6','#a855f7'];
+const DEF={
+ domino:{name:'Domino',col:'#ef4444',floor:true},
+ ramp:{name:'Ramp',col:'#f59e0b'},
+ ball:{name:'Rolling ball',col:'#3b82f6',roller:true,r:15},
+ seesaw:{name:'Seesaw lever',col:'#16a34a',floor:true},
+ pulley:{name:'Pulley + bucket',col:'#0ea5e9',floor:true},
+ funnel:{name:'Funnel',col:'#a855f7'},
+ car:{name:'Little car',col:'#e11d48',roller:true,r:19},
+ flag:{name:'Flagpole',col:'#dc2626',floor:true}};
+const ORDER=['domino','ramp','ball','seesaw','pulley','funnel','car','flag'];
+let root=null,L=null,sel=null,drag=null,sim=null,raf=0,lastT=0,running=false,msgEl=null;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const $q=id=>root&&root.querySelector('#'+id);
+function load(){let o=null;try{o=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  if(o&&Array.isArray(o.p))return{uid:o.uid|0||1,p:o.p.filter(q=>DEF[q.t]&&isFinite(q.x)&&isFinite(q.y)).map(q=>({id:q.id|0,t:q.t,x:+q.x,y:+q.y,a:isFinite(q.a)?+q.a:20}))};
+  return{uid:1,p:[]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}}
+/* ---------- geometry of pieces at rest ---------- */
+function rampSeg(p){const a=p.a*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return[p.x-RAMP*c,p.y-RAMP*s,p.x+RAMP*c,p.y+RAMP*s]}
+const PHI0=Math.asin(SEEH/SEEL);
+function plank(x,phi){const py=FL-SEEH,c=Math.cos(phi),s=Math.sin(phi);return[x-SEEL*c,py-SEEL*s,x+SEEL*c,py+SEEL*s]}
+function funnelSegs(p){const{x,y}=p;return[[x-55,y-42,x-19,y+26],[x+55,y-42,x+19,y+26],[x-19,y+26,x-19,y+46],[x+19,y+26,x+19,y+46]]}
+function bucketBox(x,off){const bx=x-50,bot=FL-BB+off*TRAV;return{x0:bx-32,x1:bx+32,top:bot-54,bot}}
+function bucketSegs(x,off){const b=bucketBox(x,off);return[[b.x0,b.top,b.x0+4,b.bot],[b.x1,b.top,b.x1-4,b.bot],[b.x0+4,b.bot,b.x1-4,b.bot]]}
+function platY(off){return FL-10-off*TRAV}
+function platSeg(x,off){const y=platY(off);return[x+16,y,x+84,y]}
+function paddle(x){return{x0:x-44,x1:x-12,y0:FL-215,y1:FL-12}}
+/* surfaces a resting roller can sit on (build time) */
+function surfaces(){const S=[];L.p.forEach(p=>{if(p.t==='ramp')S.push(rampSeg(p));else if(p.t==='seesaw')S.push(plank(p.x,PHI0));else if(p.t==='pulley'){S.push(platSeg(p.x,0));S.push(bucketSegs(p.x,0)[2])}else if(p.t==='flag'){}});return S}
+function settleY(p){const r=DEF[p.t].r;let best=FL-r;
+  surfaces().forEach(([x1,y1,x2,y2])=>{const lo=Math.min(x1,x2),hi=Math.max(x1,x2);if(p.x<lo||p.x>hi)return;const t=(p.x-x1)/((x2-x1)||1e-6),ys=y1+(y2-y1)*t,ang=Math.atan2(y2-y1,x2-x1),cy=ys-r/Math.max(.3,Math.cos(ang));
+    if(cy>=p.y-r-2&&cy<best)best=cy});return best}
+function restPos(p){if(DEF[p.t].roller)return{x:p.x,y:settleY(p)};return{x:p.x,y:DEF[p.t].floor?FL:p.y}}
+/* ---------- drawing ---------- */
+const defs=`<defs><linearGradient id="crWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8c896"/><stop offset="1" stop-color="#d6ad74"/></linearGradient><pattern id="crPeg" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="4.4" fill="#7a5530"/><path d="M16.5 17.5 a5 5 0 0 1 7 0" stroke="#5a3a1c" stroke-width="1.6" fill="none"/><path d="M16.5 22.8 a5 5 0 0 0 7 0" stroke="#f3dcb4" stroke-width="1.4" fill="none"/></pattern><linearGradient id="crBench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a066"/><stop offset=".15" stop-color="#c88a4c"/><stop offset="1" stop-color="#8f5a2c"/></linearGradient><filter id="crHd" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="crPaper"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="9"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .22  0 0 0 .5 0"/></filter><radialGradient id="crBall" cx=".33" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".18" stop-color="#93c5fd"/><stop offset=".6" stop-color="#2563eb"/><stop offset="1" stop-color="#1e3a8a"/></radialGradient><linearGradient id="crWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c48a"/><stop offset=".55" stop-color="#d39a5a"/><stop offset="1" stop-color="#9a5f2a"/></linearGradient><linearGradient id="crCar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fb7185"/><stop offset=".55" stop-color="#e11d48"/><stop offset="1" stop-color="#9f1239"/></linearGradient><linearGradient id="crFun" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6d28d9"/><stop offset=".35" stop-color="#c4b5fd"/><stop offset=".55" stop-color="#a78bfa"/><stop offset="1" stop-color="#5b21b6"/></linearGradient><linearGradient id="crMetal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#64748b"/><stop offset=".45" stop-color="#f1f5f9"/><stop offset=".6" stop-color="#cbd5e1"/><stop offset="1" stop-color="#475569"/></linearGradient><linearGradient id="crBkt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#64748b"/><stop offset=".3" stop-color="#e2e8f0"/><stop offset=".55" stop-color="#94a3b8"/><stop offset="1" stop-color="#475569"/></linearGradient><linearGradient id="crRed" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f87171"/><stop offset="1" stop-color="#b91c1c"/></linearGradient><linearGradient id="crCloth" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde047"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><radialGradient id="crGold" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff7c2"/><stop offset=".4" stop-color="#facc15"/><stop offset="1" stop-color="#a16207"/></radialGradient><radialGradient id="crTire" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#e2e8f0"/><stop offset=".62" stop-color="#1f2937"/><stop offset="1" stop-color="#111827"/></radialGradient></defs>`;
+const grainL=(x0,x1,y,n=3,op=.35)=>{let g='';for(let k=0;k<n;k++){const yy=y+k*3.4;g+=`<path d="M${x0+4} ${yy} C${x0+(x1-x0)*.3} ${yy-1.6} ${x0+(x1-x0)*.6} ${yy+1.8} ${x1-4} ${yy-.6}" stroke="#7a4a22" stroke-width="1.1" fill="none" opacity="${op}"/>`}return g};
+function art(t,i){switch(t){
+ case'domino':return`<rect x="${-DW/2}" y="${-DH}" width="${DW}" height="${DH}" rx="3" fill="${DCOL[i%6]}" ${OL}/><rect x="${DW/2-6}" y="${-DH+2}" width="4.5" height="${DH-4}" fill="#000" opacity=".18"/><rect x="${-DW/2+2.5}" y="${-DH+3}" width="3" height="${DH-6}" rx="1.5" fill="#fff" opacity=".35"/><path d="M-4 ${-DH+8} q3 14 0 28 q-3 14 1 26" stroke="#000" stroke-width="1" fill="none" opacity=".18"/><circle cx="0" cy="${-DH*.74}" r="3.2" fill="#fffdf5" stroke="#00000033"/><circle cx="0" cy="${-DH*.26}" r="3.2" fill="#fffdf5" stroke="#00000033"/><path d="M${-DW/2+3} ${-DH/2}h${DW-6}" stroke="#fffdf5" stroke-width="2.2"/>`;
+ case'ramp':return`<rect x="${-RAMP}" y="0" width="${RAMP*2}" height="14" rx="3" fill="url(#crWood)" ${OL}/>${grainL(-RAMP,RAMP,4)}<path d="M${-RAMP+3} 2.5 H${RAMP-3}" stroke="#fff" stroke-width="1.6" opacity=".45"/><circle cx="${-RAMP+12}" cy="7" r="2.6" fill="#94a3b8" stroke="#334155"/><circle cx="${RAMP-12}" cy="7" r="2.6" fill="#94a3b8" stroke="#334155"/>`;
+ case'ball':return`<circle r="15" fill="url(#crBall)" ${OL}/><path d="M-11 4 Q0 12 11 3" stroke="#bfdbfe" stroke-width="2" fill="none" opacity=".6"/><ellipse cx="-5" cy="-6" rx="4.5" ry="3" fill="#fff" opacity=".9"/><circle cx="6" cy="7" r="1.6" fill="#fff" opacity=".5"/>`;
+ case'car':return`<g transform="translate(0 2)"><path d="M-30 4 V-6 Q-29 -13 -19 -14 L-11 -26 Q-9 -28 -6 -28 H9 Q12 -28 14 -26 L22 -14 Q30 -13 30 -5 V4Z" fill="url(#crCar)" ${OL}/><path d="M-28 -2 H28" stroke="#fff" stroke-width="1.8" opacity=".55"/><path d="M-7 -25 H-1 V-15 H-14Z M2 -25 H9 L16 -15 H2Z" fill="#bfe6ff" stroke="${INK2}" stroke-width="1.8"/><path d="M-11 -17 l5 -6 M5 -17 l4 -6" stroke="#fff" stroke-width="1.6" opacity=".8"/><path d="M1 -14 V2" stroke="${INK2}" stroke-width="1.4"/><rect x="5" y="-10" width="5" height="2" rx="1" fill="${INK2}"/><circle cx="26" cy="-8" r="3" fill="#fef08a" stroke="${INK2}" stroke-width="1.2"/><rect x="-30" y="-10" width="3" height="5" fill="#fca5a5" stroke="${INK2}" stroke-width="1"/><circle cx="-16" cy="5" r="8.5" fill="url(#crTire)" stroke="${INK2}" stroke-width="2"/><circle cx="16" cy="5" r="8.5" fill="url(#crTire)" stroke="${INK2}" stroke-width="2"/><circle cx="-16" cy="5" r="2" fill="#64748b"/><circle cx="16" cy="5" r="2" fill="#64748b"/></g>`;
+ case'funnel':return`<path d="M-58 -46 L58 -46 L21 26 V48 H-21 V26Z" fill="url(#crFun)" ${OL} opacity=".95"/><path d="M-40 -40 L-14 24 M30 -40 L12 24" stroke="#fff" stroke-width="3" opacity=".35"/><path d="M-21 34 H21 M-21 40 H21" stroke="#4c1d95" stroke-width="1.5" opacity=".6"/><ellipse cx="0" cy="-46" rx="58" ry="8" fill="#ede9fe" ${OL}/><ellipse cx="0" cy="-45" rx="47" ry="4.5" fill="#4c1d95" opacity=".55"/>`;
+ default:return''}}
+function pieceSVG(p,i){const t=p.t;let g='';
+  if(t==='seesaw')g=`<ellipse cx="0" cy="2" rx="30" ry="4" fill="#3b2a18" opacity=".2"/><path d="M-24 0 L0 ${-SEEH-4} L24 0Z" fill="url(#crRed)" ${OL}/><path d="M6 ${-SEEH+6} L18 0 H8Z" fill="#000" opacity=".18"/><g class="cr-plank"><rect x="${-SEEL-4}" y="-8" width="${SEEL*2+8}" height="13" rx="4" fill="url(#crWood)" ${OL}/>${grainL(-SEEL-4,SEEL+4,-4,2)}<path d="M${-SEEL+6} -21 v13 M${-SEEL+20} -21 v13 M${SEEL-6} -21 v13 M${SEEL-20} -21 v13" stroke="#475569" stroke-width="3"/><path d="M${-SEEL+3} -22 h20 M${SEEL-23} -22 h20" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/><circle cx="0" cy="-2" r="4" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/></g>`;
+  else if(t==='pulley')g=`<rect x="-6" y="${-PH}" width="12" height="${PH}" fill="url(#crMetal)" ${OL}/><rect x="-34" y="-8" width="68" height="10" rx="3" fill="#475569" ${OL}/><path d="M-50 ${-PH-6} H50" stroke="#475569" stroke-width="8" stroke-linecap="round"/><line class="cr-ropeL" x1="-50" y1="${-PH}" x2="-50" y2="${-BB-54}" stroke="#a16207" stroke-width="4" stroke-dasharray="6 3"/><line class="cr-ropeR" x1="50" y1="${-PH}" x2="50" y2="-10" stroke="#a16207" stroke-width="4" stroke-dasharray="6 3"/>${[-50,50].map(cx=>`<circle cx="${cx}" cy="${-PH}" r="14" fill="url(#crMetal)" ${OL}/><circle cx="${cx}" cy="${-PH}" r="9" fill="none" stroke="#475569" stroke-width="2"/><path d="M${cx-9} ${-PH} h18 M${cx} ${-PH-9} v18" stroke="#475569" stroke-width="2"/><circle cx="${cx}" cy="${-PH}" r="3.5" fill="#1e293b"/>`).join('')}<g class="cr-bucket"><path d="M-82 ${-BB-54} Q-50 ${-BB-80} -18 ${-BB-54}" fill="none" stroke="#334155" stroke-width="3"/><path d="M-82 ${-BB-54} L-78 ${-BB} Q-50 ${-BB+4} -22 ${-BB} L-18 ${-BB-54}Z" fill="url(#crBkt)" ${OL}/><path d="M-81 ${-BB-40} Q-50 ${-BB-36} -19 ${-BB-40} M-80 ${-BB-20} Q-50 ${-BB-16} -20 ${-BB-20}" stroke="#475569" stroke-width="2" fill="none"/><ellipse cx="-50" cy="${-BB-54}" rx="32" ry="5" fill="#334155" ${OL}/><path d="M-70 ${-BB-48} V${-BB-6}" stroke="#fff" stroke-width="3" opacity=".5"/></g><g class="cr-plat"><path d="M64 -10 L22 -10 M64 -10 L78 -10" stroke="none"/><rect x="16" y="-11" width="68" height="11" rx="3" fill="url(#crWood)" ${OL}/>${grainL(16,84,-7,2)}</g>`;
+  else if(t==='flag'){const pd=paddle(0);g=`<rect x="-5" y="${-FPH}" width="10" height="${FPH}" fill="url(#crMetal)" ${OL}/><path d="M7 ${-FPH} V-14" stroke="#a16207" stroke-width="2"/><circle cx="0" cy="${-FPH-6}" r="8.5" fill="url(#crGold)" ${OL}/><rect x="-26" y="-12" width="52" height="12" rx="3" fill="#475569" ${OL}/><g class="cr-paddle"><rect x="${pd.x0}" y="${pd.y0-FL}" width="${pd.x1-pd.x0}" height="${pd.y1-pd.y0}" rx="6" fill="url(#crRed)" ${OL}/><path d="M${pd.x0+6} ${pd.y0-FL+30} h20 M${pd.x0+6} ${pd.y0-FL+70} h20 M${pd.x0+6} ${pd.y0-FL+110} h20 M${pd.x0+6} ${pd.y0-FL+150} h20" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M${pd.x1} ${pd.y0-FL+20} H-5" stroke="#2b2140" stroke-width="3"/></g><g class="cr-flag"><path d="M5 0 C22 -5 40 8 64 3 C59 14 60 24 64 32 C42 37 24 22 5 30Z" fill="url(#crCloth)" ${OL}/><path d="M14 8 l9 7 -9 7" fill="none" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/><path d="M28 9 C38 8 48 14 58 11" stroke="#fff" stroke-width="2" fill="none" opacity=".55"/></g>`}
+  else g=art(t,i);
+  const hb={domino:[-26,-DH-8,52,DH+12],ramp:[-RAMP,-24,RAMP*2,48],ball:[-26,-26,52,52],car:[-32,-32,64,48],funnel:[-60,-56,120,108],seesaw:[-SEEL-6,-SEEH-50,SEEL*2+12,SEEH+56],pulley:[-86,-PH-20,176,PH+22],flag:[-48,-FPH-16,136,FPH+18]}[t];
+  return`<g class="cr-pc" data-id="${p.id}" tabindex="0" role="button" aria-label="${DEF[t].name}"><rect class="cr-hit" x="${hb[0]}" y="${hb[1]}" width="${hb[2]}" height="${hb[3]}" fill="transparent"/>${g}<rect class="cr-selbox" x="${hb[0]}" y="${hb[1]}" width="${hb[2]}" height="${hb[3]}" rx="8"/></g>`}
+function trayIcon(t){const p={t,id:0,x:0,y:0,a:20};const vb={domino:'-30 -82 60 90',ramp:'-118 -40 236 80',ball:'-24 -24 48 48',car:'-34 -32 68 48',funnel:'-62 -58 124 110',seesaw:'-96 -70 192 76',pulley:'-90 -350 180 356',flag:'-52 -345 140 350'}[t];
+  let g=t==='ramp'?`<g transform="rotate(20)">${art('ramp',0)}</g>`:pieceSVG(p,0).replace(/class="cr-pc"[^>]*>/,'>').replace(/<rect class="cr-selbox"[^>]*\/>/,'');return`<svg viewBox="${vb}" aria-hidden="true">${g}</svg>`}
+/* ---------- markup ---------- */
+function shell(){root.innerHTML=`<span class="step">Step 2: Build a chain reaction</span><h3>Chain Reaction Workbench</h3>
+<p class="cr-intro">Drag parts onto the workbench so each one sets off the next. Start on the left, and put the <b>flagpole</b> at the end. Anything that bumps the <b style="color:#dc2626">red paddle</b> raises the flag!</p>
+<div class="cr-area"><div class="cr-side"><h4>Parts</h4><div class="cr-tray">${ORDER.map(k=>`<button class="cr-part" data-pc="${k}" style="--pc:${DEF[k].col}" aria-label="Add a ${DEF[k].name.toLowerCase()}">${trayIcon(k)}<span>${DEF[k].name}</span></button>`).join('')}</div></div>
+<div class="cr-main"><div class="cr-tools" id="crTools"><span class="cr-tip">Tap a part to move it, tilt it, or remove it. Drag a part off the bench to remove it.</span></div>
+<div class="cr-benchWrap" id="crWrap"><div class="cr-bench"><svg class="cr-svg" id="crSvg" viewBox="0 0 ${W} ${H}" aria-label="Workbench">${defs}<g filter="url(#crHd)"><rect width="${W}" height="${FL}" fill="url(#crWall)"/><rect width="${W}" height="${FL}" fill="url(#crPeg)"/>${[300,600,900].map(x=>`<path d="M${x} 0 V${FL}" stroke="#a87b48" stroke-width="2" opacity=".6"/>`).join('')}<rect y="${FL}" width="${W}" height="${H-FL}" fill="url(#crBench)"/>${grainL(0,W,FL+16,4,.4)}<path d="M0 ${FL} H${W}" stroke="#5a3a1c" stroke-width="5"/><path d="M0 ${FL+4} H${W}" stroke="#f0c48a" stroke-width="2" opacity=".6"/></g><g id="crPcs"></g><g id="crFx"></g><rect width="${W}" height="${H}" filter="url(#crPaper)" opacity=".35" style="mix-blend-mode:multiply" pointer-events="none"/></svg></div><div class="cr-celebrate" id="crCeleb" hidden></div></div>
+<div class="cr-bar"><button class="cr-start" id="crStart">▶ Start</button><button class="btn" id="crReset">↺ Reset</button><button class="btn yellow" id="crEx">Show me an example</button><button class="btn cr-red" id="crClear">🗑 Clear the board</button></div>
+<div class="cr-confirm" id="crConfirm" hidden role="alertdialog" aria-labelledby="crConfirmT"><p id="crConfirmT"></p><button class="btn sm cr-red" id="crYes">Yes</button><button class="btn sm" id="crNo">No, keep it</button></div>
+<p class="cr-msg" id="crMsg" aria-live="polite"></p></div></div>`;
+  msgEl=$q('crMsg');
+  root.querySelectorAll('.cr-part').forEach(b=>{b.addEventListener('pointerdown',trayDown)});
+  $q('crStart').onclick=start;$q('crReset').onclick=()=>{reset();msg('Everything is set back up. Press Start to run it again!')};
+  $q('crEx').onclick=()=>{if(L.p.length)ask(`Replace your build with an example chain?`,'Yes, show the example',example);else example()};
+  $q('crClear').onclick=()=>{if(!L.p.length){msg('The bench is already empty.');return}ask(`Clear the board? This removes all ${L.p.length} parts you placed.`,'Yes, clear it',()=>{L.p=[];sel=null;save();reset();msg('The bench is clear. Start building!')})};
+  $q('crNo').onclick=()=>{$q('crConfirm').hidden=true;msg('Okay! Your build is safe.')};
+  const svg=$q('crSvg');svg.addEventListener('pointerdown',benchDown);svg.addEventListener('keydown',key)}
+function ask(t,yes,fn){const c=$q('crConfirm');$q('crConfirmT').textContent=t;$q('crYes').textContent=yes;$q('crYes').onclick=()=>{c.hidden=true;fn()};c.hidden=false;$q('crNo').focus()}
+function msg(t){if(msgEl)msgEl.textContent=t}
+function drawAll(){const g=$q('crPcs');let di=0;
+  const order=L.p.slice().sort((a,b)=>({flag:0,pulley:1,funnel:2,ramp:3,seesaw:4,domino:5,car:6,ball:7}[a.t])-({flag:0,pulley:1,funnel:2,ramp:3,seesaw:4,domino:5,car:6,ball:7}[b.t]));
+  g.innerHTML=order.map(p=>pieceSVG(p,p.t==='domino'?di++:0)).join('');reset(true);tools()}
+/* ---------- simulation ---------- */
+function build(){const S={t:0,quiet:0,done:false,flag:false,last:null,rollers:[],doms:[],sees:[],pul:[],flags:[],stat:[],started:false};
+  L.p.forEach(p=>{const rp=restPos(p);
+    if(DEF[p.t].roller)S.rollers.push({id:p.id,kind:p.t,x:rp.x,y:rp.y,vx:0,vy:0,r:DEF[p.t].r,st:'held',rot:0,ride:null});
+    else if(p.t==='domino')S.doms.push({id:p.id,x:p.x,th:0,w:0,dir:0,st:'up'});
+    else if(p.t==='seesaw')S.sees.push({id:p.id,x:p.x,phi:PHI0,go:0});
+    else if(p.t==='pulley')S.pul.push({id:p.id,x:p.x,off:0,st:'idle',cap:[],riders:[]});
+    else if(p.t==='flag')S.flags.push({id:p.id,x:p.x,up:0,st:'down',hit:0});
+    else if(p.t==='ramp')S.stat.push(rampSeg(p));
+    else if(p.t==='funnel')funnelSegs(p).forEach(s=>S.stat.push(s))});
+  S.stat.push([-50,FL,W+50,FL],[0,-400,0,FL],[W,-400,W,FL]);
+  S.flags.forEach(f=>{S.stat.push([f.x,FL-FPH,f.x,FL])});
+  S.pul.forEach(pl=>{S.stat.push([pl.x,FL-PH,pl.x,FL]);const ps=platSeg(pl.x,0);S.rollers.forEach(r=>{if(r.x>=ps[0]-4&&r.x<=ps[2]+4&&Math.abs(r.y+r.r-ps[1])<6)pl.riders.push(r)})});
+  return S}
+function domPoly(d){const piv=d.dir>=0?DW/2:-DW/2,a=d.th*(d.dir||1),c=Math.cos(a),s=Math.sin(a);
+  return[[-DW/2,0],[DW/2,0],[DW/2,-DH],[-DW/2,-DH]].map(([x,y])=>{const X=x-piv,Y=y;return[d.x+piv+X*c-Y*s,FL+X*s+Y*c]})}
+function domTip(d){const P=domPoly(d);return d.dir>=0?P[2]:P[3]}
+function segsDyn(S){const A=S.stat.slice();
+  S.doms.forEach(d=>{const P=domPoly(d);for(let i=0;i<4;i++)A.push([...P[i],...P[(i+1)%4],'dom',d])});
+  S.sees.forEach(s=>A.push([...plank(s.x,s.phi),'see',s]));
+  S.pul.forEach(pl=>{bucketSegs(pl.x,pl.off).forEach(b=>A.push(b));A.push([...platSeg(pl.x,pl.off),'plat',pl])});
+  S.flags.forEach(f=>{const pd=paddle(f.x);A.push([pd.x0,pd.y0,pd.x0,pd.y1,'pad',f],[pd.x0,pd.y0,pd.x1,pd.y0,'pad',f])});
+  return A}
+function event(S,x,y){S.last={x,y,t:S.t}}
+function knock(S,d,dir){if(d.st!=='up')return;d.st='fall';d.dir=dir;d.w=1.6;event(S,d.x,FL-DH/2)}
+function freeR(S,r,vx,vy){if(r.st==='held'||r.st==='ride'){r.st='free';r.vx=vx;r.vy=vy;event(S,r.x,r.y)}}
+function tipSee(S,s){if(s.go)return;s.go=1;event(S,s.x,FL-SEEH);const pk=plank(s.x,PHI0);
+  S.rollers.forEach(r=>{if(r.st==='captured')return;const d=distSeg(r.x,r.y,pk[0]+(pk[2]-pk[0])*.5,pk[1]+(pk[3]-pk[1])*.5,pk[2],pk[3]);if(d<r.r+6){r.st='free';r.vx=134;r.vy=-750;r.launch=.15}})}
+function raise(S,f){if(f.st!=='down')return;f.st='up';f.hit=1;S.flag=true;event(S,f.x,FL-120)}
+function distSeg(px,py,x1,y1,x2,y2){const dx=x2-x1,dy=y2-y1,l=dx*dx+dy*dy||1e-6;let t=((px-x1)*dx+(py-y1)*dy)/l;t=clamp(t,0,1);const qx=x1+t*dx,qy=y1+t*dy;return Math.hypot(px-qx,py-qy)}
+function inRect(x,y,R,m=0){return x>=R.x0-m&&x<=R.x1+m&&y>=R.y0-m&&y<=R.y1+m}
+function step(S,dt){S.t+=dt;let busy=false;
+  /* dominoes */
+  S.doms.forEach(d=>{if(d.st!=='fall')return;const prev=d.th;d.w+=(14*Math.sin(d.th)+5)*dt;d.th+=d.w*dt;if(d.th>=1.48){d.th=1.48;d.st='down';event(S,domTip(d)[0],FL-8)}
+    const[tx,ty]=domTip(d);let blocked=false;
+    S.doms.forEach(o=>{if(o===d)return;if(pip(tx,ty,domPoly(o))){if(o.st==='up')knock(S,o,d.dir);blocked=true}});
+    S.stat.forEach(sg=>{if(sg[1]===FL&&sg[3]===FL)return;if(distSeg(tx,ty,...sg.slice(0,4))<2)blocked=true});
+    S.sees.forEach(s=>{const pk=plank(s.x,s.phi),mx=(pk[0]+pk[2])/2,my=(pk[1]+pk[3])/2;if(distSeg(tx,ty,pk[0],pk[1],mx,my)<9){tipSee(S,s);blocked=true}});
+    S.rollers.forEach(r=>{if(r.st==='captured')return;if(Math.hypot(tx-r.x,ty-r.y)<r.r+4){if(r.st==='held'||r.st==='ride')freeR(S,r,d.dir*260,-30);else{r.vx+=d.dir*40}}});
+    S.flags.forEach(f=>{if(inRect(tx,ty,paddle(f.x),3)){raise(S,f);blocked=true}});
+    if(blocked){d.th=prev;d.w=0}else busy=true});
+  /* seesaws */
+  S.sees.forEach(s=>{if(s.go===1){busy=true;s.phi-=dt*PHI0*2/.26;if(s.phi<=-PHI0){s.phi=-PHI0;s.go=2;const pk=plank(s.x,s.phi);S.flags.forEach(f=>{if(inRect(pk[2],pk[3],paddle(f.x),12))raise(S,f)})}}});
+  /* pulleys */
+  S.pul.forEach(pl=>{if(pl.st==='drop'){busy=true;const o0=pl.off;pl.off=Math.min(1,pl.off+dt/1.4);const dy=(pl.off-o0)*TRAV;
+    pl.cap.forEach(r=>{r.y+=dy});pl.riders.forEach(r=>{if(r.st==='ride'||r.st==='held'){r.st='ride';r.y-=dy}});
+    const ps=platSeg(pl.x,pl.off);S.flags.forEach(f=>{const pd=paddle(f.x);if(ps[2]>=pd.x0-4&&ps[0]<=pd.x1&&ps[1]>=pd.y0-10&&ps[1]<=pd.y1)raise(S,f)});
+    if(pl.off>=1){pl.st='done';event(S,pl.x+50,platY(1));pl.riders.forEach(r=>{if(r.st==='ride'){r.st='free';r.vx=210;r.vy=-120}})}}});
+  /* flags */
+  S.flags.forEach(f=>{if(f.st==='up'&&f.up<1){busy=true;f.up=Math.min(1,f.up+dt/1.6);if(f.up>=1)S.done=true}if(f.hit>0)f.hit=Math.max(0,f.hit-dt*2)});
+  /* rollers */
+  const segs=segsDyn(S);
+  S.rollers.forEach(r=>{if(r.st!=='free')return;if(r.launch>0)r.launch-=dt;r.vy+=G*dt;r.x+=r.vx*dt;r.y+=r.vy*dt;let contact=false;
+    const e=r.kind==='car'?.08:.32;
+    segs.forEach(sg=>{const[x1,y1,x2,y2,tag,ref]=sg;if(tag==='see'&&r.launch>0)return;const dx=x2-x1,dy=y2-y1,l=dx*dx+dy*dy||1e-6;let t=((r.x-x1)*dx+(r.y-y1)*dy)/l;t=clamp(t,0,1);const qx=x1+t*dx,qy=y1+t*dy;let nx=r.x-qx,ny=r.y-qy;const dd=Math.hypot(nx,ny);
+      if(dd>=r.r||dd<1e-6)return;nx/=dd;ny/=dd;r.x=qx+nx*r.r;r.y=qy+ny*r.r;const vn=r.vx*nx+r.vy*ny;
+      if(tag==='dom'&&ref.st==='up'&&Math.abs(r.vx)>25){knock(S,ref,Math.sign(r.vx))}
+      if(tag==='see'&&ny<-.3&&t<.5&&(vn<-40||r.kind==='car'&&Math.abs(r.vx)>30))tipSee(S,ref);
+      if(tag==='pad')raise(S,ref);if(tag==='dom'){const v2=Math.hypot(r.vx,r.vy);if(v2>420){r.vx*=420/v2;r.vy*=420/v2}}
+      if(vn<0){r.vx-=(1+e)*vn*nx;r.vy-=(1+e)*vn*ny}contact=true;if(ny<-.5)r.sup=true});
+    /* other rollers */
+    S.rollers.forEach(o=>{if(o===r||o.st==='captured')return;const dx=o.x-r.x,dy=o.y-r.y,dd=Math.hypot(dx,dy),m=r.r+o.r;if(dd>=m||dd<1e-6)return;const nx=dx/dd,ny=dy/dd;
+      if(o.st==='held'||o.st==='ride'){const vn=r.vx*nx+r.vy*ny;freeR(S,o,Math.max(vn,40)*nx*.95,Math.max(vn,40)*ny*.95);r.vx-=vn*nx*.85;r.vy-=vn*ny*.85;return}
+      const ov=(m-dd)/2;r.x-=nx*ov;r.y-=ny*ov;o.x+=nx*ov;o.y+=ny*ov;const rv=(o.vx-r.vx)*nx+(o.vy-r.vy)*ny;if(rv<0){r.vx+=rv*nx;r.vy+=rv*ny;o.vx-=rv*nx;o.vy-=rv*ny}});
+    if(contact){const f=r.kind==='car'?.25:.55;r.vx*=1-f*dt;r.vy*=1-f*dt*.2}
+    const sp=Math.hypot(r.vx,r.vy);if(sp>1500){r.vx*=1500/sp;r.vy*=1500/sp}
+    r.rot+=r.vx*dt/r.r;
+    /* bucket capture */
+    S.pul.forEach(pl=>{if(pl.st!=='idle'&&pl.st!=='drop')return;const b=bucketBox(pl.x,pl.off);if(r.x>b.x0+4&&r.x<b.x1-4&&r.y>b.top+12&&r.y<b.bot){r.st='captured';r.vx=r.vy=0;r.y=b.bot-r.r-2;pl.cap.push(r);if(pl.st==='idle'){pl.st='drop';event(S,pl.x-50,b.bot)}}});
+    if(r.y>H+80||r.x<-80||r.x>W+80){r.st='gone'}
+    if(r.ax===undefined||Math.hypot(r.x-r.ax,r.y-r.ay)>8){r.ax=r.x;r.ay=r.y;r.at=S.t}if(S.t-r.at<.6){busy=true;if(sp>40)event(S,r.x,r.y)}});
+  if(busy)S.quiet=0;else S.quiet+=dt;
+  if(!S.done&&(S.quiet>1||S.t>45))S.done=true}
+function pip(x,y,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xi,yi]=P[i],[xj,yj]=P[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
+function starter(){let best=null;L.p.forEach(p=>{if(p.t==='domino'||DEF[p.t].roller){if(!best||p.x<best.x)best=p}});return best}
+function kick(S){const st=starter();if(!st)return false;S.started=true;
+  if(st.t==='domino'){const d=S.doms.find(d=>d.id===st.id);knock(S,d,1)}else{const r=S.rollers.find(r=>r.id===st.id);r.st='free';r.vx=st.t==='car'?160:130;r.vy=0;event(S,r.x,r.y)}return true}
+/* ---------- rendering the sim ---------- */
+function render(S){const g=$q('crPcs');if(!g)return;const byId=id=>g.querySelector(`.cr-pc[data-id="${id}"]`);
+  S.doms.forEach(d=>{const el=byId(d.id);if(!el)return;const piv=d.dir>=0?DW/2:-DW/2;el.setAttribute('transform',`translate(${d.x} ${FL}) rotate(${d.th*(d.dir||1)*180/Math.PI} ${piv} 0)`)});
+  S.rollers.forEach(r=>{const el=byId(r.id);if(!el)return;el.style.display=r.st==='gone'?'none':'';el.setAttribute('transform',`translate(${r.x.toFixed(1)} ${r.y.toFixed(1)})${r.kind==='ball'?` rotate(${(r.rot*57.3).toFixed(0)})`:''}`)});
+  S.sees.forEach(s=>{const el=byId(s.id);if(!el)return;el.setAttribute('transform',`translate(${s.x} ${FL})`);el.querySelector('.cr-plank').setAttribute('transform',`translate(0 ${-SEEH}) rotate(${s.phi*57.2958})`)});
+  S.pul.forEach(pl=>{const el=byId(pl.id);if(!el)return;el.setAttribute('transform',`translate(${pl.x} ${FL})`);const dy=pl.off*TRAV;el.querySelector('.cr-bucket').setAttribute('transform',`translate(0 ${dy})`);el.querySelector('.cr-plat').setAttribute('transform',`translate(0 ${-dy})`);el.querySelector('.cr-ropeL').setAttribute('y2',-BB-54+dy);el.querySelector('.cr-ropeR').setAttribute('y2',-10-dy)});
+  S.flags.forEach(f=>{const el=byId(f.id);if(!el)return;el.setAttribute('transform',`translate(${f.x} ${FL})`);el.querySelector('.cr-flag').setAttribute('transform',`translate(0 ${-60-f.up*(FPH-100)})`);el.querySelector('.cr-paddle').setAttribute('transform',`rotate(${-f.hit*8} -12 -12)`)});
+  L.p.forEach(p=>{if(p.t==='ramp'||p.t==='funnel'){const el=byId(p.id);if(el)el.setAttribute('transform',`translate(${p.x} ${p.y})${p.t==='ramp'?` rotate(${p.a})`:''}`)}})}
+function startMarker(){const fx=$q('crFx');if(!fx)return;const st=starter();if(running||!st){fx.innerHTML='';return}const rp=restPos(st),y=st.t==='domino'?FL-DH-12:rp.y-(DEF[st.t].r||0)-12;
+  fx.innerHTML=`<g class="cr-startMk" transform="translate(${clamp(rp.x,52,W-52)} ${Math.max(60,y)})"><path d="M0 0 L-12 -18 H12Z" fill="#16a34a" ${OL}/><rect x="-40" y="-48" width="80" height="30" rx="10" fill="#16a34a" ${OL}/><text y="-27" text-anchor="middle" font-size="18" font-weight="900" font-family="Nunito,Verdana,serif" fill="#fff">START</text></g>`}
+function reset(quiet){cancelAnimationFrame(raf);running=false;sim=build();render(sim);startMarker();stopCeleb();const s=$q('crStart');if(s)s.disabled=false;if(!quiet){}}
+function start(){if(running)return;stopCeleb();sim=build();if(!kick(sim)){msg('Add a domino, a ball, or a car to start your chain. The part farthest to the left goes first.');return}
+  running=true;$q('crFx').innerHTML='';$q('crStart').disabled=true;sel=null;tools();
+  msg(L.p.some(p=>p.t==='flag')?'Here it goes! Watch each part set off the next one.':'Here it goes! (Tip: add a flagpole at the end so your chain can raise the flag.)');
+  lastT=0;raf=requestAnimationFrame(loop)}
+function loop(ts){if(!running)return;const dt=lastT?Math.min(.05,(ts-lastT)/1000):1/60;lastT=ts;const n=Math.ceil(dt/(1/240));for(let i=0;i<n;i++)step(sim,dt/n);render(sim);
+  if(sim.done){running=false;$q('crStart').disabled=false;finish();return}raf=requestAnimationFrame(loop)}
+function finish(){if(sim.flag){celebrate();msg('🎉 The flag is up! Your chain reaction worked from start to finish!')}
+  else{const l=sim.last||{x:100,y:FL-40};$q('crFx').innerHTML=`<g class="cr-stopMk" transform="translate(${clamp(l.x,40,W-40)} ${clamp(l.y,60,FL-20)})"><circle r="46" fill="none" stroke="#f97316" stroke-width="7" stroke-dasharray="14 10"/><rect x="-92" y="-92" width="184" height="34" rx="12" fill="#fff7ed" stroke="#f97316" stroke-width="4"/><text y="-68" text-anchor="middle" font-size="19" font-weight="900" font-family="Nunito,Verdana,serif" fill="#9a3412">Chain stopped here</text></g>`;
+    msg('The chain stopped at the orange circle. Move or tilt a part near there, then press Reset and Start again!')}}
+function celebrate(){const c=$q('crCeleb');let conf='';const cols=['#ef4444','#f59e0b','#22c55e','#3b82f6','#a855f7','#ec4899','#facc15'];for(let k=0;k<44;k++)conf+=`<span style="left:${(k*23)%100}%;background:${cols[k%7]};animation-delay:${(k%11)*.07}s;--dx:${(k%2?1:-1)*(10+k%6*9)}px"></span>`;
+  c.innerHTML=`<div class="cr-conf">${conf}</div><div class="cr-win">🎉 The flag is up!</div>`;c.hidden=false;clearTimeout(celebrate.t);celebrate.t=setTimeout(()=>{if(c)c.hidden=true},4500)}
+function stopCeleb(){const c=$q('crCeleb');if(c){c.hidden=true;c.innerHTML=''}}
+/* ---------- building ---------- */
+function sp(){const svg=$q('crSvg');return svg}
+function toB(e){const svg=sp(),m=svg.getScreenCTM();if(!m)return{x:0,y:0};const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const r=pt.matrixTransform(m.inverse());return{x:r.x,y:r.y}}
+function fit(p){p.x=clamp(Math.round(p.x),30,W-30);if(p.t==='pulley')p.x=clamp(p.x,90,W-95);if(p.t==='flag')p.x=clamp(p.x,55,W-70);if(p.t==='ramp'){p.y=clamp(Math.round(p.y),40,FL-20)}else if(p.t==='funnel')p.y=clamp(Math.round(p.y),60,FL-55);else if(DEF[p.t].roller)p.y=clamp(Math.round(p.y),30,FL-10);else p.y=FL}
+function addPiece(t,at){const p={id:L.uid++,t,x:0,y:0,a:20};const xs=L.p.map(q=>q.x);
+  if(at){p.x=at.x;p.y=at.y}else if(t==='domino'){const ds=L.p.filter(q=>q.t==='domino').map(q=>q.x);p.x=ds.length?Math.max(...ds)+48:240;p.y=FL}
+  else{p.x=xs.length?Math.min(W-120,Math.max(...xs)+130):160;p.y=t==='ramp'?260:t==='funnel'?240:DEF[t].roller?120:FL}
+  fit(p);L.p.push(p);save();drawAll();select(p.id);msg(`Added a ${DEF[t].name.toLowerCase()}. Drag it where you want it.`);return p}
+function select(id){sel=id;root.querySelectorAll('.cr-pc').forEach(el=>el.classList.toggle('sel',+el.dataset.id===id));tools()}
+function tools(){const t=$q('crTools');if(!t)return;const p=L.p.find(q=>q.id===sel);
+  if(!p||running){t.innerHTML='<span class="cr-tip">Tap a part to move it, tilt it, or remove it. Drag a part off the bench to remove it.</span>';return}
+  t.innerHTML=`<b>${DEF[p.t].name}</b><button class="btn sm" data-a="l" aria-label="Move left">◀</button><button class="btn sm" data-a="r" aria-label="Move right">▶</button>${p.t==='ramp'||p.t==='funnel'?'<button class="btn sm" data-a="u" aria-label="Move up">▲</button><button class="btn sm" data-a="d" aria-label="Move down">▼</button>':''}${p.t==='ramp'?`<button class="btn sm" data-a="tl" aria-label="Tilt left">↶ Tilt</button><button class="btn sm" data-a="tr" aria-label="Tilt right">↷ Tilt</button><span class="cr-ang">${p.a}°</span>`:''}<button class="btn sm cr-red" data-a="x">🗑 Remove</button>`;
+  t.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>act(b.dataset.a))}
+function act(a){const p=L.p.find(q=>q.id===sel);if(!p)return;if(a==='x'){L.p=L.p.filter(q=>q!==p);sel=null;save();drawAll();msg('Removed.');return}
+  const st=p.t==='domino'?6:10;if(a==='l')p.x-=st;if(a==='r')p.x+=st;if(a==='u')p.y-=10;if(a==='d')p.y+=10;if(a==='tl')p.a=Math.max(-45,p.a-5);if(a==='tr')p.a=Math.min(45,p.a+5);if(DEF[p.t].roller&&(a==='l'||a==='r'))p.y=Math.min(p.y,restPos(p).y);
+  fit(p);save();drawAll();select(p.id)}
+function trayDown(e){if(running)return;e.preventDefault();const t=e.currentTarget.dataset.pc,sx=e.clientX,sy=e.clientY;let made=null;const id=e.pointerId;
+  const mv=ev=>{if(ev.pointerId!==id)return;if(!made&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>12){const b=toB(ev);made=addPiece(t,{x:b.x,y:b.y});startDrag(made,ev,true)}};
+  const up=ev=>{if(ev.pointerId!==id)return;document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);if(!made)addPiece(t)};
+  document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)}
+function benchDown(e){if(running){return}const el=e.target.closest&&e.target.closest('.cr-pc');if(!el){select(null);return}e.preventDefault();const p=L.p.find(q=>q.id===+el.dataset.id);if(!p)return;select(p.id);startDrag(p,e,false)}
+function startDrag(p,e,fromTray){const b=toB(e),rp=restPos(p);drag={p,ox:fromTray?0:p.x-b.x,oy:fromTray?0:(DEF[p.t].roller?rp.y:p.y)-b.y,id:e.pointerId,moved:fromTray,out:false};
+  document.addEventListener('pointermove',onMove);document.addEventListener('pointerup',onUp);document.addEventListener('pointercancel',onUp)}
+function onMove(e){if(!drag||e.pointerId!==drag.id)return;const b=toB(e),p=drag.p;drag.moved=true;p.x=b.x+drag.ox;p.y=b.y+drag.oy;drag.out=b.x<-10||b.x>W+10||b.y<-20||b.y>H+30;$q('crWrap').classList.toggle('trash',drag.out);
+  const keep={x:p.x,y:p.y};fit(p);const el=root.querySelector(`.cr-pc[data-id="${p.id}"]`);if(el){const rp=restPos(p);el.setAttribute('transform',`translate(${rp.x} ${p.t==='ramp'||p.t==='funnel'?p.y:DEF[p.t].roller?Math.min(rp.y,p.y):FL})${p.t==='ramp'?` rotate(${p.a})`:''}`)}if(drag.out){p.x=keep.x;p.y=keep.y}}
+function onUp(e){if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;document.removeEventListener('pointermove',onMove);document.removeEventListener('pointerup',onUp);document.removeEventListener('pointercancel',onUp);$q('crWrap').classList.remove('trash');
+  if(d.out){L.p=L.p.filter(q=>q!==d.p);sel=null;save();drawAll();msg('Removed.');return}fit(d.p);save();drawAll();select(d.p.id)}
+function key(e){const el=e.target.closest&&e.target.closest('.cr-pc');if(!el||running)return;const id=+el.dataset.id;if(sel!==id)select(id);
+  const m={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d','[':'tl',']':'tr',Delete:'x',Backspace:'x'}[e.key];if(m){e.preventDefault();act(m);const n=root.querySelector(`.cr-pc[data-id="${id}"]`);if(n)n.focus()}else if(e.key==='Enter'){e.preventDefault();start()}}
+/* ---------- example ---------- */
+const EX=[['ramp',110,150,20],['ball',30,60],['funnel',270,260],['ramp',330,455,18],['domino',490],['domino',535],['domino',580],['domino',625],['domino',670],['seesaw',760],['ball',825,500],['pulley',995],['car',1045,520],['flag',1130]];
+function example(){L={uid:1,p:[]};EX.forEach(([t,x,y,a])=>{const p={id:L.uid++,t,x,y:y||FL,a:a||20};fit(p);L.p.push(p)});save();sel=null;drawAll();msg('Here is an example chain. Press Start to watch it run, then change it however you like!')}
+/* ---------- open/close ---------- */
+function openChain(el){root=el;L=load();sel=null;shell();drawAll();msg(L.p.length?'Your build is ready. Press Start to run it!':'Tap or drag parts from the tray to start building, or tap “Show me an example.”')}
+function closeChain(){cancelAnimationFrame(raf);running=false;document.removeEventListener('pointermove',onMove);document.removeEventListener('pointerup',onUp);drag=null;root=null}
+/* headless run for tests */
+function runSync(maxT=40){const S=build();if(!kick(S))return{started:false};const log=[];let lastSt='';while(!S.done&&S.t<maxT){step(S,1/240)}return{started:true,flag:S.flag,t:+S.t.toFixed(2),last:S.last,doms:S.doms.map(d=>d.st),sees:S.sees.map(s=>s.go),pul:S.pul.map(p=>p.st),rollers:S.rollers.map(r=>r.kind+':'+r.st+'@'+Math.round(r.x)+','+Math.round(r.y))}}
+function trace(maxT=12,every=.2){const S=build();kick(S);const out=[];let nx=0;while(S.t<maxT){if(S.done){out.push('DONE '+S.t.toFixed(1)+' flag='+S.flag);break}step(S,1/240);if(S.t>=nx){nx+=every;out.push(S.t.toFixed(1)+' '+S.rollers.map(r=>r.kind[0]+r.st[0]+Math.round(r.x)+','+Math.round(r.y)+'v'+Math.round(r.vx)+','+Math.round(r.vy)).join(' ')+' D'+S.doms.map(d=>d.st[0]+(d.th).toFixed(1)).join('')+' S'+S.sees.map(x=>x.go).join('')+' P'+S.pul.map(x=>x.off.toFixed(2)).join('')+' F'+S.flags.map(f=>f.up.toFixed(1)).join('')+' q'+S.quiet.toFixed(1))}}return out}
+return{trace,openChain,closeChain,L:()=>L,setL:v=>{L=v;save();if(root)drawAll()},runSync,sim:()=>sim,running:()=>running,start,reset,example,addPiece,EX,DEF,restPos,select}})();
+
+function openBasket5(){curBasket=5;show('basket');$('bTitle').textContent='Basket 5: Chain Reaction';const b=CH_BOOK;
+  $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div><div class="game" id="crGame"></div></div>`;
+  const read=()=>{location.hash='book/b-chain/from/basket'};$('bOpen').onclick=read;$('bOpen2').onclick=read;
+  CHAIN.openChain($('crGame'))}
+addEventListener('pagehide',()=>{STUDIO.closeStudio();MRUN.closeRun();TANG.closeTang();CHAIN.closeChain()});
 $('bBack').onclick=()=>{location.hash=''};
 
-window.__sw={BOOKS:ALL,GAME,READ,LAB,STUDIO,MRUN,TANG,newPuzzle,minSteps,go:n=>go(n),get pi(){return pi},get pages(){return pages}};
+window.__sw={BOOKS:ALL,GAME,READ,LAB,STUDIO,MRUN,TANG,CHAIN,newPuzzle,minSteps,go:n=>go(n),get pi(){return pi},get pages(){return pages}};
 route();
 })();
 
