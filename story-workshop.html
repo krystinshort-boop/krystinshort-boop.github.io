@@ -713,7 +713,7 @@ function wrap(t,max){const w=t.split(' '),out=[];let l='';w.forEach(x=>{if((l+' 
 function cover(b,small){const W=300,H=400,c=b.coverSpec;let s=bg(c.bg,W,H);
   (c.items||[]).forEach(it=>{const[k,x,y,sc=1,o={},flip]=it;const f=PART[k];if(f)s+=g(x,y,sc,f(o),flip)});
   if(c.raw)s+=c.raw;
-  if(c.img)s+=`<image href="${c.img}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice" onerror="this.remove()"/>`;
+  if(c.img)s+=`<image href="${c.img}" width="${W}" height="${H}" preserveAspectRatio="xMidYMax slice" onerror="this.remove()"/>`;
   const lines=wrap(b.title,b.title.length>26?16:14),sz=lines.length>2?30:36,band=lines.length*sz*1.05+26;
   s+=R(14,14,W-28,band,b.color||'#2f74d0','rx="16" stroke="#fff" stroke-width="5"');
   lines.forEach((l,i)=>s+=`<text x="${W/2}" y="${14+20+sz*.82+i*sz*1.05}" font-size="${sz}" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" fill="#fff">${l}</text>`);
@@ -1797,6 +1797,11 @@ const INK='#2b2140',F='font-family="Nunito,Verdana,serif" font-weight="900"';
 const L=(x,y,t,sz=60)=>`<text x="${x}" y="${y}" font-size="${sz}" text-anchor="middle" ${F} fill="${INK}" stroke="#fffaf0" stroke-width="${Math.round(sz/4)}" stroke-linejoin="round" paint-order="stroke">${t}</text>`;
 const A=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),h=26,p=(d)=>`${(x2-Math.cos(a+d)*h).toFixed(1)} ${(y2-Math.sin(a+d)*h).toFixed(1)}`;const d=`M${x1} ${y1} L${x2} ${y2} M${p(.5)} L${x2} ${y2} L${p(-.5)}`;return `<path d="${d}" stroke="#fffaf0" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`};
 const N=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="38" fill="#facc15" stroke="${INK}" stroke-width="6"/><text x="${x}" y="${y+18}" font-size="52" text-anchor="middle" ${F} fill="${INK}">${n}</text>`;
+const G=(x,y,n,yel)=>`<circle cx="${x}" cy="${y}" r="36" fill="${yel?'#ffd21f':'#fff'}" stroke="${INK}" stroke-width="6"/><text x="${x}" y="${y+16}" font-size="44" text-anchor="middle" ${F} fill="${INK}">${n}</text>`;
+const PB=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="26" fill="none" stroke="#fffaf0" stroke-width="16"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="26" fill="none" stroke="${INK}" stroke-width="7" stroke-dasharray="22 14"/>`;
+const X=(x,y)=>`<circle cx="${x}" cy="${y}" r="108" fill="#fff" opacity=".55"/><path d="M${x-62} ${y-62} L${x+62} ${y+62} M${x+62} ${y-62} L${x-62} ${y+62}" stroke="#fffaf0" stroke-width="26" stroke-linecap="round"/><path d="M${x-62} ${y-62} L${x+62} ${y+62} M${x+62} ${y-62} L${x-62} ${y+62}" stroke="#dc2626" stroke-width="14" stroke-linecap="round"/>`;
+const E=(...ix)=>Object.fromEntries(ix.map(i=>[i,'']));
+const tanCat=()=>{const r=String(TG_BOOK.pages[8].pic.raw).replace('<svg viewBox="0 0 800 500"','<svg x="40" y="70" width="700" height="682" viewBox="0 50 400 390"').replace('<rect width="800" height="500" fill="url(#t9b)"/><rect y="400" width="800" height="100" fill="url(#t9fl)"/>','');return r};
 const ART={
  'b-chain':{0:L(853,975,'lever')+A(853,925,853,850)+L(470,300,'ramp')+A(430,320,350,480)+L(1150,95,'pulley')+A(1250,85,1325,80),
   2:L(1190,165,'pulley wheel')+A(1010,150,935,150)+L(830,880,'pull down')+A(720,850,665,880)+L(1230,700,'flag goes up')+A(1310,640,1310,470),
@@ -1810,6 +1815,28 @@ const ART={
   6:L(780,300,'Steep = FAST!',62)+L(1210,790,'Gentle = slow',58),
   8:L(768,995,'Gravity pulls the coaster down the big first hill',50),
   10:L(768,995,'Build a path, and gravity does the rest!',54)},
+ 'b-tan':{4:L(768,995,'Tangrams: about 200 years old',56),8:tanCat()+L(400,995,'7 tangram pieces',56)+L(1150,995,'a real cat',56),10:L(768,995,'Turn it, flip it, try again!',56)},
+ 'b-stop':{0:'',2:L(768,995,'Five pictures. One small move each.',54),4:L(768,995,'Play them fast and the dog runs!',56),6:L(768,995,'Big jump = jumpy movie',58),8:L(768,995,'Tilt, snap, tilt, snap!',58),10:L(330,95,'Your turn, director!',56)},
+ 'b-elec':{0:L(768,995,'Static: a balloon pulls on your hair!',56),2:L(768,80,'Moving water spins a machine that makes electricity',46),7:L(293,935,'light')+L(773,935,'motion')+L(1195,935,'sound')+L(1000,140,'Energy changes form',60),11:L(1420,385,'Outlets',50)+A(1420,410,1440,470)+L(440,640,'Water',54)+L(420,95,'Power lines',50)+L(768,995,'Stay safe around electricity',54),13:L(768,995,'Now it is your turn!',58)},
+ 'b-babe':{...E(0,2,4,6,10),5:L(1150,900,'54 HOME RUNS!',64),8:L(768,205,'2nd')+L(1410,470,'1st')+L(130,470,'3rd')+L(752,975,'HOME')},
+ 'k-apple':{...E(0,1,2,3,4),5:L(768,90,'spring → summer → fall → winter',54),6:L(384,470,'spring')+L(1152,470,'summer')+L(384,990,'fall')+L(1152,990,'winter')},
+ 'k-bear':{...E(0,1,2,3,5,6,7),4:L(768,90,'Breathe in... breathe out...',56),8:L(211,800,'happy')+L(509,800,'sad')+L(811,800,'mad')+L(1051,800,'scared')+L(1304,800,'calm')},
+  'k-farm':{0:'',13:'',1:G(528,380,1,1)+G(928,380,2,1),
+   2:G(352,440,1,0)+G(672,440,2,0)+G(1074,606,3,1)+G(1441,611,4,1),
+   3:G(554,346,1,0)+G(1086,346,2,0)+G(316,608,3,0)+G(654,611,4,0)+G(1049,616,5,1)+G(1365,612,6,1),
+   4:G(348,379,1,0)+G(660,379,2,0)+G(331,630,3,0)+G(646,629,4,0)+G(1005,634,5,0)+G(1354,634,6,0)+G(1046,379,7,1)+G(1333,379,8,1),
+   5:G(344,349,1,0)+G(644,349,2,0)+G(233,658,3,0)+G(460,643,4,0)+G(725,668,5,0)+G(939,670,6,0)+G(998,357,7,0)+G(1334,374,8,0)+G(1255,682,9,1)+G(1470,680,10,1),
+   6:G(260,317,1,0)+G(512,318,2,0)+G(767,369,3,0)+G(997,366,4,0)+G(1222,368,5,0)+G(1423,368,6,0)+G(229,652,7,0)+G(489,651,8,0)+G(726,676,9,0)+G(918,678,10,0)+G(1201,645,11,1)+G(1433,646,12,1),
+   7:G(260,308,1,0)+G(514,311,2,0)+G(744,339,3,0)+G(960,337,4,0)+G(1171,336,5,0)+G(1389,334,6,0)+G(292,514,7,0)+G(594,516,8,0)+G(918,533,9,0)+G(1226,532,10,0)+G(290,729,11,0)+G(617,731,12,0)+G(1000,693,13,1)+G(1352,693,14,1),
+   8:G(262,245,1,0)+G(524,245,2,0)+G(742,285,3,0)+G(956,282,4,0)+G(1171,281,5,0)+G(1382,280,6,0)+G(239,478,7,0)+G(482,477,8,0)+G(696,494,9,0)+G(900,494,10,0)+G(1153,479,11,0)+G(1383,479,12,0)+G(378,685,13,0)+G(703,685,14,0)+G(1009,739,15,1)+G(1299,739,16,1),
+   9:G(257,237,1,0)+G(515,237,2,0)+G(759,270,3,0)+G(981,269,4,0)+G(1195,265,5,0)+G(1409,264,6,0)+G(221,472,7,0)+G(477,472,8,0)+G(714,484,9,0)+G(916,484,10,0)+G(1194,464,11,0)+G(1426,465,12,0)+G(255,685,13,0)+G(528,686,14,0)+G(724,747,15,0)+G(918,747,16,0)+G(1167,736,17,1)+G(1422,737,18,1),
+   10:G(343,135,1,0)+G(664,135,2,0)+G(988,159,3,0)+G(1293,159,4,0)+G(212,348,5,0)+G(437,348,6,0)+G(679,344,7,0)+G(927,345,8,0)+G(1154,355,9,0)+G(1386,355,10,0)+G(222,539,11,0)+G(447,538,12,0)+G(719,526,13,0)+G(982,525,14,0)+G(1194,559,15,0)+G(1403,559,16,0)+G(319,761,17,0)+G(658,762,18,0)+G(993,764,19,1)+G(1318,765,20,1),
+   11:PB(125,306,640,302)+G(715,328,2,1)+PB(863,355,543,253)+G(1362,377,4,1)+PB(58,643,397,253)+G(417,665,6,1)+PB(497,639,497,271)+G(950,661,8,1)+PB(1039,658,417,248)+G(1419,680,10,1),
+   12:PB(191,140,493,193)+G(653,152,2,1)+PB(832,172,468,165)+G(1273,184,4,1)+PB(99,345,353,173)+G(429,359,6,1)+PB(543,346,414,175)+G(929,360,8,1)+PB(1057,361,347,160)+G(1383,373,10,1)+PB(80,543,377,190)+G(431,556,12,1)+PB(512,523,496,214)+G(971,535,14,1)+PB(1084,569,340,163)+G(1401,581,16,1)+PB(143,761,537,202)+G(647,773,18,1)+PB(860,749,438,211)+G(1274,762,20,1)},
+ 'k-helpers':E(0,1,2,3,4,5,6,7),
+ 'k-shapes':{...E(0,1,2,3,4,5,6),7:L(768,110,'●  ■  ▲  ▬',70)},
+ 'g1-bakery':{...E(0,1,3,5,7),2:X(848,773)+X(1200,773),4:X(243,773)+X(504,773)+X(768,773)+X(1024,773)+X(1291,773),6:X(467,603)+X(773,589)+X(1061,589)+X(288,757)+X(611,763)+X(920,768)+X(1253,757)},
+ 'g1-map':{3:L(430,110,'LEFT',64)+L(1100,110,'RIGHT',64),6:L(560,120,'near',60)+L(1290,380,'far',60)+A(1290,400,1285,450)},
  'b-ny':{0:L(1010,110,'almost midnight!',54)+A(1180,110,1230,130)+L(1310,640,'10… 9… 8…',64),
   2:L(620,250,'down it slides…',58)+L(620,350,'…at midnight!',58),
   4:L(768,1000,'My resolution: read 20 books this year!',54),
@@ -1817,7 +1844,7 @@ const ART={
   8:L(700,110,'3… 2… 1… HAPPY NEW YEAR!',78),
   10:L(1190,410,'…in with the new!',52)+L(1260,790,'out with the old…',52)}
 };
-for(const b of [CH_BOOK,NY_BOOK,GV_BOOK]){const m=ART[b.id];b.coverSpec.img=`art/${b.id}/cover.jpg`;
+for(const b of BOOKS.concat([CH_BOOK,NY_BOOK,GV_BOOK,TG_BOOK,SM_BOOK,ELEC_BOOK,BABE_BOOK])){const m=ART[b.id];if(!m)continue;b.coverSpec.img=`art/${b.id}/cover.jpg`;
  b.pages.forEach((p,i)=>{if(p.pic&&m[i]!==undefined){p.pic.img=`art/${b.id}/p${String(i+1).padStart(2,'0')}.jpg`;p.pic.lab=m[i]}})}
 })();
 
