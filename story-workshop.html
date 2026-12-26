@@ -110,6 +110,7 @@ button.bsk:hover svg,.bsk:focus-visible svg{transform:translateY(-4px)}
 .pg.withPic{grid-template-columns:1.1fr 1fr}
 .pg .pic{background:#fff;border-right:3px dashed #e3d5bb;aspect-ratio:400/260;align-self:start}
 .pg .pic svg{display:block;width:100%;height:100%}
+.pg .pic{position:relative;overflow:hidden}.pg .pic .picImg{position:absolute;inset:0;background:#fff}
 .pg .txt{padding:22px 26px;font-family:Nunito,Verdana,serif;font-weight:700}
 .pg .txt h3{font:900 1.1em Nunito,Verdana,serif;color:#7a2f1f;margin:0 0 .5em}
 .pg .txt p{margin:0 0 .8em}
@@ -689,6 +690,7 @@ function wrap(t,max){const w=t.split(' '),out=[];let l='';w.forEach(x=>{if((l+' 
 function cover(b,small){const W=300,H=400,c=b.coverSpec;let s=bg(c.bg,W,H);
   (c.items||[]).forEach(it=>{const[k,x,y,sc=1,o={},flip]=it;const f=PART[k];if(f)s+=g(x,y,sc,f(o),flip)});
   if(c.raw)s+=c.raw;
+  if(c.img)s+=`<image href="${c.img}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice" onerror="this.remove()"/>`;
   const lines=wrap(b.title,b.title.length>26?16:14),sz=lines.length>2?30:36,band=lines.length*sz*1.05+26;
   s+=R(14,14,W-28,band,b.color||'#2f74d0','rx="16" stroke="#fff" stroke-width="5"');
   lines.forEach((l,i)=>s+=`<text x="${W/2}" y="${14+20+sz*.82+i*sz*1.05}" font-size="${sz}" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" fill="#fff">${l}</text>`);
@@ -1766,6 +1768,29 @@ const VD_BOOK={id:'b-val',grade:'4',basket:'valentines',title:'Be Mine, Be Kind:
   {h:'The Busiest Bakery Day',t:'Bakeries are extra busy before February 14. Bakers mix pink and red frosting, add sprinkles and candy hearts, and box up cupcakes as fast as they can. Each customer wants something a little different, so a good baker listens carefully and checks every order before handing it over.',pic:{raw:VDPIC.p11}},
   {t:'Now it is your turn to run the bakery! In this basket, customers will walk up to your counter with an order ticket. Look closely at each order. Choose the right cake, frosting, and toppings, and build the cupcake exactly the way they asked. Serve it with a smile, and earn heart coins from every happy customer.'}
  ]};
+/* ---------- Finished picture-book art (made by Elle, see DESIGN-GUIDELINES.md). Labels stay real text on top; the code drawing underneath shows if a picture fails to load. ---------- */
+(()=>{
+const INK='#2b2140',F='font-family="Nunito,Verdana,serif" font-weight="900"';
+const L=(x,y,t,sz=60)=>`<text x="${x}" y="${y}" font-size="${sz}" text-anchor="middle" ${F} fill="${INK}" stroke="#fffaf0" stroke-width="${Math.round(sz/4)}" stroke-linejoin="round" paint-order="stroke">${t}</text>`;
+const A=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),h=26,p=(d)=>`${(x2-Math.cos(a+d)*h).toFixed(1)} ${(y2-Math.sin(a+d)*h).toFixed(1)}`;const d=`M${x1} ${y1} L${x2} ${y2} M${p(.5)} L${x2} ${y2} L${p(-.5)}`;return `<path d="${d}" stroke="#fffaf0" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`};
+const N=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="38" fill="#facc15" stroke="${INK}" stroke-width="6"/><text x="${x}" y="${y+18}" font-size="52" text-anchor="middle" ${F} fill="${INK}">${n}</text>`;
+const ART={
+ 'b-chain':{0:L(853,975,'lever')+A(853,925,853,850)+L(470,300,'ramp')+A(430,320,350,480)+L(1150,95,'pulley')+A(1250,85,1325,80),
+  2:L(1190,165,'pulley wheel')+A(1010,150,935,150)+L(830,880,'pull down')+A(720,850,665,880)+L(1230,700,'flag goes up')+A(1310,640,1310,470),
+  4:L(700,905,'a ramp is an inclined plane')+A(620,850,560,780),
+  6:L(1190,770,'wheel and axle')+A(1100,720,1010,610)+L(1250,470,'lever')+A(1320,440,1390,340)+L(330,890,'two levers')+A(360,840,410,780)+L(1010,900,'two wedges')+A(900,870,800,850)+L(768,1005,'Machines inside machines!',54),
+  8:N(200,600,1)+N(520,700,2)+N(905,670,3)+N(1450,600,4)+L(900,150,'one thing leads to another'),
+  10:L(770,990,'Gap! Move it closer.')+A(770,935,770,875)},
+ 'b-ny':{0:L(1010,110,'almost midnight!',54)+A(1180,110,1230,130)+L(1310,640,'10… 9… 8…',64),
+  2:L(620,250,'down it slides…',58)+L(620,350,'…at midnight!',58),
+  4:L(768,1000,'My resolution: read 20 books this year!',54),
+  6:L(768,1000,'Midnight moves around the world, one time zone at a time',48),
+  8:L(700,110,'3… 2… 1… HAPPY NEW YEAR!',78),
+  10:L(1190,410,'…in with the new!',52)+L(1260,790,'out with the old…',52)}
+};
+for(const b of [CH_BOOK,NY_BOOK]){const m=ART[b.id];b.coverSpec.img=`art/${b.id}/cover.jpg`;
+ b.pages.forEach((p,i)=>{if(p.pic&&m[i]!==undefined){p.pic.img=`art/${b.id}/p${String(i+1).padStart(2,'0')}.jpg`;p.pic.lab=m[i]}})}
+})();
 
 const ALL=BOOKS.concat([BABE_BOOK,ELEC_BOOK,SM_BOOK,GV_BOOK,TG_BOOK,CH_BOOK,NY_BOOK,VD_BOOK]),BYID=Object.fromEntries(ALL.map(b=>[b.id,b]));
 let toastT=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
@@ -1880,7 +1905,8 @@ function buildPages(b){const out=[{kind:'cover'}];
   else b.pages.forEach(p=>out.push({h:p.h,ps:[p.t],pic:p.pic,eq:p.eq}));
   out.push({kind:'end'});return out}
 const sentences=t=>(t.match(/[^.!?]+[.!?]+["\u201d\u2019')]*\s*|[^.!?]+$/g)||[t]).map(s=>s.trim()).filter(Boolean);
-function picHTML(spec){if(!spec)return'';if(spec.raw)return spec.raw;return ART.pic(spec)}
+function picHTML(spec){if(!spec)return'';const base=spec.raw?spec.raw:ART.pic(spec);if(!spec.img)return base;
+  return base+`<svg class="picImg" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="${spec.img}" width="1536" height="1024" preserveAspectRatio="xMidYMid slice" onerror="this.parentNode.remove()"/>${spec.lab||''}</svg>`}
 function renderPage(){const b=book,p=pages[pi],el=$('rBook');let h='';let si=0;const S=t=>sentences(t).map(x=>`<span class="s" data-i="${si++}">${esc(x)}</span>`).join(' ');
   if(p.kind==='cover'){h=`<div class="coverPg"><div class="cv">${coverSVG(b)}</div><div><span class="gradeTag" style="background:${GCOL[b.grade]}">${GNAME[b.grade]}</span><h3><span class="s" data-i="0">${esc(b.title)}</span></h3>
      <p>${b.chapters?'A chapter book with '+b.chapters.length+' chapters.':(pages.length-2)+' pages'+(b.pages.some(x=>x.pic)?' with pictures.':'.')} Tap <b>Next</b> to start, or <b>🔊 Read to me</b> to listen.</p>
