@@ -154,6 +154,41 @@ button.bsk:hover svg,.bsk:focus-visible svg{transform:translateY(-4px)}
 .chip i{font-style:normal;color:#8a83a8;font-size:11px}
 .chip.on{background:#ffd21f;transform:scale(1.12)}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tg-intro{margin:4px 0 8px;color:var(--soft);font-weight:700}
+.tg-tabs{display:flex;gap:8px;margin:6px 0 10px}
+.tg-tab{flex:1;min-height:56px;border-radius:14px;border:3px solid var(--ink);background:var(--card);color:var(--ink);font:900 20px Nunito,Verdana,serif;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.tg-tab.on{background:#0e7490;color:#fff}
+.tg-title{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font:800 17px Nunito,Verdana,serif}
+.tg-title b{font-size:22px}.tg-title span{color:var(--soft)}.tg-title .tg-ok{color:#16a34a}.tg-prog{margin-left:auto}
+.tg-bar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.tg-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--paper);color:#24203d;border:3px solid var(--line);border-radius:14px;padding:8px 10px;margin-bottom:8px}
+.tg-ctl .btn.tg-big{min-height:58px;font-size:21px;min-width:116px}
+.tg-selname{flex:1 1 100%;font:800 17px Nunito,Verdana,serif;display:flex;align-items:center;gap:8px;min-height:26px}.tg-selname i{width:22px;height:22px;border-radius:6px;border:2px solid #2b2140;display:inline-block}
+.tg-boardWrap{position:relative;max-width:min(100%,calc(68vh*9/12.2));margin:0 auto}
+.tg-board{border:5px solid #2b2140;border-radius:16px;overflow:hidden;background:#fffdf7}
+.tg-svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.tg-tray{fill:#f1e7d3}.tg-trayLab{font:900 .3px Nunito,Verdana,serif;fill:#8a7a5c}
+.tg-sil path{fill:#334155;stroke:#334155;stroke-width:.035;stroke-linejoin:round}.tg-sil.gone{opacity:0;transition:opacity .6s}
+.tg-pc{stroke:#2b2140;stroke-width:.045;stroke-linejoin:round;cursor:grab;outline:none;transform-box:fill-box;transform-origin:center}
+.tg-pc.sel{stroke:#111;stroke-width:.1;stroke-dasharray:.22 .1}.tg-pc:focus-visible{stroke:#2563eb;stroke-width:.12}
+.tg-pc.pop{animation:tgPop .5s ease}@keyframes tgPop{40%{transform:scale(1.12);filter:brightness(1.3)}}
+.tg-hintP{fill-opacity:.5;stroke-width:.1;stroke-dasharray:.2 .12;animation:tgPulse 1s ease-in-out infinite;pointer-events:none}@keyframes tgPulse{50%{fill-opacity:.15}}
+.tg-celebrate{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:16px}
+.tg-win{pointer-events:auto;position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#fff;color:#24203d;border:4px solid #2b2140;border-radius:16px;padding:10px 14px;text-align:center;box-shadow:0 6px 0 #2b2140;width:min(92%,380px);animation:tgIn .45s ease}
+.tg-win b{display:block;font:900 23px Nunito,Verdana,serif}.tg-win span{display:block;font-weight:700;margin:2px 0 8px}.tg-win div{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+@keyframes tgIn{from{transform:translate(-50%,20px);opacity:0}}
+.tg-conf span{position:absolute;top:-16px;width:11px;height:15px;border-radius:3px;animation:tgFall 2.4s ease-in forwards}@keyframes tgFall{to{transform:translate(var(--dx),720px) rotate(600deg);opacity:.2}}
+.tg-confirm{margin-top:8px;background:#fff4f4;color:#24203d;border:3px solid #b91c1c;border-radius:12px;padding:10px 12px}.tg-confirm p{margin:0 0 8px;font:800 17px Nunito,Verdana,serif}.tg-confirm .btn{margin-right:6px}
+.btn.tg-red{background:#dc2626;color:#fff}
+.tg-msg{min-height:1.5em;font:800 18px Nunito,Verdana,serif;margin:8px 0 0;text-align:center}
+.tg-picker{border:3px solid var(--ink);border-radius:16px;background:var(--card);padding:10px;margin:8px 0}
+.tg-pickHead{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:8px}.tg-pickHead b{font:900 21px Nunito,Verdana,serif}.tg-pickHead span{color:var(--soft);font-weight:700;flex:1}
+.tg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.tg-tile{position:relative;border:3px solid #cbd5e1;border-radius:12px;background:#fff;color:#24203d;padding:6px;display:flex;flex-direction:column;align-items:center;gap:4px;font:800 15px/1.15 Nunito,Verdana,serif;cursor:pointer;min-height:44px;text-align:center}
+.tg-tile svg{width:72px;height:72px}.tg-miniP{fill:#334155;stroke:#334155;stroke-width:.04}
+.tg-tile.done{border-color:#16a34a;background:#f0fdf4}.tg-tile.done .tg-miniP{fill:#16a34a;stroke:#16a34a}.tg-tile.cur{outline:4px solid #0e7490;outline-offset:1px}
+.tg-tile i{position:absolute;top:4px;right:6px;font-style:normal;background:#16a34a;color:#fff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:16px}
+@media (max-width:560px){.tg-ctl .btn.tg-big{min-width:0;flex:1;font-size:19px}.tg-prog{margin-left:0}.tg-bar .btn{flex:1 1 40%}}
 .mr-area{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:14px;align-items:start}
 .mr-side h4{margin:0 0 8px;font:900 19px Nunito,Verdana,serif}
 .mr-tray{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:sticky;top:70px}
@@ -1353,7 +1388,53 @@ const GV_BOOK={id:'b-grav',grade:'4',basket:4,title:'Down It Goes! The Pull of G
   {h:'Build a Marble Run',t:'A marble run is a path made of tubes, tracks and funnels. You start the marble at the top, and gravity pulls it all the way to the bottom. Steep pieces make it go fast. Gentle pieces slow it down. Spinners twirl as it passes, and the catcher at the bottom keeps it from rolling away.',pic:{raw:GVPIC.p11}},
   {t:'Now it\u2019s your turn to be the builder. Start with a hopper at the top and a catcher at the bottom. Connect pieces end to end and tilt them so they slope down. Then drop the marble and watch gravity do its job! If the marble falls off, look at where it fell. That is the spot to fix. Build it, test it, change it, and try again!'}]};
 
-const ALL=BOOKS.concat([BABE_BOOK,ELEC_BOOK,SM_BOOK,GV_BOOK]),BYID=Object.fromEntries(ALL.map(b=>[b.id,b]));
+/* ---------- basket 6: tangram book (cartoon-realistic pictures with shading) ---------- */
+const TGPIC=(()=>{
+const OL='stroke="#2b2140" stroke-width="3" stroke-linejoin="round"';
+const T=(x,y,t,sz=28)=>`<text x="${x}" y="${y}" font-size="${sz}" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" fill="#2b2140" stroke="#fff" stroke-width="7" paint-order="stroke">${t}</text>`;
+const lg=(id,a,b,v)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${v?0:1}" y2="${v?1:1}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const C=[['#ff7a7a','#d62828'],['#6aa8ff','#1d5fd1'],['#c58cff','#7c2fd0'],['#ffc65c','#e08a00'],['#4fd8c6','#0f8f80'],['#6ee08f','#16a34a'],['#ff8cc6','#d61f7d']];
+const grads=p=>C.map((c,i)=>lg(p+i,c[0],c[1])).join('');
+const r2=Math.SQRT2,s=r2/2;
+/* tangram pieces in "piece units": 1 = small-triangle leg */
+const CAT=[[[1,-s],[1+s,0],[1,s],[1-s,0]],[[1,-s],[1-s,0],[1-s,-2*s]],[[1,-s],[1+s,0],[1+s,-2*s]],[[1,s],[1,s+2*r2],[1+r2,s+r2]],[[1+r2,s+r2],[1,s+2*r2],[1+2*r2,s+2*r2]],[[1+1.5*r2,s+1.5*r2],[1+2*r2,s+2*r2],[1+2*r2,s+2*r2-r2],[1+1.5*r2,s+1.5*r2-r2]],[[1,s+2*r2-2],[1,s+2*r2],[0,s+2*r2-1]]];
+const CATC=[5,3,4,0,1,6,2];
+const SQ=[[[0,0],[4,0],[2,2]],[[0,0],[2,2],[0,4]],[[4,2],[4,4],[2,4]],[[4,0],[4,2],[3,1]],[[2,2],[3,3],[1,3]],[[2,2],[3,1],[4,2],[3,3]],[[0,4],[1,3],[3,3],[2,4]]].map(p=>p.map(([x,y])=>[x*s,y*s]));
+const SQC=[0,1,2,3,4,5,6];
+const RAB=[[[0,2],[2,2],[0,4]],[[2,2],[2,4],[0,4]],[[1,1],[2,1],[2,2],[1,2]],[[1,1],[2,1],[1,0],[0,0]],[[0,0],[1,0],[1,-1]],[[0,2],[0,4],[-1,3]],[[2,3],[3,4],[2,4]]];
+const RABC=[0,1,5,6,3,2,4];
+const tg=(pcs,cols,x,y,u,p,extra='')=>`<g ${extra}><g transform="translate(${x} ${y})">`+pcs.map((pc,i)=>`<path d="M${pc.map(([a,b])=>(a*u).toFixed(1)+' '+(b*u).toFixed(1)).join(' L')} Z" fill="url(#${p}${cols[i]})" stroke="#2b2140" stroke-width="2.5" stroke-linejoin="round"/>`).join('')+'</g></g>';
+const kid=(x,y,sc,skin,shirt,hair,pose)=>`<g transform="translate(${x} ${y}) scale(${sc})"><rect x="-30" y="-6" width="60" height="70" rx="20" fill="${shirt}" ${OL}/>${pose==='hold'?`<path d="M-26 6 Q-46 -10 -40 -40" stroke="${skin}" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M26 6 Q46 -10 40 -40" stroke="${skin}" stroke-width="13" fill="none" stroke-linecap="round"/>`:`<path d="M-26 6 Q-40 30 -20 46" stroke="${skin}" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M26 6 Q40 30 20 46" stroke="${skin}" stroke-width="13" fill="none" stroke-linecap="round"/>`}<rect x="-8" y="-16" width="16" height="14" fill="${skin}"/><circle cy="-44" r="32" fill="${skin}" ${OL}/><path d="M-33 -48 Q-30 -82 0 -80 Q30 -82 33 -48 Q20 -62 -4 -60 Q-22 -60 -33 -48Z" fill="${hair}"/><ellipse cx="-11" cy="-44" rx="4" ry="5" fill="#222"/><ellipse cx="11" cy="-44" rx="4" ry="5" fill="#222"/><circle cx="-10" cy="-46" r="1.4" fill="#fff"/><circle cx="12" cy="-46" r="1.4" fill="#fff"/><path d="M-10 -28 q10 9 20 0" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/><ellipse cx="-19" cy="-34" rx="6" ry="3.5" fill="#f28b82" opacity=".5"/><ellipse cx="19" cy="-34" rx="6" ry="3.5" fill="#f28b82" opacity=".5"/></g>`;
+const wood=id=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a066"/><stop offset="1" stop-color="#9c6232"/></linearGradient>`;
+const grain=(y0,y1,w)=>{let g='';for(let y=y0+12;y<y1;y+=18)g+=`<path d="M0 ${y} Q${w*.3} ${y-5} ${w*.55} ${y+3} T${w} ${y}" stroke="#8a5428" stroke-width="2" fill="none" opacity=".35"/>`;return g};
+return{
+ cover:`<defs>${grads('tc')}${lg('tcBg','#fff1d6','#ffd1e3',1)}${wood('tcW')}<radialGradient id="tcGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="300" height="400" fill="url(#tcBg)"/>${[[40,170,'#ffb703'],[262,190,'#8ecae6'],[70,250,'#90e0ef'],[240,260,'#ffafcc']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="7" fill="${c}"/>`).join('')}<ellipse cx="150" cy="250" rx="120" ry="100" fill="url(#tcGlow)"/><rect y="318" width="300" height="82" fill="url(#tcW)"/>${grain(318,400,300)}<ellipse cx="150" cy="328" rx="70" ry="8" fill="#000" opacity=".18"/>${tg(CAT,CATC,84,200,36,'tc')}${tg([[[0,0],[1,0],[1,1],[0,1]]],[5],230,300,22,'tc','transform="rotate(20 240 310)"')}${tg([[[0,0],[1,0],[0,1]]],[3],40,296,26,'tc')}`,
+ p1:`<svg viewBox="0 0 800 500" role="img" aria-label="A street with a house, a sign, and a kite, each showing a different shape"><defs>${lg('t1s','#8fd3ff','#e9f7ff',1)}${lg('t1g','#8ad46a','#4f9a3a',1)}${lg('t1r','#ff8a65','#c2410c',1)}${lg('t1h','#fff3d6','#f2d6a2',1)}${lg('t1k','#ffe066','#f59f00')}${lg('t1y','#ffffff','#ffd6d6')}</defs><rect width="800" height="500" fill="url(#t1s)"/><circle cx="700" cy="80" r="44" fill="#ffd43b"/><circle cx="700" cy="80" r="60" fill="#ffd43b" opacity=".25"/><path d="M0 400 Q200 380 400 400 T800 395 V500 H0Z" fill="url(#t1g)"/><rect y="430" width="800" height="70" fill="#8d99ae"/><path d="M0 466 H800" stroke="#fff" stroke-width="5" stroke-dasharray="40 30"/><rect x="120" y="230" width="240" height="190" fill="url(#t1h)" ${OL}/><path d="M100 236 L240 130 L380 236Z" fill="url(#t1r)" ${OL}/><rect x="150" y="270" width="60" height="60" fill="#bde0fe" ${OL}/><path d="M180 270 V330 M150 300 H210" stroke="#2b2140" stroke-width="3"/><rect x="262" y="320" width="62" height="100" fill="#8d5524" ${OL}/><circle cx="312" cy="372" r="5" fill="#ffd43b"/><path d="M560 430 V300" stroke="#6c757d" stroke-width="9"/><path d="M500 220 L620 220 L560 320Z" fill="url(#t1y)" stroke="#d62828" stroke-width="12" stroke-linejoin="round"/><path d="M640 90 L690 170 L640 250 L590 170Z" fill="url(#t1k)" ${OL}/><path d="M640 90 V250 M590 170 H690" stroke="#2b2140" stroke-width="2"/><path d="M640 250 Q620 300 660 340 T650 420" stroke="#2b2140" stroke-width="2" fill="none"/>${T(240,118,'triangle')}${T(180,262,'square')}${T(293,450,'rectangle',24)}${T(560,206,'triangle',24)}${T(735,175,'rhombus',24)}</svg>`,
+ p3:`<svg viewBox="0 0 800 500" role="img" aria-label="Two paper triangles cut from one square, arranged three ways: a square, a big triangle, and a parallelogram"><defs>${lg('t3b','#fdf0ff','#e3f2ff',1)}${lg('t3a','#ffb3c7','#e0457b')}${lg('t3c','#9ee6ff','#1c9bd6')}${wood('t3w')}</defs><rect width="800" height="500" fill="url(#t3b)"/><rect y="390" width="800" height="110" fill="url(#t3w)"/>${grain(390,500,800)}${(()=>{const pc=(x,y,a,b)=>`<g transform="translate(${x} ${y})"><path d="${a}" fill="url(#t3a)" ${OL}/><path d="${b}" fill="url(#t3c)" ${OL}/></g>`;
+  return pc(40,150,'M0 0 H100 L0 100Z','M100 0 V100 H0Z')+T(90,290,'square')+`<path d="M160 200 h46 m-14 -12 l14 12 -14 12" stroke="#2b2140" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+pc(230,150,'M0 100 L100 0 V100Z','M100 0 L200 100 H100Z')+T(330,290,'big triangle')+`<path d="M450 200 h46 m-14 -12 l14 12 -14 12" stroke="#2b2140" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+pc(520,150,'M0 100 L100 0 V100Z','M100 0 H200 L100 100Z')+T(620,290,'parallelogram')})()}${kid(720,400,.9,'#c68642','#ffd166','#3b2a1a','hold')}</svg>`,
+ p5:`<svg viewBox="0 0 800 500" role="img" aria-label="An old wooden tangram box and a hand-drawn puzzle book on a table, with mountains outside the window"><defs>${grads('t5')}${lg('t5s','#ffe8c2','#f4c38a',1)}${wood('t5w')}${lg('t5m','#a3b8d8','#5d7aa8',1)}${lg('t5bx','#a0522d','#5c2e12',1)}${lg('t5pg','#fffaf0','#efe2c4',1)}</defs><rect width="800" height="500" fill="#7a4a2a"/><rect x="430" y="40" width="320" height="230" rx="10" fill="url(#t5s)" stroke="#4a2c17" stroke-width="10"/><path d="M430 230 L520 130 L590 200 L660 110 L750 230 V270 H430Z" fill="url(#t5m)"/><circle cx="690" cy="90" r="22" fill="#fff4c2"/><path d="M590 40 V270 M430 155 H750" stroke="#4a2c17" stroke-width="8"/><rect y="300" width="800" height="200" fill="url(#t5w)"/>${grain(300,500,800)}<g transform="translate(70 300) skewX(-12)"><rect width="250" height="150" rx="8" fill="url(#t5bx)" ${OL}/><rect x="14" y="14" width="222" height="122" rx="4" fill="#3a1d0b"/></g>${tg(SQ,SQC,92,316,40,'t5','transform="translate(92 316) skewX(-12) translate(-92 -316)"')}<g transform="translate(400 318)"><path d="M0 10 Q90 -10 180 10 V140 Q90 120 0 140Z" fill="url(#t5pg)" ${OL}/><path d="M180 10 Q270 -10 360 10 V140 Q270 120 180 140Z" fill="url(#t5pg)" ${OL}/><path d="M180 10 V140" stroke="#2b2140" stroke-width="3"/><path d="M40 110 L70 60 L100 110Z M60 60 l10 -20 l10 20Z" fill="#3a2a24"/><path d="M230 110 l40 -40 l40 40 h-30 v-20 h-20 v20Z" fill="#3a2a24"/><path d="M110 50 l20 20 l-20 20Z" fill="#3a2a24"/></g><g transform="translate(330 250)"><rect x="-22" y="0" width="44" height="60" rx="8" fill="#d62828" ${OL}/><path d="M-22 18 H22 M-22 42 H22" stroke="#ffd43b" stroke-width="4"/><path d="M0 0 V-14" stroke="#2b2140" stroke-width="3"/><ellipse cx="0" cy="30" rx="14" ry="20" fill="#fff4c2" opacity=".45"/></g>${T(400,490,'Tangrams: about 200 years old',28)}</svg>`,
+ p7:`<svg viewBox="0 0 800 500" role="img" aria-label="The seven tangram pieces fitted into one big square, with each piece labeled"><defs>${grads('t7')}${lg('t7b','#f3f0ff','#e0f7ff',1)}</defs><rect width="800" height="500" fill="url(#t7b)"/><rect x="40" y="50" width="400" height="400" rx="10" fill="#fff" stroke="#c9c2e8" stroke-width="3"/>${tg(SQ,SQC,100,110,100,'t7')}${[['large triangle',0,'#d62828',260,150],['large triangle',1,'#1d5fd1',140,290],['medium triangle',2,'#7c2fd0',350,370],['small triangle',3,'#e08a00',370,180],['small triangle',4,'#0f8f80',240,330],['square',5,'#16a34a',330,260],['parallelogram',6,'#d61f7d',210,400]].map(([n,i,c,x,y],k)=>`<circle cx="${x}" cy="${y}" r="15" fill="#fff" stroke="${c}" stroke-width="4"/><text x="${x}" y="${y+6}" font-size="17" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" fill="${c}">${k+1}</text><circle cx="490" cy="${80+k*55}" r="17" fill="#fff" stroke="${c}" stroke-width="4"/><text x="490" y="${86+k*55}" font-size="18" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" fill="${c}">${k+1}</text><text x="520" y="${88+k*55}" font-size="26" font-family="Nunito,Verdana,serif" font-weight="900" fill="#2b2140">${n}</text>`).join('')}</svg>`,
+ p9:`<svg viewBox="0 0 800 500" role="img" aria-label="A tangram cat sitting next to a real cat that looks just like it"><defs>${grads('t9')}${lg('t9b','#fff4e0','#ffe0ec',1)}${lg('t9f','#ffb066','#d9661a',1)}${lg('t9fl','#c9a77c','#9c7b52',1)}</defs><rect width="800" height="500" fill="url(#t9b)"/><rect y="400" width="800" height="100" fill="url(#t9fl)"/><ellipse cx="210" cy="402" rx="110" ry="12" fill="#000" opacity=".15"/>${tg(CAT,CATC,110,150,72,'t9')}<ellipse cx="560" cy="402" rx="120" ry="12" fill="#000" opacity=".15"/><g ${OL}><path d="M640 396 Q700 380 690 320 Q684 280 700 250" fill="none" stroke="#d9661a" stroke-width="22" stroke-linecap="round"/><path d="M490 400 Q480 300 530 250 Q560 230 600 250 Q650 290 640 400Z" fill="url(#t9f)"/><path d="M520 400 Q520 350 540 330 M600 400 Q605 350 590 330" fill="none"/><circle cx="555" cy="200" r="62" fill="url(#t9f)"/><path d="M505 170 L500 105 L545 145Z M605 170 L612 105 L566 145Z" fill="url(#t9f)"/><path d="M510 160 L507 122 L532 146Z M600 160 L604 122 L578 146Z" fill="#ffc1d6" stroke="none"/></g><ellipse cx="533" cy="198" rx="9" ry="12" fill="#2b2140"/><ellipse cx="577" cy="198" rx="9" ry="12" fill="#2b2140"/><circle cx="536" cy="194" r="3" fill="#fff"/><circle cx="580" cy="194" r="3" fill="#fff"/><path d="M548 220 h14 l-7 8z" fill="#e5737d"/><path d="M555 228 q-8 10 -18 4 M555 228 q8 10 18 4" stroke="#2b2140" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M520 224 H470 M522 232 L474 244 M590 224 H640 M588 232 L636 244" stroke="#2b2140" stroke-width="2"/><path d="M530 280 q8 -6 16 0 M560 300 q8 -6 16 0 M545 330 q8 -6 16 0" stroke="#b5520f" stroke-width="5" fill="none" stroke-linecap="round"/>${T(210,470,'7 tangram pieces')}${T(560,470,'a real cat')}</svg>`,
+ p11:`<svg viewBox="0 0 800 500" role="img" aria-label="A boy at his desk building a tangram rabbit"><defs>${grads('t11')}${lg('t11b','#e6f4ff','#fff6e6',1)}${wood('t11w')}</defs><rect width="800" height="500" fill="url(#t11b)"/><rect x="560" y="50" width="180" height="130" rx="8" fill="#fff" stroke="#2b2140" stroke-width="4"/><path d="M590 150 l35 -55 l30 40 l25 -25 l35 40Z" fill="#8ecae6"/><circle cx="700" cy="85" r="14" fill="#ffd43b"/>${kid(260,250,1.5,'#f1c27d','#3a86ff','#6b3e1e','hold')}<rect y="330" width="800" height="170" fill="url(#t11w)"/>${grain(330,500,800)}${tg(RAB,RABC,450,190,50,'t11')}${tg([[[0,0],[1,0],[1,1],[0,1]]],[5],180,350,30,'t11','transform="rotate(15 195 365)"')}<path d="M380 360 q50 -30 70 -10" stroke="#2b2140" stroke-width="3" fill="none" stroke-dasharray="6 6"/>${T(560,470,'Turn it, flip it, try again!',30)}</svg>`
+}})();
+const TG_BOOK={id:'b-tan',grade:'4',basket:6,title:'Tangram Tales: Shapes That Fit Together',color:'#0e7490',
+ coverSpec:{bg:'#ffffff',raw:TGPIC.cover},
+ pages:[
+  {h:'Shapes Are Everywhere',t:'Look around your street and you will find shapes hiding in plain sight. A roof can be a triangle. A window can be a square. A door is usually a rectangle, and a kite in the sky is often a diamond shape called a rhombus. Once you start looking for shapes, you will see them everywhere you go.',pic:{raw:TGPIC.p1}},
+  {t:'A flat shape with straight sides that close up all the way around is called a polygon. A triangle has three sides. A shape with four sides is a quadrilateral. A square has four equal sides and four square corners, called right angles. A parallelogram has two pairs of sides that stay the same distance apart, so it looks like a rectangle that is leaning over.'},
+  {h:'Shapes Can Team Up',t:'Take a paper square and cut it from one corner to the opposite corner. Now you have two triangles. Push them back together and you have a square again. Slide them a different way and they make one big triangle. Flip one around and they make a parallelogram. Same two pieces, three different shapes!',pic:{raw:TGPIC.p3}},
+  {t:'Here is something amazing. When you move the pieces around, the amount of space they cover stays exactly the same. That space is called area. The square, the big triangle, and the parallelogram all have the same area, because they are made from the same two triangles. Tile floors, quilts, and stained-glass windows all use shapes that fit together like this.'},
+  {h:'A Puzzle from Long Ago',t:'The tangram puzzle comes from China. People there were playing it about 200 years ago, in the early 1800s. Its Chinese name is often translated as "seven clever boards." Puzzle books full of tangram pictures were printed in China so families could try to build each picture with their own set of pieces.',pic:{raw:TGPIC.p5}},
+  {t:'Around the year 1817, ships carried tangram sets and puzzle books from China to Europe and America, and the puzzle became a huge hit. Years later, in 1903, a puzzle maker wrote a book claiming tangrams were 4,000 years old. That story was made up! Historians checked the facts, and the real puzzle is about 200 years old. Good thinkers always check their facts.'},
+  {h:'Meet the Seven Pieces',t:'A tangram set has seven pieces. Five of them are triangles: two large triangles, one medium triangle, and two small triangles. The other two pieces are a square and a parallelogram. Put all seven together the right way and they make one big square.',pic:{raw:TGPIC.p7}},
+  {t:'Tangram builders follow a few simple rules. Use all seven pieces. Lay them flat. Every piece must touch the picture, and no piece can sit on top of another. You may turn the pieces around, and you may flip them over. The parallelogram is the only piece that looks different when it is flipped, a bit like your left hand and your right hand.'},
+  {h:'Seven Pieces, Hundreds of Pictures',t:'Because the pieces can be turned and flipped, the same seven shapes can become a cat, a swan, a boat, a house, or a person running. People have invented thousands of tangram pictures. The two small triangles on top of a square turn into pointy cat ears. A big triangle becomes the cat\u2019s body, and the parallelogram curls up into a tail.',pic:{raw:TGPIC.p9}},
+  {t:'Here are some tips for solving a tangram picture. Find spots for the two large triangles first, because big pieces have the fewest places to fit. Look for sharp corners in the picture, since only triangles have corners that pointy. Look for square corners too. Save the small triangles for last, because they are great at filling the little gaps.'},
+  {h:'Your Turn to Build',t:'Now it is your turn. In this basket you can solve twenty tangram pictures, from an easy house to the tricky big square. You can also switch to free play and build anything you can imagine. Drag a piece to move it, turn it with the turn buttons, and flip it with the flip button.',pic:{raw:TGPIC.p11}},
+  {t:'Every tangram builder gets stuck sometimes, and that is part of the fun. If a piece will not fit, try turning it, flipping it, or moving it to a new spot. Each picture you finish proves something cool: the same seven shapes can fit together in hundreds of surprising ways. Now go build something!'}
+ ]};
+
+const ALL=BOOKS.concat([BABE_BOOK,ELEC_BOOK,SM_BOOK,GV_BOOK,TG_BOOK]),BYID=Object.fromEntries(ALL.map(b=>[b.id,b]));
 let toastT=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -1383,6 +1464,7 @@ $('shelfB').insertAdjacentHTML('beforeend',shelfRows(['3','4','5','6']));
 function basketSVG(n,open){const c=['#d9a35f','#c98d4e'];
   let s=`<svg viewBox="0 0 120 96" aria-hidden="true">`;
   if(open&&n===2){s+=`<rect x="30" y="6" width="30" height="40" rx="3" fill="#c2410c" stroke="#2b2140" stroke-width="2" transform="rotate(-10 45 26)"/><path d="M47 12 l-7 12 h6 l-4 12 10 -15 h-6z" fill="#ffd21f" stroke="#2b2140" stroke-width="1.5" transform="rotate(-10 45 26)"/><circle cx="80" cy="26" r="13" fill="#fff3a0" stroke="#2b2140" stroke-width="2"/><path d="M75 28 l2 -5 3 5 2 -5 2 5" fill="none" stroke="#f59e0b" stroke-width="1.5"/><rect x="73" y="38" width="14" height="7" rx="2" fill="#9aa3ad" stroke="#2b2140" stroke-width="2"/>`}
+  else if(open&&n===6){s+=`<rect x="24" y="6" width="30" height="40" rx="3" fill="#0e7490" stroke="#2b2140" stroke-width="2" transform="rotate(-10 39 26)"/><path d="M60 40 L80 20 L80 40Z" fill="#ef4444" stroke="#2b2140" stroke-width="2" stroke-linejoin="round"/><path d="M82 40 L104 40 L93 29Z" fill="#a855f7" stroke="#2b2140" stroke-width="2" stroke-linejoin="round"/><rect x="84" y="10" width="13" height="13" fill="#22c55e" stroke="#2b2140" stroke-width="2" transform="rotate(45 90.5 16.5)"/><path d="M62 14 h12 l8 8 h-12z" fill="#ec4899" stroke="#2b2140" stroke-width="2" stroke-linejoin="round"/>`}
   else if(open&&n===4){s+=`<rect x="26" y="6" width="30" height="40" rx="3" fill="#7c3aed" stroke="#2b2140" stroke-width="2" transform="rotate(-10 41 26)"/><path d="M62 12 L100 22" stroke="#ef4444" stroke-width="7" stroke-linecap="round"/><path d="M100 30 L66 40" stroke="#2f9e44" stroke-width="7" stroke-linecap="round"/><circle cx="72" cy="8" r="5" fill="#3b82f6" stroke="#2b2140" stroke-width="1.5"/>`}
   else if(open&&n===3){s+=`<rect x="28" y="6" width="30" height="40" rx="3" fill="#0f766e" stroke="#2b2140" stroke-width="2" transform="rotate(-10 43 26)"/><rect x="32" y="14" width="22" height="14" fill="#fff8e6" transform="rotate(-10 43 26)"/><rect x="64" y="14" width="38" height="28" rx="5" fill="#555" stroke="#2b2140" stroke-width="2"/><circle cx="83" cy="28" r="9" fill="#9fdcff" stroke="#2b2140" stroke-width="2"/><rect x="68" y="9" width="10" height="6" rx="2" fill="#e2433b"/>`}
   else if(open){s+=`<rect x="34" y="6" width="30" height="40" rx="3" fill="#1d2b5c" stroke="#2b2140" stroke-width="2" transform="rotate(-10 49 26)"/><rect x="38" y="14" width="22" height="6" fill="#fff" opacity=".8" transform="rotate(-10 49 26)"/><circle cx="80" cy="30" r="12" fill="#fff" stroke="#2b2140" stroke-width="2"/><path d="M73 22q5 8 0 16M87 22q-5 8 0 16" stroke="#e2433b" stroke-width="2" fill="none"/>`}
@@ -1391,7 +1473,7 @@ function basketSVG(n,open){const c=['#d9a35f','#c98d4e'];
   for(let y=50;y<90;y+=10)s+=`<path d="M${12+(y-40)*.2} ${y} H${108-(y-40)*.2}" stroke="#a8743c" stroke-width="2"/>`;
   for(let x=24;x<100;x+=12)s+=`<path d="M${x} 42 L${x+(x<60?-2:2)} 90" stroke="#b9854a" stroke-width="3"/>`;
   s+=`<path d="M30 40 Q60 -4 90 40" fill="none" stroke="#8b5a2b" stroke-width="5"/></svg>`;return s}
-const BASKETS=[{n:1,name:'Babe Ruth Baseball Coding',lab:'⚾ Baseball Coding',open:true},{n:2,name:'Spark! Electricity and the Snap Circuit Lab',lab:'⚡ Circuit Lab',open:true},{n:3,name:'Frame by Frame: Stop Motion Studio',lab:'🎬 Stop Motion',open:true},{n:4,name:'Down It Goes! Gravity Marble Run',lab:'⚪ Marble Run',open:true}].concat([5,6].map(n=>({n,name:'Coming Soon',open:false})));
+const BASKETS=[{n:1,name:'Babe Ruth Baseball Coding',lab:'⚾ Baseball Coding',open:true},{n:2,name:'Spark! Electricity and the Snap Circuit Lab',lab:'⚡ Circuit Lab',open:true},{n:3,name:'Frame by Frame: Stop Motion Studio',lab:'🎬 Stop Motion',open:true},{n:4,name:'Down It Goes! Gravity Marble Run',lab:'⚪ Marble Run',open:true},{n:5,name:'Coming Soon',open:false},{n:6,name:'Tangram Tales',lab:'🔺 Tangrams',open:true}];
 $('bskTop').innerHTML=BASKETS.slice(0,3).map(bk=>bk.open?`<button class="bsk" data-basket="${bk.n}" aria-label="Basket ${bk.n}: ${bk.name}">${basketSVG(bk.n,true)}<span class="lab">${bk.lab}</span></button>`:`<div class="bsk soon" role="img" aria-label="Basket ${bk.n}: coming soon">${basketSVG(bk.n,false)}<span class="lab">Coming Soon</span></div>`).join('');
 $('bskBot').innerHTML=BASKETS.slice(3).map(bk=>bk.open?`<button class="bsk" data-basket="${bk.n}" aria-label="Basket ${bk.n}: ${bk.name}">${basketSVG(bk.n,true)}<span class="lab">${bk.lab}</span></button>`:`<div class="bsk soon" role="img" aria-label="Basket ${bk.n}: coming soon">${basketSVG(bk.n,false)}<span class="lab">Coming Soon</span></div>`).join('');
 
@@ -1419,7 +1501,7 @@ drawClock();setInterval(drawClock,15000);
 /* ---------- views + routing ---------- */
 const VIEWS=['room','reader','basket'];let backTo='',lastFocus=null;
 function show(v){VIEWS.forEach(x=>$(x).hidden=x!==v);window.scrollTo(0,0)}
-function route(){const h=decodeURIComponent(location.hash.slice(1));READ.stop();if(!/^basket\/2/.test(h))LAB.closeLab();if(!/^basket\/3/.test(h))STUDIO.closeStudio();if(!/^basket\/4/.test(h))MRUN.closeRun();
+function route(){const h=decodeURIComponent(location.hash.slice(1));READ.stop();if(!/^basket\/2/.test(h))LAB.closeLab();if(!/^basket\/3/.test(h))STUDIO.closeStudio();if(!/^basket\/4/.test(h))MRUN.closeRun();if(!/^basket\/6/.test(h))TANG.closeTang();
   let m;if((m=h.match(/^book\/([\w-]+)(?:\/from\/(\w+))?/))&&BYID[m[1]]){openBook(BYID[m[1]],m[2]);return}
   if((m=h.match(/^basket\/(\d)/))){openBasket(+m[1]);return}
   show('room');if(lastFocus){const el=document.querySelector(lastFocus);if(el){el.focus({preventScroll:true});el.scrollIntoView({block:'center'})}}}
@@ -1503,7 +1585,7 @@ function fieldSVG(P,runner,touched,trail){let s=`<svg viewBox="0 0 ${N*CELL} ${N
   return s+'</svg>'}
 const ARR={U:['⬆','Up',[0,-1]],D:['⬇','Down',[0,1]],L:['⬅','Left',[-1,0]],R:['➡','Right',[1,0]]};
 let curBasket=0;
-function openBasket(n){if(n===2){openBasket2();return}if(n===3){openBasket3();return}if(n===4){openBasket4();return}if(n!==1){location.hash='';return}curBasket=1;show('basket');$('bTitle').textContent='Basket 1: Babe Ruth Baseball Coding';
+function openBasket(n){if(n===2){openBasket2();return}if(n===3){openBasket3();return}if(n===4){openBasket4();return}if(n===6){openBasket6();return}if(n!==1){location.hash='';return}curBasket=1;show('basket');$('bTitle').textContent='Basket 1: Babe Ruth Baseball Coding';
   const b=BABE_BOOK;
   $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div>
    <div class="game"><span class="step" style="background:var(--green)">Step 2: Code the bases</span><h3>Run the Bases Like Babe</h3>
@@ -2020,10 +2102,139 @@ function openBasket4(){curBasket=4;show('basket');$('bTitle').textContent='Baske
   $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div><div class="game" id="mrGame"></div></div>`;
   const read=()=>{location.hash='book/b-grav/from/basket'};$('bOpen').onclick=read;$('bOpen2').onclick=read;
   MRUN.openRun($('mrGame'))}
-addEventListener('pagehide',()=>{STUDIO.closeStudio();MRUN.closeRun()});
+/* ---------- Tangram Tales (basket 6) ---------- */
+const TANG=(()=>{
+const PUZ=[{"n":"House","s":[{"t":"L","p":[[0,2],[2,2],[2,0]]},{"t":"L","p":[[2,2],[4,2],[2,0]]},{"t":"M","p":[[1,2],[3,2],[2,3]]},{"t":"Q","p":[[1,3],[2,3],[2,4],[1,4]]},{"t":"S","p":[[1,2],[2,3],[1,3]]},{"t":"P","p":[[2,3],[3,2],[3,3],[2,4]]},{"t":"S","p":[[3,3],[3,4],[2,4]]}]},{"n":"Candle","s":[{"t":"Q","p":[[1.5,0],[2.5,0],[2.5,1],[1.5,1]]},{"t":"L","p":[[1,1],[3,1],[1,3]]},{"t":"L","p":[[3,1],[3,3],[1,3]]},{"t":"P","p":[[1,3],[2,3],[3,4],[2,4]]},{"t":"S","p":[[1,3],[2,4],[1,4]]},{"t":"S","p":[[2,3],[3,3],[3,4]]},{"t":"M","p":[[1,4],[3,4],[2,5]]}]},{"n":"Rocket","s":[{"t":"M","p":[[1,1],[3,1],[2,0]]},{"t":"L","p":[[1,1],[3,1],[1,3]]},{"t":"L","p":[[3,1],[3,3],[1,3]]},{"t":"S","p":[[0,3],[1,2],[1,3]]},{"t":"S","p":[[3,2],[3,3],[4,3]]},{"t":"Q","p":[[1.5,3],[2.5,3],[2.5,4],[1.5,4]]},{"t":"P","p":[[1.5,4],[2.5,4],[3.5,5],[2.5,5]]}]},{"n":"Arrow","s":[{"t":"L","p":[[0,2],[2,2],[2,0]]},{"t":"L","p":[[2,0],[2,2],[4,2]]},{"t":"Q","p":[[1.5,2],[2.5,2],[2.5,3],[1.5,3]]},{"t":"S","p":[[1.5,3],[2.5,3],[1.5,4]]},{"t":"S","p":[[2.5,3],[2.5,4],[1.5,4]]},{"t":"M","p":[[1,4],[3,4],[2,5]]},{"t":"P","p":[[1,4],[2,5],[2,6],[1,5]]}]},{"n":"Bridge","s":[{"t":"Q","p":[[0,0],[1,0],[1,1],[0,1]]},{"t":"S","p":[[1,0],[2,0],[1,1]]},{"t":"P","p":[[1,1],[2,0],[3,0],[2,1]]},{"t":"M","p":[[2,1],[3,0],[4,1]]},{"t":"S","p":[[3,0],[4,0],[4,1]]},{"t":"L","p":[[0,1],[2,1],[0,3]]},{"t":"L","p":[[4,1],[2,1],[4,3]]}]},{"n":"Sailboat","s":[{"t":"L","p":[[2,0],[2,2],[0,2]]},{"t":"L","p":[[2,0],[2,2],[4,2]]},{"t":"M","p":[[4,2],[3,3],[5,3]]},{"t":"S","p":[[0,2],[1,2],[1,3]]},{"t":"Q","p":[[1,2],[2,2],[2,3],[1,3]]},{"t":"S","p":[[2,2],[3,2],[2,3]]},{"t":"P","p":[[2,3],[3,2],[4,2],[3,3]]}]},{"n":"Pine Tree","s":[{"t":"M","p":[[1,1],[3,1],[2,0]]},{"t":"S","p":[[1,1],[2,1],[1,2]]},{"t":"S","p":[[2,1],[3,1],[3,2]]},{"t":"L","p":[[0,3],[2,3],[2,1]]},{"t":"L","p":[[2,3],[4,3],[2,1]]},{"t":"Q","p":[[1.5,3],[2.5,3],[2.5,4],[1.5,4]]},{"t":"P","p":[[1.5,4],[2.5,4],[3.5,5],[2.5,5]]}]},{"n":"Snail","s":[{"t":"L","p":[[1,0],[3,0],[1,2]]},{"t":"L","p":[[3,0],[3,2],[1,2]]},{"t":"Q","p":[[0,2],[1,2],[1,3],[0,3]]},{"t":"S","p":[[1,2],[2,2],[1,3]]},{"t":"P","p":[[1,3],[2,2],[3,2],[2,3]]},{"t":"M","p":[[2,3],[3,2],[4,3]]},{"t":"S","p":[[3,2],[4,2],[4,3]]}]},{"n":"Rectangle","s":[{"t":"L","p":[[0,0],[2,0],[0,2]]},{"t":"L","p":[[2,0],[2,2],[0,2]]},{"t":"M","p":[[0,2],[2,2],[1,3]]},{"t":"Q","p":[[0,3],[1,3],[1,4],[0,4]]},{"t":"S","p":[[0,2],[1,3],[0,3]]},{"t":"P","p":[[1,3],[2,2],[2,3],[1,4]]},{"t":"S","p":[[2,3],[2,4],[1,4]]}]},{"n":"Turtle","s":[{"t":"L","p":[[0,2],[2,0],[2,2]]},{"t":"L","p":[[2,0],[4,2],[2,2]]},{"t":"Q","p":[[3,1],[3.7071,1.7071],[4.4142,1],[3.7071,0.2929]]},{"t":"M","p":[[1,2],[3,2],[2,3]]},{"t":"S","p":[[0,2],[1,2],[1,3]]},{"t":"S","p":[[3,2],[4,2],[3,3]]},{"t":"P","p":[[0,2],[1,1],[0,1],[-1,2]]}]},{"n":"Bird","s":[{"t":"L","p":[[1,1],[3,1],[1,3]]},{"t":"L","p":[[3,1],[3,3],[1,3]]},{"t":"Q","p":[[2,0],[3,0],[3,1],[2,1]]},{"t":"S","p":[[3,0],[3,1],[4,1]]},{"t":"P","p":[[0,0],[1,1],[1,2],[0,1]]},{"t":"S","p":[[1,2],[1,3],[0,3]]},{"t":"M","p":[[1,3],[3,3],[2,4]]}]},{"n":"Swan","s":[{"t":"L","p":[[1,5],[3,5],[3,3]]},{"t":"L","p":[[3,3],[5,3],[3,5]]},{"t":"P","p":[[2,4],[3,3],[3,2],[2,3]]},{"t":"S","p":[[2,2],[3,2],[2,3]]},{"t":"Q","p":[[2,1],[3,1],[3,2],[2,2]]},{"t":"S","p":[[2,1],[2,2],[1,2]]},{"t":"M","p":[[3,3],[5,3],[4,2]]}]},{"n":"Rabbit","s":[{"t":"L","p":[[0,2],[2,2],[0,4]]},{"t":"L","p":[[2,2],[2,4],[0,4]]},{"t":"Q","p":[[1,1],[2,1],[2,2],[1,2]]},{"t":"P","p":[[1,1],[2,1],[1,0],[0,0]]},{"t":"S","p":[[0,0],[1,0],[1,-1]]},{"t":"M","p":[[0,2],[0,4],[-1,3]]},{"t":"S","p":[[2,3],[3,4],[2,4]]}]},{"n":"Fish","s":[{"t":"L","p":[[0,0],[1.4142,-1.4142],[2.8284,0]]},{"t":"L","p":[[0,0],[1.4142,1.4142],[2.8284,0]]},{"t":"M","p":[[2.8284,0],[3.8284,-1],[3.8284,1]]},{"t":"S","p":[[2.8284,0],[2.1213,-0.7071],[3.5355,-0.7071]]},{"t":"S","p":[[2.8284,0],[2.1213,0.7071],[3.5355,0.7071]]},{"t":"Q","p":[[1.4142,-1.4142],[2.1213,-0.7071],[2.8284,-1.4142],[2.1213,-2.1213]]},{"t":"P","p":[[1.4142,1.4142],[2.1213,0.7071],[3.5355,0.7071],[2.8284,1.4142]]}]},{"n":"Camel","s":[{"t":"L","p":[[0,2],[2,2],[2,0]]},{"t":"L","p":[[2,0],[2,2],[4,2]]},{"t":"P","p":[[4,2],[3,1],[3,0],[4,1]]},{"t":"S","p":[[3,0],[4,0],[4,1]]},{"t":"Q","p":[[0,2],[1,2],[1,3],[0,3]]},{"t":"M","p":[[2,2],[4,2],[3,3]]},{"t":"S","p":[[0,1],[0,2],[1,1]]}]},{"n":"Dog","s":[{"t":"L","p":[[0,1],[2,1],[0,3]]},{"t":"L","p":[[2,1],[2,3],[0,3]]},{"t":"M","p":[[2,1],[2,3],[3,2]]},{"t":"Q","p":[[2,0],[3,0],[3,1],[2,1]]},{"t":"P","p":[[-1,0],[0,0],[1,1],[0,1]]},{"t":"S","p":[[0,3],[1,3],[0,4]]},{"t":"S","p":[[1,3],[2,3],[2,4]]}]},{"n":"Cat","s":[{"t":"Q","p":[[1,-0.7071],[1.7071,0],[1,0.7071],[0.2929,0]]},{"t":"S","p":[[1,-0.7071],[0.2929,0],[0.2929,-1.4142]]},{"t":"S","p":[[1,-0.7071],[1.7071,0],[1.7071,-1.4142]]},{"t":"L","p":[[1,0.7071],[1,3.5355],[2.4142,2.1213]]},{"t":"L","p":[[2.4142,2.1213],[1,3.5355],[3.8284,3.5355]]},{"t":"P","p":[[3.1213,2.8284],[3.8284,3.5355],[3.8284,2.1213],[3.1213,1.4142]]},{"t":"M","p":[[1,1.5355],[1,3.5355],[0,2.5355]]}]},{"n":"Runner","s":[{"t":"Q","p":[[3,0],[4,0],[4,1],[3,1]]},{"t":"L","p":[[2,1],[4,1],[4,3]]},{"t":"P","p":[[2,1],[1,2],[0,2],[1,1]]},{"t":"S","p":[[4,1],[4,2],[5,2]]},{"t":"L","p":[[4,3],[4,5],[2,5]]},{"t":"M","p":[[4,3],[6,3],[5,4]]},{"t":"S","p":[[6,3],[6,4],[5,4]]}]},{"n":"Dancer","s":[{"t":"L","p":[[-1.4142,0],[1.4142,0],[0,1.4142]]},{"t":"L","p":[[0,1.4142],[-1.4142,2.8284],[1.4142,2.8284]]},{"t":"Q","p":[[-0.35,-1],[0.65,-1],[0.65,0],[-0.35,0]]},{"t":"P","p":[[-1.4142,0],[-0.4142,0],[-1.4142,-1],[-2.4142,-1]]},{"t":"S","p":[[-2.4142,-1],[-1.4142,-1],[-2.4142,-2]]},{"t":"M","p":[[1.4142,0],[0.4142,1],[2.4142,1]]},{"t":"S","p":[[-0.5,2.8284],[0.5,2.8284],[-0.5,3.8284]]}]},{"n":"Big Square","s":[{"t":"L","p":[[0.0,0.0],[2.8284,0.0],[1.4142,1.4142]]},{"t":"L","p":[[0.0,0.0],[1.4142,1.4142],[0.0,2.8284]]},{"t":"M","p":[[2.8284,1.4142],[2.8284,2.8284],[1.4142,2.8284]]},{"t":"S","p":[[2.8284,0.0],[2.8284,1.4142],[2.1213,0.7071]]},{"t":"S","p":[[1.4142,1.4142],[2.1213,2.1213],[0.7071,2.1213]]},{"t":"Q","p":[[1.4142,1.4142],[2.1213,0.7071],[2.8284,1.4142],[2.1213,2.1213]]},{"t":"P","p":[[0.0,2.8284],[0.7071,2.1213],[2.1213,2.1213],[1.4142,2.8284]]}]}];
+const BW=9,BH=12.2,TRAY=7.5,KEY='swTangram',TOL=.03,SNAP=.55;
+const CAN={L:[[0,0],[2,0],[0,2]],M:[[0,0],[2,0],[1,1]],S:[[0,0],[1,0],[0,1]],Q:[[0,0],[1,0],[1,1],[0,1]],P:[[0,0],[1,0],[2,1],[1,1]]};
+const PCS=[{t:'L',col:'#ef4444',nm:'red large triangle'},{t:'L',col:'#3b82f6',nm:'blue large triangle'},{t:'M',col:'#a855f7',nm:'purple medium triangle'},{t:'S',col:'#f59e0b',nm:'orange small triangle'},{t:'S',col:'#14b8a6',nm:'teal small triangle'},{t:'Q',col:'#22c55e',nm:'green square'},{t:'P',col:'#ec4899',nm:'pink parallelogram'}];
+const HOME=[{x:.967,y:8.27,k:0,f:0},{x:3.367,y:8.27,k:0,f:0},{x:6.1,y:8.43,k:0,f:0},{x:1,y:10.9,k:0,f:0},{x:3.1,y:10.9,k:0,f:0},{x:5.233,y:10.733,k:0,f:0},{x:6.933,y:10.733,k:0,f:0}];
+const HOMEORD=[0,1,2,5,6,3,4];
+let root=null,S=null,sel=-1,drag=null,hintT=0,celebT=0,lastTap={i:-1,t:0},msgT=0;
+const cen=v=>[v.reduce((a,p)=>a+p[0],0)/v.length,v.reduce((a,p)=>a+p[1],0)/v.length];
+function orient(t,k,f){const a=k*Math.PI/4,c=Math.cos(a),s=Math.sin(a);return CAN[t].map(([x,y])=>{if(f)x=-x;return[x*c-y*s,x*s+y*c]})}
+function local(t,k,f){const v=orient(t,k,f),[cx,cy]=cen(v);return v.map(([x,y])=>[x-cx,y-cy])}
+function pts(i,p){p=p||S.pcs[i];return local(PCS[i].t,p.k,p.f).map(([x,y])=>[x+p.x,y+p.y])}
+function sameShape(a,b){if(a.length!==b.length)return false;return a.every(p=>b.some(q=>Math.abs(p[0]-q[0])<TOL&&Math.abs(p[1]-q[1])<TOL))}
+function d(v){return'M'+v.map(p=>p[0].toFixed(3)+' '+p[1].toFixed(3)).join(' L')+'Z'}
+function fresh(){return HOME.map(h=>({x:h.x,y:h.y,k:h.k,f:h.f,slot:-1}))}
+function load(){let o=null;try{o=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  o=o&&typeof o==='object'?o:{};const ok=a=>Array.isArray(a)&&a.length===7&&a.every(p=>p&&isFinite(p.x)&&isFinite(p.y));
+  return{mode:o.mode==='free'?'free':'puz',cur:Math.min(19,Math.max(0,o.cur|0)),done:Array.isArray(o.done)?o.done.filter(n=>n>=0&&n<20):[],free:ok(o.free)?o.free.map(p=>({x:+p.x,y:+p.y,k:(p.k|0)&7,f:p.f?1:0,slot:-1})):fresh(),pz:o.pz&&o.pz.i===(o.cur|0)&&ok(o.pz.pcs)?o.pz.pcs:null}}
+function save(){if(!S)return;try{localStorage.setItem(KEY,JSON.stringify({mode:S.mode,cur:S.cur,done:S.done,free:S.free,pz:{i:S.cur,pcs:S.puzPcs}}))}catch(e){}}
+/* ----- puzzle geometry ----- */
+function slotsFor(n){const P=PUZ[n],all=P.s.flatMap(s=>s.p),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
+  const ox=BW/2-(Math.min(...xs)+Math.max(...xs))/2,oy=TRAY/2-(Math.min(...ys)+Math.max(...ys))/2;
+  return P.s.map(s=>{const v=s.p.map(([x,y])=>[x+ox,y+oy]),c=cen(v);return{t:s.t,v,c,rel:v.map(([x,y])=>[x-c[0],y-c[1]]),by:-1}})}
+function setupPuzzle(keep){S.slots=slotsFor(S.cur);S.solved=S.done.includes(S.cur)&&false;
+  S.puzPcs=keep&&S.puzPcs?S.puzPcs:fresh();S.puzPcs.forEach(p=>p.slot=-1);S.pcs=S.puzPcs;S.pcs.forEach((p,i)=>trySnap(i,true));S.complete=S.slots.every(s=>s.by>=0)}
+/* ----- markup ----- */
+function shell(){root.innerHTML=`<span class="step">Step 2: Build with tangrams</span><h3>Tangram Tales</h3>
+<p class="tg-intro">Drag the 7 pieces with your finger or mouse. Tap a piece, then use the big buttons to turn or flip it.</p>
+<div class="tg-tabs" role="tablist"><button class="tg-tab" role="tab" id="tgTabP" data-m="puz">🧩 Puzzles</button><button class="tg-tab" role="tab" id="tgTabF" data-m="free">🎨 Free Play</button></div>
+<div class="tg-head" id="tgHead"></div>
+<div class="tg-picker" id="tgPicker" hidden></div>
+<div class="tg-ctl" id="tgCtl"><span class="tg-selname" id="tgSel">Tap a piece to pick it up.</span><button class="btn sm tg-big" id="tgL" aria-label="Turn left">⟲ Turn</button><button class="btn sm tg-big" id="tgR" aria-label="Turn right">⟳ Turn</button><button class="btn sm tg-big" id="tgF" aria-label="Flip over">⇋ Flip</button></div>
+<div class="tg-boardWrap" id="tgWrap"><div class="tg-board"><svg class="tg-svg" id="tgSvg" viewBox="0 0 ${BW} ${BH}" aria-label="Tangram board"><rect x="0" y="${TRAY}" width="${BW}" height="${BH-TRAY}" class="tg-tray"/><text x="${BW-.2}" y="${BH-.2}" text-anchor="end" class="tg-trayLab">PIECES</text><g id="tgSil"></g><g id="tgHint"></g><g id="tgPcs"></g></svg></div><div class="tg-celebrate" id="tgCeleb" hidden></div></div>
+<div class="tg-confirm" id="tgConfirm" hidden role="alertdialog" aria-labelledby="tgConfirmT"><p id="tgConfirmT">Clear the board? Your picture will go back to the tray.</p><button class="btn sm tg-red" id="tgYes">Yes, clear it</button><button class="btn sm" id="tgNo">No, keep it</button></div>
+<p class="tg-msg" id="tgMsg" aria-live="polite"></p>`;
+  const $$=id=>root.querySelector('#'+id);
+  $$('tgTabP').onclick=()=>setMode('puz');$$('tgTabF').onclick=()=>setMode('free');
+  $$('tgL').onclick=()=>turn(-1);$$('tgR').onclick=()=>turn(1);$$('tgF').onclick=()=>flip();
+  $$('tgYes').onclick=()=>{S.free=fresh();S.pcs=S.free;$$('tgConfirm').hidden=true;sel=-1;draw();save();msg('The board is clear. Build something new!')};
+  $$('tgNo').onclick=()=>{$$('tgConfirm').hidden=true;msg('Okay! Your picture is safe.')};
+  const svg=$$('tgSvg');svg.addEventListener('pointerdown',down);
+  svg.addEventListener('keydown',key)}
+const q=id=>root&&root.querySelector('#'+id);
+function msg(t){const m=q('tgMsg');if(m)m.textContent=t}
+function head(){const h=q('tgHead');q('tgTabP').classList.toggle('on',S.mode==='puz');q('tgTabF').classList.toggle('on',S.mode==='free');
+  q('tgTabP').setAttribute('aria-selected',S.mode==='puz');q('tgTabF').setAttribute('aria-selected',S.mode==='free');
+  if(S.mode==='free'){h.innerHTML=`<div class="tg-title"><b>Free Play</b> <span>No outline, no right answer. Build anything you can imagine!</span></div><div class="tg-bar"><button class="btn sm tg-red" id="tgClear">🗑 Clear the board</button></div>`;
+    q('tgClear').onclick=()=>{q('tgConfirm').hidden=false;q('tgNo').focus()};q('tgPicker').hidden=true;return}
+  q('tgConfirm').hidden=true;
+  const P=PUZ[S.cur],dn=S.done.includes(S.cur);
+  h.innerHTML=`<div class="tg-title"><b>Puzzle ${S.cur+1} of 20: ${esc(P.n)}</b>${dn?' <span class="tg-ok">✓ finished</span>':''}<span class="tg-prog">${S.done.length} of 20 finished</span></div>
+  <div class="tg-bar"><button class="btn sm" id="tgPrev" ${S.cur?'':'disabled'}>◀ Back</button><button class="btn sm" id="tgNext" ${S.cur<19?'':'disabled'}>Next ▶</button><button class="btn sm blue" id="tgPick">📋 Pick a puzzle</button><button class="btn sm yellow" id="tgHintB">💡 Hint</button><button class="btn sm" id="tgRestart">↺ Start over</button></div>`;
+  q('tgPrev').onclick=()=>go(S.cur-1);q('tgNext').onclick=()=>go(S.cur+1);q('tgPick').onclick=()=>picker();q('tgHintB').onclick=hint;
+  q('tgRestart').onclick=()=>{S.puzPcs=fresh();setupPuzzle(true);sel=-1;draw();save();msg('All 7 pieces are back in the tray.')}}
+function mini(n){const sl=PUZ[n].s,all=sl.flatMap(s=>s.p),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0,h=Math.max(...ys)-y0,m=Math.max(w,h)+.6;
+  return`<svg viewBox="${x0-(m-w)/2} ${y0-(m-h)/2} ${m} ${m}" aria-hidden="true">${sl.map(s=>`<path d="${d(s.p)}" class="tg-miniP"/>`).join('')}</svg>`}
+function picker(){const p=q('tgPicker');if(!p.hidden){p.hidden=true;return}
+  p.innerHTML=`<div class="tg-pickHead"><b>Pick a puzzle</b><span>Easy at the start, trickier at the end</span><button class="btn sm" id="tgPickX">✕ Close</button></div><div class="tg-grid">${PUZ.map((P,n)=>`<button class="tg-tile${n===S.cur?' cur':''}${S.done.includes(n)?' done':''}" data-n="${n}" aria-label="Puzzle ${n+1}: ${esc(P.n)}${S.done.includes(n)?', finished':''}">${mini(n)}<span>${n+1}. ${esc(P.n)}</span>${S.done.includes(n)?'<i>✓</i>':''}</button>`).join('')}</div>`;
+  p.hidden=false;q('tgPickX').onclick=()=>{p.hidden=true};p.querySelectorAll('.tg-tile').forEach(b=>b.onclick=()=>{p.hidden=true;go(+b.dataset.n)});p.querySelector('.tg-tile.cur').focus()}
+function go(n){if(n<0||n>19)return;stopCeleb();S.cur=n;S.puzPcs=null;setupPuzzle(false);sel=-1;draw();save();msg(`Puzzle ${n+1}: ${PUZ[n].n}. Fill the dark shape using all 7 pieces.`)}
+function setMode(m){if(S.mode===m)return;stopCeleb();S.mode=m;sel=-1;if(m==='free'){S.pcs=S.free;msg('Free Play! Drag, turn, and flip the pieces to make your own picture.')}else{setupPuzzle(true);msg(`Puzzle ${S.cur+1}: ${PUZ[S.cur].n}.`)}q('tgPicker').hidden=true;draw();save()}
+/* ----- drawing ----- */
+function draw(){head();const sil=q('tgSil'),pg=q('tgPcs');q('tgHint').innerHTML='';
+  sil.innerHTML=S.mode==='puz'?`<g class="tg-sil${S.complete?' gone':''}">${S.slots.map(s=>`<path d="${d(s.v)}"/>`).join('')}</g>`:'';
+  if(!pg.children.length)pg.innerHTML=PCS.map((P,i)=>`<path class="tg-pc" data-i="${i}" tabindex="0" role="button" aria-label="${P.nm}" fill="${P.col}"/>`).join('');
+  PCS.forEach((P,i)=>place(i));selUI()}
+function place(i){const el=q('tgPcs').querySelector(`[data-i="${i}"]`);if(!el)return;el.setAttribute('d',d(pts(i)));el.classList.toggle('snapped',S.mode==='puz'&&S.pcs[i].slot>=0);el.classList.toggle('sel',i===sel)}
+function selUI(){const has=sel>=0;['tgL','tgR','tgF'].forEach(id=>q(id).disabled=!has);
+  q('tgSel').innerHTML=has?`<i style="background:${PCS[sel].col}"></i>${PCS[sel].nm}`:'Tap a piece to pick it up.';
+  q('tgPcs').querySelectorAll('.tg-pc').forEach(el=>el.classList.toggle('sel',+el.dataset.i===sel))}
+function front(i){const g=q('tgPcs'),el=g.querySelector(`[data-i="${i}"]`);if(el&&g.lastElementChild!==el)g.appendChild(el)}
+function select(i){sel=i;if(i>=0)front(i);selUI()}
+/* ----- snapping ----- */
+function unsnap(i){const p=S.pcs[i];if(p.slot>=0&&S.slots){S.slots[p.slot].by=-1}p.slot=-1}
+function trySnap(i,quiet){if(S.mode!=='puz'||S.complete&&!quiet)return false;const p=S.pcs[i];if(p.slot>=0)return true;const rel=local(PCS[i].t,p.k,p.f);
+  for(let n=0;n<S.slots.length;n++){const s=S.slots[n];if(s.by>=0||s.t!==PCS[i].t)continue;
+    if(Math.hypot(p.x-s.c[0],p.y-s.c[1])<SNAP&&sameShape(rel,s.rel)){p.x=s.c[0];p.y=s.c[1];p.slot=n;s.by=i;
+      if(!quiet){place(i);const el=q('tgPcs').querySelector(`[data-i="${i}"]`);el.classList.remove('pop');void el.getBBox();el.classList.add('pop');
+        const left=S.slots.filter(z=>z.by<0).length;msg(left?`✓ The ${PCS[i].nm} snapped in! ${left} more to go.`:'');if(!left)complete()}
+      return true}}
+  return false}
+function complete(){S.complete=true;if(!S.done.includes(S.cur))S.done.push(S.cur);sel=-1;save();draw();
+  const P=PUZ[S.cur],c=q('tgCeleb');let conf='';const cols=PCS.map(p=>p.col);for(let k=0;k<36;k++)conf+=`<span style="left:${(k*29)%100}%;background:${cols[k%7]};animation-delay:${(k%9)*.08}s;--dx:${(k%2?1:-1)*(10+k%5*8)}px"></span>`;
+  c.innerHTML=`<div class="tg-conf">${conf}</div><div class="tg-win"><b>🎉 You built the ${esc(P.n)}!</b><span>All 7 pieces fit. ${S.done.length} of 20 finished.</span><div>${S.cur<19?'<button class="btn go" id="tgWinNext">Next puzzle ▶</button>':''}<button class="btn" id="tgWinPick">📋 Pick a puzzle</button></div></div>`;
+  c.hidden=false;msg(`You finished the ${P.n}!`);const n=q('tgWinNext');if(n){n.onclick=()=>go(S.cur+1);n.focus()}q('tgWinPick').onclick=()=>{stopCeleb();picker()};
+  q('tgPcs').querySelectorAll('.tg-pc').forEach((el,k)=>{el.classList.remove('pop');void el.getBBox();el.classList.add('pop')})}
+function stopCeleb(){const c=q('tgCeleb');if(c){c.hidden=true;c.innerHTML=''}}
+/* ----- hint ----- */
+function hint(){if(S.mode!=='puz'||S.complete)return;const n=S.slots.findIndex(s=>s.by<0);if(n<0)return;const s=S.slots[n];
+  let i=PCS.findIndex((P,j)=>P.t===s.t&&S.pcs[j].slot<0);if(i<0)return;const g=q('tgHint');
+  g.innerHTML=`<path d="${d(s.v)}" class="tg-hintP" style="fill:${PCS[i].col};stroke:${PCS[i].col}"/>`;select(i);
+  const p=S.pcs[i],right=sameShape(local(PCS[i].t,p.k,p.f),s.rel);
+  msg(`💡 The ${PCS[i].nm} goes in the glowing spot.${right?' Drag it there!':' Turn or flip it until it matches, then drag it there.'}`);
+  clearTimeout(hintT);hintT=setTimeout(()=>{const h=q('tgHint');if(h)h.innerHTML=''},6000)}
+/* ----- turning ----- */
+function turn(dir){if(sel<0)return;const p=S.pcs[sel];unsnap(sel);p.k=(p.k+dir+8)&7;keepIn(p);place(sel);if(!trySnap(sel))save();else save();selUI()}
+function flip(){if(sel<0)return;const p=S.pcs[sel];unsnap(sel);p.f=p.f?0:1;keepIn(p);place(sel);trySnap(sel);save();selUI()}
+function keepIn(p){const m=.35;p.x=Math.min(BW-m,Math.max(m,p.x));p.y=Math.min(BH-m,Math.max(m,p.y))}
+/* ----- dragging ----- */
+function svgPt(e){const svg=q('tgSvg'),m=svg.getScreenCTM();if(!m)return[0,0];const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const r=pt.matrixTransform(m.inverse());return[r.x,r.y]}
+function down(e){const el=e.target.closest&&e.target.closest('.tg-pc');if(!el){if(sel>=0){select(-1)}return}
+  if(S.mode==='puz'&&S.complete)return;e.preventDefault();const i=+el.dataset.i,[x,y]=svgPt(e),p=S.pcs[i];
+  const wasSel=sel===i;select(i);drag={i,ox:p.x-x,oy:p.y-y,sx:x,sy:y,moved:false,wasSel,id:e.pointerId};
+  try{el.setPointerCapture(e.pointerId)}catch(_){}
+  document.addEventListener('pointermove',move);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)}
+function move(e){if(!drag||e.pointerId!==drag.id)return;const[x,y]=svgPt(e);if(!drag.moved&&Math.hypot(x-drag.sx,y-drag.sy)<.12)return;
+  if(!drag.moved){drag.moved=true;unsnap(drag.i)}const p=S.pcs[drag.i];p.x=x+drag.ox;p.y=y+drag.oy;keepIn(p);place(drag.i)}
+function up(e){if(!drag||e.pointerId!==drag.id)return;const g=drag;drag=null;document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);
+  if(!g.moved){if(g.wasSel){turn(1)}return}
+  if(!trySnap(g.i)&&S.mode==='puz')msg('');save()}
+function key(e){const el=e.target.closest&&e.target.closest('.tg-pc');if(!el)return;const i=+el.dataset.i;if(sel!==i)select(i);const p=S.pcs[i],st=e.shiftKey?1:.25;
+  const mv={ArrowLeft:[-st,0],ArrowRight:[st,0],ArrowUp:[0,-st],ArrowDown:[0,st]}[e.key];
+  if(mv){e.preventDefault();if(S.mode==='puz'&&S.complete)return;unsnap(i);p.x+=mv[0];p.y+=mv[1];keepIn(p);place(i);trySnap(i);save();return}
+  if(e.key==='r'||e.key==='R'||e.key===']'){e.preventDefault();turn(1)}else if(e.key==='e'||e.key==='E'||e.key==='['){e.preventDefault();turn(-1)}else if(e.key==='f'||e.key==='F'){e.preventDefault();flip()}else if(e.key==='Escape')select(-1)}
+document.addEventListener('focusin',e=>{if(!root)return;const el=e.target.closest&&e.target.closest('.tg-pc');if(el&&root.contains(el)&&sel!==+el.dataset.i){sel=+el.dataset.i;selUI()}});
+/* ----- open / close ----- */
+function openTang(el){root=el;S=load();sel=-1;drag=null;shell();if(S.mode==='free')S.pcs=S.free;else{S.puzPcs=S.pz?S.pz.map(p=>({x:+p.x,y:+p.y,k:(p.k|0)&7,f:p.f?1:0,slot:-1})):null;setupPuzzle(!!S.puzPcs)}draw();
+  msg(S.mode==='free'?'Free Play! Build anything you like.':`Puzzle ${S.cur+1}: ${PUZ[S.cur].n}. Fill the dark shape using all 7 pieces.`)}
+function closeTang(){clearTimeout(hintT);document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);drag=null;root=null}
+/* test helpers */
+function solveOne(){const n=S.slots.findIndex(s=>s.by<0);if(n<0)return false;const s=S.slots[n],i=PCS.findIndex((P,j)=>P.t===s.t&&S.pcs[j].slot<0);
+  for(let f=0;f<2;f++)for(let k=0;k<8;k++)if(sameShape(local(PCS[i].t,k,f),s.rel)){Object.assign(S.pcs[i],{k,f,x:s.c[0]+.2,y:s.c[1]-.2});place(i);trySnap(i);save();return i}return false}
+return{openTang,closeTang,PUZ,PCS,S:()=>S,sel:()=>sel,pts,local,sameShape,solveOne,slots:()=>S.slots,go}})();
+
+function openBasket6(){curBasket=6;show('basket');$('bTitle').textContent='Basket 6: Tangram Tales';const b=TG_BOOK;
+  $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div><div class="game" id="tgGame"></div></div>`;
+  const read=()=>{location.hash='book/b-tan/from/basket'};$('bOpen').onclick=read;$('bOpen2').onclick=read;
+  TANG.openTang($('tgGame'))}
+addEventListener('pagehide',()=>{STUDIO.closeStudio();MRUN.closeRun();TANG.closeTang()});
 $('bBack').onclick=()=>{location.hash=''};
 
-window.__sw={BOOKS:ALL,GAME,READ,LAB,STUDIO,MRUN,newPuzzle,minSteps,go:n=>go(n),get pi(){return pi},get pages(){return pages}};
+window.__sw={BOOKS:ALL,GAME,READ,LAB,STUDIO,MRUN,TANG,newPuzzle,minSteps,go:n=>go(n),get pi(){return pi},get pages(){return pages}};
 route();
 })();
 
