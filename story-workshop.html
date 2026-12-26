@@ -186,6 +186,11 @@ button.bsk:hover svg,.bsk:focus-visible svg{transform:translateY(-4px)}
 .lb-peg,.lb-pc{cursor:pointer;outline:none}.lb-peg:focus-visible .dot{fill:#2563eb!important;opacity:1!important}.lb-pc:focus-visible>g:first-child{filter:drop-shadow(0 0 5px #2563eb) drop-shadow(0 0 3px #2563eb)}
 .lb-pc.fixed{cursor:default}
 .lb-hint{font-weight:800;color:var(--soft);margin:6px 0 0;min-height:1.4em}
+.lb-note{font-size:14px;color:var(--soft);margin:6px 0 0;line-height:1.35}
+.lb-mode{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:#fff7d6;border:3px solid #e0a800;border-radius:12px;padding:8px 12px;margin-bottom:10px;font:800 16px Nunito,Verdana,serif}
+.lb-glow{fill:#ffd21f;opacity:.85;stroke:#b45309;stroke-width:3;pointer-events:none;animation:lbglow 1s ease-in-out infinite}@keyframes lbglow{50%{opacity:.35}}
+.lb-part.guide-hi{box-shadow:0 0 0 4px #ffd21f,0 0 14px 4px #ffd21f;animation:lbglow 1s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.lb-glow,.lb-part.guide-hi{animation:none}}
 .lb-side h4,.lb-mis h4{margin:0 0 8px;font:900 17px Nunito,Verdana,serif}
 .lb-tray{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
 .lb-part{min-height:48px;border:3px solid var(--pc,#2b2140);border-radius:12px;background:#fff;font:800 15px/1.1 Nunito,Verdana,serif;display:flex;align-items:center;gap:6px;padding:4px 8px;text-align:left;color:#2b2140}
@@ -1505,19 +1510,27 @@ const LOADS=Object.keys(TYPES).filter(k=>TYPES[k].load);
 const BAT={id:'bat',t:'bat',a:[0,1],b:[0,3]}; // + on top, − on bottom
 const MISSIONS=[
  {id:'lamp',t:'Light the lamp',h:'Make a loop: battery + → lamp → back to battery −.'},
- {id:'switch',t:'Use a switch to turn the fan on and off',h:'Put a switch in the same loop as the fan, then tap the switch.'},
+ {id:'switch',t:'Use a switch to turn the fan on and off',h:'Put a switch in the same loop as the fan. Tap the switch to turn the fan off, then tap it again to turn it back on.'},
  {id:'buzz',t:'Make some noise with the buzzer',h:'The buzzer needs a complete loop too.'},
  {id:'series',t:'Put 3 things in one line and watch them share',h:'Snap 3 parts one after another in a single loop. Each one gets weaker.'},
- {id:'parallel',t:'Give 3 things full power at the same time',h:'Use long wires as rails across the top and bottom, then snap each part between the rails.'},
+ {id:'parallel',t:'Give 3 things full strength at the same time',h:'Use long wires as rails across the top and bottom, then snap each part between the rails.'},
  {id:'band',t:'Make all 6 things work at once',h:'Lamp, fan, buzzer, music box, spinning top and beacon. Side by side keeps them strong.'}];
 let S={p:[],stars:[],sound:true,uid:1};
 try{const s=JSON.parse(localStorage.getItem('swCircuitLab')||'null');if(s&&Array.isArray(s.p))S=Object.assign(S,s)}catch(e){}
 if(!Array.isArray(S.stars))S.stars=[];
 const save=()=>{try{localStorage.setItem('swCircuitLab',JSON.stringify(S))}catch(e){}};
 let tool=null,first=null,res=null,open=false;
+let mode='mine',tmp=[],cyc={},guideOwn=true; // mode: 'mine' (the kid's saved board), 'example' (try-out, no stars), 'guide' (step by step)
+const BD={get p(){return mode==='mine'||(mode==='guide'&&guideOwn)?S.p:tmp},set p(v){if(mode==='mine'||(mode==='guide'&&guideOwn))S.p=v;else tmp=v}};
+const GUIDE=[{t:'wire',a:[0,1],b:[1,1],say:'Start at the battery\u2019s + end: snap a wire from the glowing peg by the + to the glowing peg next to it.'},
+ {t:'lamp',a:[1,1],b:[3,1],say:'Now snap the lamp between the two glowing pegs.'},
+ {t:'wire',a:[3,1],b:[3,3],say:'Snap a wire from the end of the lamp down to the glowing peg.'},
+ {t:'wire',a:[3,3],b:[0,3],say:'Last step! Close the loop: snap a long wire back to the battery\u2019s − end.'}];
+const ends=(p,a,b)=>(pk(p.a)===pk(a)&&pk(p.b)===pk(b))||(pk(p.a)===pk(b)&&pk(p.b)===pk(a));
+const gStep=()=>GUIDE.findIndex(st=>!BD.p.some(p=>p.t===st.t&&ends(p,st.a,st.b)));
 const px=([c,r])=>[OX+c*SP,OY+r*SP];
 const pk=p=>p[0]+','+p[1];
-const all=()=>[BAT].concat(S.p);
+const all=()=>[BAT].concat(BD.p);
 const pegName=([c,r])=>`peg ${c+1} across, ${r+1} down`;
 const spanOf=(a,b)=>Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1]);
 function pegsAlong(a,b){const out=[],d=spanOf(a,b),dc=Math.sign(b[0]-a[0]),dr=Math.sign(b[1]-a[1]);for(let i=0;i<=d;i++)out.push([a[0]+dc*i,a[1]+dr*i]);return out}
@@ -1563,33 +1576,34 @@ function pieceSVG(p,s){const T=TYPES[p.t],[x1,y1]=px(p.a),[x2,y2]=px(p.b);const 
   if(p.t==='top')mid=`<g class="${on?'lb-spin':''}" style="animation-duration:${sp}s"><path d="M0 -20 L18 0 L0 20 L-18 0Z" fill="#14b8a6" stroke="#2b2140" stroke-width="2"/><path d="M0 -20 L0 20" stroke="#fff" stroke-width="3"/></g>`;
   if(p.t==='beacon')mid=`<path d="M-14 12 V-4 Q-14 -18 0 -18 Q14 -18 14 -4 V12Z" fill="${on?'#ff4d6d':'#f3c6d2'}" stroke="#2b2140" stroke-width="2" class="${on?'lb-flash':''}" style="animation-duration:${(0.8/s).toFixed(2)}s"/><rect x="-18" y="12" width="36" height="7" rx="3" fill="#2b2140"/>`;
   const label=T.load&&res?`<text x="${mx}" y="${my+(Math.abs(ang)%180===90?0:48)}" dx="${Math.abs(ang)%180===90?50:0}" font-size="21" text-anchor="middle" font-weight="900" font-family="Nunito,Verdana,serif" fill="${on?'#15803d':'#6b6280'}" stroke="#fff" stroke-width="4" paint-order="stroke">${on?pct+'%':pct?'too weak':'off'}</text>`:'';
-  const aria=p.t==='bat'?'Battery, plus on top, minus on the bottom':`${T.name} from ${pegName(p.a)} to ${pegName(p.b)}${p.t==='sw'?(p.on?', switched on':', switched off'):''}${T.load?(on?`, ${T.did} at ${pct} percent`:pct?', too weak to work':', not running'):''}`;
+  const aria=p.t==='bat'?'Battery, plus on top, minus on the bottom':`${T.name} from ${pegName(p.a)} to ${pegName(p.b)}${p.t==='sw'?(p.on?', switched on':', switched off'):''}${T.load?(on?`, ${T.did} at ${pct} percent simulated strength`:pct?', too weak to work':', not running'):''}`;
   return `<g class="lb-pc${p.t==='bat'?' fixed':''}" data-id="${p.id}" ${p.t==='bat'?'':'role="button" tabindex="0"'} aria-label="${aria}"><g transform="translate(${x1} ${y1}) rotate(${ang})">${body}${snaps}${p.t==='bat'?'':''}</g><g transform="translate(${mx} ${my})">${p.t==='bat'?`<text y="-34" font-size="26" text-anchor="middle" fill="#fff" font-weight="900" font-family="Nunito,Verdana,serif">+</text><text y="54" font-size="30" text-anchor="middle" fill="#fff" font-weight="900" font-family="Nunito,Verdana,serif">−</text><text y="8" font-size="16" text-anchor="middle" fill="#fff" font-weight="900" font-family="Nunito,Verdana,serif">3V</text>`:mid}</g>${label}</g>`}
 function boardSVG(){const placing=tool&&tool!=='pick';
   let s=`<svg viewBox="0 0 ${W} ${H}" class="lb-svg${placing?' placing':''}" role="group" aria-label="Snap circuit board, 7 pegs across and 6 down"><rect x="6" y="6" width="${W-12}" height="${H-12}" rx="22" fill="#f4f7fb" stroke="#2b2140" stroke-width="4"/>`;
   for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const[x,y]=px([c,r]);s+=`<circle cx="${x}" cy="${y}" r="7" fill="#c3cad6"/>`}
   s+=`<g class="lb-pcs">${all().map(p=>pieceSVG(p,res&&res.s[p.id])).join('')}</g>`;
+  if(mode==='guide'){const i=gStep();if(i>=0){const st=GUIDE[i];const glow=first?[pk(first)===pk(st.a)?st.b:pk(first)===pk(st.b)?st.a:null].filter(Boolean):[st.a,st.b];if(tool===st.t)glow.forEach(g=>{const[x,y]=px(g);s+=`<circle cx="${x}" cy="${y}" r="24" class="lb-glow"/>`})}}
   s+=`<g class="lb-pegs">`;for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const[x,y]=px([c,r]);const sel=first&&first[0]===c&&first[1]===r;s+=`<g class="lb-peg${sel?' sel':''}" data-c="${c}" data-r="${r}" ${placing?'role="button" tabindex="0"':''} aria-label="${pegName([c,r])}${sel?', picked as the start':''}"><circle cx="${x}" cy="${y}" r="30" fill="transparent"/><circle cx="${x}" cy="${y}" r="${sel?15:11}" class="dot"/></g>`}
   return s+`</g></svg>`}
 
 /* ----- status + missions ----- */
-function summary(){const r=res;const loads=S.p.filter(p=>TYPES[p.t].load);
-  if(!loads.length)return['Pick a part from the parts bin, then tap two pegs to snap it onto the board.',''];
+function summary(){const r=res;const loads=BD.p.filter(p=>TYPES[p.t].load);
   if(r.short)return['⚠️ Short circuit! A wire goes straight from + to − with nothing in between. Nothing works and the battery gets hot. Take out that shortcut.','oops'];
-  const on=loads.filter(p=>works(r.s[p.id])),weak=loads.filter(p=>r.s[p.id]>0&&!works(r.s[p.id])),bypass=loads.filter(p=>r.s[p.id]===0&&S.p.length>1);
-  if(!on.length&&!weak.length)return['Nothing is running yet. Electricity needs a complete loop: from the battery\u2019s + end, through your parts, and back to the − end.'+(S.p.some(p=>p.t==='sw'&&!p.on)?' Is a switch turned off?':''),''];
+  if(!loads.length)return['Pick a part from the parts bin, then tap two pegs to snap it onto the board.',''];
+  const on=loads.filter(p=>works(r.s[p.id])),weak=loads.filter(p=>r.s[p.id]>0&&!works(r.s[p.id])),bypass=loads.filter(p=>r.s[p.id]===0&&BD.p.length>1);
+  if(!on.length&&!weak.length)return['Nothing is running yet. Electricity needs a complete loop: from the battery\u2019s + end, through your parts, and back to the − end.'+(BD.p.some(p=>p.t==='sw'&&!p.on)?' Is a switch turned off?':''),''];
   const lvls=[...new Set(on.map(p=>Math.round(r.s[p.id]*100)))].sort((a,b)=>b-a);
-  let t='';if(on.length===1)t=`${TYPES[on[0].t].name} is ${TYPES[on[0].t].did} at ${lvls[0]}% power.`;
-  else if(lvls.length===1&&lvls[0]>=95)t=`${on.length} parts working, all at full power. Each one has its own path to the battery (parallel). The battery drains ${Math.round(r.I)}× as fast as with one part.`;
-  else if(lvls.length===1)t=`${on.length} parts in one line are sharing the battery (series), so each gets ${lvls[0]}%. Add more to the line and they all get weaker.`;
+  let t='';if(on.length===1)t=`${TYPES[on[0].t].name} is ${TYPES[on[0].t].did} at ${lvls[0]}% strength.`;
+  else if(lvls.length===1&&lvls[0]>=95)t=`${on.length} parts working, all at full strength. Each one has its own path to the battery (parallel). The battery drains ${Math.round(r.I)}× as fast as with one part.`;
+  else if(lvls.length===1)t=`${on.length} parts in one line are sharing the battery (series), so each gets ${lvls[0]}% strength. Add more to the line and they all get weaker.`;
   else t=`${on.length} parts working at different strengths: ${on.map(p=>TYPES[p.t].name+' '+Math.round(r.s[p.id]*100)+'%').join(', ')}.`;
   if(weak.length)t+=` ${weak.map(p=>TYPES[p.t].name).join(', ')} ${weak.length>1?'are':'is'} too weak to work. The line is too long!`;
   return[t,'good']}
-function checkMissions(){const r=res;if(!r||r.short)return[];const on=S.p.filter(p=>TYPES[p.t].load&&works(r.s[p.id]));const got=[];
+function checkMissions(){const r=res;if(!r||r.short||mode==='example')return[];const on=BD.p.filter(p=>TYPES[p.t].load&&works(r.s[p.id]));const got=[];
   const has=t=>on.some(p=>p.t===t);
   if(has('lamp'))got.push('lamp');
   if(has('buzz'))got.push('buzz');
-  if(has('fan')&&S.p.some(p=>p.t==='sw'&&p.on&&(()=>{const r2=solve(all(),p.id);return S.p.filter(q=>q.t==='fan').every(q=>!works(r2.s[q.id]))})()))got.push('switch');
+  // the switch star is earned in clickPiece, when the fan is really turned off and back on
   const sh=on.filter(p=>r.s[p.id]<.45);if(sh.length>=3&&sh.every(p=>Math.abs(r.s[p.id]-r.s[sh[0].id])<.03))got.push('series');
   if(on.filter(p=>r.s[p.id]>.95).length>=3)got.push('parallel');
   if(LOADS.every(t=>has(t)))got.push('band');
@@ -1601,8 +1615,8 @@ const TUNE=[523,587,659,523,659,698,784,0,784,698,659,587,523];
 function audio(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume();return ac}
 function stopSound(){if(buzzOsc){try{buzzOsc.stop()}catch(e){}buzzOsc=null}clearTimeout(tuneT);tuneT=0}
 function sound(){stopSound();if(!S.sound||!res||res.short||!open)return;
-  const sb=Math.max(0,...S.p.filter(p=>p.t==='buzz').map(p=>works(res.s[p.id])?res.s[p.id]:0));
-  const sm=Math.max(0,...S.p.filter(p=>p.t==='music').map(p=>works(res.s[p.id])?res.s[p.id]:0));
+  const sb=Math.max(0,...BD.p.filter(p=>p.t==='buzz').map(p=>works(res.s[p.id])?res.s[p.id]:0));
+  const sm=Math.max(0,...BD.p.filter(p=>p.t==='music').map(p=>works(res.s[p.id])?res.s[p.id]:0));
   if(!sb&&!sm)return;const a=audio();if(!a)return;
   if(sb){buzzOsc=a.createOscillator();buzzGain=a.createGain();buzzOsc.type='square';buzzOsc.frequency.value=320+260*sb;buzzGain.gain.value=.035*sb;buzzOsc.connect(buzzGain).connect(a.destination);buzzOsc.start()}
   if(sm){const step=()=>{const f=TUNE[tuneI++%TUNE.length];if(f){const o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.08*sm,a.currentTime);g.gain.exponentialRampToValueAtTime(.0005,a.currentTime+.35);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.4)}tuneT=setTimeout(step,260/sm)};step()}}
@@ -1615,6 +1629,10 @@ function draw(msgOverride){res=solve(all());$('lbBoard').innerHTML=boardSVG();$(
   const fresh=checkMissions();$('lbMis').innerHTML=missionsHTML();$('lbStars').textContent=`${S.stars.length} of ${MISSIONS.length} stars`;save();
   if(fresh.length){const m=MISSIONS.find(x=>x.id===fresh[0]);say(`⭐ Mission complete: ${m.t}! `+summary()[0],'good');if(window.QQVoice&&S.sound)QQVoice.speak('Mission complete!')}
   else if(msgOverride&&msgOverride[0]==='__keep'){}else if(msgOverride)say(...msgOverride);else{const[t,c]=summary();say(t,c)}
+  if(mode==='guide'){const i=gStep();const tb=i>=0?document.querySelector(`[data-tool="${GUIDE[i].t}"]`):null;
+    if(i<0){$('lbHint').textContent='🎉 You built your first circuit! The loop goes from + through the lamp and back to −, so the lamp lights.';if(!fresh.length)say('🎉 Your first circuit works! Try adding a fan to the line and watch the lamp get dimmer.','good');sound();return}
+    if(tool!==GUIDE[i].t&&tb)tb.classList.add('guide-hi');
+    $('lbHint').textContent=`Step ${i+1} of ${GUIDE.length}: `+(tool!==GUIDE[i].t?`Tap “${TYPES[GUIDE[i].t].name}” in the parts bin (it\u2019s glowing).`:GUIDE[i].say);sound();return}
   $('lbHint').textContent=tool==='pick'?'Tap a part on the board to take it off.':tool?(first?`Now tap the end peg. ${tool==='wire'?'A snap wire can reach 1 to 6 spaces in a straight line.':'This part reaches exactly 2 spaces in a straight line.'}`:`Tap the peg where the ${TYPES[tool].name.toLowerCase()} should start.`):'Pick a part from the bin. Tap a switch on the board to flip it.';
   sound()}
 function place(c,r){const pg=[c,r];if(!first){first=pg;draw();return}
@@ -1622,25 +1640,36 @@ function place(c,r){const pg=[c,r];if(!first){first=pg;draw();return}
   const d=spanOf(first,pg),straight=first[0]===c||first[1]===r;
   if(!straight){first=null;draw(['Pieces snap in straight lines only: across or up and down. Try again.','oops']);return}
   if(tool==='wire'?(d<1||d>6):d!==2){const t=tool;first=null;draw([`${t==='wire'?'A snap wire reaches 1 to 6 spaces':TYPES[t].name+' pieces reach exactly 2 spaces'}. That was ${d}. Try again.`,'oops']);return}
-  const dup=S.p.find(p=>p.t===tool&&((pk(p.a)===pk(first)&&pk(p.b)===pk(pg))||(pk(p.a)===pk(pg)&&pk(p.b)===pk(first))));
+  const dup=BD.p.find(p=>p.t===tool&&((pk(p.a)===pk(first)&&pk(p.b)===pk(pg))||(pk(p.a)===pk(pg)&&pk(p.b)===pk(first))));
   if(dup){first=null;draw(['There\u2019s already one there. Snap it somewhere else.','oops']);return}
-  if(S.p.length>=24){first=null;draw(['The board is full! Pick up some parts first.','oops']);return}
-  S.p.push({id:'p'+(S.uid++),t:tool,a:first,b:pg,on:tool==='sw'?true:undefined});first=null;draw()}
-function clickPiece(id){const p=S.p.find(x=>x.id===id);if(!p)return;
-  if(tool==='pick'){S.p=S.p.filter(x=>x!==p);draw([`Took off the ${TYPES[p.t].name.toLowerCase()}.`]);return}
-  if(p.t==='sw'){p.on=!p.on;draw();return}
-  const s=res.s[p.id];if(TYPES[p.t].load)say(works(s)?`${TYPES[p.t].name}: ${TYPES[p.t].did} at ${Math.round(s*100)}% power.`:s?`${TYPES[p.t].name} is getting ${Math.round(s*100)}%. That\u2019s too weak to work.`:`${TYPES[p.t].name} isn\u2019t getting any electricity. Check the loop.`);}
-function demo(kind){const P=(t,a,b,o)=>({id:'p'+(S.uid++),t,a,b,...o});
-  if(kind==='series')S.p=[P('wire',[0,1],[1,1]),P('lamp',[1,1],[3,1]),P('fan',[3,1],[5,1]),P('buzz',[5,1],[5,3]),P('wire',[5,3],[0,3])];
-  else S.p=[P('wire',[0,1],[6,1]),P('wire',[0,3],[6,3]),P('lamp',[2,1],[2,3]),P('fan',[4,1],[4,3]),P('buzz',[6,1],[6,3])];
-  tool=null;first=null;draw([kind==='series'?'Here\u2019s a one-line (series) circuit. All three share the battery, so each gets 33%. Try picking one up!':'Here\u2019s a side-by-side (parallel) circuit. Long wires make rails, and each part gets full power.','good'])}
-function openLab(el){open=true;
+  if(BD.p.length>=24){first=null;draw(['The board is full! Pick up some parts first.','oops']);return}
+  BD.p.push({id:'p'+(S.uid++),t:tool,a:first,b:pg,on:tool==='sw'?true:undefined});first=null;draw()}
+function clickPiece(id){const p=BD.p.find(x=>x.id===id);if(!p)return;
+  if(tool==='pick'){BD.p=BD.p.filter(x=>x!==p);draw([`Took off the ${TYPES[p.t].name.toLowerCase()}.`]);return}
+  if(p.t==='sw'){const fanOn=()=>BD.p.some(q=>q.t==='fan'&&works(res.s[q.id]));const before=fanOn();p.on=!p.on;res=solve(all());const after=fanOn();
+    if(!p.on&&before&&!after){cyc[p.id]=1;draw(['The fan stopped! The switch opened a gap in the loop. Now tap the switch again to turn the fan back on.']);return}
+    if(p.on&&after&&cyc[p.id]){delete cyc[p.id];if(mode!=='example'&&!S.stars.includes('switch')){S.stars.push('switch');draw(['⭐ Mission complete: Use a switch to turn the fan on and off! You opened the loop and closed it again.','good']);if(window.QQVoice&&S.sound)QQVoice.speak('Mission complete!');return}}
+    draw();return}
+  const s=res.s[p.id];if(TYPES[p.t].load)say(works(s)?`${TYPES[p.t].name}: ${TYPES[p.t].did} at ${Math.round(s*100)}% strength.`:s?`${TYPES[p.t].name} is getting ${Math.round(s*100)}%. That\u2019s too weak to work.`:`${TYPES[p.t].name} isn\u2019t getting any electricity. Check the loop.`);}
+function setMode(m,own){mode=m;guideOwn=own!==false;if(m==='mine'){tmp=[]}cyc={};tool=null;first=null;modeBar()}
+function modeBar(){const el=$('lbMode');if(!el)return;
+  if(mode==='mine'){el.hidden=true;el.innerHTML='';return}el.hidden=false;
+  el.innerHTML=mode==='example'?`<span>👀 You\u2019re trying an example. Your own board is saved, and examples don\u2019t earn stars.</span><button class="btn sm" id="lbBack">⟵ Back to my board</button>`
+   :`<span>🧭 Guided first circuit${guideOwn?'':'. Your own board is saved.'}</span><button class="btn sm" id="lbBack">${guideOwn?'Stop the guide':'⟵ Back to my board'}</button>`;
+  $('lbBack').onclick=()=>{const was=mode,own=guideOwn;setMode('mine');draw([was==='guide'&&own?'Guide closed. Keep building!':'Back to your own board.'])}}
+function demo(kind){const P=(t,a,b,o)=>({id:'p'+(S.uid++),t,a,b,...o});setMode('example');
+  if(kind==='series')BD.p=[P('wire',[0,1],[1,1]),P('lamp',[1,1],[3,1]),P('fan',[3,1],[5,1]),P('buzz',[5,1],[5,3]),P('wire',[5,3],[0,3])];
+  else BD.p=[P('wire',[0,1],[6,1]),P('wire',[0,3],[6,3]),P('lamp',[2,1],[2,3]),P('fan',[4,1],[4,3]),P('buzz',[6,1],[6,3])];
+  tool=null;first=null;draw([kind==='series'?'Here\u2019s a one-line (series) circuit. All three share the battery, so each gets 33%. Try picking one up!':'Here\u2019s a side-by-side (parallel) circuit. Long wires make rails, and each part gets full strength.','good'])}
+function guide(){setMode('guide',!S.p.length);if(!guideOwn)tmp=[];draw()}
+function openLab(el){open=true;mode='mine';tmp=[];cyc={};
   el.innerHTML=`<span class="step" style="background:var(--green)">Step 2: Build circuits</span><h3>Snap Circuit Lab</h3>
-   <p class="how">Pick a part, then tap two pegs to snap it on. Make a loop from the battery\u2019s <b>+</b> end, through your parts, back to the <b>−</b> end. Hook lots of things in one line and watch them share the power!</p>
-   <div class="lb-area"><div class="lb-boardWrap"><div id="lbBoard"></div><p class="lb-hint" id="lbHint" aria-live="polite"></p></div>
+   <p class="how">Pick a part, then tap two pegs to snap it on. Make a loop from the battery\u2019s <b>+</b> end, through your parts, back to the <b>−</b> end. Hook lots of things in one line and watch them share the battery!</p>
+   <div class="lb-mode" id="lbMode" hidden role="status"></div>
+   <div class="lb-area"><div class="lb-boardWrap"><div id="lbBoard"></div><p class="lb-hint" id="lbHint" aria-live="polite"></p><p class="lb-note"><b>% = simulated circuit strength:</b> the share of the battery\u2019s push (voltage) each part gets in this pretend circuit, where every part is the same. Real lamps, fans and buzzers each need different amounts and behave differently.</p></div>
     <div class="lb-side"><h4>Parts bin</h4><div class="lb-tray" id="lbTray"></div>
      <div class="ctl"><button class="btn sm" id="lbUndo">⌫ Undo last part</button><button class="btn sm" id="lbClear">Clear the board</button><button class="btn sm" id="lbSound" aria-pressed="${S.sound}">${S.sound?'🔊 Sound on':'🔇 Sound off'}</button></div>
-     <div class="ctl"><button class="btn sm yellow" id="lbDemoS">Show me: one line</button><button class="btn sm yellow" id="lbDemoP">Show me: side by side</button></div></div></div>
+     <div class="ctl"><button class="btn sm blue" id="lbGuide">🧭 Guide me: first circuit</button></div><div class="ctl"><button class="btn sm yellow" id="lbDemoS">Show me: one line</button><button class="btn sm yellow" id="lbDemoP">Show me: side by side</button></div></div></div>
    <div class="msg" id="lbMsg" role="status"></div>
    <div class="lb-mis"><h4>Missions <span id="lbStars"></span></h4><ol id="lbMis"></ol></div>`;
   $('lbTray').onclick=e=>{const b=e.target.closest('[data-tool]');if(!b)return;const t=b.dataset.tool;tool=tool===t?null:t;first=null;draw(['__keep']);const nb=document.querySelector(`[data-tool="${t}"]`);if(nb)nb.focus()};
@@ -1648,13 +1677,13 @@ function openLab(el){open=true;
   const act=e=>{const peg=e.target.closest('.lb-peg');if(peg&&tool&&tool!=='pick'){place(+peg.dataset.c,+peg.dataset.r);const again=document.querySelector(`.lb-peg[data-c="${peg.dataset.c}"][data-r="${peg.dataset.r}"]`);if(again&&e.type==='keydown')again.focus();return}
     const pc=e.target.closest('.lb-pc');if(pc&&!pc.classList.contains('fixed')){const id=pc.dataset.id;clickPiece(id);const again=document.querySelector(`.lb-pc[data-id="${id}"]`);if(again&&e.type==='keydown')again.focus()}};
   bd.onclick=act;bd.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(e)}};
-  $('lbUndo').onclick=()=>{const p=S.p.pop();first=null;draw([p?`Took off the ${TYPES[p.t].name.toLowerCase()}.`:'The board is already empty.'])};
-  let armed=0;$('lbClear').onclick=()=>{const b=$('lbClear');if(!S.p.length){draw(['The board is already empty.']);return}if(Date.now()-armed<4000){S.p=[];first=null;b.textContent='Clear the board';draw(['Board cleared. Only the battery is left.'])}else{armed=Date.now();b.textContent='Tap again to clear';setTimeout(()=>{b.textContent='Clear the board'},4000)}};
+  $('lbUndo').onclick=()=>{const p=BD.p.pop();first=null;draw([p?`Took off the ${TYPES[p.t].name.toLowerCase()}.`:'The board is already empty.'])};
+  let armed=0;$('lbClear').onclick=()=>{const b=$('lbClear');if(!BD.p.length){draw(['The board is already empty.']);return}if(Date.now()-armed<4000){BD.p=[];first=null;b.textContent='Clear the board';draw(['Board cleared. Only the battery is left.'])}else{armed=Date.now();b.textContent='Tap again to clear';setTimeout(()=>{b.textContent='Clear the board'},4000)}};
   $('lbSound').onclick=()=>{S.sound=!S.sound;const b=$('lbSound');b.textContent=S.sound?'🔊 Sound on':'🔇 Sound off';b.setAttribute('aria-pressed',S.sound);if(S.sound)audio();draw()};
-  $('lbDemoS').onclick=()=>demo('series');$('lbDemoP').onclick=()=>demo('parallel');
+  $('lbGuide').onclick=guide;$('lbDemoS').onclick=()=>demo('series');$('lbDemoP').onclick=()=>demo('parallel');
   draw()}
-function closeLab(){open=false;stopSound();tool=null;first=null}
-return{openLab,closeLab,hush:stopSound,solve,S:()=>S,BAT,TYPES,MISSIONS}})();
+function closeLab(){open=false;stopSound();tool=null;first=null;mode='mine';tmp=[]}
+return{openLab,closeLab,hush:stopSound,solve,S:()=>S,BAT,TYPES,MISSIONS,get mode(){return mode},board:()=>BD.p}})();
 addEventListener('pagehide',()=>LAB.closeLab());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)LAB.hush()});
 
