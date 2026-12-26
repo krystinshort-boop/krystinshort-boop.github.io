@@ -88,6 +88,7 @@ main{padding:18px 0 60px}
 .say{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
 .sbtn{min-height:48px;border-radius:12px;border:3px solid var(--ink);background:#e8f1ff;font-weight:800;font-size:17px;padding:2px 16px;display:inline-flex;align-items:center;gap:8px}
 .sbtn.stop{background:#ffe1dc}
+.nb-final{margin:18px auto;max-width:600px;text-align:left}.nb-final .say{margin:6px 0 8px}.nb-final small{color:#6b5a3e}.best{font-weight:700}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media (max-width:640px){.opts{grid-template-columns:minmax(0,1fr)}}
 .opt{min-height:60px;text-align:left;border-radius:14px;border:3px solid var(--ink);background:var(--paper);font-size:20px;font-weight:700;padding:10px 14px;display:flex;gap:10px;align-items:center;overflow-wrap:anywhere;box-shadow:0 4px 0 var(--ink)}
@@ -160,7 +161,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const KEY='grammarMysteries';
 let S={grade:null,done:{},prog:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object')S={...S,...s}}catch(e){}
-if(!S.done||typeof S.done!=='object')S.done={};if(!S.prog||typeof S.prog!=='object')S.prog={};
+if(!S.done||typeof S.done!=='object')S.done={};if(!S.prog||typeof S.prog!=='object')S.prog={};if(!S.last||typeof S.last!=='object')S.last={}; // S.last = most recent finished attempt per case/round; S.done keeps the best
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const G=id=>DATA.find(g=>g.id===id);
 const isCase=g=>!!g.cases;
@@ -174,7 +175,33 @@ let run=null;
 let speaking=false;
 function stopSpeech(){try{speechSynthesis.cancel()}catch(e){}speaking=false;paintSay()}
 function speak(text){stopSpeech();try{const u=new SpeechSynthesisUtterance(text);u.rate=.92;u.onend=u.onerror=()=>{speaking=false;paintSay()};speaking=true;paintSay();speechSynthesis.speak(u)}catch(e){speaking=false;paintSay()}}
-function paintSay(){const b=$('sayBtn'),x=$('stopBtn');if(!b)return;x.hidden=!speaking}
+function paintSay(){document.querySelectorAll('.sbtn.stop').forEach(x=>x.hidden=!speaking)}
+/* Read choices so kids can HEAR the difference: when choices sound alike, describe capitals, marks and spelling (never which one is right) */
+const MARK={'.':'period',',':'comma','?':'question mark','!':'exclamation point','"':'quotation mark','“':'opening quotation mark','”':'closing quotation mark',':':'colon',';':'semicolon','-':'hyphen','–':'dash','—':'dash','(':'open parenthesis',')':'close parenthesis','…':'dot dot dot'};
+const normO=o=>String(o).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
+const toks=o=>String(o).match(/[A-Za-z0-9’']+|[^\sA-Za-z0-9’']/g)||[];
+const wordsOf=o=>toks(o).filter(t=>/[A-Za-z0-9]/.test(t));
+function editDist(a,b){const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
+const SOUNDALIKE=/^(there|their|theyre|to|too|two|your|youre|its|hear|here|whos|whose|no|know|new|knew|right|write|by|buy|bye|for|four|one|won|ate|eight|sea|see|be|bee|blue|blew|flour|flower|meet|meat|week|weak|wait|weight|pair|pear|road|rode|tail|tale|then|than|accept|except|affect|effect|lose|loose)$/;
+const say1=w=>w.replace(/[’']/g,' apostrophe ').replace(/\s+/g,' ').trim();
+function caseWord(w){const L=w.replace(/[^A-Za-z]/g,'');if(!L)return '';if(L===L.toLowerCase())return 'lowercase '+L[0].toLowerCase();if(L[0]===L[0].toUpperCase()&&L.slice(1)===L.slice(1).toLowerCase())return 'capital '+L[0];return [...L].map(c=>c===c.toUpperCase()?'capital '+c:'lowercase '+c).join(', ')}
+function describeOpts(opts){
+  const O=opts.map(String);if(O.length<2)return null;
+  const sameSound=new Set(O.map(normO)).size===1&&new Set(O).size>1;
+  if(sameSound){
+    const W=O.map(wordsOf);const anyEnd=O.some(o=>/[.?!]\W*$/.test(o.trim()));
+    return O.map((o,oi)=>{const out=[];let wi=0;const tk=toks(o);
+      tk.forEach(t=>{if(/[A-Za-z0-9]/.test(t)){const differs=W.some(ws=>ws[wi]!==undefined&&ws[wi]!==t&&ws[wi].toLowerCase()===t.toLowerCase());if(wi===0||differs){const c=caseWord(t);if(c)out.push(c+',')}out.push(say1(t));wi++}else if(MARK[t])out.push(MARK[t]+(t===','?'':''));else if(t==='’'||t==="'")out.push('apostrophe')});
+      if(anyEnd&&tk.length&&/[A-Za-z0-9]/.test(tk[tk.length-1]))out.push('no end mark');
+      return out.join(' ').replace(/ ,/g,',')});
+  }
+  const W=O.map(o=>wordsOf(o).map(w=>w.toLowerCase().replace(/[’']/g,'')));
+  if(W.every(w=>w.length===W[0].length)){
+    const spellAt=new Set();W[0].forEach((_,i)=>{const col=W.map(w=>w[i]);const D=[...new Set(col)];if(D.length>1&&D.every(a=>D.every(b=>a===b||(SOUNDALIKE.test(a)&&SOUNDALIKE.test(b))||(a.length>=4&&b.length>=4&&a+'s'!==b&&b+'s'!==a&&editDist(a,b)<=2))))spellAt.add(i)});
+    if(spellAt.size)return O.map(o=>{let wi=0;return toks(o).map(t=>{if(/[A-Za-z0-9]/.test(t)){const r=say1(t)+(spellAt.has(wi)?', spelled '+[...t.replace(/[’']/g,"'")].map(c=>c==="'"?'apostrophe':c.toLowerCase()).join(' ')+',':'');wi++;return r}return MARK[t]&&t!=='.'&&t!==','?MARK[t]:''}).join(' ').replace(/\s+/g,' ').replace(/ ,/g,',').trim()});
+  }
+  return null}
+function optsSpeech(opts){const d=describeOpts(opts);return 'Choices. '+opts.map((o,i)=>'Choice '+LET[i]+': '+(d?d[i]:(MARK[String(o)]||String(o).replace(/___/g,'blank')))).join('. ')+'.'}
 const plain=s=>String(s).replace(/___/g,'blank').replace(/\b([A-Z]{2,}(?:\s+[A-Z]{2,})*)\b/g,m=>m.toLowerCase());
 
 /* ---------- office ---------- */
@@ -186,16 +213,16 @@ function office(){
   if(g){
     const U=unitsOf(g);
     if(isCase(g)){
-      h+=`<section class="sec" id="pick"><h2>2. Pick a case · ${esc(g.name)}</h2><p class="hint">Ten cases, ten questions each. Every right answer puts a clue in Carlton's notebook.</p><div class="cases">${U.map((c,i)=>{const k=ukey(g,i),d=S.done[k],p=progOf(k);const st=p?`<span class="st prog">In progress: ${p.res.length} of 10 answered</span>`:d?`<span class="st solved">✔ Solved · ${d.found} of 10 clues found</span>`:`<span class="st">New case</span>`;
+      h+=`<section class="sec" id="pick"><h2>2. Pick a case · ${esc(g.name)}</h2><p class="hint">Ten cases, ten questions each. Every right answer puts a clue in Carlton's notebook.</p><div class="cases">${U.map((c,i)=>{const k=ukey(g,i),d=S.done[k],p=progOf(k);const st=p?`<span class="st prog">In progress: ${p.res.length} of 10 answered</span>`:d?`<span class="st solved">✔ Solved · ${S.last[k]?`last time ${S.last[k].right} of 10 clues · `:''}best ${d.found} of 10</span>`:`<span class="st">New case</span>`;
         return `<button class="case" data-u="${i}"><span class="pic" aria-hidden="true">${placeSVG(c.loc)}</span><span class="cb"><span class="num">Case ${i+1} of 10</span><b>${esc(c.title)}</b><span class="place">📍 ${esc(PLACES[c.loc].name)}</span>${st}</span></button>`}).join('')}</div><p class="stdnote">Standards: ${esc(g.std)}</p></section>`;
     }else{
-      h+=`<section class="sec" id="pick"><h2>2. Pick a round · ${esc(g.name)}</h2><p class="hint">Ten rounds, ten mixed grammar questions each.</p><div class="rounds">${U.map((r,i)=>{const k=ukey(g,i),d=S.done[k],p=progOf(k);const st=p?`<span class="st prog" style="color:#8a5a00">In progress: ${p.res.length} of 10</span>`:d?`<span class="st" style="color:var(--ok)">✔ Best: ${d.best} of 10</span>`:`<span class="st">Not started</span>`;
+      h+=`<section class="sec" id="pick"><h2>2. Pick a round · ${esc(g.name)}</h2><p class="hint">Ten rounds, ten mixed grammar questions each.</p><div class="rounds">${U.map((r,i)=>{const k=ukey(g,i),d=S.done[k],p=progOf(k);const st=p?`<span class="st prog" style="color:#8a5a00">In progress: ${p.res.length} of 10</span>`:d?`<span class="st" style="color:var(--ok)">✔ ${S.last[k]?`Last: ${S.last[k].right} · `:''}Best: ${d.best} of 10</span>`:`<span class="st">Not started</span>`;
         return `<button class="round" data-u="${i}"><b>${esc(r.title)}</b><span>10 questions</span>${st}</button>`}).join('')}</div><p class="stdnote">Standards: ${esc(g.std)}</p></section>`;
     }
   }
   $('app').innerHTML=h;
   $('grades').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;S.grade=b.dataset.g;save();office();const p=$('pick');if(p)p.scrollIntoView({behavior:'smooth',block:'start'})};
-  const pk=$('pick');if(pk)pk.onclick=e=>{const b=e.target.closest('[data-u]');if(b)startUnit(g,+b.dataset.u)};
+  const pk=$('pick');if(pk)pk.onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;const i=+b.dataset.u,k=ukey(g,i);if(!progOf(k)&&S.done[k])showResult(g,i);else startUnit(g,i)};
 }
 function progOf(k){const p=S.prog[k];return p&&Array.isArray(p.res)&&p.res.length&&p.res.length<10&&Array.isArray(p.opts)?p:null}
 
@@ -204,8 +231,9 @@ function startUnit(g,ui){
   const k=ukey(g,ui),u=unitsOf(g)[ui];const p=progOf(k);
   const resumed=!!p;
   const opts=resumed&&p.opts.length===10?p.opts:u.qs.map(q=>shuffle(q[1]));
-  run={g,ui,k,u,opts,res:resumed?p.res.slice():[],q:resumed?p.res.length:0,picked:null,resumed,backAt:resumed?p.res.length:-1};
-  if(!resumed){S.prog[k]={opts,res:[]};save()}
+  const aid=(resumed&&p.aid)||(Date.now().toString(36)+Math.random().toString(36).slice(2,7));
+  run={g,ui,k,u,opts,aid,res:resumed?p.res.slice():[],q:resumed?p.res.length:0,picked:null,resumed,backAt:resumed?p.res.length:-1};
+  if(!resumed||!p.aid){S.prog[k]={opts,res:run.res.slice(),aid};save()}
   renderUnit();scrollTo({top:0});
 }
 function sentHTML(s,under){if(!under)return esc(s).replace(/___/g,'<span aria-label="blank">_____</span>');return esc(s).replace(/\b([A-Z]{2,}(?:\s+[A-Z]{2,})*)\b/g,(m,_,off,str)=>{let t=m.toLowerCase();if(off===0||/[.!?]\s*$/.test(str.slice(0,off)))t=t[0].toUpperCase()+t.slice(1);if(m==='I')t='I';return `<u>${t}</u>`}).replace(/___/g,'<span aria-label="blank">_____</span>')}
@@ -215,7 +243,7 @@ function renderUnit(){
   const n=run.q,q=u.qs[n],[prompt,sent]=q[0].split('|');const under=/underlined/i.test(prompt);const opts=run.opts[n];
   const label=caseMode?`Case ${ui+1} of 10`:`${u.title} of 10`;
   let h=`<div class="crumb"><button class="back" id="backBtn">‹ ${caseMode?"Back to Carlton's office":'Back to rounds'}</button><span class="chip">${esc(g.name)}</span><span class="chip g">${esc(label)}</span></div>`;
-  if(caseMode){h+=`<div class="scene">${placeSVG(u.loc)}<span class="cap">📍 ${esc(PLACES[u.loc].name)}, Heber Springs</span></div><h1 class="ctitle">${esc(u.title)}</h1><div class="setup">${carltonSVG('carlton','head')}<p>${esc(u.setup)}</p></div>`}
+  if(caseMode){h+=`<div class="scene">${placeSVG(u.loc)}<span class="cap">📍 ${esc(PLACES[u.loc].name)}, Heber Springs</span></div><h1 class="ctitle">${esc(u.title)}</h1><div class="setup">${carltonSVG('carlton','head')}<div><p>${esc(u.setup)}</p><div class="say"><button class="sbtn" id="saySetup">🔊 Read the case</button><button class="sbtn stop" hidden>⏹ Stop reading</button></div></div></div>`}
   else h+=`<h1 class="ctitle">${esc(g.name)} · ${esc(u.title)}</h1>`;
   h+=`<div class="${caseMode?'layout':''}"><div class="qcard" id="qcard">
     <div class="qtop"><span class="qn" id="qn">Question ${n+1} of 10</span><span class="dots" aria-hidden="true">${u.qs.map((_,i)=>`<i class="${i<run.res.length?(run.res[i]?'ok':'bad'):i===n?'cur':''}"></i>`).join('')}</span></div>
@@ -224,15 +252,18 @@ function renderUnit(){
     <div class="say"><button class="sbtn" id="sayBtn">🔊 Read aloud</button><button class="sbtn stop" id="stopBtn" hidden>⏹ Stop reading</button></div>
     <div class="opts" id="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="l" aria-hidden="true">${LET[i]}</span><span>${esc(o)}</span></button>`).join('')}</div>
     <div id="fbBox"></div></div>`;
-  if(caseMode)h+=`<aside class="nb" aria-label="Carlton's notebook"><h3>📓 Carlton's notebook</h3><div class="count" id="nbCount"></div><ol id="nbList"></ol></aside>`;
+  if(caseMode)h+=`<aside class="nb" aria-label="Carlton's notebook"><h3>📓 Carlton's notebook</h3><div class="count" id="nbCount"></div><div class="say"><button class="sbtn" id="sayNb">🔊 Read the notebook</button><button class="sbtn stop" hidden>⏹ Stop reading</button></div><ol id="nbList"></ol></aside>`;
   h+=`</div>`;
   $('app').innerHTML=h;
   if(caseMode)paintNotebook();
   $('backBtn').onclick=office;
   if($('overBtn'))$('overBtn').onclick=()=>{delete S.prog[run.k];save();startUnit(run.g,run.ui)};
   const dot=s=>/[.?!]$/.test(s.trim())?s.trim()+' ':s.trim()+'. ';
-  $('sayBtn').onclick=()=>speak(dot(plain(prompt))+(sent?dot(under?plain(sent):sent.replace(/___/g,'blank')):'')+'Choices: '+opts.map((o,i)=>LET[i]+': '+String(o).replace(/___/g,'blank')).join('. ')+'.');
-  $('stopBtn').onclick=stopSpeech;
+  const underWords=under&&sent?(sent.match(/\b[A-Z]{2,}(?:\s+[A-Z]{2,})*\b/g)||[]).map(w=>w.toLowerCase()):[];
+  $('sayBtn').onclick=()=>speak(dot(plain(prompt))+(sent?dot(under?plain(sent):sent.replace(/___/g,'blank')):'')+(underWords.length?'Underlined: '+underWords.join(', ')+'. ':'')+optsSpeech(opts));
+  if($('saySetup'))$('saySetup').onclick=()=>speak(u.title+'. '+u.setup);
+  if($('sayNb'))$('sayNb').onclick=()=>{const got=run.res.length;speak("Carlton's notebook. "+(got?u.clues.slice(0,got).map((c,i)=>'Clue '+(i+1)+': '+c).join(' '):'No clues yet. Answer a question to find the first clue.'))};
+  document.querySelectorAll('.sbtn.stop').forEach(b=>b.onclick=stopSpeech);
   $('opts').onclick=e=>{const b=e.target.closest('.opt');if(b&&run.picked===null)answer(+b.dataset.i)};
   const pr=$('prompt');if(pr)pr.focus({preventScroll:true});
 }
@@ -247,8 +278,7 @@ function answer(i){
   const n=run.q,q=run.u.qs[n],opts=run.opts[n],correct=q[1][0],ok=opts[i]===correct;
   run.picked=i;run.res.push(ok);
   const caseMode=isCase(run.g);
-  if(run.res.length<10){S.prog[run.k]={opts:run.opts,res:run.res.slice()}}else delete S.prog[run.k];
-  save();
+  if(run.res.length<10){S.prog[run.k]={opts:run.opts,res:run.res.slice(),aid:run.aid};save()}else recordDone(run); // the 10th answer saves the finished result right away
   document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(opts[j]===correct)b.classList.add('right');else if(j===i)b.classList.add('wrong')});
   const dots=document.querySelectorAll('.dots i');if(dots[n]){dots[n].className=ok?'ok':'bad'}
   const clue=caseMode?run.u.clues[n]:'';
@@ -259,26 +289,38 @@ function answer(i){
   $('nextBtn').focus({preventScroll:true});
   $('fbBox').scrollIntoView({block:'nearest',behavior:'smooth'});
 }
+function recordDone(r){const k=r.k,right=r.res.filter(Boolean).length;
+  if(!(S.last[k]&&S.last[k].aid===r.aid)){ // the same attempt is never counted twice
+    const d=S.done[k];S.done[k]=isCase(r.g)?{found:Math.max(right,d&&d.found||0)}:{best:Math.max(right,d&&d.best||0)};
+    S.last[k]={aid:r.aid,res:r.res.slice(),right,at:Date.now()}}
+  delete S.prog[k];save()}
+function showResult(g,ui){const k=ukey(g,ui),L=S.last[k];run={g,ui,k,u:unitsOf(g)[ui],res:L?L.res.slice():null,aid:L&&L.aid,picked:0};finish()}
 function finish(){
   stopSpeech();
-  const {g,u,ui,k}=run;const right=run.res.filter(Boolean).length;const caseMode=isCase(g);
+  const {g,u,ui,k}=run;const caseMode=isCase(g);
+  if(run.res&&run.res.length===10)recordDone(run); // safe to call again: it checks the attempt id
+  const L=S.last[k],d=S.done[k]||{};const res=L?L.res:null;const right=L?L.right:(caseMode?d.found:d.best)||0;const best=caseMode?d.found:d.best;
   const units=unitsOf(g);const hasNext=ui+1<units.length;
-  if(caseMode){const d=S.done[k];S.done[k]={found:Math.max(right,d?d.found:0)}}else{const d=S.done[k];S.done[k]={best:Math.max(right,d?d.best:0)}}
-  delete S.prog[k];save();
+  const when=L?new Date(L.at).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'';
+  const nbHTML=caseMode?`<aside class="nb nb-final" aria-label="Carlton's notebook"><h3>📓 Carlton's notebook</h3><div class="say"><button class="sbtn" id="sayNb">🔊 Read the notebook</button><button class="sbtn stop" hidden>⏹ Stop reading</button></div><ol>${u.clues.map((c,i)=>`<li class="${res&&!res[i]?'miss':''}">${esc(c)}${res&&!res[i]?' <small>(Carlton spotted this one)</small>':''}</li>`).join('')}</ol></aside>`:'';
   let h=`<div class="crumb"><button class="back" id="backBtn">‹ ${caseMode?"Back to Carlton's office":'Back to rounds'}</button><span class="chip">${esc(g.name)}</span><span class="chip g">${caseMode?`Case ${ui+1} of 10`:esc(u.title)+' of 10'}</span></div>`;
   if(caseMode){
     h+=`<div class="scene solved-scene">${placeSVG(u.loc)}<span class="cap">📍 ${esc(PLACES[u.loc].name)}, Heber Springs</span></div>
     <section class="solved" aria-live="polite">${carltonSVG('carlton')}<div class="stamp">CASE SOLVED</div><h2>${esc(u.title)}</h2>
-    <p>The clues in Carlton's notebook add up. Here's what happened:</p><div class="sol">${esc(u.solve)}</div>
-    <p><b>You found ${right} of 10 clues yourself.</b> ${right===10?'A perfect investigation! Carlton is tipping his hat to you.':right>=7?'Sharp detective work!':'Every detective improves with practice. Try this case again any time.'}</p>
-    <div class="row"><button class="btn" id="againBtn">Try this case again</button>${hasNext?`<button class="btn main" id="nextUnit">Next case ›</button>`:''}<button class="btn" id="officeBtn">Back to the office</button></div></section>`;
+    <p>The clues in Carlton's notebook add up. Here's what happened:</p><div class="say"><button class="sbtn" id="saySol">🔊 Read the solution</button><button class="sbtn stop" hidden>⏹ Stop reading</button></div><div class="sol">${esc(u.solve)}</div>
+    <p><b>${L?`You found ${right} of 10 clues yourself${when?` (${when})`:''}.`:`Solved earlier. Best: ${best} of 10 clues.`}</b> ${L?(right===10?'A perfect investigation! Carlton is tipping his hat to you.':right>=7?'Sharp detective work!':'Every detective improves with practice. Try this case again any time.'):''}${L&&best>right?` Your best on this case: ${best} of 10.`:''}</p>
+    ${nbHTML}
+    <div class="row"><button class="btn" id="againBtn">Play this case again</button>${hasNext?`<button class="btn main" id="nextUnit">Next case ›</button>`:''}<button class="btn" id="officeBtn">Back to the office</button></div></section>`;
   }else{
-    h+=`<section class="solved" aria-live="polite"><h2>${esc(g.name)} · ${esc(u.title)} complete</h2><div class="score">${right} / 10</div><p>${right===10?'Perfect round!':right>=8?'Great work!':right>=6?'Nice job. A little more practice and you\'ve got it.':'Keep practicing. Try the round again and see how much you improve.'}</p>
-    <div class="row"><button class="btn" id="againBtn">Try this round again</button>${hasNext?`<button class="btn main" id="nextUnit">Next round ›</button>`:''}<button class="btn" id="officeBtn">Back to rounds</button></div></section>`;
+    h+=`<section class="solved" aria-live="polite"><h2>${esc(g.name)} · ${esc(u.title)} complete</h2><div class="score">${right} / 10</div><p>${L?'':'(Finished earlier.) '}${right===10?'Perfect round!':right>=8?'Great work!':right>=6?'Nice job. A little more practice and you\'ve got it.':'Keep practicing. Try the round again and see how much you improve.'}</p><p class="best">Most recent: ${right} of 10${when?` (${when})`:''} · Best: ${best||right} of 10</p>
+    <div class="row"><button class="btn" id="againBtn">Play this round again</button>${hasNext?`<button class="btn main" id="nextUnit">Next round ›</button>`:''}<button class="btn" id="officeBtn">Back to rounds</button></div></section>`;
   }
   $('app').innerHTML=h;scrollTo({top:0});
   $('backBtn').onclick=$('officeBtn').onclick=office;
-  $('againBtn').onclick=()=>startUnit(g,ui);
+  $('againBtn').onclick=()=>{delete S.prog[k];save();startUnit(g,ui)}; // replay is an explicit choice
+  if($('saySol'))$('saySol').onclick=()=>speak(u.title+'. Case solved. '+u.solve);
+  if($('sayNb'))$('sayNb').onclick=()=>speak("Carlton's notebook. "+u.clues.map((c,i)=>'Clue '+(i+1)+': '+c).join(' ')+(res?' You found '+right+' of 10 clues yourself.':''));
+  document.querySelectorAll('.solved .sbtn.stop').forEach(b=>b.onclick=stopSpeech);
   if($('nextUnit'))$('nextUnit').onclick=()=>startUnit(g,ui+1);
   const s=document.querySelector('.solved h2');if(s){s.tabIndex=-1;s.focus({preventScroll:true})}
 }
