@@ -154,6 +154,23 @@ button.bsk:hover svg,.bsk:focus-visible svg{transform:translateY(-4px)}
 .chip i{font-style:normal;color:#8a83a8;font-size:11px}
 .chip.on{background:#ffd21f;transform:scale(1.12)}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mr-area{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:14px;align-items:start}
+.mr-side h4{margin:0 0 8px;font:900 19px Nunito,Verdana,serif}
+.mr-tray{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:sticky;top:70px}
+.mr-part{border:3px solid var(--pc);border-radius:12px;background:#fff;padding:4px;display:flex;flex-direction:column;align-items:center;gap:2px;font:800 14px/1.1 Nunito,Verdana,serif;color:#2b2140;min-height:92px;touch-action:none;cursor:grab;text-align:center}
+.mr-part svg{width:100%;height:56px}.mr-part:active{transform:scale(.96)}
+.mr-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:52px;background:var(--page);border-radius:12px;padding:6px 10px;margin-bottom:8px;font:800 16px Nunito,Verdana,serif}
+.mr-tools .btn.sm{min-height:44px}.mr-tip{color:var(--soft);font-weight:700}.mr-ang{color:var(--soft)}
+.mr-boardWrap{position:relative}.mr-board{border:5px solid #2b2140;border-radius:14px;overflow:hidden;background:#fff}
+.mr-svg{width:100%;height:auto;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+.mr-pc{cursor:grab;outline:none}.mr-pc:focus-visible{filter:drop-shadow(0 0 6px #2563eb)}
+.mr-boardWrap.trash .mr-board{border-color:#dc2626;box-shadow:0 0 0 4px #fecaca}.mr-boardWrap.trash::after{content:'🗑 Drop here to remove';position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#dc2626;color:#fff;font:900 18px Nunito,Verdana,serif;padding:6px 14px;border-radius:999px;pointer-events:none}
+.mr-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.mr-drop{font:900 24px Nunito,Verdana,serif;min-height:68px;padding:6px 26px;border-radius:999px;border:4px solid #2b2140;background:#3b82f6;color:#fff;box-shadow:0 6px 0 #1e3a8a}.mr-drop:active{transform:translateY(4px);box-shadow:0 2px 0 #1e3a8a}
+.mr-rep{font:800 16px Nunito,Verdana,serif;display:inline-flex;align-items:center;gap:6px}.mr-rep input{width:24px;height:24px}
+.mr-confirm{margin-top:8px;background:#fff4f4;border:3px solid #b91c1c;border-radius:12px;padding:10px 12px}.mr-confirm p{margin:0 0 8px;font:800 17px Nunito,Verdana,serif}.mr-confirm .btn{margin-right:6px}
+@media (max-width:760px){.mr-area{grid-template-columns:1fr}.mr-tray{grid-template-columns:repeat(5,minmax(0,1fr));position:static}.mr-part{min-height:78px;font-size:12px}.mr-part svg{height:40px}.mr-drop{width:100%}}
+@media (max-width:460px){.mr-tray{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .sm-pick h4,.sm-h{margin:12px 0 8px;font:900 19px Nunito,Verdana,serif}.sm-pick h4 small{font-weight:700;color:var(--soft);font-size:15px}
 .sm-bgs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 .sm-bg{border:3px solid #2b2140;border-radius:12px;background:#fff;padding:4px;display:flex;flex-direction:column;gap:3px;font:800 14px/1.1 Nunito,Verdana,serif;color:#2b2140}
@@ -1305,7 +1322,38 @@ const SM_BOOK={id:'b-stop',grade:'4',basket:3,title:'Frame by Frame: The Secret 
   {t:'Now you can be the director. In the basket, you will pick a place, add characters, and snap one picture at a time. Move things just a little between each picture. When you press play, watch your story come to life. Remember the secret: tiny moves, lots of frames, and lots of patience!'}]};
 
 
-const ALL=BOOKS.concat([BABE_BOOK,ELEC_BOOK,SM_BOOK]),BYID=Object.fromEntries(ALL.map(b=>[b.id,b]));
+/* ---------- basket 4: gravity book (cartoon-realistic pictures with shading) ---------- */
+const GVPIC=(()=>{
+const OL='stroke="#2b2140" stroke-width="3" stroke-linejoin="round"';
+const T=(x,y,t,sz=30)=>`<text x="${x}" y="${y}" font-size="${sz}" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" fill="#2b2140" stroke="#fff" stroke-width="7" paint-order="stroke">${t}</text>`;
+const sky=(id,top,bot)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bot}"/></linearGradient>`;
+const ball=(id,c1,c2)=>`<radialGradient id="${id}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient>`;
+const kid=(x,y,s,skin,shirt,hair,armUp)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cy="118" rx="34" ry="7" fill="#000" opacity=".15"/><path d="M-14 40 L-18 112 M14 40 L18 112" stroke="#2f4a7a" stroke-width="16" stroke-linecap="round"/><path d="M-24 112 h14 M10 112 h14" stroke="#2b2140" stroke-width="10" stroke-linecap="round"/><rect x="-26" y="-14" width="52" height="62" rx="16" fill="${shirt}" ${OL}/><path d="M-24 0 Q-40 24 -36 46" stroke="${skin}" stroke-width="12" fill="none" stroke-linecap="round"/><path d="${armUp?'M24 0 Q44 -26 40 -56':'M24 0 Q40 24 36 46'}" stroke="${skin}" stroke-width="12" fill="none" stroke-linecap="round"/><circle cy="-40" r="30" fill="${skin}" ${OL}/><path d="M-30 -46 Q-28 -76 0 -74 Q28 -76 30 -46 Q16 -58 -30 -46Z" fill="${hair}"/><circle cx="-10" cy="-40" r="3.5" fill="#222"/><circle cx="10" cy="-40" r="3.5" fill="#222"/><path d="M-10 -26 q10 9 20 0" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/><ellipse cx="-17" cy="-31" rx="5" ry="3" fill="#f28b82" opacity=".5"/><ellipse cx="17" cy="-31" rx="5" ry="3" fill="#f28b82" opacity=".5"/></g>`;
+return{
+ cover:`<defs>${sky('gcSky','#3b2f7a','#7aa8ff')}${ball('gcM1','#5cc8ff','#0b5fa5')}${ball('gcM2','#ff8a8a','#b3122b')}${ball('gcM3','#ffe680','#c48a00')}</defs><rect width="300" height="400" fill="url(#gcSky)"/>${[[40,40],[250,70],[90,110],[200,30],[150,90]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#fff" opacity=".8"/>`).join('')}<g transform="translate(0 120)"><path d="M40 120 L190 160" stroke="#ef4444" stroke-width="22" stroke-linecap="round"/><path d="M40 114 L190 154" stroke="#ffb4b4" stroke-width="5" stroke-linecap="round"/><path d="M250 190 L100 240" stroke="#2f9e44" stroke-width="22" stroke-linecap="round"/><path d="M250 184 L100 234" stroke="#a6f0b5" stroke-width="5" stroke-linecap="round"/><path d="M60 270 L200 300" stroke="#2f80ed" stroke-width="22" stroke-linecap="round" opacity=".6"/><path d="M188 150 Q260 150 250 186" fill="none" stroke="#f59e0b" stroke-width="20" stroke-linecap="round"/><path d="M102 238 Q30 250 60 270" fill="none" stroke="#8b5cf6" stroke-width="20" stroke-linecap="round"/><circle cx="96" cy="128" r="12" fill="url(#gcM1)" stroke="#123" stroke-width="1.5"/><circle cx="170" cy="215" r="12" fill="url(#gcM2)" stroke="#123" stroke-width="1.5"/><circle cx="130" cy="280" r="12" fill="url(#gcM3)" stroke="#123" stroke-width="1.5"/><path d="M96 100 v-14 M90 92 l6 -6 6 6" stroke="#fff" stroke-width="3" fill="none" opacity=".0"/></g>`,
+ p1:`<svg viewBox="0 0 800 500" role="img" aria-label="A girl tosses a ball up in the backyard, and it curves back down to the ground"><defs>${sky('g1s','#8fd3ff','#e6f6ff')}${ball('g1b','#ff9a6b','#c2410c')}<linearGradient id="g1g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ad46a"/><stop offset="1" stop-color="#4f9e3c"/></linearGradient></defs><rect width="800" height="500" fill="url(#g1s)"/><ellipse cx="160" cy="90" rx="80" ry="26" fill="#fff" opacity=".9"/><path d="M0 360 Q400 330 800 360 V500 H0Z" fill="url(#g1g)"/>${[...Array(9)].map((_,i)=>`<rect x="${470+i*36}" y="250" width="14" height="110" rx="4" fill="#f4e4c8" stroke="#a78b62" stroke-width="2"/>`).join('')}<path d="M470 280 H800 M470 330 H800" stroke="#d9c49e" stroke-width="8"/>${kid(260,250,1.1,'#c68642','#8b5cf6','#2b1a0e',1)}<path d="M305 170 Q420 -10 560 300" fill="none" stroke="#2b2140" stroke-width="3" stroke-dasharray="10 10" opacity=".55"/><path d="M548 280 l12 22 8 -24" fill="none" stroke="#2b2140" stroke-width="3" opacity=".55"/><circle cx="425" cy="70" r="24" fill="url(#g1b)" stroke="#7a2a0a" stroke-width="2"/><path d="M405 62 q20 -14 40 0" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/><ellipse cx="560" cy="350" rx="26" ry="6" fill="#000" opacity=".12"/>${T(560,460,'What goes up comes back down!')}</svg>`,
+ p3:`<svg viewBox="0 0 800 500" role="img" aria-label="The Earth with people standing all around it, all pulled toward the center"><defs><radialGradient id="g3e" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#9bd7ff"/><stop offset=".55" stop-color="#2f7fd1"/><stop offset="1" stop-color="#123f7a"/></radialGradient><radialGradient id="g3sp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1b1b4a"/><stop offset="1" stop-color="#05051a"/></radialGradient></defs><rect width="800" height="500" fill="url(#g3sp)"/>${[...Array(40)].map((_,i)=>`<circle cx="${(i*137)%800}" cy="${(i*71)%500}" r="${i%3?1.2:2}" fill="#fff" opacity=".7"/>`).join('')}<circle cx="400" cy="250" r="160" fill="url(#g3e)"/><path d="M300 170 q40 -30 90 -10 q30 30 -10 60 q-40 20 -70 -10z M430 300 q50 -20 80 10 q10 40 -40 50 q-50 0 -40 -60z M440 140 q40 -10 60 20 q-20 20 -50 10z" fill="#5cb85c" opacity=".9"/><circle cx="400" cy="250" r="160" fill="none" stroke="#bfe6ff" stroke-width="6" opacity=".35"/>${[[0,'#e2433b'],[90,'#f59e0b'],[180,'#2f9e44'],[270,'#8b5cf6']].map(([a,c])=>`<g transform="rotate(${a} 400 250)"><g transform="translate(400 52)"><circle cy="-6" r="12" fill="#f1c27d" stroke="#2b2140" stroke-width="2"/><rect x="-10" y="6" width="20" height="24" rx="6" fill="${c}" stroke="#2b2140" stroke-width="2"/><path d="M-5 30 v12 M5 30 v12" stroke="#2b2140" stroke-width="5"/></g><path d="M400 110 v40" stroke="#ffd21f" stroke-width="5"/><path d="M392 140 l8 12 8 -12" fill="none" stroke="#ffd21f" stroke-width="5"/></g>`).join('')}${T(400,470,'Gravity pulls everything toward the center of the Earth')}</svg>`,
+ p5:`<svg viewBox="0 0 800 500" role="img" aria-label="An astronaut leaping high on the gray surface of the Moon, with the Earth in the black sky"><defs><radialGradient id="g5m" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#d9d9d9"/><stop offset="1" stop-color="#8a8a8a"/></radialGradient><radialGradient id="g5e" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#9bd7ff"/><stop offset="1" stop-color="#1c5fa8"/></radialGradient><radialGradient id="g5v" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#ffe38a"/><stop offset="1" stop-color="#b8860b"/></radialGradient></defs><rect width="800" height="500" fill="#05051a"/>${[...Array(30)].map((_,i)=>`<circle cx="${(i*151)%800}" cy="${(i*53)%300}" r="1.4" fill="#fff" opacity=".8"/>`).join('')}<circle cx="650" cy="90" r="50" fill="url(#g5e)"/><path d="M620 70 q20 -10 40 5 q-10 25 -35 15z" fill="#5cb85c"/><path d="M0 380 Q200 340 400 370 T800 360 V500 H0Z" fill="url(#g5m)"/>${[[120,420,40],[520,440,30],[680,410,22]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.3}" fill="#7a7a7a"/><ellipse cx="${x}" cy="${y-2}" rx="${r*.8}" ry="${r*.22}" fill="#9a9a9a"/>`).join('')}<g transform="translate(330 170) rotate(-12)"><ellipse cy="226" rx="40" ry="8" fill="#000" opacity="0"/><rect x="-34" y="-10" width="68" height="80" rx="22" fill="#f2f2f2" stroke="#2b2140" stroke-width="3"/><rect x="-50" y="0" width="22" height="50" rx="8" fill="#d0d0d0" stroke="#2b2140" stroke-width="3"/><circle cy="-36" r="34" fill="#f2f2f2" stroke="#2b2140" stroke-width="3"/><ellipse cy="-36" rx="24" ry="20" fill="url(#g5v)" stroke="#2b2140" stroke-width="2"/><path d="M-16 -44 q8 -8 18 -4" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/><path d="M-30 20 Q-60 0 -66 -24 M30 20 Q60 -6 70 -30" stroke="#f2f2f2" stroke-width="16" stroke-linecap="round" fill="none"/><path d="M-16 68 L-30 120 M16 68 L40 112" stroke="#f2f2f2" stroke-width="18" stroke-linecap="round"/><path d="M-16 68 L-30 120 M16 68 L40 112" stroke="#2b2140" stroke-width="2" fill="none" opacity=".3"/><rect x="-12" y="14" width="24" height="12" rx="3" fill="#2f80ed"/></g><ellipse cx="350" cy="380" rx="40" ry="8" fill="#000" opacity=".3"/>${T(400,470,'The Moon\u2019s pull is weaker, so you can jump way higher!')}</svg>`,
+ p7:`<svg viewBox="0 0 800 500" role="img" aria-label="Two ramps side by side. The ball on the steep ramp rolls fast. The ball on the gentle ramp rolls slowly."><defs>${ball('g7a','#ff7b7b','#b3122b')}${ball('g7b','#7bd0ff','#0b5fa5')}<linearGradient id="g7w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8c48f"/><stop offset="1" stop-color="#b3864a"/></linearGradient></defs><rect width="800" height="500" fill="#fff3dc"/><rect y="400" width="800" height="100" fill="#d8b07a"/>${[...Array(10)].map((_,i)=>`<path d="M${i*90} 400 V500" stroke="#c49a62" stroke-width="3"/>`).join('')}<path d="M40 400 L40 110 L340 400Z" fill="url(#g7w)" stroke="#6b4423" stroke-width="4"/><path d="M440 400 L440 300 L780 400Z" fill="url(#g7w)" stroke="#6b4423" stroke-width="4"/><circle cx="150" cy="200" r="24" fill="url(#g7a)" stroke="#5a0a15" stroke-width="2"/><path d="M110 170 l-30 -28 M100 190 l-36 -18 M118 150 l-22 -34" stroke="#e2433b" stroke-width="5" stroke-linecap="round" opacity=".7"/><circle cx="560" cy="317" r="24" fill="url(#g7b)" stroke="#0a3a66" stroke-width="2"/><path d="M528 300 l-18 -6" stroke="#2f80ed" stroke-width="5" stroke-linecap="round" opacity=".6"/>${T(190,80,'Steep = FAST!',34)}${T(610,250,'Gentle = slow',34)}</svg>`,
+ p9:`<svg viewBox="0 0 800 500" role="img" aria-label="A roller coaster car speeding down from the tallest first hill"><defs>${sky('g9s','#ffb36b','#ffe7c2')}<linearGradient id="g9c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a5a"/><stop offset="1" stop-color="#b3122b"/></linearGradient></defs><rect width="800" height="500" fill="url(#g9s)"/><circle cx="660" cy="110" r="50" fill="#fff1a8" opacity=".9"/><rect y="430" width="800" height="70" fill="#6fbf4f"/><path d="M0 420 L80 380 Q180 60 260 80 Q330 110 380 330 Q430 420 500 300 Q560 200 620 300 Q680 400 800 380" fill="none" stroke="#2b2140" stroke-width="12"/><path d="M0 420 L80 380 Q180 60 260 80 Q330 110 380 330 Q430 420 500 300 Q560 200 620 300 Q680 400 800 380" fill="none" stroke="#e2433b" stroke-width="6"/>${[120,200,260,320,380,460,540,600,680].map((x,i)=>`<path d="M${x} ${[260,110,86,170,330,350,250,280,375][i]} V430" stroke="#8a5a2b" stroke-width="5"/>`).join('')}<g transform="translate(332 190) rotate(62)"><rect x="-40" y="-36" width="80" height="34" rx="10" fill="url(#g9c)" stroke="#2b2140" stroke-width="3"/><circle cx="-24" cy="0" r="9" fill="#2b2140"/><circle cx="24" cy="0" r="9" fill="#2b2140"/><circle cx="-14" cy="-46" r="11" fill="#f1c27d" stroke="#2b2140" stroke-width="2"/><circle cx="14" cy="-46" r="11" fill="#c68642" stroke="#2b2140" stroke-width="2"/><path d="M-22 -56 l-6 -14 M22 -56 l6 -14" stroke="#2b2140" stroke-width="3"/></g>${T(400,480,'Gravity pulls the coaster down the big first hill')}</svg>`,
+ p11:`<svg viewBox="0 0 800 500" role="img" aria-label="A colorful marble run with a hopper, a funnel, a spinning wheel and a catcher at the bottom"><defs>${ball('g11m','#7bd0ff','#0b5fa5')}</defs><rect width="800" height="500" fill="#f4f7fb"/>${[...Array(16)].map((_,i)=>`<path d="M${i*50} 0 V500" stroke="#e3e8f0" stroke-width="2"/>`).join('')}<path d="M130 40 L230 40 L195 100 L165 100Z" fill="#ef4444" stroke="#2b2140" stroke-width="3"/><path d="M180 110 L430 170" stroke="#2f9e44" stroke-width="24" stroke-linecap="round"/><path d="M180 104 L430 164" stroke="#a6f0b5" stroke-width="5"/><path d="M400 180 L520 180 L480 230 L440 230Z" fill="#f59e0b" stroke="#2b2140" stroke-width="3"/><path d="M460 240 L260 320" stroke="#2f80ed" stroke-width="30" stroke-linecap="round" opacity=".45"/><path d="M460 240 L260 320" stroke="#1d4ed8" stroke-width="2" opacity=".6"/><g transform="translate(360 262)">${[0,90,180,270].map((a,i)=>`<path d="M0 0 L0 -26 L16 -14Z" fill="${['#ef4444','#ffd21f','#2f9e44','#2f80ed'][i]}" stroke="#2b2140" stroke-width="2" transform="rotate(${a})"/>`).join('')}<circle r="4" fill="#2b2140"/></g><path d="M250 330 L560 420" stroke="#8b5cf6" stroke-width="24" stroke-linecap="round"/><path d="M560 400 h100 v40 h-100z" fill="#14b8a6" stroke="#2b2140" stroke-width="3"/><circle cx="330" cy="286" r="12" fill="url(#g11m)" stroke="#0a3a66" stroke-width="1.5"/>${T(400,480,'Build a path, and gravity does the rest!')}</svg>`};})();
+const GV_BOOK={id:'b-grav',grade:'4',basket:4,title:'Down It Goes! The Pull of Gravity',color:'#7c3aed',
+ coverSpec:{bg:'#ffffff',raw:GVPIC.cover},
+ pages:[
+  {h:'What Goes Up...',t:'Toss a ball up into the air as high as you can. What happens? It slows down, stops for just a moment, and then falls back down to the ground. It never keeps going up into the sky. Something is pulling it back down every single time. That something is called gravity.',pic:{raw:GVPIC.p1}},
+  {t:'Gravity is a pull. Every object in the universe pulls on every other object, but most things are too small for us to notice the pull. The Earth is so big that its pull is very strong. That is why your pencil falls when you drop it, why rain falls from the clouds, and why you don\u2019t float away when you jump.'},
+  {h:'Down Means Toward the Middle',t:'Gravity pulls everything toward the center of the Earth. That means "down" is a little different for everyone. A kid in Arkansas and a kid on the other side of the world both feel pulled toward the middle of the planet, so both of them have their feet on the ground.',pic:{raw:GVPIC.p3}},
+  {t:'Long ago, a scientist named Isaac Newton wondered why things always fall down. People like to tell a story about an apple falling from a tree while he was thinking. Newton figured out that the same pull that drops an apple also keeps the Moon traveling around the Earth. When you step on a scale, you are measuring how hard gravity pulls on you. That is your weight.'},
+  {h:'Weaker Pull, Higher Jumps',t:'The Moon is much smaller than the Earth, so its gravity is weaker. On the Moon, gravity pulls only about one-sixth as hard as it does here. Astronauts on the Moon could bounce and leap much higher than they could at home, and heavy things felt lighter.',pic:{raw:GVPIC.p5}},
+  {t:'Gravity does not just make things fall. It makes them speed up as they fall. A ball dropped from your knee lands gently. The same ball dropped from the top of a slide lands with a smack, because it had more time to speed up. The higher something starts, the faster it is going when it reaches the bottom.'},
+  {h:'Steep and Gentle',t:'When a ball rolls down a ramp, gravity pulls it down the slope. On a steep ramp, gravity pulls the ball along the ramp very strongly, so it rolls fast. On a gentle ramp, gravity\u2019s pull along the ramp is smaller, so the ball rolls slowly. If the ramp is flat, the ball slows down and stops.',pic:{raw:GVPIC.p7}},
+  {t:'Why does a rolling ball slow down and stop on flat ground? Friction! Friction is a rubbing force that works against moving things. Smooth plastic tracks have very little friction, so marbles roll a long way. Bumpy carpet has a lot of friction, so a marble stops quickly. A ball at the top of a ramp has stored energy, ready to turn into motion when gravity pulls it down.'},
+  {h:'Gravity Does the Work',t:'A roller coaster has no engine pushing it down the track. A chain pulls the cars up the first hill, and then gravity takes over. That is why the first hill is the tallest. The cars race down, zoom up the next smaller hill, and keep going until friction slows them at the end.',pic:{raw:GVPIC.p9}},
+  {t:'Marbles work the same way. When a marble goes around a curve or a spinning funnel, it needs speed to stay on the path. A spiral funnel lets the marble circle faster and faster until it drops through the hole in the middle. And remember: gravity never takes a break. If the path ends, the marble falls straight down.'},
+  {h:'Build a Marble Run',t:'A marble run is a path made of tubes, tracks and funnels. You start the marble at the top, and gravity pulls it all the way to the bottom. Steep pieces make it go fast. Gentle pieces slow it down. Spinners twirl as it passes, and the catcher at the bottom keeps it from rolling away.',pic:{raw:GVPIC.p11}},
+  {t:'Now it\u2019s your turn to be the builder. Start with a hopper at the top and a catcher at the bottom. Connect pieces end to end and tilt them so they slope down. Then drop the marble and watch gravity do its job! If the marble falls off, look at where it fell. That is the spot to fix. Build it, test it, change it, and try again!'}]};
+
+const ALL=BOOKS.concat([BABE_BOOK,ELEC_BOOK,SM_BOOK,GV_BOOK]),BYID=Object.fromEntries(ALL.map(b=>[b.id,b]));
 let toastT=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -1335,6 +1383,7 @@ $('shelfB').insertAdjacentHTML('beforeend',shelfRows(['3','4','5','6']));
 function basketSVG(n,open){const c=['#d9a35f','#c98d4e'];
   let s=`<svg viewBox="0 0 120 96" aria-hidden="true">`;
   if(open&&n===2){s+=`<rect x="30" y="6" width="30" height="40" rx="3" fill="#c2410c" stroke="#2b2140" stroke-width="2" transform="rotate(-10 45 26)"/><path d="M47 12 l-7 12 h6 l-4 12 10 -15 h-6z" fill="#ffd21f" stroke="#2b2140" stroke-width="1.5" transform="rotate(-10 45 26)"/><circle cx="80" cy="26" r="13" fill="#fff3a0" stroke="#2b2140" stroke-width="2"/><path d="M75 28 l2 -5 3 5 2 -5 2 5" fill="none" stroke="#f59e0b" stroke-width="1.5"/><rect x="73" y="38" width="14" height="7" rx="2" fill="#9aa3ad" stroke="#2b2140" stroke-width="2"/>`}
+  else if(open&&n===4){s+=`<rect x="26" y="6" width="30" height="40" rx="3" fill="#7c3aed" stroke="#2b2140" stroke-width="2" transform="rotate(-10 41 26)"/><path d="M62 12 L100 22" stroke="#ef4444" stroke-width="7" stroke-linecap="round"/><path d="M100 30 L66 40" stroke="#2f9e44" stroke-width="7" stroke-linecap="round"/><circle cx="72" cy="8" r="5" fill="#3b82f6" stroke="#2b2140" stroke-width="1.5"/>`}
   else if(open&&n===3){s+=`<rect x="28" y="6" width="30" height="40" rx="3" fill="#0f766e" stroke="#2b2140" stroke-width="2" transform="rotate(-10 43 26)"/><rect x="32" y="14" width="22" height="14" fill="#fff8e6" transform="rotate(-10 43 26)"/><rect x="64" y="14" width="38" height="28" rx="5" fill="#555" stroke="#2b2140" stroke-width="2"/><circle cx="83" cy="28" r="9" fill="#9fdcff" stroke="#2b2140" stroke-width="2"/><rect x="68" y="9" width="10" height="6" rx="2" fill="#e2433b"/>`}
   else if(open){s+=`<rect x="34" y="6" width="30" height="40" rx="3" fill="#1d2b5c" stroke="#2b2140" stroke-width="2" transform="rotate(-10 49 26)"/><rect x="38" y="14" width="22" height="6" fill="#fff" opacity=".8" transform="rotate(-10 49 26)"/><circle cx="80" cy="30" r="12" fill="#fff" stroke="#2b2140" stroke-width="2"/><path d="M73 22q5 8 0 16M87 22q-5 8 0 16" stroke="#e2433b" stroke-width="2" fill="none"/>`}
   else s+=`<path d="M18 40 Q30 18 60 24 Q90 18 102 40 Z" fill="#ffd9e8" stroke="#c9789f" stroke-width="2"/><path d="M30 34 l6 -6 6 6 6 -6 6 6 6 -6 6 6 6 -6 6 6 6 -6 6 6" fill="none" stroke="#fff" stroke-width="2"/>`;
@@ -1342,9 +1391,9 @@ function basketSVG(n,open){const c=['#d9a35f','#c98d4e'];
   for(let y=50;y<90;y+=10)s+=`<path d="M${12+(y-40)*.2} ${y} H${108-(y-40)*.2}" stroke="#a8743c" stroke-width="2"/>`;
   for(let x=24;x<100;x+=12)s+=`<path d="M${x} 42 L${x+(x<60?-2:2)} 90" stroke="#b9854a" stroke-width="3"/>`;
   s+=`<path d="M30 40 Q60 -4 90 40" fill="none" stroke="#8b5a2b" stroke-width="5"/></svg>`;return s}
-const BASKETS=[{n:1,name:'Babe Ruth Baseball Coding',lab:'⚾ Baseball Coding',open:true},{n:2,name:'Spark! Electricity and the Snap Circuit Lab',lab:'⚡ Circuit Lab',open:true},{n:3,name:'Frame by Frame: Stop Motion Studio',lab:'🎬 Stop Motion',open:true}].concat([4,5,6].map(n=>({n,name:'Coming Soon',open:false})));
+const BASKETS=[{n:1,name:'Babe Ruth Baseball Coding',lab:'⚾ Baseball Coding',open:true},{n:2,name:'Spark! Electricity and the Snap Circuit Lab',lab:'⚡ Circuit Lab',open:true},{n:3,name:'Frame by Frame: Stop Motion Studio',lab:'🎬 Stop Motion',open:true},{n:4,name:'Down It Goes! Gravity Marble Run',lab:'⚪ Marble Run',open:true}].concat([5,6].map(n=>({n,name:'Coming Soon',open:false})));
 $('bskTop').innerHTML=BASKETS.slice(0,3).map(bk=>bk.open?`<button class="bsk" data-basket="${bk.n}" aria-label="Basket ${bk.n}: ${bk.name}">${basketSVG(bk.n,true)}<span class="lab">${bk.lab}</span></button>`:`<div class="bsk soon" role="img" aria-label="Basket ${bk.n}: coming soon">${basketSVG(bk.n,false)}<span class="lab">Coming Soon</span></div>`).join('');
-$('bskBot').innerHTML=BASKETS.slice(3).map(bk=>`<div class="bsk soon" role="img" aria-label="Basket ${bk.n}: coming soon">${basketSVG(bk.n,false)}<span class="lab">Coming Soon</span></div>`).join('');
+$('bskBot').innerHTML=BASKETS.slice(3).map(bk=>bk.open?`<button class="bsk" data-basket="${bk.n}" aria-label="Basket ${bk.n}: ${bk.name}">${basketSVG(bk.n,true)}<span class="lab">${bk.lab}</span></button>`:`<div class="bsk soon" role="img" aria-label="Basket ${bk.n}: coming soon">${basketSVG(bk.n,false)}<span class="lab">Coming Soon</span></div>`).join('');
 
 $('chair').innerHTML=`<svg viewBox="0 0 160 190" aria-hidden="true"><path d="M30 20 Q30 6 44 6 H96 Q110 6 110 20 V110 H30Z" fill="#5b3a24" stroke="#3e2615" stroke-width="4"/>
  ${[46,62,78,94].map(x=>`<rect x="${x-4}" y="22" width="8" height="80" rx="3" fill="#7a4e30"/>`).join('')}
@@ -1370,7 +1419,7 @@ drawClock();setInterval(drawClock,15000);
 /* ---------- views + routing ---------- */
 const VIEWS=['room','reader','basket'];let backTo='',lastFocus=null;
 function show(v){VIEWS.forEach(x=>$(x).hidden=x!==v);window.scrollTo(0,0)}
-function route(){const h=decodeURIComponent(location.hash.slice(1));READ.stop();if(!/^basket\/2/.test(h))LAB.closeLab();if(!/^basket\/3/.test(h))STUDIO.closeStudio();
+function route(){const h=decodeURIComponent(location.hash.slice(1));READ.stop();if(!/^basket\/2/.test(h))LAB.closeLab();if(!/^basket\/3/.test(h))STUDIO.closeStudio();if(!/^basket\/4/.test(h))MRUN.closeRun();
   let m;if((m=h.match(/^book\/([\w-]+)(?:\/from\/(\w+))?/))&&BYID[m[1]]){openBook(BYID[m[1]],m[2]);return}
   if((m=h.match(/^basket\/(\d)/))){openBasket(+m[1]);return}
   show('room');if(lastFocus){const el=document.querySelector(lastFocus);if(el){el.focus({preventScroll:true});el.scrollIntoView({block:'center'})}}}
@@ -1454,7 +1503,7 @@ function fieldSVG(P,runner,touched,trail){let s=`<svg viewBox="0 0 ${N*CELL} ${N
   return s+'</svg>'}
 const ARR={U:['⬆','Up',[0,-1]],D:['⬇','Down',[0,1]],L:['⬅','Left',[-1,0]],R:['➡','Right',[1,0]]};
 let curBasket=0;
-function openBasket(n){if(n===2){openBasket2();return}if(n===3){openBasket3();return}if(n!==1){location.hash='';return}curBasket=1;show('basket');$('bTitle').textContent='Basket 1: Babe Ruth Baseball Coding';
+function openBasket(n){if(n===2){openBasket2();return}if(n===3){openBasket3();return}if(n===4){openBasket4();return}if(n!==1){location.hash='';return}curBasket=1;show('basket');$('bTitle').textContent='Basket 1: Babe Ruth Baseball Coding';
   const b=BABE_BOOK;
   $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div>
    <div class="game"><span class="step" style="background:var(--green)">Step 2: Code the bases</span><h3>Run the Bases Like Babe</h3>
@@ -1796,10 +1845,185 @@ function openBasket3(){curBasket=3;show('basket');$('bTitle').textContent='Baske
   $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div><div class="game" id="smGame"></div></div>`;
   const read=()=>{location.hash='book/b-stop/from/basket'};$('bOpen').onclick=read;$('bOpen2').onclick=read;
   STUDIO.openStudio($('smGame'))}
-addEventListener('pagehide',()=>STUDIO.closeStudio());
+/* ---------- Gravity Marble Run ---------- */
+const MRUN=(()=>{
+const W=800,H=1100,R=14,G=980,MU=.03,LINK=22,MAXP=40,VMAX=760;
+const OL='stroke="#2b2140" stroke-width="3" stroke-linejoin="round"';
+/* every piece: path = marble-center points from the entry (0,0)-ish to the exit, in local coordinates.
+   hy = the height used for physics (so spirals and twists speed up smoothly). */
+const line=(len)=>{const p=[];for(let i=0;i<=len;i+=4)p.push({x:i,y:0,hy:0});return p};
+const DEF={
+ hopper:{name:'Hopper starter',col:'#ef4444',upright:true,rim:{y:-70,w:150},path:()=>{const p=[];for(let y=-70;y<=34;y+=4)p.push({x:0,y,hy:y});return p}},
+ track:{name:'Open track',col:'#2f9e44',ang:20,path:()=>line(150)},
+ tube:{name:'Closed tube',col:'#2f80ed',ang:20,path:()=>line(150)},
+ funnel:{name:'Funnel',col:'#f59e0b',upright:true,rim:{y:-60,w:130},path:()=>{const p=[];for(let y=-60;y<=34;y+=4)p.push({x:0,y,hy:y});return p}},
+ spiral:{name:'Spiral funnel',col:'#8b5cf6',upright:true,rim:{y:-40,w:230},spiral:true,path:()=>{const p=[];const T=6*Math.PI,N=360;for(let i=0;i<=N;i++){const t=i/N,th=Math.PI+T*t,r=104-90*t,h=-40+56*t;p.push({x:r*Math.cos(th),y:h+.28*r*Math.sin(th),hy:h})}const L=p[p.length-1];for(let k=1;k<=8;k++)p.push({x:L.x*(1-k/8),y:L.y+(20-L.y)*k/8,hy:16+4*k/8});for(let y=24;y<=96;y+=4)p.push({x:0,y,hy:y});return p}},
+ spinner:{name:'Spinner track',col:'#ec4899',ang:16,path:()=>line(170)},
+ twist:{name:'Twist',col:'#14b8a6',ang:16,twist:true,path:()=>{const p=[];for(let i=0;i<=200;i+=3){const t=i/200;p.push({x:i,y:16*Math.sin(4*Math.PI*t),z:Math.cos(4*Math.PI*t),hy:0})}return p}},
+ srun:{name:'S-run',col:'#f97316',ang:0,path:()=>{const p=[];for(let i=0;i<=170;i+=3){const t=i/170;p.push({x:46*Math.sin(2*Math.PI*t),y:i,hy:i})}return p}},
+ slide:{name:'Slide',col:'#eab308',ang:30,path:()=>line(190)},
+ catcher:{name:'Foot / catcher',col:'#0ea5e9',upright:true,rim:{y:-34,w:160},end:true,path:()=>{const p=[];for(let y=-34;y<=0;y+=3)p.push({x:0,y,hy:y});return p}}};
+const ORDER=['hopper','track','tube','funnel','spiral','spinner','twist','srun','slide','catcher'];
+const LOCAL={};ORDER.forEach(k=>LOCAL[k]=DEF[k].path());
+let S={p:[],uid:1};
+try{const s=JSON.parse(localStorage.getItem('swMarbleRun')||'null');if(s&&Array.isArray(s.p))S=Object.assign(S,s)}catch(e){}
+S.p=S.p.filter(p=>DEF[p.t]);
+const save=()=>{try{localStorage.setItem('swMarbleRun',JSON.stringify(S))}catch(e){}};
+let sel=null,open=false,drag=null,m=null,raf=0,spin={},trail=[],mark=null;
+/* ----- geometry ----- */
+function world(p){const L=LOCAL[p.t],a=(p.a||0)*(p.f?-1:1)*Math.PI/180,c=Math.cos(a),s=Math.sin(a),f=p.f?-1:1;
+  const pts=L.map(q=>{const x=q.x*f,y=q.y,hx=q.x*f,hy=q.hy;return{x:p.x+x*c-y*s,y:p.y+x*s+y*c,h:p.y+hx*s+hy*c,z:q.z}});
+  let cum=0;pts.forEach((q,i)=>{if(i)cum+=Math.hypot(q.x-pts[i-1].x,q.y-pts[i-1].y);q.s=cum});return pts}
+const W_={};const wp=p=>W_[p.id]||(W_[p.id]=world(p));const dirty=p=>{delete W_[p.id]};
+const port=p=>wp(p)[0],exitOf=p=>{const w=wp(p);return w[w.length-1]};
+function rimOf(p){const d=DEF[p.t];if(!d.rim)return null;return{x:p.x,y:p.y+d.rim.y,w:d.rim.w}}
+function at(p,s){const w=wp(p);if(s<=0)return w[0];if(s>=w[w.length-1].s)return w[w.length-1];let lo=0,hi=w.length-1;while(hi-lo>1){const mid=(lo+hi)>>1;if(w[mid].s<s)lo=mid;else hi=mid}const a=w[lo],b=w[hi],t=(s-a.s)/((b.s-a.s)||1);return{x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,h:a.h+(b.h-a.h)*t,z:a.z!==undefined?a.z+(b.z-a.z)*t:undefined}}
+const len=p=>{const w=wp(p);return w[w.length-1].s};
+function tangent(p,s){const a=at(p,Math.max(0,s-3)),b=at(p,Math.min(len(p),s+3));const d=Math.hypot(b.x-a.x,b.y-a.y)||1;return{x:(b.x-a.x)/d,y:(b.y-a.y)/d,sl:(b.h-a.h)/d}}
+function nextOf(p){const e=exitOf(p);let best=null,bd=LINK;for(const q of S.p){if(q===p)continue;const o=port(q);const d=Math.hypot(o.x-e.x,o.y-e.y);if(d<bd){bd=d;best=q}}return best}
+/* snap a piece so its entry meets the nearest open exit (or its exit meets an entry) */
+function snapPiece(p){dirty(p);const o=port(p);let best=null,bd=40;
+  for(const q of S.p){if(q===p)continue;const e=exitOf(q);const d=Math.hypot(e.x-o.x,e.y-o.y);if(d<bd){bd=d;best={dx:e.x-o.x,dy:e.y-o.y}}}
+  if(!best){const e=exitOf(p);for(const q of S.p){if(q===p)continue;const qo=port(q);const d=Math.hypot(qo.x-e.x,qo.y-e.y);if(d<bd){bd=d;best={dx:qo.x-e.x,dy:qo.y-e.y}}}}
+  if(best){p.x+=best.dx;p.y+=best.dy;dirty(p);return true}return false}
+/* ----- drawing ----- */
+const dpath=(w,off=0)=>w.map((q,i)=>(i?'L':'M')+q.x.toFixed(1)+' '+q.y.toFixed(1)).join('');
+function localPath(L){return L.map((q,i)=>(i?'L':'M')+q.x.toFixed(1)+' '+q.y.toFixed(1)).join('')}
+function shade(c,k){const n=parseInt(c.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)));return '#'+[f(r),f(g),f(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}
+function pieceInner(t){const d=DEF[t],c=d.col,L=LOCAL[t],dk=shade(c,-.35),lt=shade(c,.45);
+  if(t==='track'||t==='spinner'){const l=L[L.length-1].x;return `<path d="M-6 ${R+4} H${l+6}" stroke="#2b2140" stroke-width="24" stroke-linecap="round"/><path d="M-6 ${R+4} H${l+6}" stroke="${c}" stroke-width="19" stroke-linecap="round"/><path d="M-4 ${R-3} H${l+4}" stroke="${lt}" stroke-width="4" stroke-linecap="round"/><path d="M-6 ${R-8} H${l+6}" stroke="${c}" stroke-width="4" stroke-linecap="round" opacity=".55"/>${t==='spinner'?`<path d="M${l/2} ${R} V-30" stroke="#2b2140" stroke-width="4"/><g class="mr-spin" data-spin="1" transform="translate(${l/2} -34)">${[0,90,180,270].map((a,i)=>`<path d="M0 0 L0 -30 L19 -16Z" fill="${['#ef4444','#ffd21f','#2f9e44','#2f80ed'][i]}" stroke="#2b2140" stroke-width="2" transform="rotate(${a})"/>`).join('')}<circle r="5" fill="#2b2140"/></g>`:''}`}
+  if(t==='tube')return `<path d="M-4 0 H154" stroke="#2b2140" stroke-width="36" stroke-linecap="butt" opacity=".9"/><path d="M-2 0 H152" stroke="${lt}" stroke-width="31" opacity=".55"/><path d="M-2 -10 H152" stroke="#fff" stroke-width="4" opacity=".6"/><rect x="-8" y="-19" width="12" height="38" rx="4" fill="${c}" ${OL}/><rect x="146" y="-19" width="12" height="38" rx="4" fill="${c}" ${OL}/>`;
+  if(t==='slide'){return `<path d="M-6 ${R+3} H196" stroke="#2b2140" stroke-width="22" stroke-linecap="round"/><path d="M-6 ${R+3} H196" stroke="${c}" stroke-width="17" stroke-linecap="round"/><path d="M-6 ${R-7} H196" stroke="${dk}" stroke-width="5" stroke-linecap="round"/><path d="M190 ${R-8} q10 2 12 10" stroke="${dk}" stroke-width="5" fill="none" stroke-linecap="round"/>`}
+  if(t==='twist'){const a=L.map((q,i)=>(i?'L':'M')+q.x.toFixed(1)+' '+(q.y+R*.9).toFixed(1)).join(''),b=L.map((q,i)=>(i?'L':'M')+q.x.toFixed(1)+' '+(-q.y+R*.9).toFixed(1)).join('');return `<path d="${b}" stroke="#2b2140" stroke-width="13" fill="none" stroke-linecap="round" opacity=".6"/><path d="${b}" stroke="${dk}" stroke-width="8" fill="none" stroke-linecap="round" opacity=".7"/><path d="${a}" stroke="#2b2140" stroke-width="13" fill="none" stroke-linecap="round"/><path d="${a}" stroke="${c}" stroke-width="8" fill="none" stroke-linecap="round"/>`}
+  if(t==='srun'){const lp=L.map((q,i)=>(i?'L':'M')+q.x.toFixed(1)+' '+q.y.toFixed(1)).join('');return `<path d="${lp}" stroke="#2b2140" stroke-width="38" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${lp}" stroke="${c}" stroke-width="32" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${lp}" stroke="${lt}" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`}
+  if(t==='hopper'||t==='funnel'){const rw=d.rim.w/2,ry=d.rim.y;return `<path d="M${-rw} ${ry} L-16 10 L-16 38 L16 38 L16 10 L${rw} ${ry}Z" fill="${c}" ${OL}/><path d="M${-rw+14} ${ry+4} L-8 6 L-8 36" stroke="${lt}" stroke-width="5" fill="none" opacity=".8"/><ellipse cy="${ry}" rx="${rw}" ry="12" fill="${dk}" ${OL}/><ellipse cy="${ry+2}" rx="${rw-12}" ry="7" fill="#1f1530" opacity=".55"/>${t==='hopper'?`<text y="${ry-20}" font-size="17" text-anchor="middle" font-weight="900" font-family="Nunito,Verdana,serif" fill="${dk}">START</text>`:''}`}
+  if(t==='spiral'){const rw=d.rim.w/2,ry=d.rim.y;return `<path d="M${-rw} ${ry} Q${-rw+10} 16 -16 22 L-16 100 L16 100 L16 22 Q${rw-10} 16 ${rw} ${ry}Z" fill="${c}" opacity=".85" ${OL}/>${[.8,.6,.4,.2].map(k=>`<ellipse cy="${ry+(1-k)*48}" rx="${rw*k}" ry="${rw*k*.28}" fill="none" stroke="${lt}" stroke-width="3" opacity=".7"/>`).join('')}<ellipse cy="${ry}" rx="${rw}" ry="${rw*.28}" fill="none" stroke="#2b2140" stroke-width="4"/><ellipse cy="${ry}" rx="${rw-6}" ry="${rw*.28-4}" fill="none" stroke="${dk}" stroke-width="4"/>`}
+  if(t==='catcher'){return `<path d="M-80 -34 L-66 12 H66 L80 -34" fill="${c}" ${OL}/><path d="M-66 12 H66 V20 H-66Z" fill="${dk}" ${OL}/><path d="M-50 20 L-60 40 H60 L50 20" fill="${dk}" ${OL}/><path d="M-70 -28 L-58 6" stroke="${lt}" stroke-width="5" opacity=".8"/><text y="-4" font-size="15" text-anchor="middle" font-weight="900" font-family="Nunito,Verdana,serif" fill="#fff">FINISH</text>`}
+  return ''}
+function pieceSVG(p){const d=DEF[p.t];
+  return `<g class="mr-pc${sel===p.id?' sel':''}" data-id="${p.id}" role="button" tabindex="0" aria-label="${d.name}${d.upright?'':`, tilted ${Math.round(p.a||0)} degrees`}${sel===p.id?', selected':''}. Drag to move." transform="${tf(p)}">${pieceInner(p.t)}</g>`}
+const tf=p=>`translate(${p.x} ${p.y}) rotate(${(p.a||0)*(p.f?-1:1)}) scale(${p.f?-1:1} 1)`;
+function jointsSVG(){let s='';for(const p of S.p){if(DEF[p.t].end)continue;const e=exitOf(p),n=nextOf(p);if(n)s+=`<circle cx="${e.x}" cy="${e.y}" r="7" fill="#22c55e" stroke="#fff" stroke-width="2"/>`;else s+=`<circle cx="${e.x}" cy="${e.y}" r="8" fill="#fff" stroke="#f97316" stroke-width="4" stroke-dasharray="4 3"/>`}return s}
+function selSVG(){const p=S.p.find(q=>q.id===sel);if(!p)return'';const w=wp(p);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;w.forEach(q=>{x0=Math.min(x0,q.x);y0=Math.min(y0,q.y);x1=Math.max(x1,q.x);y1=Math.max(y1,q.y)});const d=DEF[p.t];if(d.rim){x0=Math.min(x0,p.x-d.rim.w/2);x1=Math.max(x1,p.x+d.rim.w/2);y0=Math.min(y0,p.y+d.rim.y-20)}return `<rect x="${x0-26}" y="${y0-30}" width="${x1-x0+52}" height="${y1-y0+60}" rx="16" fill="none" stroke="#7c3aed" stroke-width="4" stroke-dasharray="12 8" pointer-events="none"/>`}
+function board(){if(!$('mrBoard'))return;
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="mr-svg" id="mrSvg" role="group" aria-label="Marble run building area"><defs><radialGradient id="mrM" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#7dd3fc"/><stop offset=".8" stop-color="#1d4ed8"/><stop offset="1" stop-color="#172554"/></radialGradient><pattern id="mrGrid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0 H0 V50" fill="none" stroke="#e3e8f0" stroke-width="2"/></pattern></defs><rect width="${W}" height="${H}" fill="#f8fafc"/><rect width="${W}" height="${H}" fill="url(#mrGrid)"/><rect y="${H-16}" width="${W}" height="16" fill="#cbd5e1"/>`;
+  s+=`<g id="mrTrail"></g><g id="mrPcs">${S.p.map(pieceSVG).join('')}</g><g id="mrJ" pointer-events="none">${jointsSVG()}</g><g id="mrSel">${selSVG()}</g><g id="mrMark" pointer-events="none">${markSVG()}</g><g id="mrMarble" pointer-events="none" style="display:none"><circle r="${R}" fill="url(#mrM)" stroke="#0b1a3a" stroke-width="2"/><circle cx="-4" cy="-5" r="4" fill="#fff" opacity=".85"/></g>`;
+  if(!S.p.length)s+=`<text x="${W/2}" y="${H/2-20}" font-size="30" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" fill="#94a3b8">Tap or drag pieces here to build</text><text x="${W/2}" y="${H/2+20}" font-size="22" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="800" fill="#94a3b8">Start with a Hopper at the top!</text>`;
+  $('mrBoard').innerHTML=s+'</svg>';tools();drawMarble()}
+function markSVG(){if(!mark)return'';return `<circle cx="${mark.x}" cy="${mark.y}" r="30" fill="none" stroke="#f97316" stroke-width="5" stroke-dasharray="8 6"/><text x="${mark.x}" y="${mark.y-40}" font-size="20" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" fill="#c2410c" stroke="#fff" stroke-width="5" paint-order="stroke">${mark.t}</text>`}
+function refreshOverlays(){const j=$('mrJ');if(j)j.innerHTML=jointsSVG();const o=$('mrSel');if(o)o.innerHTML=selSVG();const k=$('mrMark');if(k)k.innerHTML=markSVG()}
+function tools(){const t=$('mrTools');if(!t)return;const p=S.p.find(q=>q.id===sel);
+  if(!p){t.innerHTML=`<span class="mr-tip">Tap a piece to tilt, flip or remove it. Drag a piece off the board to remove it. Tap a selected hopper to drop the marble in.</span>`;return}
+  const d=DEF[p.t];t.innerHTML=`<b>${d.name}</b>`+(d.upright?`<span class="mr-tip">This piece always stands up straight.</span>`:`<button class="btn sm" data-a="l">↺ Tilt</button><button class="btn sm" data-a="r">↻ Tilt</button><span class="mr-ang">${Math.round(p.a||0)}°</span>`)+`<button class="btn sm" data-a="f">⇋ Flip</button><button class="btn sm red" data-a="x">🗑 Remove</button>`}
+function say(t){const e=$('mrMsg');if(e)e.textContent=t}
+/* ----- building ----- */
+function lowestOpenExit(){let best=null;for(const p of S.p){if(DEF[p.t].end||nextOf(p))continue;const e=exitOf(p);if(!best||e.y>best.e.y)best={p,e}}return best}
+function addPiece(t,at){if(stopRun(),S.p.length>=MAXP){say('That\u2019s a big build! Remove some pieces before adding more.');return}
+  const d=DEF[t];const p={id:S.uid++,t,x:0,y:0,a:d.upright?0:d.ang||0,f:false};
+  if(at){p.x=at.x;p.y=at.y}else{const o=lowestOpenExit();
+    if(o){p.f=!d.upright&&o.e.x>W/2;const l0=LOCAL[t][0];p.x=o.e.x-l0.x*(p.f?-1:1);p.y=o.e.y-l0.y}
+    else{p.x=t==='hopper'?160:W/2;p.y=t==='hopper'?110:200}}
+  // keep the new piece on the board
+  dirty(p);S.p.push(p);fitOnBoard(p);snapPiece(p);sel=p.id;save();board();
+  say(`Added ${/^[aeiou]/i.test(d.name)?'an':'a'} ${d.name.toLowerCase()}.${d.upright?'':' Tilt it to change the slope.'}`)}
+function fitOnBoard(p){dirty(p);const w=wp(p);let dx=0,dy=0;const x0=Math.min(...w.map(q=>q.x)),x1=Math.max(...w.map(q=>q.x)),y1=Math.max(...w.map(q=>q.y)),y0=Math.min(...w.map(q=>q.y));
+  if(x0<20)dx=20-x0;if(x1>W-20)dx=W-20-x1;if(y1>H-40)dy=H-40-y1;if(y0<70)dy=Math.max(dy,70-y0);if(dx||dy){p.x+=dx;p.y+=dy;dirty(p)}}
+function act(a){const p=S.p.find(q=>q.id===sel);if(!p)return;stopRun();const d=DEF[p.t];
+  if(a==='l'&&!d.upright)p.a=Math.max(-170,(p.a||0)-10);if(a==='r'&&!d.upright)p.a=Math.min(170,(p.a||0)+10);if(a==='f')p.f=!p.f;
+  if(a==='x'){S.p=S.p.filter(q=>q!==p);sel=null;say(`Removed the ${d.name.toLowerCase()}.`)}
+  dirty(p);save();board();if(a!=='x'){const b=document.querySelector(`#mrTools [data-a="${a}"]`);if(b)b.focus()}}
+function pt(e){const svg=$('mrSvg');const mtx=svg.getScreenCTM().inverse();const q=svg.createSVGPoint();q.x=e.clientX;q.y=e.clientY;const r=q.matrixTransform(mtx);return[r.x,r.y]}
+function startDrag(p,e,fromTray){const[x,y]=pt(e);drag={wasSel:sel===p.id,p,dx:p.x-x,dy:p.y-y,out:false,fromTray,moved:!!fromTray,sx:e.clientX,sy:e.clientY};if(sel!==p.id){sel=p.id;const o=$('mrSel');if(o)o.innerHTML=selSVG();tools()}
+  document.addEventListener('pointermove',onMove);document.addEventListener('pointerup',onUp);document.addEventListener('pointercancel',onUp)}
+function onMove(e){if(!drag)return;const[x,y]=pt(e);const p=drag.p;if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>4)drag.moved=true;
+  const out=x<0||x>W||y<0||y>H;p.x=Math.max(0,Math.min(W,x+drag.dx));p.y=Math.max(0,Math.min(H,y+drag.dy));dirty(p);
+  const g=document.querySelector(`.mr-pc[data-id="${p.id}"]`);if(g){g.setAttribute('transform',tf(p));g.style.opacity=out?'.35':''}
+  if(out!==drag.out){drag.out=out;const w=document.querySelector('.mr-boardWrap');if(w)w.classList.toggle('trash',out);say(out?`🗑 Let go to remove the ${DEF[p.t].name.toLowerCase()}.`:'Line up the ends so they snap together.')}
+  refreshOverlays()}
+function onUp(){document.removeEventListener('pointermove',onMove);document.removeEventListener('pointerup',onUp);document.removeEventListener('pointercancel',onUp);
+  if(!drag)return;const d=drag;drag=null;const w=document.querySelector('.mr-boardWrap');if(w)w.classList.remove('trash');
+  if(!d.moved&&!d.out&&d.p.t==='hopper'&&d.wasSel){drop(d.p);return}
+  if(d.out){S.p=S.p.filter(q=>q!==d.p);if(sel===d.p.id)sel=null;say(`🗑 Removed the ${DEF[d.p.t].name.toLowerCase()}.`)}
+  else if(d.moved){fitOnBoard(d.p);const snapped=snapPiece(d.p);say(snapped?'Snap! Those pieces are connected.':'Placed. Line up the ends (the orange circles) to connect pieces.')}
+  save();board()}
+/* ----- the marble ----- */
+function drawMarble(){const g=$('mrMarble');if(!g)return;if(!m){g.style.display='none';return}g.style.display='';const sc=m.z!==undefined?1+.18*m.z:1;g.setAttribute('transform',`translate(${m.x.toFixed(1)} ${m.y.toFixed(1)}) scale(${sc.toFixed(2)})`);g.style.opacity=m.z!==undefined&&m.z<-.3?'.75':''}
+function enter(p,s,v,from,dx){m.st='path';m.p=p;m.s=s;m.v=v;m.dx=dx||0;m.dx0=m.dx;if(from)m.prev.push(from);else m.prev=[];if(p.t==='hopper'&&!from&&m.started){m.loops++;say('🔁 Into the hopper! The run starts again from here.')}m.started=true;m.visited.add(p.id)}
+function drop(h){stopRun();mark=null;refreshOverlays();const hs=S.p.filter(p=>p.t==='hopper').sort((a,b)=>a.y-b.y);const hp=h||hs[0];
+  if(!hp){say('Add a Hopper starter at the top first. That\u2019s where the marble goes in!');return}
+  m={st:'path',prev:[],visited:new Set(),loops:0,still:0,cool:null,t:0};enter(hp,0,60);const a=at(hp,0);m.x=a.x;m.y=a.y;trail=[];say('⚪ Here it goes! Watch gravity pull it down your path.');$('mrStop').disabled=false;
+  let last=performance.now();const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;for(let i=0;i<6;i++)step(dt/6);drawMarble();drawSpin(dt);
+    if(trail.length%3===0){const tg=$('mrTrail');if(tg)tg.innerHTML=`<polyline points="${trail.map(q=>q.join(',')).join(' ')}" fill="none" stroke="#60a5fa" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>`}
+    if(m&&(m.st==='path'||m.st==='air'))raf=requestAnimationFrame(loop);else{raf=0;$('mrStop').disabled=true}};raf=requestAnimationFrame(loop)}
+let again=0;function finish(st,msg,mk){m.st=st;if($('mrRepeat')&&$('mrRepeat').checked&&open){clearTimeout(again);again=setTimeout(()=>{if(open&&$('mrRepeat')&&$('mrRepeat').checked)drop()},1400);msg+=' 🔁 Running again…'}if(mk){mark=mk;refreshOverlays()}say(msg);if(window.QQVoice&&st==='done'&&QQVoice.speak)QQVoice.speak('It made it!')}
+function step(dt){if(!m)return;m.t+=dt;
+  if(m.st==='path'){const p=m.p,d=DEF[p.t],L=len(p);const tg=tangent(p,m.s);
+    m.v+=(G*tg.sl-MU*G*Math.sign(m.v||1))*dt;
+    if(d.spiral)m.v=Math.max(m.v,150+m.s*.35);if(d.upright&&!d.spiral)m.v=Math.max(m.v,60);
+    m.v=Math.max(-VMAX,Math.min(VMAX,m.v));m.s+=m.v*dt;
+    if(p.t==='spinner')spin[p.id]=(spin[p.id]||0)*0+Math.abs(m.v)*1.4;
+    if(m.s>=L){if(d.end){const a=at(p,L);m.x=a.x;m.y=a.y;finish('done','🎉 The marble made it to the catcher! Run it again, or change your build and test it.');return}
+      const n=nextOf(p);if(n){const over=m.s-L;enter(n,Math.min(over,len(n)),m.v,p);return}
+      const t2=tangent(p,L);const a=at(p,L);let sp=Math.max(m.v,d.upright?120:m.v);m.st='air';m.x=a.x;m.y=a.y;m.vx=t2.x*sp;m.vy=t2.y*sp;m.cool={id:p.id,t:.2};return}
+    if(m.s<0){if(m.prev.length){const q=m.prev.pop();m.p=q;m.s=len(q)+m.s;return}
+      const t2=tangent(p,0);const a=at(p,0);m.st='air';m.x=a.x;m.y=a.y;m.vx=t2.x*m.v;m.vy=t2.y*m.v;m.cool={id:p.id,t:.2};return}
+    const a=at(p,m.s);const k=m.dx0?Math.max(0,1-m.s/Math.min(60,L*.5)):0;m.x=a.x+m.dx0*k;m.y=a.y;m.z=a.z;
+    if(Math.abs(m.v)<8&&Math.abs(tg.sl)<.05){m.still+=dt;if(m.still>1.2){finish('stopped','The marble stopped rolling here. Try tilting this piece so it slopes down more.',{x:m.x,y:m.y,t:'Stopped here'});return}}else m.still=0;
+    pushTrail();return}
+  if(m.st==='air'){m.z=undefined;m.vy+=G*dt;m.x+=m.vx*dt;m.y+=m.vy*dt;if(m.cool){m.cool.t-=dt;if(m.cool.t<=0)m.cool=null}
+    if(m.x<R){m.x=R;m.vx=Math.abs(m.vx)*.4}if(m.x>W-R){m.x=W-R;m.vx=-Math.abs(m.vx)*.4}
+    for(const p of S.p){if(m.cool&&m.cool.id===p.id)continue;const d=DEF[p.t];
+      if(d.rim&&m.vy>0){const r=rimOf(p);if(Math.abs(m.x-r.x)<r.w/2-6&&m.y>=r.y-8&&m.y<=r.y+30){
+        if(d.spiral){const w=wp(p);let bi=0,bd=1e9;for(let i=0;i<120;i++){const dd=Math.abs(w[i].x-m.x)+Math.abs(w[i].y-m.y)*.5;if(dd<bd){bd=dd;bi=i}}enter(p,w[bi].s,Math.max(200,Math.hypot(m.vx,m.vy)*.5));return}
+        enter(p,0,Math.max(80,m.vy*.3),null,m.x-r.x);return}}
+      if(!d.rim){const o=port(p);if(Math.hypot(o.x-m.x,o.y-m.y)<LINK+8){const tg=tangent(p,0);const v=m.vx*tg.x+m.vy*tg.y;enter(p,0,Math.max(60,v));return}}}
+    if(m.y>=H-16-R){m.y=H-16-R;finish('fell','The marble fell here! Look for the gap above this spot and connect the pieces.',{x:m.x,y:m.y-10,t:'Fell here'});return}
+    if(m.t>60){finish('stopped','Whew, that was a long run! Press Drop the marble to go again.');return}
+    pushTrail()}}
+function pushTrail(){const q=[+m.x.toFixed(0),+m.y.toFixed(0)];const l=trail[trail.length-1];if(!l||Math.abs(l[0]-q[0])+Math.abs(l[1]-q[1])>6){trail.push(q);if(trail.length>220)trail.shift()}}
+function drawSpin(dt){for(const id in spin){spin[id]*=Math.pow(.35,dt);const g=document.querySelector(`.mr-pc[data-id="${id}"] .mr-spin`);if(!g)continue;const a=(+(g.dataset.a||0)+spin[id]*dt)%360;g.dataset.a=a;const tr=g.getAttribute('transform').replace(/ rotate\([^)]*\)/,'');g.setAttribute('transform',tr+` rotate(${a.toFixed(1)})`)}}
+function stopRun(){clearTimeout(again);if(raf){cancelAnimationFrame(raf);raf=0}if(m){m=null;drawMarble()}const b=$('mrStop');if(b)b.disabled=true}
+/* ----- example + screen ----- */
+function example(){const seq=['hopper','track','funnel','srun','spinner','spiral','twist','tube','catcher'];S.p=[];sel=null;seq.forEach(t=>{addPiece(t)});sel=null;save();board();say('Here\u2019s an example run. Press Drop the marble to test it, then change it however you like!')}
+function openRun(el){open=true;sel=null;mark=null;
+  el.innerHTML=`<span class="step" style="background:var(--green)">Step 2: Build a marble run</span><h3>Gravity Marble Run</h3>
+   <p class="how">Tap or drag pieces onto the board. Start with a <b>Hopper</b> at the top, connect pieces end to end, tilt them so they slope down, and finish with a <b>catcher</b>. Then drop the marble!</p>
+   <div class="mr-area"><div class="mr-side"><h4>Parts</h4><div class="mr-tray" id="mrTray">${ORDER.map(k=>`<button class="mr-part" data-pc="${k}" aria-label="Add a ${DEF[k].name.toLowerCase()}" style="--pc:${DEF[k].col}"><svg viewBox="${k==='spiral'?'-130 -90 260 210':k==='srun'?'-70 -20 140 210':k==='twist'?'-20 -60 240 120':k==='slide'?'-20 -60 230 120':k==='catcher'?'-90 -60 180 110':k==='hopper'||k==='funnel'?'-90 -100 180 150':k==='spinner'?'-20 -80 210 130':'-20 -60 190 120'}" aria-hidden="true">${pieceInner(k)}</svg><span>${DEF[k].name}</span></button>`).join('')}</div></div>
+    <div class="mr-main"><div class="mr-tools" id="mrTools"></div><div class="mr-boardWrap"><div class="mr-board" id="mrBoard"></div></div>
+     <div class="mr-bar"><button class="mr-drop" id="mrDrop">⚪ Drop the marble</button><button class="btn" id="mrStop" disabled>⏹ Stop</button><label class="mr-rep"><input type="checkbox" id="mrRepeat"> 🔁 Run again automatically</label><button class="btn yellow" id="mrEx">Show me an example</button><button class="btn red" id="mrClear">Clear the board</button></div>
+     <div class="mr-confirm" id="mrConfirm" hidden role="alertdialog" aria-labelledby="mrConfirmT"><p id="mrConfirmT"></p><button class="btn sm red" id="mrYes">Yes, clear it</button><button class="btn sm" id="mrNo">No, keep it</button></div>
+     <div class="msg" id="mrMsg" role="status" aria-live="polite">Tip: steeper pieces make the marble go faster.</div></div></div>`;
+  const tray=$('mrTray');let pend=null;
+  tray.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-pc]');if(!b)return;pend={t:b.dataset.pc,x:e.clientX,y:e.clientY,id:e.pointerId};e.preventDefault()});
+  const tm=e=>{if(!pend||drag)return;if(Math.hypot(e.clientX-pend.x,e.clientY-pend.y)>12){const t=pend.t;pend=null;stopRun();const p={id:S.uid++,t,x:0,y:0,a:DEF[t].upright?0:DEF[t].ang||0,f:false};const[x,y]=pt(e);p.x=x;p.y=y;S.p.push(p);dirty(p);sel=p.id;board();startDrag(p,e,true);onMove(e)}};
+  const tu=e=>{if(pend){const t=pend.t;pend=null;addPiece(t)}};
+  document.addEventListener('pointermove',tm);document.addEventListener('pointerup',tu);cleanup=()=>{document.removeEventListener('pointermove',tm);document.removeEventListener('pointerup',tu)};
+  tray.addEventListener('keydown',e=>{const b=e.target.closest('[data-pc]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();addPiece(b.dataset.pc)}});
+  const bd=$('mrBoard');
+  bd.addEventListener('pointerdown',e=>{const g=e.target.closest('.mr-pc');if(!g){if(sel){sel=null;refreshOverlays();tools()}return}const p=S.p.find(q=>q.id===+g.dataset.id);if(!p)return;stopRun();
+    startDrag(p,e,false);e.preventDefault()});
+  bd.addEventListener('keydown',e=>{const g=e.target.closest('.mr-pc');if(!g)return;const p=S.p.find(q=>q.id===+g.dataset.id);const k={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key];sel=p.id;
+    if(k){p.x+=k[0];p.y+=k[1];dirty(p);fitOnBoard(p)}else if(e.key==='['){act('l');return}else if(e.key===']'){act('r');return}else if(e.key==='Delete'||e.key==='Backspace'){act('x');e.preventDefault();return}else if(e.key==='Enter'&&p.t==='hopper'){drop(p);return}else return;
+    e.preventDefault();snapPiece(p);save();board();const n=document.querySelector(`.mr-pc[data-id="${p.id}"]`);if(n)n.focus()});
+  $('mrTools').onclick=e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a)};
+  $('mrDrop').onclick=()=>drop();$('mrStop').onclick=()=>{stopRun();say('Stopped. Change your build or drop the marble again.')};
+  $('mrEx').onclick=()=>{if(S.p.length){$('mrConfirmT').textContent='The example will replace your build. Clear your build and show the example?';$('mrConfirm').hidden=false;$('mrConfirm').dataset.k='ex';$('mrNo').focus()}else example()};
+  $('mrClear').onclick=()=>{if(!S.p.length){say('The board is already empty.');return}$('mrConfirmT').textContent=`Clear all ${S.p.length} piece${S.p.length>1?'s':''} off the board? This can\u2019t be undone.`;$('mrConfirm').hidden=false;$('mrConfirm').dataset.k='clear';$('mrNo').focus()};
+  $('mrNo').onclick=()=>{$('mrConfirm').hidden=true;say('Okay! Your build is safe.')};
+  $('mrYes').onclick=()=>{const k=$('mrConfirm').dataset.k;$('mrConfirm').hidden=true;stopRun();mark=null;S.p=[];sel=null;save();if(k==='ex')example();else{board();say('All clear. Start with a hopper at the top!')}};
+  board()}
+let cleanup=null;
+function closeRun(){open=false;stopRun();drag=null;if(cleanup){cleanup();cleanup=null}}
+return{openRun,closeRun,S:()=>S,drop,stop:stopRun,trail:()=>trail.slice(),state:()=>m&&{st:m.st,x:m.x,y:m.y,p:m.p&&m.p.t,loops:m.loops,v:m.v},DEF,wp,exitOf,port,nextOf,addPiece,spin:()=>spin}})();
+
+function openBasket4(){curBasket=4;show('basket');$('bTitle').textContent='Basket 4: Down It Goes!';const b=GV_BOOK;
+  $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div><div class="game" id="mrGame"></div></div>`;
+  const read=()=>{location.hash='book/b-grav/from/basket'};$('bOpen').onclick=read;$('bOpen2').onclick=read;
+  MRUN.openRun($('mrGame'))}
+addEventListener('pagehide',()=>{STUDIO.closeStudio();MRUN.closeRun()});
 $('bBack').onclick=()=>{location.hash=''};
 
-window.__sw={BOOKS:ALL,GAME,READ,LAB,STUDIO,newPuzzle,minSteps,go:n=>go(n),get pi(){return pi},get pages(){return pages}};
+window.__sw={BOOKS:ALL,GAME,READ,LAB,STUDIO,MRUN,newPuzzle,minSteps,go:n=>go(n),get pi(){return pi},get pages(){return pages}};
 route();
 })();
 
