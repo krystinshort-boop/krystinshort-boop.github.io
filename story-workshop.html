@@ -162,7 +162,7 @@ button.bsk:hover svg,.bsk:focus-visible svg{transform:translateY(-4px)}
 .fl-svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
 .fl-sign-fb{display:none}.fl-noart .fl-sign-fb{display:inline}.fl-noart .fl-sign-art{display:none}.fl-p{cursor:grab}.fl-p.off{opacity:.35}.fl-sign{cursor:pointer}
 .fl-spin{animation:flSpin 2.4s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes flSpin{to{transform:rotate(360deg)}}
-.fl-wrap.parade .fl-wheel{animation:flSpin .9s linear infinite;transform-box:fill-box;transform-origin:center}.fl-wrap.parade .fl-spin{animation-duration:.6s}
+.fl-wrap.parade .fl-cheer,.fl-wrap.parade .fl-confetti{pointer-events:none}.fl-car{cursor:pointer}.fl-car.found{filter:drop-shadow(0 0 12px #fde047)}.fl-mine{animation:flPop .5s ease-out}@keyframes flPop{from{opacity:0}to{opacity:1}}.fl-wrap.parade .fl-wheel{animation:flSpin .9s linear infinite;transform-box:fill-box;transform-origin:center}.fl-wrap.parade .fl-spin{animation-duration:.6s}
 .fl-cheer{animation:flCheer .7s ease-in-out infinite alternate}@keyframes flCheer{to{transform:translateY(-6px)}}
 .fl-confetti rect{animation:flFall 4s linear infinite;transform-box:fill-box}@keyframes flFall{from{transform:translateY(0) rotate(0)}to{transform:translateY(640px) rotate(540deg)}}
 .fl-wrap.still .fl-cheer,.fl-wrap.still .fl-confetti rect,.fl-wrap.still .fl-wheel,.fl-wrap.still .fl-spin{animation:none}.fl-wrap.still .fl-confetti rect{transform:translateY(260px)}
@@ -4144,9 +4144,9 @@ const TRAYVB={flagS:'-20 -110 120 120',flagM:'-20 -150 140 160',flagL:'-20 -200 
 /* ---------- the float itself (deck at y=DECK, truck pulling on the right) ---------- */
 function signText(){return D.sign>=0?SIGNS[D.sign]:''}
 const FK=(X2-X1)/750,FX=X1-20*FK,FY=DECK+4-425*FK;
-function floatSign(){const t=signText(),fs=t.length>18?30:t.length>10?36:42;if(!t)return '';const z=Math.min(34,250/(t.length*.56));
+function floatSign(t=signText()){const fs=t.length>18?30:t.length>10?36:42;if(!t)return '';const z=Math.min(34,250/(t.length*.56));
  return `<g class="fl-sign-fb">${SIGN(t,fs)}</g><text class="fl-sign fl-sign-art" x="${FX+392*FK}" y="${FY+491*FK}" dominant-baseline="central" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" font-size="${z.toFixed(1)}" fill="${RED}" stroke="#fff" stroke-width="3" paint-order="stroke">${t.replace(/&/g,'&amp;')}</text>`}
-function floatBase(){return `<ellipse cx="${FX+800*FK}" cy="${FY+592*FK}" rx="${790*FK}" ry="12" fill="#000" opacity=".2"/><g class="fl-fb" style="display:none">${floatBase0()}</g><image href="${GF}float.png" x="${FX}" y="${FY}" width="${1600*FK}" height="${800*FK}" onerror="this.ownerSVGElement.classList.add('fl-noart');this.previousElementSibling.style.display='';this.remove()"/>`}
+function floatBase(src){return `<ellipse cx="${FX+800*FK}" cy="${FY+592*FK}" rx="${790*FK}" ry="12" fill="#000" opacity=".2"/><g class="fl-fb" style="display:none">${floatBase0()}</g><image href="${GF}${src||'float.png'}" x="${FX}" y="${FY}" width="${1600*FK}" height="${800*FK}" onerror="${src?`this.setAttribute('href','${GF}float.png');this.onerror=null;return;`:''}this.ownerSVGElement.classList.add('fl-noart');this.previousElementSibling.style.display='';this.remove()"/>`}
 function floatBase0(){const t='';
  return `<g class="fl-base"><ellipse cx="${(X1+860)/2}" cy="470" rx="400" ry="16" fill="#000" opacity=".18"/>
  <path d="M${X2} 428 H704" stroke="#374151" stroke-width="10"/><circle cx="704" cy="428" r="7" fill="#9ca3af" ${OL}/>
@@ -4159,7 +4159,17 @@ function floatBase0(){const t='';
  <path d="M${X1} ${DECK+16} H${X2} V${DECK+28} H${X1}Z" fill="${BLUE}" ${OL}/>${[...Array(16)].map((_,i)=>`<path d="M${X1+18+i*33} ${DECK+22} l2 -3 l2 3 l-3 -2 h4Z" fill="#fff"/>`).join('')}
 </g>`}
 const SIGN=(t,fs)=>`<g class="fl-sign"><rect x="${(X1+X2)/2-190}" y="${DECK+34}" width="380" height="56" rx="10" fill="${RED}" ${OL}/><rect x="${(X1+X2)/2-182}" y="${DECK+40}" width="364" height="44" rx="7" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 6"/><text x="${(X1+X2)/2}" y="${DECK+62}" dominant-baseline="central" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" font-size="${fs}" fill="#fff" stroke="${INK}" stroke-width="4" paint-order="stroke">${t.replace(/&/g,'&amp;')}</text></g>`;
-function floatAll(withSel){let s=floatBase();s+=D.p.map((p,i)=>`<g class="fl-p${i===sel&&withSel?' sel':''}" data-i="${i}">${piece(p)}</g>`).join('');return s+floatSign()}
+function floatAll(withSel,d){const me=!d;d=d||D;let s=floatBase(me?0:d.truck);s+=d.p.map((p,i)=>`<g class="fl-p${me&&i===sel&&withSel?' sel':''}" data-i="${i}">${piece(p)}</g>`).join('');return s+floatSign(me?signText():d.signT)}
+/* ---------- other floats in the parade (made fresh each time, so kids have to spot their own) ---------- */
+const TOWN=['Lions Club','4-H Club','Go Tigers!','Garden Club','Scout Troop 12','Library Readers','Main Street Bakery','Marching Band Boosters'].concat(SIGNS);
+const pick=a=>a[Math.random()*a.length|0];
+function townFloat(used,truck){const signT=pick(TOWN.filter(t=>!used.includes(t)));used.push(signT);const p=[],n=6+(Math.random()*5|0);
+ const stand=['flagS','flagM','flagL','star','pinwheel','balloons','streamers','flowers','eagle','boom','kidA','kidB','kidC'];
+ if(Math.random()<.7){const t=pick(['fan','swag']);p.push({t,x:X1+60,y:DECK+18,s:1},{t,x:X2-60,y:DECK+18,s:1})}
+ if(Math.random()<.5)p.push({t:pick(['pennant','flagH','banner']),x:(X1+X2)/2,y:DECK-150,s:1});
+ for(let i=0;i<n;i++){const x=X1+50+Math.round((X2-X1-100)*(i+.5)/n+(Math.random()-.5)*30);p.push({t:pick(stand),x,y:DECK,s:+(.8+Math.random()*.4).toFixed(1)})}
+ return{p,signT,truck}}
+
 /* ---------- build view ---------- */
 function buildScene(){return `<rect width="${W}" height="${H}" fill="url(#flSky)"/><circle cx="90" cy="80" r="40" fill="#fde047" ${OL}/>${[[220,90],[640,70]].map(([x,y])=>`<path d="M${x} ${y} q30 -22 60 0 q30 -22 60 0" stroke="#fff" stroke-width="20" fill="none" stroke-linecap="round" opacity=".85"/>`).join('')}
  ${J.tree(40,420,1)}<path d="M0 420 Q450 400 ${W} 420 V${H} H0Z" fill="#4ade80" ${OL}/><path d="M0 470 H${W} V${H} H0Z" fill="#a8a29e"/>
@@ -4216,21 +4226,29 @@ function paradeScene(){let s=`<rect width="${W}" height="${H}" fill="url(#flSky)
  s+=`<path d="M0 290 H${W} V320 H0Z" fill="#d6d3d1" ${OL}/>`;
  s+=`<path d="M0 320 H${W} V330 H0Z" fill="#9ca3af" ${OL}/><path d="M0 330 H${W} V500 H0Z" fill="#57534e"/>${[...Array(8)].map((_,i)=>`<path d="M${20+i*120} 418 h60" stroke="#fde047" stroke-width="6"/>`).join('')}`;
  s+=`<image href="${GF}main-street.jpg" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice" onerror="this.remove()"/>`;for(let i=0;i<10;i++)s+=crowdPic(45+i*90,306+(i%2)*4,94,i);
- s+=`<g class="fl-ride" style="transform:translate(-950px,75px) scale(.75)">${floatAll(false)}</g>`;
+ s+=`<g class="fl-ride" style="transform:translate(-950px,75px) scale(.75)">${cars.map((c,i)=>`<g class="fl-car" data-car="${i}" transform="translate(${-i*SP} 0)" role="button" aria-label="${c.me?'A float':esc(c.signT||'A float')}">${floatAll(false,c.me?null:c)}</g>`).join('')}</g>`;
  for(let i=0;i<8;i++)s+=crowdPic(56+i*112,620+(i%2)*8,180,i+3);
  s+=`<g class="fl-confetti">${[...Array(46)].map((_,i)=>`<rect x="${(i*97)%W}" y="${-20-(i*53)%200}" width="${8+(i%3)*3}" height="${12+(i%2)*4}" rx="2" fill="${[RED,'#fff',BLUE,'#fde047'][i%4]}" stroke="${INK}" stroke-width=".8" transform="rotate(${(i*37)%90} ${(i*97)%W} 0)" style="animation-duration:${3+(i%5)*.6}s;animation-delay:${(i%7)*.35}s"/>`).join('')}</g>`;
  return s}
-function startParade(){if(mode!=='build')return;mode='parade';sel=-1;root.querySelectorAll('.fl-ctl button').forEach(b=>b.disabled=true);$q('.fl-tools').hidden=true;$q('.fl-after').hidden=true;
+const SP=1100,STEP=SP*.75;let cars=[],found=false;
+function startParade(){if(mode!=='build')return;mode='parade';sel=-1;found=false;root.querySelectorAll('.fl-ctl button').forEach(b=>b.disabled=true);$q('.fl-tools').hidden=true;$q('.fl-after').hidden=true;
+ const used=[signText()],n=2+(Math.random()<.5?1:0);cars=[];const tr=['float-2.png','float-3.png','float-4.png'].sort(()=>Math.random()-.5);for(let i=0;i<n;i++)cars.push(townFloat(used,tr[i]));cars.splice(Math.random()*(n+1)|0,0,{me:true});
  const sv=$q('.fl-svg');sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.innerHTML=page(W,H,`${lg('flSky','#60a5fa','#e0f2fe')}`,paradeScene());$q('.fl-wrap').classList.add('parade');$q('.fl-wrap').classList.toggle('still',RM());
- const line=signText()?`Here comes your float! “${signText()}”`:'Here comes your float!';msg(line);say(line);
- const ride=sv.querySelector('.fl-ride'),dur=RM()?1800:10000;
- const fin=()=>{if(!root||mode!=='parade')return;mode='done';const a=$q('.fl-after');a.hidden=false;msg('What a parade! The crowd loved your float.');say('What a parade! The crowd loved your float.');const b=$q('#flReplay');if(b)b.focus({preventScroll:true})};
- if(ride&&ride.animate){anim=ride.animate([{transform:'translate(-950px,75px) scale(.75)'},{transform:`translate(${W+40}px,75px) scale(.75)`}],{duration:dur,easing:'linear',fill:'forwards'});anim.onfinish=fin}
- else{ride.style.transform='translate(60px,75px) scale(.75)';timers.push(setTimeout(fin,dur))}}
+ sv.querySelectorAll('.fl-car').forEach(g=>g.addEventListener('click',()=>tapCar(g)));
+ const line='Here comes the parade! Can you spot your float? Tap it when it rolls by.';msg(line);say(line);
+ const ride=sv.querySelector('.fl-ride'),last=cars.length-1,end=W+40+last*STEP;
+ const fin=()=>{if(!root||mode!=='parade')return;mode='done';const a=$q('.fl-after');a.hidden=false;const k=cars.findIndex(c=>c.me)+1;
+  const t=found?'What a parade! You spotted your float, and the crowd loved it.':`What a parade! Your float was number ${k} in line. Watch again and see if you can spot it!`;msg(t);say(t);const b=$q('#flReplay');if(b)b.focus({preventScroll:true})};
+ if(RM()){cars.forEach((_,i)=>timers.push(setTimeout(()=>{if(mode==='parade')ride.style.transform=`translate(${60+i*STEP}px,75px) scale(.75)`},i*2600)));timers.push(setTimeout(fin,cars.length*2600))}
+ else if(ride&&ride.animate){anim=ride.animate([{transform:'translate(-950px,75px) scale(.75)'},{transform:`translate(${end}px,75px) scale(.75)`}],{duration:(1890+last*STEP)/210*1000,easing:'linear',fill:'forwards'});anim.onfinish=fin}
+ else{ride.style.transform=`translate(${60+cars.findIndex(c=>c.me)*STEP}px,75px) scale(.75)`;timers.push(setTimeout(fin,4000))}}
+function tapCar(g){if(mode!=='parade'||found)return;const c=cars[+g.dataset.car];if(!c)return;
+ if(c.me){found=true;g.classList.add('found');g.insertAdjacentHTML('beforeend',`<text class="fl-mine" x="${(X1+X2)/2}" y="${DECK-250}" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" font-size="64" fill="#fde047" stroke="${INK}" stroke-width="8" paint-order="stroke">⭐ That’s mine! ⭐</text>`);const t='You found it! That is your float!';msg(t);say(t)}
+ else{const t=c.signT?`Not that one. That is the ${c.signT} float. Keep looking!`:'Not that one. Keep looking!';msg(t);say(t)}}
 function backToBuild(){if(anim){try{anim.cancel()}catch(e){}anim=null}timers.forEach(clearTimeout);timers=[];mode='build';$q('.fl-wrap').classList.remove('parade','still');$q('.fl-after').hidden=true;root.querySelectorAll('.fl-ctl button').forEach(b=>b.disabled=false);msg('Back to decorating. Change anything you like!');draw();drawTray()}
 /* ---------- open / close ---------- */
 function openFloat(el){closeFloat();root=el;load();tab='flags';mode='build';sel=-1;
- el.innerHTML=`<span class="step">Step 2: Build a parade float</span><h3>Parade Float Builder</h3><p class="fl-intro">Decorate your float with flags, bunting, balloons and more. Pick a sign for the side. Then start the parade and watch it roll down Main Street!</p>
+ el.innerHTML=`<span class="step">Step 2: Build a parade float</span><h3>Parade Float Builder</h3><p class="fl-intro">Decorate your float with flags, bunting, balloons and more. Pick a sign for the side. Then start the parade and try to spot your float as it rolls down Main Street with the others!</p>
  <div class="fl-area"><div><div class="fl-wrap"><svg class="fl-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Your Fourth of July parade float"></svg></div>
  <p class="fl-status"></p><p class="fl-msg" role="status" aria-live="polite"></p><div class="fl-tools" hidden></div>
  <div class="fl-after" hidden><button class="fl-go" id="flReplay">🔁 Watch the parade again</button><button class="btn" id="flBack">🎨 Back to decorating</button></div>
@@ -4243,7 +4261,7 @@ function openFloat(el){closeFloat();root=el;load();tab='flags';mode='build';sel=
  el.querySelector('#flYes').onclick=()=>{D=fresh();sel=-1;save();el.querySelector('#flConfirm').hidden=true;msg('All clear! Time to decorate a brand-new float.');draw();drawTray()};
  addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up);draw();drawTray()}
 function closeFloat(){if(anim){try{anim.cancel()}catch(e){}anim=null}timers.forEach(clearTimeout);timers=[];removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(drag&&drag.g)drag.g.remove();drag=null;try{speechSynthesis.cancel()}catch(e){}root=null}
-return{openFloat,closeFloat,add,act,setSign,startParade,backToBuild,select(i){sel=i;draw()},get D(){return JSON.parse(JSON.stringify(D))},get mode(){return mode},get sel(){return sel}};
+return{openFloat,closeFloat,add,act,setSign,startParade,backToBuild,tapCar,get cars(){return cars},get found(){return found},select(i){sel=i;draw()},get D(){return JSON.parse(JSON.stringify(D))},get mode(){return mode},get sel(){return sel}};
 })();
 
 function openJuly4(){curBasket='july4';show('basket');$('bTitle').textContent='Holiday Basket: Fourth of July';const b=J4_BOOK;
