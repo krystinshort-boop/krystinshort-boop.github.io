@@ -1857,71 +1857,6 @@ const VD_BOOK={id:'b-val',grade:'4',basket:'valentines',title:'Be Mine, Be Kind:
   {h:'The Busiest Bakery Day',t:'Bakeries are extra busy before February 14. Bakers mix pink and red frosting, add sprinkles and candy hearts, and box up cupcakes as fast as they can. Each customer wants something a little different, so a good baker listens carefully and checks every order before handing it over.',pic:{raw:VDPIC.p11}},
   {t:'Now it is your turn to run the bakery! In this basket, customers will walk up to your counter with an order ticket. Look closely at each order. Choose the right cake, frosting, and toppings, and build the cupcake exactly the way they asked. Serve it with a smile, and earn heart coins from every happy customer.'}
  ]};
-/* ---------- Finished picture-book art (made by Elle, see DESIGN-GUIDELINES.md). Labels stay real text on top; the code drawing underneath shows if a picture fails to load. ---------- */
-(()=>{
-const INK='#2b2140',F='font-family="Nunito,Verdana,serif" font-weight="900"';
-const L=(x,y,t,sz=60)=>`<text x="${x}" y="${y}" font-size="${sz}" text-anchor="middle" ${F} fill="${INK}" stroke="#fffaf0" stroke-width="${Math.round(sz/4)}" stroke-linejoin="round" paint-order="stroke">${t}</text>`;
-const A=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),h=26,p=(d)=>`${(x2-Math.cos(a+d)*h).toFixed(1)} ${(y2-Math.sin(a+d)*h).toFixed(1)}`;const d=`M${x1} ${y1} L${x2} ${y2} M${p(.5)} L${x2} ${y2} L${p(-.5)}`;return `<path d="${d}" stroke="#fffaf0" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`};
-const N=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="38" fill="#facc15" stroke="${INK}" stroke-width="6"/><text x="${x}" y="${y+18}" font-size="52" text-anchor="middle" ${F} fill="${INK}">${n}</text>`;
-const G=(x,y,n,yel)=>`<circle cx="${x}" cy="${y}" r="36" fill="${yel?'#ffd21f':'#fff'}" stroke="${INK}" stroke-width="6"/><text x="${x}" y="${y+16}" font-size="44" text-anchor="middle" ${F} fill="${INK}">${n}</text>`;
-const PB=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="26" fill="none" stroke="#fffaf0" stroke-width="16"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="26" fill="none" stroke="${INK}" stroke-width="7" stroke-dasharray="22 14"/>`;
-const X=(x,y)=>`<circle cx="${x}" cy="${y}" r="108" fill="#fff" opacity=".55"/><path d="M${x-62} ${y-62} L${x+62} ${y+62} M${x+62} ${y-62} L${x-62} ${y+62}" stroke="#fffaf0" stroke-width="26" stroke-linecap="round"/><path d="M${x-62} ${y-62} L${x+62} ${y+62} M${x+62} ${y-62} L${x-62} ${y+62}" stroke="#dc2626" stroke-width="14" stroke-linecap="round"/>`;
-const E=(...ix)=>Object.fromEntries(ix.map(i=>[i,'']));
-const tanCat=()=>{const r=String(TG_BOOK.pages[8].pic.raw).replace('<svg viewBox="0 0 800 500"','<svg x="40" y="70" width="700" height="682" viewBox="0 50 400 390"').replace('<rect width="800" height="500" fill="url(#t9b)"/><rect y="400" width="800" height="100" fill="url(#t9fl)"/>','');return r};
-const ART={
- 'b-chain':{0:L(853,975,'lever')+A(853,925,853,850)+L(470,300,'ramp')+A(430,320,350,480)+L(1150,95,'pulley')+A(1250,85,1325,80),
-  2:L(1190,165,'pulley wheel')+A(1010,150,935,150)+L(830,880,'pull down')+A(720,850,665,880)+L(1230,700,'flag goes up')+A(1310,640,1310,470),
-  4:L(700,905,'a ramp is an inclined plane')+A(620,850,560,780),
-  6:L(1190,770,'wheel and axle')+A(1100,720,1010,610)+L(1250,470,'lever')+A(1320,440,1390,340)+L(330,890,'two levers')+A(360,840,410,780)+L(1010,900,'two wedges')+A(900,870,800,850)+L(768,1005,'Machines inside machines!',54),
-  8:N(200,600,1)+N(520,700,2)+N(905,670,3)+N(1450,600,4)+L(900,150,'one thing leads to another'),
-  10:L(770,990,'Gap! Move it closer.')+A(770,935,770,875)},
- 'b-grav':{0:L(768,995,'What goes up comes back down!',56),
-  2:A(764,350,764,440)+A(764,672,764,582)+A(596,512,686,512)+A(932,512,842,512)+L(768,995,'Gravity pulls everything toward the center of the Earth',48),
-  4:L(768,995,'The Moon’s pull is weaker, so you can jump way higher!',48),
-  6:L(780,300,'Steep = FAST!',62)+L(1210,790,'Gentle = slow',58),
-  8:L(768,995,'Gravity pulls the coaster down the big first hill',50),
-  10:L(768,995,'Build a path, and gravity does the rest!',54)},
- 'b-tan':{4:L(768,995,'Tangrams: about 200 years old',56),8:tanCat()+L(400,995,'7 tangram pieces',56)+L(1150,995,'a real cat',56),10:L(768,995,'Turn it, flip it, try again!',56)},
- 'b-stop':{0:'',2:L(768,995,'Five pictures. One small move each.',54),4:L(768,995,'Play them fast and the dog runs!',56),6:L(768,995,'Big jump = jumpy movie',58),8:L(768,995,'Tilt, snap, tilt, snap!',58),10:L(330,95,'Your turn, director!',56)},
- 'b-elec':{0:L(768,995,'Static: a balloon pulls on your hair!',56),2:L(768,80,'Moving water spins a machine that makes electricity',46),7:L(293,935,'light')+L(773,935,'motion')+L(1195,935,'sound')+L(1000,140,'Energy changes form',60),11:L(1420,385,'Outlets',50)+A(1420,410,1440,470)+L(440,640,'Water',54)+L(420,95,'Power lines',50)+L(768,995,'Stay safe around electricity',54),13:L(768,995,'Now it is your turn!',58)},
- 'b-babe':{...E(0,2,4,6,10),5:L(1150,900,'54 HOME RUNS!',64),8:L(768,205,'2nd')+L(1410,470,'1st')+L(130,470,'3rd')+L(752,975,'HOME')},
- 'k-apple':{...E(0,1,2,3,4),5:L(768,90,'spring → summer → fall → winter',54),6:L(384,470,'spring')+L(1152,470,'summer')+L(384,990,'fall')+L(1152,990,'winter')},
- 'k-bear':{...E(0,1,2,3,5,6,7),4:L(768,90,'Breathe in... breathe out...',56),8:L(211,800,'happy')+L(509,800,'sad')+L(811,800,'mad')+L(1051,800,'scared')+L(1304,800,'calm')},
-  'k-farm':{0:'',13:'',1:G(528,380,1,1)+G(928,380,2,1),
-   2:G(352,440,1,0)+G(672,440,2,0)+G(1074,606,3,1)+G(1441,611,4,1),
-   3:G(554,346,1,0)+G(1086,346,2,0)+G(316,608,3,0)+G(654,611,4,0)+G(1049,616,5,1)+G(1365,612,6,1),
-   4:G(348,379,1,0)+G(660,379,2,0)+G(331,630,3,0)+G(646,629,4,0)+G(1005,634,5,0)+G(1354,634,6,0)+G(1046,379,7,1)+G(1333,379,8,1),
-   5:G(344,349,1,0)+G(644,349,2,0)+G(233,658,3,0)+G(460,643,4,0)+G(725,668,5,0)+G(939,670,6,0)+G(998,357,7,0)+G(1334,374,8,0)+G(1255,682,9,1)+G(1470,680,10,1),
-   6:G(260,317,1,0)+G(512,318,2,0)+G(767,369,3,0)+G(997,366,4,0)+G(1222,368,5,0)+G(1423,368,6,0)+G(229,652,7,0)+G(489,651,8,0)+G(726,676,9,0)+G(918,678,10,0)+G(1201,645,11,1)+G(1433,646,12,1),
-   7:G(260,308,1,0)+G(514,311,2,0)+G(744,339,3,0)+G(960,337,4,0)+G(1171,336,5,0)+G(1389,334,6,0)+G(292,514,7,0)+G(594,516,8,0)+G(918,533,9,0)+G(1226,532,10,0)+G(290,729,11,0)+G(617,731,12,0)+G(1000,693,13,1)+G(1352,693,14,1),
-   8:G(262,245,1,0)+G(524,245,2,0)+G(742,285,3,0)+G(956,282,4,0)+G(1171,281,5,0)+G(1382,280,6,0)+G(239,478,7,0)+G(482,477,8,0)+G(696,494,9,0)+G(900,494,10,0)+G(1153,479,11,0)+G(1383,479,12,0)+G(378,685,13,0)+G(703,685,14,0)+G(1009,739,15,1)+G(1299,739,16,1),
-   9:G(257,237,1,0)+G(515,237,2,0)+G(759,270,3,0)+G(981,269,4,0)+G(1195,265,5,0)+G(1409,264,6,0)+G(221,472,7,0)+G(477,472,8,0)+G(714,484,9,0)+G(916,484,10,0)+G(1194,464,11,0)+G(1426,465,12,0)+G(255,685,13,0)+G(528,686,14,0)+G(724,747,15,0)+G(918,747,16,0)+G(1167,736,17,1)+G(1422,737,18,1),
-   10:G(343,135,1,0)+G(664,135,2,0)+G(988,159,3,0)+G(1293,159,4,0)+G(212,348,5,0)+G(437,348,6,0)+G(679,344,7,0)+G(927,345,8,0)+G(1154,355,9,0)+G(1386,355,10,0)+G(222,539,11,0)+G(447,538,12,0)+G(719,526,13,0)+G(982,525,14,0)+G(1194,559,15,0)+G(1403,559,16,0)+G(319,761,17,0)+G(658,762,18,0)+G(993,764,19,1)+G(1318,765,20,1),
-   11:PB(125,306,640,302)+G(715,328,2,1)+PB(863,355,543,253)+G(1362,377,4,1)+PB(58,643,397,253)+G(417,665,6,1)+PB(497,639,497,271)+G(950,661,8,1)+PB(1039,658,417,248)+G(1419,680,10,1),
-   12:PB(191,140,493,193)+G(653,152,2,1)+PB(832,172,468,165)+G(1273,184,4,1)+PB(99,345,353,173)+G(429,359,6,1)+PB(543,346,414,175)+G(929,360,8,1)+PB(1057,361,347,160)+G(1383,373,10,1)+PB(80,543,377,190)+G(431,556,12,1)+PB(512,523,496,214)+G(971,535,14,1)+PB(1084,569,340,163)+G(1401,581,16,1)+PB(143,761,537,202)+G(647,773,18,1)+PB(860,749,438,211)+G(1274,762,20,1)},
- 'k-helpers':E(0,1,2,3,4,5,6,7),
- 'k-shapes':{...E(0,1,2,3,4,5,6),7:L(768,110,'●  ■  ▲  ▬',70)},
- 'g1-bakery':{...E(0,1,3,5,7),2:X(848,773)+X(1200,773),4:X(243,773)+X(504,773)+X(768,773)+X(1024,773)+X(1291,773),6:X(467,603)+X(773,589)+X(1061,589)+X(288,757)+X(611,763)+X(920,768)+X(1253,757)},
- 'g1-map':{3:L(430,110,'LEFT',64)+L(1100,110,'RIGHT',64),6:L(560,120,'near',60)+L(1290,380,'far',60)+A(1290,400,1285,450)},
- 'g1-parade':E(0,1,2,3,4,5,6,7,8),
- 'g1-recess':E(0,1,2,3,4,5,6,7),
- 'g1-sunflower':{...E(0,1,3,4,5,6,7),2:L(880,820,'root',64)+A(820,800,720,790)},
- 'g2-garden':{...E(0,2,7,9),4:L(560,600,'Clue!',66)+A(600,640,640,715)},
- 'g2-habitats':E(0,1,3,5,8),
- 'g2-lemonade':{0:L(280,705,'LEMONADE',44),9:L(277,705,'LEMONADE',44),2:L(464,775,'$1',60)+L(1037,745,'25¢',56)+L(1331,745,'25¢',56)+L(768,950,'$1.00 − 50¢ = 50¢',64),5:L(475,740,'25¢',64)+L(1061,740,'25¢',64)+L(768,900,'$1.50 … $1.75 … $2.00',64),7:L(160,640,'10¢',48)+L(387,640,'10¢',48)+L(608,640,'10¢',48)+L(827,640,'10¢',48)+L(1067,668,'5¢',48)+L(1347,668,'5¢',48)+L(768,870,'10 + 10 + 10 + 10 + 5 + 5 = 50¢',60)},
- 'g2-pumpkin':{...E(0,2,4,8),6:`<text x="1096" y="200" font-size="30" text-anchor="middle" ${F} fill="#facc15" stroke="${INK}" stroke-width="5" paint-order="stroke">1st</text>`},
- 'g2-treehouse':{...E(0,6,8),3:L(480,240,'12 inches = 1 foot',56)+A(500,275,545,390)+L(873,765,'6 ft',58)},
- 'b-ny':{0:L(1010,110,'almost midnight!',54)+A(1180,110,1230,130)+L(1310,640,'10… 9… 8…',64),
-  2:L(620,250,'down it slides…',58)+L(620,350,'…at midnight!',58),
-  4:L(768,1000,'My resolution: read 20 books this year!',54),
-  6:L(768,1000,'Midnight moves around the world, one time zone at a time',48),
-  8:L(700,110,'3… 2… 1… HAPPY NEW YEAR!',78),
-  10:L(1190,410,'…in with the new!',52)+L(1260,790,'out with the old…',52)}
-};
-for(const b of BOOKS.concat([CH_BOOK,NY_BOOK,GV_BOOK,TG_BOOK,SM_BOOK,ELEC_BOOK,BABE_BOOK])){const m=ART[b.id];if(!m)continue;b.coverSpec.img=`art/${b.id}/cover.jpg`;
- b.pages.forEach((p,i)=>{if(p.pic&&m[i]!==undefined){p.pic.img=`art/${b.id}/p${String(i+1).padStart(2,'0')}.jpg`;p.pic.lab=m[i]}})}
-})();
-
 /* ---------- Thanksgiving holiday basket: book (hand-drawn cartoon-realistic, shares the kit from basket 5) ---------- */
 const TKPIC=(()=>{
 const{page,kid,lg,rg,T,OL,INK}=CHPIC.kit;
@@ -2328,6 +2263,97 @@ const J4_BOOK={id:'b-jul4',grade:'4',basket:'july4',title:'Happy Birthday, Ameri
   {t:'Now it is your turn to join the parade! In this basket, you can build your very own Fourth of July parade float. Cover it with flags, bunting, balloons, stars, and more. Add a big sign and some kids to wave at the crowd. When it is ready, start the parade and watch your float roll down Main Street!'}
  ]};
 
+/* ---------- Finished picture-book art (made by Elle, see DESIGN-GUIDELINES.md). Labels stay real text on top; the code drawing underneath shows if a picture fails to load. ---------- */
+(()=>{
+const INK='#2b2140',F='font-family="Nunito,Verdana,serif" font-weight="900"';
+const L=(x,y,t,sz=60)=>`<text x="${x}" y="${y}" font-size="${sz}" text-anchor="middle" ${F} fill="${INK}" stroke="#fffaf0" stroke-width="${Math.round(sz/4)}" stroke-linejoin="round" paint-order="stroke">${t}</text>`;
+const A=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),h=26,p=(d)=>`${(x2-Math.cos(a+d)*h).toFixed(1)} ${(y2-Math.sin(a+d)*h).toFixed(1)}`;const d=`M${x1} ${y1} L${x2} ${y2} M${p(.5)} L${x2} ${y2} L${p(-.5)}`;return `<path d="${d}" stroke="#fffaf0" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`};
+const N=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="38" fill="#facc15" stroke="${INK}" stroke-width="6"/><text x="${x}" y="${y+18}" font-size="52" text-anchor="middle" ${F} fill="${INK}">${n}</text>`;
+const G=(x,y,n,yel)=>`<circle cx="${x}" cy="${y}" r="36" fill="${yel?'#ffd21f':'#fff'}" stroke="${INK}" stroke-width="6"/><text x="${x}" y="${y+16}" font-size="44" text-anchor="middle" ${F} fill="${INK}">${n}</text>`;
+const PB=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="26" fill="none" stroke="#fffaf0" stroke-width="16"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="26" fill="none" stroke="${INK}" stroke-width="7" stroke-dasharray="22 14"/>`;
+const X=(x,y)=>`<circle cx="${x}" cy="${y}" r="108" fill="#fff" opacity=".55"/><path d="M${x-62} ${y-62} L${x+62} ${y+62} M${x+62} ${y-62} L${x-62} ${y+62}" stroke="#fffaf0" stroke-width="26" stroke-linecap="round"/><path d="M${x-62} ${y-62} L${x+62} ${y+62} M${x+62} ${y-62} L${x-62} ${y+62}" stroke="#dc2626" stroke-width="14" stroke-linecap="round"/>`;
+const C=t=>L(768,980,t,52);
+const E=(...ix)=>Object.fromEntries(ix.map(i=>[i,'']));
+const tanCat=()=>{const r=String(TG_BOOK.pages[8].pic.raw).replace('<svg viewBox="0 0 800 500"','<svg x="40" y="70" width="700" height="682" viewBox="0 50 400 390"').replace('<rect width="800" height="500" fill="url(#t9b)"/><rect y="400" width="800" height="100" fill="url(#t9fl)"/>','');return r};
+const ART={
+
+ 'g3-library':E(0,3,7,9),
+ 'g3-machine':{...E(0,9),3:L(1000,250,'LEVER',76)+A(1000,290,1000,540),4:L(800,170,'INCLINED PLANE',70)+A(800,210,812,640),6:L(520,180,'PULLEY',76)+A(650,195,795,205)},
+ 'g3-market':{...E(9),0:L(654,215,'MARCUS FARM',70),2:L(768,975,'4 rows × 6 = 24',66),5:L(768,995,'3 × 5 = 15   and   5 × 3 = 15',58)},
+ 'g3-river':{...E(0,5,7,10),2:L(330,200,'Ozark Mountains',58)+L(1210,220,'Ouachita Mountains',58)},
+ 'g3-storm':{...E(0,6,9),2:L(738,420,'RADAR',56)+L(763,668,'Conway',40),4:L(768,960,'1, 2, 3, 4, 5... BOOM!',66)},
+ 'b-val':{0:C('Cards for everyone in the class'),2:C('A poem from the 1380s links Valentine’s Day with love'),4:C('Esther Howland’s lacy valentines, 1840s'),6:C('Be specific: say exactly what you like about them'),8:C('In Finland and Estonia, February 14 is Friend’s Day'),10:C('Bakeries are extra busy before February 14')},
+ 'b-tk':{0:C('Time to give thanks'),2:C('Harvest time: gathering food from the fields'),4:C('Autumn 1621 at Patuxet, the place the English called Plymouth'),6:C('Sarah Josepha Hale wrote letters for 17 years'),8:C('Parades, football, and a pardoned turkey'),10:C('Thankful hearts, helping hands')},
+ 'b-sp':{0:C('Ireland: the Emerald Isle'),2:C('Patrick lived about 1,600 years ago'),4:C('About 1 in 10,000 clovers has four leaves'),6:C('In old stories, leprechauns are shoemakers'),8:C('Chicago has dyed its river green since 1962'),10:C('Sunlight + raindrops = a rainbow')},
+ 'b-hw':{0:C('October 31: All Hallows’ Eve'),2:C('Samhain: more than 2,000 years ago'),4:L(456,800,'turnip',56)+L(1060,800,'pumpkin',56)+C('From turnip lanterns to pumpkins'),6:C('Guising: a song or a joke for a treat'),8:C('“Trick or treat!”'),10:C('Illinois grows the most pumpkins in the U.S.')},
+ 'b-jul4':{0:C('July 4: America’s birthday'),2:C('Thomas Jefferson wrote the first draft'),4:C('56 men signed the Declaration'),6:C('13 stripes and 50 stars'),8:C('The first anniversary had fireworks in 1777'),10:C('Hometown parades with floats and bands')},
+ 'g4-greers':{},
+ 'g4-littlerock':{},
+ 'g4-pizza':{},
+ 'g4-pond':{},
+ 'g4-robot':{},
+ 'g5-banner':{},
+ 'g5-dogwash':{},
+ 'g5-moon':{},
+ 'g5-raindrop':{},
+ 'g5-store':{},
+ 'g6-5k':{},
+ 'g6-body':{},
+ 'g6-camp':{},
+ 'g6-dig':{},
+ 'g6-middle':{},
+ 'b-chain':{0:L(853,975,'lever')+A(853,925,853,850)+L(470,300,'ramp')+A(430,320,350,480)+L(1150,95,'pulley')+A(1250,85,1325,80),
+  2:L(1190,165,'pulley wheel')+A(1010,150,935,150)+L(830,880,'pull down')+A(720,850,665,880)+L(1230,700,'flag goes up')+A(1310,640,1310,470),
+  4:L(700,905,'a ramp is an inclined plane')+A(620,850,560,780),
+  6:L(1190,770,'wheel and axle')+A(1100,720,1010,610)+L(1250,470,'lever')+A(1320,440,1390,340)+L(330,890,'two levers')+A(360,840,410,780)+L(1010,900,'two wedges')+A(900,870,800,850)+L(768,1005,'Machines inside machines!',54),
+  8:N(200,600,1)+N(520,700,2)+N(905,670,3)+N(1450,600,4)+L(900,150,'one thing leads to another'),
+  10:L(770,990,'Gap! Move it closer.')+A(770,935,770,875)},
+ 'b-grav':{0:L(768,995,'What goes up comes back down!',56),
+  2:A(764,350,764,440)+A(764,672,764,582)+A(596,512,686,512)+A(932,512,842,512)+L(768,995,'Gravity pulls everything toward the center of the Earth',48),
+  4:L(768,995,'The Moon’s pull is weaker, so you can jump way higher!',48),
+  6:L(780,300,'Steep = FAST!',62)+L(1210,790,'Gentle = slow',58),
+  8:L(768,995,'Gravity pulls the coaster down the big first hill',50),
+  10:L(768,995,'Build a path, and gravity does the rest!',54)},
+ 'b-tan':{4:L(768,995,'Tangrams: about 200 years old',56),8:tanCat()+L(400,995,'7 tangram pieces',56)+L(1150,995,'a real cat',56),10:L(768,995,'Turn it, flip it, try again!',56)},
+ 'b-stop':{0:'',2:L(768,995,'Five pictures. One small move each.',54),4:L(768,995,'Play them fast and the dog runs!',56),6:L(768,995,'Big jump = jumpy movie',58),8:L(768,995,'Tilt, snap, tilt, snap!',58),10:L(330,95,'Your turn, director!',56)},
+ 'b-elec':{0:L(768,995,'Static: a balloon pulls on your hair!',56),2:L(768,80,'Moving water spins a machine that makes electricity',46),7:L(293,935,'light')+L(773,935,'motion')+L(1195,935,'sound')+L(1000,140,'Energy changes form',60),11:L(1420,385,'Outlets',50)+A(1420,410,1440,470)+L(440,640,'Water',54)+L(420,95,'Power lines',50)+L(768,995,'Stay safe around electricity',54),13:L(768,995,'Now it is your turn!',58)},
+ 'b-babe':{...E(0,2,4,6,10),5:L(1150,900,'54 HOME RUNS!',64),8:L(768,205,'2nd')+L(1410,470,'1st')+L(130,470,'3rd')+L(752,975,'HOME')},
+ 'k-apple':{...E(0,1,2,3,4),5:L(768,90,'spring → summer → fall → winter',54),6:L(384,470,'spring')+L(1152,470,'summer')+L(384,990,'fall')+L(1152,990,'winter')},
+ 'k-bear':{...E(0,1,2,3,5,6,7),4:L(768,90,'Breathe in... breathe out...',56),8:L(211,800,'happy')+L(509,800,'sad')+L(811,800,'mad')+L(1051,800,'scared')+L(1304,800,'calm')},
+  'k-farm':{0:'',13:'',1:G(528,380,1,1)+G(928,380,2,1),
+   2:G(352,440,1,0)+G(672,440,2,0)+G(1074,606,3,1)+G(1441,611,4,1),
+   3:G(554,346,1,0)+G(1086,346,2,0)+G(316,608,3,0)+G(654,611,4,0)+G(1049,616,5,1)+G(1365,612,6,1),
+   4:G(348,379,1,0)+G(660,379,2,0)+G(331,630,3,0)+G(646,629,4,0)+G(1005,634,5,0)+G(1354,634,6,0)+G(1046,379,7,1)+G(1333,379,8,1),
+   5:G(344,349,1,0)+G(644,349,2,0)+G(233,658,3,0)+G(460,643,4,0)+G(725,668,5,0)+G(939,670,6,0)+G(998,357,7,0)+G(1334,374,8,0)+G(1255,682,9,1)+G(1470,680,10,1),
+   6:G(260,317,1,0)+G(512,318,2,0)+G(767,369,3,0)+G(997,366,4,0)+G(1222,368,5,0)+G(1423,368,6,0)+G(229,652,7,0)+G(489,651,8,0)+G(726,676,9,0)+G(918,678,10,0)+G(1201,645,11,1)+G(1433,646,12,1),
+   7:G(260,308,1,0)+G(514,311,2,0)+G(744,339,3,0)+G(960,337,4,0)+G(1171,336,5,0)+G(1389,334,6,0)+G(292,514,7,0)+G(594,516,8,0)+G(918,533,9,0)+G(1226,532,10,0)+G(290,729,11,0)+G(617,731,12,0)+G(1000,693,13,1)+G(1352,693,14,1),
+   8:G(262,245,1,0)+G(524,245,2,0)+G(742,285,3,0)+G(956,282,4,0)+G(1171,281,5,0)+G(1382,280,6,0)+G(239,478,7,0)+G(482,477,8,0)+G(696,494,9,0)+G(900,494,10,0)+G(1153,479,11,0)+G(1383,479,12,0)+G(378,685,13,0)+G(703,685,14,0)+G(1009,739,15,1)+G(1299,739,16,1),
+   9:G(257,237,1,0)+G(515,237,2,0)+G(759,270,3,0)+G(981,269,4,0)+G(1195,265,5,0)+G(1409,264,6,0)+G(221,472,7,0)+G(477,472,8,0)+G(714,484,9,0)+G(916,484,10,0)+G(1194,464,11,0)+G(1426,465,12,0)+G(255,685,13,0)+G(528,686,14,0)+G(724,747,15,0)+G(918,747,16,0)+G(1167,736,17,1)+G(1422,737,18,1),
+   10:G(343,135,1,0)+G(664,135,2,0)+G(988,159,3,0)+G(1293,159,4,0)+G(212,348,5,0)+G(437,348,6,0)+G(679,344,7,0)+G(927,345,8,0)+G(1154,355,9,0)+G(1386,355,10,0)+G(222,539,11,0)+G(447,538,12,0)+G(719,526,13,0)+G(982,525,14,0)+G(1194,559,15,0)+G(1403,559,16,0)+G(319,761,17,0)+G(658,762,18,0)+G(993,764,19,1)+G(1318,765,20,1),
+   11:PB(125,306,640,302)+G(715,328,2,1)+PB(863,355,543,253)+G(1362,377,4,1)+PB(58,643,397,253)+G(417,665,6,1)+PB(497,639,497,271)+G(950,661,8,1)+PB(1039,658,417,248)+G(1419,680,10,1),
+   12:PB(191,140,493,193)+G(653,152,2,1)+PB(832,172,468,165)+G(1273,184,4,1)+PB(99,345,353,173)+G(429,359,6,1)+PB(543,346,414,175)+G(929,360,8,1)+PB(1057,361,347,160)+G(1383,373,10,1)+PB(80,543,377,190)+G(431,556,12,1)+PB(512,523,496,214)+G(971,535,14,1)+PB(1084,569,340,163)+G(1401,581,16,1)+PB(143,761,537,202)+G(647,773,18,1)+PB(860,749,438,211)+G(1274,762,20,1)},
+ 'k-helpers':E(0,1,2,3,4,5,6,7),
+ 'k-shapes':{...E(0,1,2,3,4,5,6),7:L(768,110,'●  ■  ▲  ▬',70)},
+ 'g1-bakery':{...E(0,1,3,5,7),2:X(848,773)+X(1200,773),4:X(243,773)+X(504,773)+X(768,773)+X(1024,773)+X(1291,773),6:X(467,603)+X(773,589)+X(1061,589)+X(288,757)+X(611,763)+X(920,768)+X(1253,757)},
+ 'g1-map':{3:L(430,110,'LEFT',64)+L(1100,110,'RIGHT',64),6:L(560,120,'near',60)+L(1290,380,'far',60)+A(1290,400,1285,450)},
+ 'g1-parade':E(0,1,2,3,4,5,6,7,8),
+ 'g1-recess':E(0,1,2,3,4,5,6,7),
+ 'g1-sunflower':{...E(0,1,3,4,5,6,7),2:L(880,820,'root',64)+A(820,800,720,790)},
+ 'g2-garden':{...E(0,2,7,9),4:L(560,600,'Clue!',66)+A(600,640,640,715)},
+ 'g2-habitats':E(0,1,3,5,8),
+ 'g2-lemonade':{0:L(280,705,'LEMONADE',44),9:L(277,705,'LEMONADE',44),2:L(464,775,'$1',60)+L(1037,745,'25¢',56)+L(1331,745,'25¢',56)+L(768,950,'$1.00 − 50¢ = 50¢',64),5:L(475,740,'25¢',64)+L(1061,740,'25¢',64)+L(768,900,'$1.50 … $1.75 … $2.00',64),7:L(160,640,'10¢',48)+L(387,640,'10¢',48)+L(608,640,'10¢',48)+L(827,640,'10¢',48)+L(1067,668,'5¢',48)+L(1347,668,'5¢',48)+L(768,870,'10 + 10 + 10 + 10 + 5 + 5 = 50¢',60)},
+ 'g2-pumpkin':{...E(0,2,4,8),6:`<text x="1096" y="200" font-size="30" text-anchor="middle" ${F} fill="#facc15" stroke="${INK}" stroke-width="5" paint-order="stroke">1st</text>`},
+ 'g2-treehouse':{...E(0,6,8),3:L(480,240,'12 inches = 1 foot',56)+A(500,275,545,390)+L(873,765,'6 ft',58)},
+ 'b-ny':{0:L(1010,110,'almost midnight!',54)+A(1180,110,1230,130)+L(1310,640,'10… 9… 8…',64),
+  2:L(620,250,'down it slides…',58)+L(620,350,'…at midnight!',58),
+  4:L(768,1000,'My resolution: read 20 books this year!',54),
+  6:L(768,1000,'Midnight moves around the world, one time zone at a time',48),
+  8:L(700,110,'3… 2… 1… HAPPY NEW YEAR!',78),
+  10:L(1190,410,'…in with the new!',52)+L(1260,790,'out with the old…',52)}
+};
+for(const b of BOOKS.concat([CH_BOOK,NY_BOOK,GV_BOOK,TG_BOOK,SM_BOOK,ELEC_BOOK,BABE_BOOK,VD_BOOK,TK_BOOK,SP_BOOK,HW_BOOK,J4_BOOK])){const m=ART[b.id];if(!m)continue;b.coverSpec.img=`art/${b.id}/cover.jpg`;
+ (b.pages||[]).forEach((p,i)=>{if(p.pic&&m[i]!==undefined){p.pic.img=`art/${b.id}/p${String(i+1).padStart(2,'0')}.jpg`;p.pic.lab=m[i]}})}
+})();
 const ALL=BOOKS.concat([BABE_BOOK,ELEC_BOOK,SM_BOOK,GV_BOOK,TG_BOOK,CH_BOOK,NY_BOOK,VD_BOOK,TK_BOOK,SP_BOOK,HW_BOOK,J4_BOOK]),BYID=Object.fromEntries(ALL.map(b=>[b.id,b]));
 let toastT=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -3559,7 +3585,8 @@ function face(mood){
 function person(p,mood){const s=p.skin,hr=hair(p),sc=p.adult?1.12:.96;
  return `<g transform="scale(${sc})" class="vb-pp">${hr.back}<path d="M-56 2 Q-60 -44 -24 -54 Q0 -60 24 -54 Q60 -44 56 2Z" fill="${p.shirt}" ${OL}/><path d="M28 -52 Q56 -42 56 2 L36 2 Q40 -30 28 -52Z" fill="#000" opacity=".14"/><path d="M-14 -56 Q0 -44 14 -56" fill="none" stroke="${INK}" stroke-width="2.4"/>${p.adult?`<path d="M-14 -55 L0 -36 L14 -55" fill="#fff" opacity=".9" ${OL}/>`:''}<path d="M-9 -70 h18 v16 q-9 6 -18 0Z" fill="${s}" ${OL}/><path d="M-9 -64 q9 6 18 0" stroke="#000" stroke-opacity=".15" stroke-width="5"/><ellipse cx="-31" cy="-96" rx="6" ry="8" fill="${s}" ${OL}/><ellipse cx="31" cy="-96" rx="6" ry="8" fill="${s}" ${OL}/><path d="M-30 -96 Q-32 -132 0 -132 Q32 -132 30 -96 Q28 -66 0 -64 Q-28 -66 -30 -96Z" fill="${s}" ${OL}/><path d="M14 -128 Q30 -116 28 -92 Q26 -74 10 -68 Q24 -88 14 -128Z" fill="#000" opacity=".08"/>${hr.front}${p.n.startsWith('Grandpa')?`<path d="M-16 -96 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 M2 -96 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 M-2 -97 h4" stroke="${INK}" stroke-width="2.2" fill="none"/>`:''}${face(mood)}<ellipse cx="-34" cy="0" rx="13" ry="8" fill="${s}" ${OL}/><ellipse cx="34" cy="0" rx="13" ry="8" fill="${s}" ${OL}/></g>`}
 /* ---------- scene ---------- */
-function bgArt(){
+function bgArt(){return bgArt0()+`<image href="art/b-val/game/bakery-bg.jpg" width="${W}" height="${H}" preserveAspectRatio="xMidYMin slice" onerror="this.remove()"/><rect x="290" y="34" width="220" height="40" rx="10" fill="#be123c" ${OL}/><text x="400" y="62" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" font-size="22" fill="#fff">Sweetheart Bakery</text>`}
+function bgArt0(){
  let s=`<rect width="${W}" height="${H}" fill="#ffe4ec"/>`+[...Array(17)].map((_,i)=>`<rect x="${i*50}" width="25" height="${CT}" fill="#fff" opacity=".5"/>`).join('');
  s+=`<rect x="24" y="124" width="150" height="10" fill="#a16207" ${OL}/>`+[0,1,2].map(i=>`<g transform="translate(${52+i*46} 124)"><rect x="-15" y="-36" width="30" height="36" rx="7" fill="#fff" opacity=".75" ${OL}/><circle cy="-17" r="8" fill="${['#f472b6','#fde68a','#a16207'][i]}"/></g>`).join('');
  s+=`<rect x="626" y="124" width="150" height="10" fill="#a16207" ${OL}/><g transform="translate(700 124)"><path d="M-30 0 h60 l-6 -6 h-48Z" fill="#fff" ${OL}/><rect x="-3" y="-20" width="6" height="16" fill="#fff" ${OL}/><path d="M-26 -20 Q-26 -44 0 -46 Q26 -44 26 -20Z" fill="#f9a8d4" ${OL}/><path d="M-26 -20 h52" stroke="${INK}" stroke-width="2"/></g>`;
@@ -3718,7 +3745,8 @@ function turkey(mood){const w=D.worn,has=s=>!!w[s];
  const propFront=has('prop')&&w.prop!=='umbrella';
  return `<g transform="translate(${OX} ${OY}) scale(${SC})"><g class="td-turkey${mood==='joy'?' hop':''}"><ellipse cx="0" cy="188" rx="130" ry="16" fill="#000" opacity=".16"/>${feathers}${pc('back')}${legs}${body}${pc('body')}${has('prop')&&!propFront?pc('prop'):''}${wing(-1)}${propFront?pc('prop'):''}${wing(1)}${pc('hair')}${head}${pc('face')}${pc('eyes')}${pc('hat')}</g></g>`}
 /* ---------- places ---------- */
-function bgArt(id){const g=(y,c1,c2)=>`<rect y="${y}" width="${W}" height="${H-y}" fill="${c1}"/>`+[...Array(8)].map((_,i)=>`<path d="M${(i*137)%W} ${y+30+(i*53)%(H-y-40)} q6 -14 12 0 m10 0 q6 -12 12 0" stroke="${c2}" stroke-width="3" fill="none"/>`).join('');
+function bgArt(id){const k=BG.some(b=>b.id===id)?id:'farm';return bgArt0(id)+`<image href="art/b-tk/game/${k}.jpg" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice" onerror="this.remove()"/>`}
+function bgArt0(id){const g=(y,c1,c2)=>`<rect y="${y}" width="${W}" height="${H-y}" fill="${c1}"/>`+[...Array(8)].map((_,i)=>`<path d="M${(i*137)%W} ${y+30+(i*53)%(H-y-40)} q6 -14 12 0 m10 0 q6 -12 12 0" stroke="${c2}" stroke-width="3" fill="none"/>`).join('');
  switch(id){
  case'beach':return `<rect width="${W}" height="${H}" fill="#7dd3fc"/><circle cx="660" cy="100" r="56" fill="#fde047" ${OL}/><path d="M0 330 Q400 316 800 330 V420 H0Z" fill="#0ea5e9" ${OL}/>${[0,1,2,3,4].map(i=>`<path d="M${40+i*170} 360 q20 -8 40 0 t40 0" stroke="#e0f2fe" stroke-width="3" fill="none"/>`).join('')}<path d="M0 410 Q300 386 800 412 V600 H0Z" fill="#fde68a" ${OL}/>${[...Array(18)].map((_,i)=>`<circle cx="${(i*89)%800}" cy="${440+(i*37)%150}" r="2.5" fill="#d97706" opacity=".5"/>`).join('')}<g transform="translate(110 470)"><path d="M0 0 V-170" stroke="#78350f" stroke-width="7"/><path d="M-90 -150 Q0 -230 90 -150Z" fill="#ef4444" ${OL}/><path d="M-30 -150 Q0 -220 30 -150" fill="#fff" ${OL}/></g><g transform="translate(680 520)"><path d="M-30 0 h60 l-8 -40 h-44Z" fill="#f97316" ${OL}/><path d="M-22 -40 q22 -20 44 0" stroke="${INK}" stroke-width="4" fill="none"/></g><path d="M560 160 q14 -10 28 0 q14 -10 28 0" stroke="${INK}" stroke-width="3" fill="none"/>`;
  case'field':return `<rect width="${W}" height="${H}" fill="#bae6fd"/><rect y="90" width="${W}" height="150" fill="#64748b" ${OL}/>${[...Array(5)].map((_,r)=>[...Array(22)].map((_,c)=>`<circle cx="${18+c*37+(r%2)*18}" cy="${110+r*26}" r="9" fill="${['#ef4444','#facc15','#3b82f6','#f8fafc','#16a34a'][(r*3+c)%5]}"/>`).join('')).join('')}<rect y="240" width="${W}" height="${H-240}" fill="#22c55e" ${OL}/>${[...Array(7)].map((_,i)=>`<rect y="${260+i*50}" width="${W}" height="25" fill="#16a34a"/>`).join('')}${[...Array(7)].map((_,i)=>`<path d="M0 ${260+i*50} H${W}" stroke="#fff" stroke-width="3" opacity=".8"/>`).join('')}<g transform="translate(680 330)"><path d="M0 120 V0 M-60 0 H60 M-60 0 V-110 M60 0 V-110" stroke="#facc15" stroke-width="10" stroke-linecap="round"/></g>`;
@@ -3825,7 +3853,8 @@ function sticker(t,x,y){switch(t){
 function lep(x,y,s,tip){return `<g transform="translate(${x} ${y}) scale(${s})" class="lt-lep"><path d="M-16 30 l-4 26 M16 30 l4 26" stroke="#14532d" stroke-width="10" stroke-linecap="round"/><path d="M-26 56 h14 M20 56 h14" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M-30 32 Q-34 -20 0 -24 Q34 -20 30 32Z" fill="#15803d" ${OL}/><rect x="-30" y="10" width="60" height="9" fill="${INK}"/><rect x="-7" y="8" width="14" height="13" fill="none" stroke="#facc15" stroke-width="3"/><circle cy="-46" r="22" fill="#fcd5b5" ${OL}/><path d="M-22 -40 Q-26 -10 0 -6 Q26 -10 22 -40 Q12 -26 0 -28 Q-12 -26 -22 -40Z" fill="#ea580c" ${OL}/><path d="M-11 -52 q3 -4 6 0" stroke="${INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="8" cy="-50" r="3" fill="${INK}"/><path d="M-6 -38 q6 6 12 0" stroke="${INK}" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="-15" cy="-42" r="4" fill="#f87171" opacity=".5"/><circle cx="15" cy="-42" r="4" fill="#f87171" opacity=".5"/>${tip?`<path d="M24 -8 Q44 -40 34 -74" stroke="#15803d" stroke-width="10" fill="none" stroke-linecap="round"/><g transform="translate(30 -96) rotate(22)"><rect x="-16" y="-30" width="32" height="30" fill="#166534" ${OL}/><rect x="-26" y="-2" width="52" height="7" rx="3" fill="#166534" ${OL}/><rect x="-16" y="-10" width="32" height="6" fill="${INK}"/></g><path d="M-22 -60 Q-20 -72 0 -72 Q20 -72 22 -60" fill="#ea580c" ${OL}/>`:`<rect x="-16" y="-98" width="32" height="32" fill="#166534" ${OL}/><rect x="-26" y="-70" width="52" height="7" rx="3" fill="#166534" ${OL}/>`}</g>`}
 const prints=(x0,y0,x1,y1)=>{let s='';const n=9;for(let i=0;i<n;i++){const x=x0+(x1-x0)*i/(n-1),y=y0+(y1-y0)*i/(n-1)+(i%2?8:-8);s+=`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${Math.atan2(y1-y0,x1-x0)*180/Math.PI+90})"><ellipse rx="6" ry="10" fill="#422006" opacity=".85"/><ellipse cy="-14" rx="4" ry="4" fill="#422006" opacity=".85"/></g>`}return s};
 /* ---------- the scene ---------- */
-function backdrop(t){const night=t==='night',morn=t==='morning';
+function backdrop(t){return backdrop0(t)+`<image href="art/b-sp/game/${t==='night'?'night':'morning'}.jpg" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice" onerror="this.remove()"/>`}
+function backdrop0(t){const night=t==='night',morn=t==='morning';
  return `<rect width="${W}" height="${H}" fill="${night?'#1e293b':morn?'#fde7c4':'#bfe3ff'}"/>${morn?`<circle cx="700" cy="110" r="56" fill="#fde047" ${OL}/><path d="M0 230 Q200 190 400 220" stroke="#fff" stroke-width="20" opacity=".4" fill="none"/>`:night?`<circle cx="650" cy="90" r="40" fill="#fef9c3" ${OL}/><circle cx="636" cy="80" r="40" fill="#1e293b"/>${[...Array(30)].map((_,i)=>`<circle cx="${(i*97)%800}" cy="${(i*53)%260}" r="${1.5+(i%3)}" fill="#fff" class="lt-star" style="animation-delay:${(i%7)*.3}s"/>`).join('')}`:`<circle cx="680" cy="90" r="40" fill="#fde047" ${OL}/>`}
   <path d="M0 300 Q200 250 420 290 T800 270 V${H} H0Z" fill="${night?'#14532d':'#4ade80'}" ${OL}/><path d="M0 360 Q300 330 800 370 V${H} H0Z" fill="${night?'#166534':'#22c55e'}"/>
   ${[...Array(10)].map((_,i)=>`<path d="M${i*90} 300 V250 M${i*90-6} 256 h12" stroke="${night?'#44403c':'#a16207'}" stroke-width="7"/>`).join('')}<path d="M0 262 H800 M0 284 H800" stroke="${night?'#44403c':'#a16207'}" stroke-width="6"/>
