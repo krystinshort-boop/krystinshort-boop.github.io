@@ -190,6 +190,22 @@ button.bsk:hover svg,.bsk:focus-visible svg{transform:translateY(-4px)}
 @keyframes ehDrop{to{transform:translateY(620px) rotate(320deg)}}
 @media (max-width:600px){.eh-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.eh-scroll .eh-svg{width:620px;max-width:none}.eh-swipe{display:block}.eh-card h3{font-size:22px}.eh-card p{font-size:16px}.eh-cardart{width:130px}.eh-go{font-size:19px;min-height:52px}.eh-slot{width:24px;height:29px}.eh-count{font-size:19px}}
 @media (prefers-reduced-motion:reduce){.eh-spot.go .eh-cover,.eh-tw,.eh-confetti i{animation:none}}
+.xt-wrap{position:relative;border:5px solid #b91c1c;border-radius:16px;overflow:hidden;background:#7f1d1d}
+.xt-svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.xt-p{cursor:grab}.xt-p.off{opacity:.35}.xt-g{cursor:pointer}
+.xt-go{font:900 22px Nunito,Verdana,serif;min-height:64px;padding:6px 26px;border-radius:999px;border:4px solid #1e293b;background:linear-gradient(#22c55e,#15803d);color:#fff;box-shadow:0 5px 0 #14532d;cursor:pointer}
+.xt-go[aria-pressed="true"]{background:linear-gradient(#ef4444,#b91c1c);box-shadow:0 5px 0 #7f1d1d}
+.xt-go:active{transform:translateY(3px);box-shadow:0 2px 0 #14532d}
+.fl-opt.xt-on{border-color:#b91c1c;background:#fef2f2;box-shadow:0 0 0 3px #fecaca}
+.xt-halo{opacity:0}.xt-bulb{opacity:.6}.xt-tglow{opacity:0;transition:opacity .4s}
+.xt-lit .xt-halo{opacity:.6;animation:xtTw 1.6s ease-in-out infinite}.xt-lit .xt-bulb{opacity:1;animation:xtBulb 1.6s ease-in-out infinite}.xt-lit .xt-tglow{opacity:1}
+.xt-merry{animation:xtPop .7s ease-out}.xt-tw{transform-box:fill-box;transform-origin:center;animation:xtStar 1.2s ease-in-out infinite}
+.xt-snow{animation:xtSnow 4s linear infinite}.xt-fire{transform-box:fill-box;transform-origin:50% 100%;animation:xtFire .9s ease-in-out infinite alternate}
+@keyframes xtTw{0%,100%{opacity:.25}50%{opacity:.75}}@keyframes xtBulb{0%,100%{filter:brightness(1)}50%{filter:brightness(1.6)}}
+@keyframes xtPop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}@keyframes xtStar{0%,100%{transform:scale(.5);opacity:.4}50%{transform:scale(1.15);opacity:1}}
+@keyframes xtSnow{from{transform:translateY(-10px)}to{transform:translateY(30px)}}@keyframes xtFire{to{transform:scaleY(1.12)}}
+@media (max-width:860px){.xt-go{width:100%}}@media (max-width:600px){.xt-tab{font-size:11px!important;padding:2px 1px;letter-spacing:-.3px}}
+@media (prefers-reduced-motion:reduce){.xt-lit .xt-halo,.xt-lit .xt-bulb,.xt-tw,.xt-snow,.xt-fire,.xt-merry{animation:none}}
 .fl-intro{margin:4px 0 10px;color:var(--soft);font-weight:700}
 .fl-area{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:14px;align-items:start}
 .fl-wrap{position:relative;border:5px solid #1d3a8a;border-radius:16px;overflow:hidden;background:#bfe3ff}
@@ -2461,6 +2477,95 @@ const EA_BOOK={id:'b-easter',grade:'4',basket:'easter',title:'Hop into Spring: T
   {t:'Now it is your turn to go on an egg hunt! In this basket, you will search a spring garden for hidden Easter eggs. Peek behind the flowers, under the pots, and inside the bushes. Every hunt is different, so you never know where the eggs will be. Look carefully, and happy hunting!'}
  ]};
 
+/* ---------- Christmas holiday basket: book (hand-drawn cartoon-realistic, shares the kit from basket 5) ---------- */
+const XPIC=(()=>{
+const{page,kid,lg,rg,T,OL,INK}=CHPIC.kit;
+const hl=(d,w=4,o=.45)=>`<path d="${d}" stroke="#fff" stroke-width="${w}" fill="none" opacity="${o}" stroke-linecap="round"/>`;
+/* an evergreen tree; 0,0 = bottom of the trunk. o={snow,deco:'old'|'new'|null,lights} */
+function pine(x,y,s=1,o={}){const tiers=[[0,-210,-150],[0,-160,-100],[0,-110,-50],[0,-62,0]];let g=`<rect x="-9" y="-6" width="18" height="16" fill="#7c4a26" ${OL}/>`;
+ [[-200,64,-130],[-150,80,-80],[-100,96,-30],[-58,110,8]].forEach(([top,hw,bot],i)=>{
+  g+=`<path d="M0 ${top-34} C${hw*.35} ${top+10} ${hw*.7} ${bot-30} ${hw} ${bot} ${[...Array(5)].map((_,k)=>{const xa=hw-k*hw*.4,xb=xa-hw*.4;return `Q${((xa+xb)/2).toFixed(1)} ${bot+12} ${xb.toFixed(1)} ${bot}`}).join(' ')} C${-hw*.7} ${bot-30} ${-hw*.35} ${top+10} 0 ${top-34}Z" fill="${['#166534','#15803d','#16a34a','#15803d'][i]}" ${OL}/>`;
+  g+=`<path d="M0 ${top-34} C${hw*.35} ${top+10} ${hw*.7} ${bot-30} ${hw} ${bot} Q${hw*.6} ${bot+10} ${hw*.2} ${bot} Q${hw*.1} ${top+20} 0 ${top-34}Z" fill="#052e16" opacity=".22"/>`;
+  g+=[...Array(6)].map((_,k)=>`<path d="M${-hw*.7+k*hw*.28} ${bot-6} l-4 -12 M${-hw*.6+k*hw*.28} ${bot-14} l4 -10" stroke="#4ade80" stroke-width="2" opacity=".55" stroke-linecap="round"/>`).join('');
+  if(o.snow)g+=`<path d="M${-hw*.9} ${bot-2} Q${-hw*.5} ${bot-12} ${-hw*.1} ${bot-4} Q${hw*.3} ${bot-14} ${hw*.8} ${bot-3}" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>`});
+ if(o.deco==='old')g+=[[-30,-160,'#dc2626'],[24,-120,'#dc2626'],[-48,-70,'#facc15'],[40,-40,'#dc2626'],[-10,-30,'#facc15'],[0,-190,'#dc2626']].map(([a,b,c],i)=>i%2?`<circle cx="${a}" cy="${b}" r="8" fill="${c}" ${OL}/><path d="M${a} ${b-8} q2 -5 5 -6" stroke="#15803d" stroke-width="2" fill="none"/>`:`<g transform="translate(${a} ${b})"><rect x="-2" y="-14" width="4" height="12" fill="#fef9c3" ${OL}/><path d="M0 -16 q4 -6 0 -10 q-4 4 0 10Z" fill="#f59e0b"/><circle cy="-18" r="7" fill="#fde047" opacity=".35"/></g>`).join('');
+ if(o.deco==='new'){g+=`<path d="M-80 -100 Q0 -60 70 -120 M-100 -40 Q0 0 96 -60" stroke="#fffbeb" stroke-width="4" fill="none" stroke-dasharray="1 7" stroke-linecap="round"/>`+[[-40,-150,'#dc2626'],[30,-110,'#2563eb'],[-60,-60,'#facc15'],[50,-40,'#a855f7'],[0,-80,'#dc2626'],[-20,-20,'#2563eb']].map(([a,b,c])=>`<circle cx="${a}" cy="${b}" r="10" fill="${c}" ${OL}/><circle cx="${a-3}" cy="${b-3}" r="3" fill="#fff" opacity=".7"/>`).join('')+`<path d="M0 -268 L7 -252 24 -250 11 -239 15 -222 0 -231 -15 -222 -11 -239 -24 -250 -7 -252Z" fill="#fde047" ${OL}/>`}
+ if(o.lights)g+=[[-70,-90],[-30,-120],[20,-140],[60,-100],[-90,-30],[-40,-50],[10,-70],[70,-40],[-20,-170],[30,-190],[-60,-10],[40,-10]].map(([a,b],i)=>`<circle cx="${a}" cy="${b}" r="11" fill="${['#fef08a','#fca5a5','#93c5fd','#86efac'][i%4]}" opacity=".35"/><circle cx="${a}" cy="${b}" r="4.5" fill="${['#facc15','#ef4444','#3b82f6','#22c55e'][i%4]}" stroke="${INK}" stroke-width="1.2"/>`).join('');
+ return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cy="10" rx="${100}" ry="10" fill="#000" opacity=".15"/>${g}</g>`}
+const house=(x,y,s,wall,roof,lights)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-80" y="-110" width="160" height="110" fill="${wall}" ${OL}/><path d="M-96 -106 L0 -180 L96 -106Z" fill="${roof}" ${OL}/><path d="M-92 -110 Q-60 -122 -40 -146 M40 -146 Q60 -122 92 -110" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M-96 -106 L0 -180 L96 -106" stroke="#fff" stroke-width="8" fill="none" stroke-linejoin="round" opacity=".95"/>${[-50,50].map(u=>`<rect x="${u-18}" y="-90" width="36" height="34" fill="#fde68a" ${OL}/><path d="M${u} -90 v34 M${u-18} -73 h36" stroke="${INK}" stroke-width="2"/>`).join('')}<rect x="-15" y="-56" width="30" height="56" fill="#7f1d1d" ${OL}/><circle cx="0" cy="-34" r="10" fill="none" stroke="#15803d" stroke-width="5"/><circle cx="0" cy="-26" r="2.4" fill="#dc2626"/>${lights?[...Array(11)].map((_,i)=>`<circle cx="${-90+i*9}" cy="${-106-i*6.6}" r="3.6" fill="${['#ef4444','#facc15','#22c55e','#3b82f6'][i%4]}"/><circle cx="${90-i*9}" cy="${-106-i*6.6}" r="3.6" fill="${['#3b82f6','#ef4444','#facc15','#22c55e'][i%4]}"/>`).join(''):''}<path d="M-80 0 h160" stroke="#fff" stroke-width="6"/></g>`;
+const snow=(n,w,h,seed=1)=>[...Array(n)].map((_,i)=>`<circle cx="${(i*137*seed+31)%w}" cy="${(i*71*seed+17)%h}" r="${1.5+(i%3)}" fill="#fff" opacity="${.6+(i%2)*.35}"/>`).join('');
+const fireplace=(x,y,s,stock=true)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-130" y="-190" width="260" height="190" fill="#b45309" ${OL}/>${[...Array(8)].map((_,r)=>[...Array(7)].map((_,c)=>`<rect x="${-128+c*38+(r%2)*19}" y="${-188+r*24}" width="36" height="22" fill="${(r+c)%3?'#c2410c':'#9a3412'}" stroke="#7c2d12" stroke-width="1.5"/>`).join('')).join('')}<rect x="-150" y="-206" width="300" height="22" rx="4" fill="#78350f" ${OL}/><path d="M-70 0 V-100 Q0 -150 70 -100 V0Z" fill="#1c1917" ${OL}/><path d="M-40 0 Q-46 -40 -20 -60 Q-10 -30 0 -70 Q16 -40 22 -60 Q44 -36 40 0Z" fill="#f97316"/><path d="M-22 0 Q-24 -24 -8 -36 Q0 -20 8 -40 Q20 -20 22 0Z" fill="#fde047"/><rect x="-56" y="-8" width="112" height="10" rx="5" fill="#78350f" ${OL}/>${stock?[[-100,'#dc2626'],[-34,'#16a34a'],[34,'#dc2626'],[100,'#2563eb']].map(([u,c])=>`<g transform="translate(${u} -184)"><path d="M-14 0 V44 Q-14 58 0 60 H18 Q26 58 24 48 Q20 44 10 44 V0Z" fill="${c}" ${OL}/><rect x="-17" y="-2" width="30" height="13" rx="4" fill="#fff" ${OL}/></g>`).join(''):''}</g>`;
+const KIDS=[{shirt:'#dc2626',pants:'#1e3a8a',skin:'#8d5524',sk2:'#6b3e1c',hair:'#111',hairStyle:'curly'},{shirt:'#16a34a',pants:'#334155',skin:'#ffdbac',sk2:'#e8b98b',hair:'#ca8a04',hairStyle:'long'},{shirt:'#2563eb',pants:'#3f3f46',skin:'#e0ac69',sk2:'#c68642',hair:'#2a1a10',hairStyle:'short'},{shirt:'#a855f7',pants:'#1e293b',skin:'#c68642',sk2:'#8d5524',hair:'#1b1b1b',hairStyle:'long'}];
+const K=(i,o)=>Object.assign({},KIDS[i%KIDS.length],o||{});
+const scarf=(x,y,s,c)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M-14 -12 Q0 -6 14 -12 L16 -4 Q0 2 -16 -4Z M8 -6 L12 22 L4 22 L2 -4Z" fill="${c}" ${OL}/>`;
+return{pine,house,fireplace,
+ cover:page(300,400,`${lg('xCs','#1e3a8a','#6d28d9')}`,
+  `<rect width="300" height="400" fill="url(#xCs)"/>${snow(40,300,400,3)}<circle cx="250" cy="160" r="22" fill="#fef9c3" ${OL}/>
+  <path d="M0 300 Q150 280 300 300 V400 H0Z" fill="#f8fafc" ${OL}/>${house(70,320,.55,'#fde68a','#991b1b',true)}
+  ${pine(176,360,.78,{snow:true,deco:'new',lights:true})}
+  ${[[110,380,'#dc2626','#facc15'],[232,384,'#2563eb','#f8fafc'],[262,372,'#16a34a','#dc2626']].map(([x,y,c,r])=>`<g transform="translate(${x} ${y})"><rect x="-18" y="-26" width="36" height="26" fill="${c}" ${OL}/><path d="M0 -26 V0 M-18 -13 H18" stroke="${r}" stroke-width="5"/><path d="M0 -26 q-10 -10 -12 -2 q4 4 12 2 q10 -10 12 -2 q-4 4 -12 2" fill="${r}" ${OL}/></g>`).join('')}`),
+ p1:`<svg viewBox="0 0 800 500" role="img" aria-label="A snowy street at night with houses trimmed in colorful lights and families walking by">${page(800,500,`${lg('x1s','#0f172a','#3730a3')}`,
+  `<rect width="800" height="500" fill="url(#x1s)"/>${snow(70,800,330,1)}<circle cx="700" cy="70" r="30" fill="#fef9c3" ${OL}/>
+  ${house(140,330,1,'#fde68a','#991b1b',true)}${house(400,320,1.1,'#bfdbfe','#1e3a8a',true)}${house(660,330,1,'#fecaca','#14532d',true)}
+  ${pine(270,340,.6,{snow:true,lights:true})}${pine(540,336,.55,{snow:true,lights:true})}
+  <path d="M0 330 Q400 312 800 330 V500 H0Z" fill="#f1f5f9" ${OL}/><path d="M0 400 Q400 384 800 404" stroke="#cbd5e1" stroke-width="30" fill="none"/>
+  ${kid(250,380,.72,K(0,{pose:'wave'}))}${scarf(250,370,.72,'#fde047')}${kid(320,384,.68,K(1,{pose:'down',flip:true}))}${scarf(320,374,.68,'#dc2626')}${kid(560,384,.7,K(2,{pose:'down'}))}${scarf(560,374,.7,'#16a34a')}`,
+  `${T(400,488,'Christmas comes on December 25',28)}`)}</svg>`,
+ p3:`<svg viewBox="0 0 800 500" role="img" aria-label="A family long ago in Germany decorates an evergreen tree with apples, nuts, paper roses, and small candles">${page(800,500,`${lg('x3w','#fef3c7','#fde68a')}`,
+  `<rect width="800" height="500" fill="url(#x3w)"/>${[...Array(12)].map((_,i)=>`<path d="M${i*70} 0 V400" stroke="#92400e" stroke-opacity=".12" stroke-width="20"/>`).join('')}<rect y="400" width="800" height="100" fill="#92400e"/>${[...Array(8)].map((_,i)=>`<path d="M${i*110} 400 V500" stroke="#78350f" stroke-width="3"/>`).join('')}
+  <g transform="translate(110 90)"><rect width="140" height="160" fill="#1e3a8a" ${OL}/>${snow(20,140,160,2)}<path d="M70 0 V160 M0 80 H140" stroke="#78350f" stroke-width="10"/></g>
+  ${pine(420,430,1.25,{deco:'old'})}
+  ${kid(230,320,.95,K(1,{pose:'up',shirt:'#7c2d12',pants:'#3f3f46'}))}${kid(620,320,.95,K(2,{pose:'up',flip:true,shirt:'#15803d',pants:'#44403c'}))}
+  <g transform="translate(700 400)"><path d="M-40 0 L-34 -36 H34 L40 0Z" fill="#a16207" ${OL}/>${[[-16,-40,'#dc2626'],[2,-44,'#dc2626'],[18,-40,'#b45309'],[-6,-50,'#b45309']].map(([a,b,c])=>`<circle cx="${a}" cy="${b}" r="9" fill="${c}" ${OL}/>`).join('')}</g>`,
+  `${T(400,488,'Decorated trees began in Germany in the 1500s',26)}`)}</svg>`,
+ p5:`<svg viewBox="0 0 800 500" role="img" aria-label="Two children by a cozy fire string popcorn and cranberries onto thread to make a garland">${page(800,500,`${lg('x5w','#fde7c7','#fbcfe8')}`,
+  `<rect width="800" height="500" fill="url(#x5w)"/>${fireplace(170,400,1,false)}<rect y="400" width="800" height="100" fill="#b45309"/>${[...Array(6)].map((_,i)=>`<path d="M0 ${410+i*16} H800" stroke="#92400e" stroke-width="2" opacity=".5"/>`).join('')}
+  <ellipse cx="520" cy="440" rx="240" ry="40" fill="#dc2626" ${OL}/><ellipse cx="520" cy="440" rx="200" ry="30" fill="none" stroke="#fde047" stroke-width="5" stroke-dasharray="14 10"/>
+  ${kid(430,340,.95,K(0,{pose:'hold'}))}${kid(640,340,.95,K(3,{pose:'hold',flip:true}))}
+  <path d="M450 330 Q540 380 620 330" stroke="#94a3b8" stroke-width="2" fill="none"/>${[...Array(14)].map((_,i)=>{const t=(i+.5)/14,x=450+170*t,y=330+4*50*t*(1-t);return `<circle cx="${x}" cy="${y}" r="${i%3===2?5:6.5}" fill="${i%3===2?'#dc2626':'#fffbeb'}" stroke="${INK}" stroke-width="1.4"/>`}).join('')}
+  <g transform="translate(530 430)"><path d="M-46 0 Q-50 -30 0 -32 Q50 -30 46 0Z" fill="#60a5fa" ${OL}/>${[...Array(12)].map((_,i)=>`<circle cx="${-36+(i%6)*14}" cy="${-30-Math.floor(i/6)*8}" r="7" fill="#fffbeb" stroke="${INK}" stroke-width="1.2"/>`).join('')}</g>
+  <g transform="translate(700 450)"><path d="M-30 0 Q-34 -20 0 -22 Q34 -20 30 0Z" fill="#fde68a" ${OL}/>${[...Array(7)].map((_,i)=>`<circle cx="${-18+i*6}" cy="${-20-(i%2)*4}" r="5" fill="#dc2626" ${OL}/>`).join('')}</g>`,
+  `${T(400,488,'Popcorn and cranberry garlands',28)}`)}</svg>`,
+ p7:`<svg viewBox="0 0 800 500" role="img" aria-label="Stockings hang from a brick fireplace with a warm fire, next to a decorated tree">${page(800,500,`${lg('x7w','#fef2f2','#fde68a')}`,
+  `<rect width="800" height="500" fill="url(#x7w)"/>${[...Array(10)].map((_,i)=>`<path d="M${i*84} 0 V420" stroke="#dc2626" stroke-opacity=".08" stroke-width="30"/>`).join('')}<rect y="420" width="800" height="80" fill="#92400e"/>
+  ${fireplace(360,420,1.35,true)}<path d="M180 136 Q360 170 540 136" stroke="#15803d" stroke-width="16" fill="none" stroke-linecap="round"/>${[220,300,420,500].map(u=>`<circle cx="${u}" cy="${150+(u%3)*4}" r="7" fill="#dc2626" ${OL}/>`).join('')}
+  ${pine(660,440,1,{deco:'new',lights:true})}<g transform="translate(110 440)"><rect x="-30" y="-50" width="60" height="50" fill="#16a34a" ${OL}/><path d="M0 -50 V0 M-30 -25 H30" stroke="#fde047" stroke-width="6"/></g>`,
+  `${T(400,488,'Stockings and the story of Saint Nicholas',26)}`)}</svg>`,
+ p9:`<svg viewBox="0 0 800 500" role="img" aria-label="Carolers in scarves and hats sing from songbooks on a snowy doorstep under a glowing lamp">${page(800,500,`${lg('x9s','#1e1b4b','#4338ca')}`,
+  `<rect width="800" height="500" fill="url(#x9s)"/>${snow(70,800,500,2)}
+  <g transform="translate(620 360)"><rect x="-120" y="-260" width="240" height="260" fill="#fef3c7" ${OL}/><rect x="-40" y="-120" width="80" height="120" fill="#991b1b" ${OL}/><circle cx="0" cy="-90" r="24" fill="none" stroke="#15803d" stroke-width="10"/><path d="M-8 -66 l8 10 8 -10" fill="#dc2626"/><rect x="-100" y="-220" width="60" height="60" fill="#fde68a" ${OL}/><rect x="40" y="-220" width="60" height="60" fill="#fde68a" ${OL}/></g>
+  <g transform="translate(460 220)"><path d="M0 0 V140" stroke="#1f2937" stroke-width="8"/><path d="M-16 0 L16 0 L10 -30 H-10Z" fill="#1f2937" ${OL}/><circle cy="-14" r="40" fill="#fef9c3" opacity=".3"/><circle cy="-14" r="10" fill="#fde047"/></g>
+  <path d="M0 360 Q400 340 800 362 V500 H0Z" fill="#f8fafc" ${OL}/>
+  ${[0,1,2,3].map(i=>{const x=110+i*80;return kid(x,370+(i%2)*6,.78,K(i,{pose:'hold'}))+scarf(x,358+(i%2)*6,.78,['#fde047','#dc2626','#16a34a','#f472b6'][i])+`<rect x="${x-18}" y="${372+(i%2)*6}" width="36" height="24" rx="3" fill="#991b1b" ${OL}/><path d="M${x} ${372+(i%2)*6} v24" stroke="#fde68a" stroke-width="2"/>`+`<path d="M${x+30} ${300} q8 -10 4 -20 m8 6 q6 -8 2 -14" stroke="#fde68a" stroke-width="3" fill="none" stroke-linecap="round"/>`}).join('')}`,
+  `${T(400,488,'Carols, and the first Christmas card in 1843',26)}`)}</svg>`,
+ p11:`<svg viewBox="0 0 800 500" role="img" aria-label="A family bakes cookies together in a warm kitchen, with a plate of cookies and milk ready for Christmas Eve">${page(800,500,`${lg('x11w','#fff7ed','#fde68a')}`,
+  `<rect width="800" height="500" fill="url(#x11w)"/>${[...Array(8)].map((_,i)=>`<path d="M0 ${40+i*44} H800" stroke="#fdba74" stroke-width="3" opacity=".5"/>`).join('')}
+  <g transform="translate(620 70)"><rect width="140" height="150" fill="#1e3a8a" ${OL}/>${snow(20,140,150,4)}<path d="M70 0 V150 M0 75 H140" stroke="#fff" stroke-width="8"/></g>
+  ${kid(240,280,.95,K(1,{pose:'hold'}))}${kid(420,286,.92,K(0,{pose:'push',flip:true}))}
+  <path d="M60 330 H740 L720 360 H80Z" fill="#fde68a" ${OL}/><rect x="80" y="358" width="640" height="150" fill="#b45309" ${OL}/>
+  <rect x="200" y="300" width="190" height="34" rx="4" fill="#94a3b8" ${OL}/>${[...Array(6)].map((_,i)=>{const u=218+i*30;return i%2?`<path transform="translate(${u} 318)" d="M0 -10 L3 -3 10 -3 4 2 6 10 0 5 -6 10 -4 2 -10 -3 -3 -3Z" fill="#d97706" ${OL}/>`:`<g transform="translate(${u} 318)"><circle cy="-6" r="6" fill="#d97706" ${OL}/><path d="M-7 0 h14 l-3 10 h-8Z M-10 2 l-5 -4 M10 2 l5 -4" fill="#d97706" stroke="${INK}" stroke-width="1.6"/></g>`}).join('')}
+  <g transform="translate(600 330)"><ellipse rx="60" ry="12" fill="#fff" ${OL}/>${[[-30,-6],[0,-10],[28,-6],[-14,-18],[14,-18]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="12" fill="#d97706" ${OL}/><circle cx="${a-3}" cy="${b-2}" r="2" fill="#451a03"/><circle cx="${a+4}" cy="${b+3}" r="2" fill="#451a03"/>`).join('')}</g>
+  <g transform="translate(680 330)"><path d="M-14 0 L-12 -48 H12 L14 0Z" fill="#f8fafc" opacity=".9" ${OL}/><path d="M-12 -30 H12" stroke="#e2e8f0" stroke-width="3"/></g>`,
+  `${T(400,488,'Families make their own traditions',28)}`)}</svg>`
+};
+})();
+const XM_BOOK={id:'b-xmas',grade:'4',basket:'christmas',title:'Deck the Halls: The Story of Christmas Traditions',color:'#b91c1c',
+ coverSpec:{bg:'#1e3a8a',raw:XPIC.cover},
+ pages:[
+  {h:'The Most Wonderful Time',t:'In December, many homes start to sparkle. Families hang lights, bake cookies, and sing songs. Christmas is on December 25. For Christians, it is a holiday that celebrates the birth of Jesus. Many other families celebrate Christmas too, with traditions that began long ago.',pic:{raw:XPIC.p1}},
+  {t:'Christmas traditions come from many different places and times. Some began in Germany, some in England, and some in America. Over hundreds of years, these customs traveled with families who moved to new countries. Today, each family mixes old traditions with new ones of its own.'},
+  {h:'The Christmas Tree',t:'Long ago, people brought evergreen branches indoors in winter, because evergreens stay green when other plants are bare. In the 1500s, families in Germany began decorating whole trees with apples, nuts, and paper roses. Some clipped small candles to the branches to make the tree glow.',pic:{raw:XPIC.p3}},
+  {t:'In 1848, a newspaper in England printed a picture of Queen Victoria and her family gathered around a decorated tree. Soon, families everywhere wanted one! In 1882, an American named Edward Johnson strung the first electric lights on a Christmas tree. Electric lights were much safer than candles.'},
+  {h:'Ornaments and Garlands',t:'The first tree decorations were things people could eat, like cookies, apples, and candy. In the 1800s, glassblowers in a German town called Lauscha began making shiny glass ornaments. In America, many families strung popcorn and cranberries on thread to make garlands. It was a fun and cheap way to decorate.',pic:{raw:XPIC.p5}},
+  {t:'Other decorations have stories too. Many people say the candy cane is shaped like a shepherd\u2019s walking stick. Tinsel was first made from thin strips of real silver! Today, families hang all kinds of ornaments, from paper snowflakes made at school to special ornaments passed down from grandparents.'},
+  {h:'Stockings by the Fire',t:'Why do people hang stockings? Old stories tell of a kind man named Saint Nicholas, who lived about 1,700 years ago. He secretly helped families in need. One legend says he dropped gold coins down a chimney, and they landed in stockings that were drying by the fire.',pic:{raw:XPIC.p7}},
+  {t:'Saint Nicholas was known for giving gifts, especially to children. Over time, the stories about him grew and changed. In the Netherlands, he became Sinterklaas. In America, he slowly turned into Santa Claus, a jolly man in a red suit who brings presents on Christmas Eve.'},
+  {h:'Songs and Cards',t:'Singing is a big part of Christmas. Carolers go from house to house singing cheerful songs. The first Christmas card was made in England in 1843, so a busy man could send greetings to many friends at once. Today, people send millions of Christmas cards every December.',pic:{raw:XPIC.p9}},
+  {t:'Christmas is celebrated in many ways around the world. In Mexico, families hold Las Posadas, a parade with candles and songs. In Sweden, girls wear crowns of candles on Saint Lucia\u2019s Day. In Australia, Christmas comes in the summer, so many families have a picnic at the beach!'},
+  {h:'Family Traditions',t:'Many families have their own special traditions. Some bake cookies and leave a plate out on Christmas Eve. Some read a favorite story, wear matching pajamas, or give gifts to people in need. For many people, the best part of the season is simply being together.',pic:{raw:XPIC.p11}},
+  {t:'Now it is your turn to decorate! In this basket, you will trim your very own Christmas tree. Hang ornaments, drape popcorn garland, add string lights, and pick a topper for the very top. Then tuck presents underneath and plug in the lights to watch your tree glow!'}
+ ]};
+
 /* ---------- Finished picture-book art (made by Elle, see DESIGN-GUIDELINES.md). Labels stay real text on top; the code drawing underneath shows if a picture fails to load. ---------- */
 (()=>{
 const INK='#2b2140',F='font-family="Nunito,Verdana,serif" font-weight="900"';
@@ -2549,10 +2654,10 @@ const ART={
   8:L(700,110,'3… 2… 1… HAPPY NEW YEAR!',78),
   10:L(1190,410,'…in with the new!',52)+L(1260,790,'out with the old…',52)}
 };
-for(const b of BOOKS.concat([CH_BOOK,NY_BOOK,GV_BOOK,TG_BOOK,SM_BOOK,ELEC_BOOK,BABE_BOOK,VD_BOOK,TK_BOOK,SP_BOOK,HW_BOOK,J4_BOOK,EA_BOOK])){const m=ART[b.id];if(!m)continue;b.coverSpec.img=`art/${b.id}/cover.jpg`;
+for(const b of BOOKS.concat([CH_BOOK,NY_BOOK,GV_BOOK,TG_BOOK,SM_BOOK,ELEC_BOOK,BABE_BOOK,VD_BOOK,TK_BOOK,SP_BOOK,HW_BOOK,J4_BOOK,EA_BOOK,XM_BOOK])){const m=ART[b.id];if(!m)continue;b.coverSpec.img=`art/${b.id}/cover.jpg`;
  (b.pages||[]).forEach((p,i)=>{if(p.pic&&m[i]!==undefined){p.pic.img=`art/${b.id}/p${String(i+1).padStart(2,'0')}.jpg`;p.pic.lab=m[i]}})}
 })();
-const ALL=BOOKS.concat([BABE_BOOK,ELEC_BOOK,SM_BOOK,GV_BOOK,TG_BOOK,CH_BOOK,NY_BOOK,VD_BOOK,TK_BOOK,SP_BOOK,HW_BOOK,J4_BOOK,EA_BOOK]),BYID=Object.fromEntries(ALL.map(b=>[b.id,b]));
+const ALL=BOOKS.concat([BABE_BOOK,ELEC_BOOK,SM_BOOK,GV_BOOK,TG_BOOK,CH_BOOK,NY_BOOK,VD_BOOK,TK_BOOK,SP_BOOK,HW_BOOK,J4_BOOK,EA_BOOK,XM_BOOK]),BYID=Object.fromEntries(ALL.map(b=>[b.id,b]));
 let toastT=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -2602,7 +2707,7 @@ function thanksgiving(y){const first=new Date(y,10,1),off=(4-first.getDay()+7)%7
 const LIST=[
  {id:'halloween',name:'Halloween',emoji:'🎃',date:y=>new Date(y,9,31),open:true},
  {id:'thanksgiving',name:'Thanksgiving',emoji:'🦃',date:thanksgiving,open:true},
- {id:'christmas',name:'Christmas',emoji:'🎄',date:y=>new Date(y,11,25),open:false},
+ {id:'christmas',name:'Christmas',emoji:'🎄',date:y=>new Date(y,11,25),open:true},
  {id:'valentines',name:"Valentine's Day",emoji:'💝',date:y=>new Date(y,1,14),open:true},
  {id:'stpatricks',name:"St. Patrick's Day",emoji:'🍀',date:y=>new Date(y,2,17),open:true},
  {id:'easter',name:'Easter',emoji:'🐣',date:easter,open:true},
@@ -2646,7 +2751,7 @@ drawClock();setInterval(drawClock,15000);
 /* ---------- views + routing ---------- */
 const VIEWS=['room','reader','basket'];let backTo='',lastFocus=null;
 function show(v){VIEWS.forEach(x=>$(x).hidden=x!==v);window.scrollTo(0,0)}
-function route(){const h=decodeURIComponent(location.hash.slice(1));READ.stop();if(!/^basket\/2/.test(h))LAB.closeLab();if(!/^basket\/3/.test(h))STUDIO.closeStudio();if(!/^basket\/4/.test(h))MRUN.closeRun();if(!/^basket\/6/.test(h))TANG.closeTang();if(!/^basket\/5/.test(h))CHAIN.closeChain();if(!/^basket\/newyear/.test(h))NYBALL.closeBall();if(!/^basket\/valentines/.test(h))VBAKE.closeBake();if(!/^basket\/thanksgiving/.test(h))TDIS.closeDisguise();if(!/^basket\/stpatricks/.test(h))LTRAP.closeTrap();if(!/^basket\/halloween/.test(h))TRT.closeRoute();if(!/^basket\/july4/.test(h))FLOAT.closeFloat();if(!/^basket\/easter/.test(h))EHUNT.closeHunt();
+function route(){const h=decodeURIComponent(location.hash.slice(1));READ.stop();if(!/^basket\/2/.test(h))LAB.closeLab();if(!/^basket\/3/.test(h))STUDIO.closeStudio();if(!/^basket\/4/.test(h))MRUN.closeRun();if(!/^basket\/6/.test(h))TANG.closeTang();if(!/^basket\/5/.test(h))CHAIN.closeChain();if(!/^basket\/newyear/.test(h))NYBALL.closeBall();if(!/^basket\/valentines/.test(h))VBAKE.closeBake();if(!/^basket\/thanksgiving/.test(h))TDIS.closeDisguise();if(!/^basket\/stpatricks/.test(h))LTRAP.closeTrap();if(!/^basket\/halloween/.test(h))TRT.closeRoute();if(!/^basket\/july4/.test(h))FLOAT.closeFloat();if(!/^basket\/easter/.test(h))EHUNT.closeHunt();if(!/^basket\/christmas/.test(h))XTREE.closeTree();
   let m;if((m=h.match(/^book\/([\w-]+)(?:\/from\/(\w+))?/))&&BYID[m[1]]){openBook(BYID[m[1]],m[2]);return}
   if(h==='basket/newyear'){openNewYear();return}
   if(h==='basket/valentines'){openValentine();return}
@@ -2655,6 +2760,7 @@ function route(){const h=decodeURIComponent(location.hash.slice(1));READ.stop();
   if(h==='basket/halloween'){openHalloween();return}
   if(h==='basket/july4'){openJuly4();return}
   if(h==='basket/easter'){openEaster();return}
+  if(h==='basket/christmas'){openChristmas();return}
   if((m=h.match(/^basket\/(\d)/))){openBasket(+m[1]);return}
   show('room');if(lastFocus){const el=document.querySelector(lastFocus);if(el){el.focus({preventScroll:true});el.scrollIntoView({block:'center'})}}}
 addEventListener('hashchange',route);
@@ -4430,6 +4536,147 @@ function openEaster(){curBasket='easter';show('basket');$('bTitle').textContent=
   $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div><div class="game" id="ehGame"></div></div>`;
   const read=()=>{location.hash='book/b-easter/from/basket'};$('bOpen').onclick=read;$('bOpen2').onclick=read;
   EHUNT.openHunt($('ehGame'))}
+/* ---------- Christmas basket activity: Decorate the Tree (free play: decorate, then plug in the lights) ---------- */
+const XTREE=(()=>{
+const{page,lg,OL,INK}=CHPIC.kit;
+const KEY='swXmasTree',W=800,H=600,CX=400,TY=96,BY=472,MAX=70;
+const hw=y=>12+Math.max(0,Math.min(1,(y-TY)/(BY-TY)))*206;
+const ORN=[{id:'red',n:'Red ball',c:'#dc2626',c2:'#fde047'},{id:'blue',n:'Blue ball',c:'#2563eb',c2:'#f8fafc'},{id:'gold',n:'Gold ball',c:'#eab308',c2:'#b91c1c'},{id:'green',n:'Green ball',c:'#16a34a',c2:'#fde047'},{id:'purple',n:'Purple ball',c:'#9333ea',c2:'#f9a8d4'},{id:'silver',n:'Silver ball',c:'#cbd5e1',c2:'#60a5fa'},{id:'star',n:'Gold star'},{id:'flake',n:'Snowflake'},{id:'cane',n:'Candy cane'},{id:'bell',n:'Bell'},{id:'cottage',n:'Little house'}];
+const GAR=[{id:'popcorn',n:'Popcorn garland'},{id:'tinsel',n:'Tinsel'},{id:'beads',n:'Gold beads'},{id:'cranberry',n:'Cranberry garland'},{id:'chain',n:'Paper chain'}];
+const LIGHTS=[{id:'multi',n:'Multicolor lights',c:['#ef4444','#facc15','#22c55e','#3b82f6','#f472b6']},{id:'warm',n:'Warm white lights',c:['#fef3c7','#fde68a']},{id:'rg',n:'Red and green lights',c:['#ef4444','#22c55e']}];
+const TOPS=[{id:'star',n:'Star topper'},{id:'angel',n:'Angel topper'},{id:'bow',n:'Bow topper'}];
+const SKIRTS=[{id:'red',n:'Red tree skirt'},{id:'green',n:'Green tree skirt'},{id:'plaid',n:'Plaid tree skirt'}];
+const GIFTS=[{id:'g1',n:'Red present'},{id:'g2',n:'Green present'},{id:'g3',n:'Blue present'},{id:'g4',n:'Tall striped present'},{id:'g5',n:'Little gold present'}];
+const TABS=[['orn','🎄 Ornaments'],['gar','🍿 Garlands'],['lit','💡 Lights'],['top','⭐ Toppers'],['gift','🎁 Under the tree']];
+const NAME=id=>([...ORN,...GAR,...TOPS,...SKIRTS,...GIFTS,...LIGHTS].find(x=>x.id===id)||{n:id}).n;
+const ROWS=[180,262,344,424],LROWS=[150,226,306,386,452];
+const SPOTS=[[400,150],[372,196],[430,206],[336,246],[402,250],[466,238],[306,300],[370,296],[436,302],[498,288],[280,352],[346,350],[410,360],[474,348],[532,340],[256,410],[318,404],[384,416],[448,410],[512,404],[566,398],[300,454],[400,458],[500,452]];
+const GSPOTS=[[300,536],[500,540],[246,556],[558,558],[400,562],[350,574],[452,576]];
+let root=null,D=null,tab='orn',drag=null,sel=null,lit=false,timers=[];
+const fresh=()=>({p:[],g:[],lights:null,top:null,skirt:null});
+const $q=s=>root&&root.querySelector(s);
+const RM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY));D=Object.assign(fresh(),o||{});D.p=(D.p||[]).filter(x=>ORN.some(o=>o.id===x.t)||GIFTS.some(o=>o.id===x.t)).slice(0,MAX);D.g=(D.g||[]).filter(k=>GAR.some(o=>o.id===k)).slice(0,4)}catch(e){D=fresh()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function say(t){try{if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t));u.rate=1;u.pitch=1.1;speechSynthesis.speak(u)}}catch(e){}}
+const hl=(d,w=4,o=.5)=>`<path d="${d}" stroke="#fff" stroke-width="${w}" fill="none" opacity="${o}" stroke-linecap="round"/>`;
+const DEFS=`<defs><radialGradient id="xtShine" cx=".32" cy=".28" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".35" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient><radialGradient id="xtGlow"><stop offset="0" stop-color="#fff7cc" stop-opacity=".95"/><stop offset=".4" stop-color="#fde68a" stop-opacity=".45"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient><linearGradient id="xtWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f1d1d"/><stop offset="1" stop-color="#991b1b"/></linearGradient><linearGradient id="xtNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#3730a3"/></linearGradient></defs>`;
+/* ---------- decorations (0,0 = the hook at the top) ---------- */
+function orn(id){const o=ORN.find(x=>x.id===id)||ORN[0];const hook=`<path d="M0 -2 q-4 -6 0 -10 q4 4 0 10" stroke="#94a3b8" stroke-width="1.6" fill="none"/>`;switch(id){
+ case'star':return hook+`<path d="M0 2 L6 16 22 17 10 27 14 42 0 34 -14 42 -10 27 -22 17 -6 16Z" fill="#facc15" ${OL}/><path d="M0 2 L6 16 22 17 10 27 0 22Z" fill="#fff" opacity=".35"/><path d="M0 22 L10 27 14 42 0 34Z" fill="#a16207" opacity=".35"/>`;
+ case'flake':return hook+`<g transform="translate(0 22)">${[0,60,120].map(a=>`<g transform="rotate(${a})"><path d="M0 -20 V20 M-6 -14 L0 -8 6 -14 M-6 14 L0 8 6 14" stroke="#1e40af" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M0 -20 V20 M-6 -14 L0 -8 6 -14 M-6 14 L0 8 6 14" stroke="#e0f2fe" stroke-width="3" stroke-linecap="round" fill="none"/></g>`).join('')}<circle r="4" fill="#bfdbfe" ${OL}/></g>`;
+ case'cane':return `<path d="M-8 6 Q-8 -6 2 -6 Q12 -6 12 6 V46" stroke="${INK}" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M-8 6 Q-8 -6 2 -6 Q12 -6 12 6 V46" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-8 6 Q-8 -6 2 -6 Q12 -6 12 6 V46" stroke="#dc2626" stroke-width="7" fill="none" stroke-dasharray="5 6"/>${hl('M14 12 V40',2,.6)}`;
+ case'bell':return hook+`<path d="M-16 34 Q-16 6 0 4 Q16 6 16 34 L20 38 H-20Z" fill="#eab308" ${OL}/><circle cy="40" r="4.5" fill="#a16207" ${OL}/>${hl('M-9 30 Q-10 14 -2 10',3,.6)}<path d="M0 4 q-12 -10 -14 0 q6 6 14 0 q12 -10 14 0 q-6 6 -14 0" fill="#dc2626" ${OL}/>`;
+ case'cottage':return hook+`<g transform="translate(0 4)"><rect x="-14" y="14" width="28" height="24" fill="#fef3c7" ${OL}/><path d="M-19 16 L0 0 L19 16Z" fill="#b91c1c" ${OL}/><path d="M-17 15 Q-8 10 0 2 Q8 10 17 15" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="-4" y="26" width="8" height="12" fill="#7c2d12"/><rect x="-11" y="19" width="6" height="6" fill="#fde047" ${OL}/><rect x="5" y="19" width="6" height="6" fill="#fde047" ${OL}/></g>`;
+ default:return hook+`<rect x="-5" y="2" width="10" height="7" rx="2" fill="#d4d4d8" ${OL}/><circle cy="26" r="17" fill="${o.c}" ${OL}/><path d="M-16 22 Q0 30 16 22 L16 28 Q0 36 -16 28Z" fill="${o.c2}" opacity=".9"/><circle cy="26" r="17" fill="url(#xtShine)"/><circle cy="26" r="17" fill="none" ${OL}/>`}}
+function gift(id){const P={g1:['#dc2626','#fde047',54,40],g2:['#16a34a','#dc2626',48,44],g3:['#2563eb','#f8fafc',58,34],g4:['#f472b6','#fff',36,64],g5:['#eab308','#b91c1c',34,28]}[id]||['#dc2626','#fde047',50,40];const[c,r,w,h]=P;
+ return `<ellipse cx="2" cy="1" rx="${w*.6}" ry="5" fill="#000" opacity=".2"/><rect x="${-w/2}" y="${-h}" width="${w}" height="${h}" fill="${c}" ${OL}/>${id==='g4'?[0,1,2].map(i=>`<path d="M${-w/2} ${-h+12+i*18} L${w/2} ${-h+4+i*18}" stroke="#fff" stroke-width="5" opacity=".7"/>`).join(''):''}<rect x="${-w/2-3}" y="${-h-8}" width="${w+6}" height="10" fill="${c}" ${OL}/><path d="M0 ${-h-8} V0" stroke="${r}" stroke-width="7"/><path d="M${-w/2} ${-h/2} H${w/2}" stroke="${r}" stroke-width="6"/><path d="M${w/2-12} ${-h} V0" stroke="#000" stroke-opacity=".14" stroke-width="12"/><path d="M0 ${-h-8} q-16 -16 -20 -4 q6 8 20 4 q16 -16 20 -4 q-6 8 -20 4" fill="${r}" ${OL}/>`}
+function piece(p,extra=''){const isG=GIFTS.some(g=>g.id===p.t);return `<g class="xt-p${sel&&sel.k==='p'&&sel.i===extra?' sel':''}" data-i="${extra}" transform="translate(${p.x} ${p.y}) scale(${p.s||1})">${isG?gift(p.t):orn(p.t)}</g>`}
+/* garlands drape as swags across the tree */
+function swagPts(row,n,flip){const y0=ROWS[row],y1=y0+26;let a=[CX-hw(y0)+16,y0],b=[CX+hw(y1)-16,y1];if(flip){a=[CX+hw(y0)-16,y0];b=[CX-hw(y1)+16,y1]}const c=[(a[0]+b[0])/2,(a[1]+b[1])/2+40];return [...Array(n)].map((_,i)=>{const t=(i+.5)/n,u=1-t;return [u*u*a[0]+2*u*t*c[0]+t*t*b[0],u*u*a[1]+2*u*t*c[1]+t*t*b[1]]})}
+function garland(k,row){const flip=row%2===1,n=Math.round(hw(ROWS[row])/5.2),pts=swagPts(row,n,flip),path=`M${pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L')}`;let s=`<path d="${path}" stroke="#78716c" stroke-width="1.4" fill="none"/>`;
+ if(k==='popcorn')s+=pts.map(([x,y],i)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${i*47})"><path d="M-5 -1 Q-6 -6 -1 -6 Q2 -9 5 -5 Q8 -2 5 2 Q4 6 -1 5 Q-6 5 -5 -1Z" fill="#fffbeb" stroke="#a8a29e" stroke-width="1.2"/><circle cx="-1" cy="-2" r="1.4" fill="#fde68a"/></g>`).join('');
+ else if(k==='cranberry')s+=pts.map(([x,y],i)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i%4===3?3.6:5}" fill="${i%4===3?'#fffbeb':'#b91c1c'}" stroke="${INK}" stroke-width="1.2"/>${i%4===3?'':`<circle cx="${(x-1.5).toFixed(1)}" cy="${(y-1.8).toFixed(1)}" r="1.4" fill="#fff" opacity=".7"/>`}`).join('');
+ else if(k==='beads')s+=pts.map(([x,y])=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.6" fill="#eab308" stroke="#854d0e" stroke-width="1.2"/><circle cx="${(x-1.4).toFixed(1)}" cy="${(y-1.6).toFixed(1)}" r="1.5" fill="#fff" opacity=".8"/>`).join('');
+ else if(k==='chain')s=pts.filter((_,i)=>i%2===0).map(([x,y],i)=>`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${i%2?4:8}" ry="${i%2?8:5}" fill="none" stroke="${['#dc2626','#16a34a','#facc15','#2563eb'][i%4]}" stroke-width="4"/>`).join('');
+ else s=`<path d="${path}" stroke="#94a3b8" stroke-width="13" fill="none" stroke-linecap="round" opacity=".55"/>`+pts.map(([x,y],i)=>`<path d="M${(x-5).toFixed(1)} ${(y-7).toFixed(1)} L${(x+5).toFixed(1)} ${(y+7).toFixed(1)} M${(x+5).toFixed(1)} ${(y-7).toFixed(1)} L${(x-5).toFixed(1)} ${(y+7).toFixed(1)}" stroke="${i%3===1?'#fde68a':'#f1f5f9'}" stroke-width="2"/>`).join('')+`<path d="${path}" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/>`;
+ return `<g class="xt-g${sel&&sel.k==='g'&&sel.i===row?' sel':''}" data-row="${row}">${s}<path d="${path}" stroke="transparent" stroke-width="22" fill="none"/></g>`}
+function lightsArt(){if(!D.lights)return '';const L=LIGHTS.find(l=>l.id===D.lights);let s='',k=0;LROWS.forEach((y0,r)=>{const flip=r%2===0,y1=y0+22,n=Math.max(4,Math.round(hw(y0)/26));let a=[CX-hw(y0)+10,y0],b=[CX+hw(y1)-10,y1];if(flip){a=[CX+hw(y0)-10,y0];b=[CX-hw(y1)+10,y1]}const c=[(a[0]+b[0])/2,(a[1]+b[1])/2+26];
+  s+=`<path d="M${a[0]} ${a[1]} Q${c[0]} ${c[1]} ${b[0]} ${b[1]}" stroke="#14532d" stroke-width="2" fill="none"/>`;
+  for(let i=0;i<n;i++){const t=(i+.5)/n,u=1-t,x=u*u*a[0]+2*u*t*c[0]+t*t*b[0],y=u*u*a[1]+2*u*t*c[1]+t*t*b[1],col=L.c[k%L.c.length];k++;
+   s+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle class="xt-halo" r="15" fill="${col}" style="animation-delay:${(k*.37)%1.6}s"/><rect x="-3" y="-2" width="6" height="5" fill="#334155"/><path class="xt-bulb" d="M-4.5 3 Q-6 12 0 15 Q6 12 4.5 3Z" fill="${col}" stroke="${INK}" stroke-width="1.2" style="animation-delay:${(k*.37)%1.6}s"/></g>`}});return `<g class="xt-lights">${s}</g>`}
+function topper(id){const g=`transform="translate(${CX} ${TY-2})"`;switch(id){
+ case'angel':return `<g ${g}><circle class="xt-tglow" cy="-46" r="54" fill="url(#xtGlow)"/><path d="M-6 -30 Q-46 -60 -40 -22 Q-30 -10 -8 -22Z M6 -30 Q46 -60 40 -22 Q30 -10 8 -22Z" fill="#f8fafc" ${OL}/><path d="M0 -40 Q-22 0 -24 10 H24 Q22 0 0 -40Z" fill="#fef9c3" ${OL}/><path d="M-24 10 H24" stroke="#facc15" stroke-width="4"/><circle cy="-50" r="11" fill="#f1c27d" ${OL}/><path d="M-11 -54 Q0 -66 11 -54 Q10 -46 8 -44 Q0 -56 -8 -44 Q-10 -46 -11 -54Z" fill="#ca8a04"/><ellipse cy="-68" rx="12" ry="4" fill="none" stroke="#facc15" stroke-width="3.5"/><circle cx="-4" cy="-50" r="1.4" fill="${INK}"/><circle cx="4" cy="-50" r="1.4" fill="${INK}"/></g>`;
+ case'bow':return `<g ${g}><path d="M0 -14 Q-40 -50 -46 -20 Q-40 0 0 -14Z M0 -14 Q40 -50 46 -20 Q40 0 0 -14Z" fill="#dc2626" ${OL}/><path d="M-4 -10 L-26 30 L-16 26 L-10 36 L0 -8Z M4 -10 L26 30 L16 26 L10 36 L0 -8Z" fill="#b91c1c" ${OL}/><circle cy="-14" r="9" fill="#ef4444" ${OL}/>${hl('M-34 -26 Q-30 -36 -20 -34',3,.6)}</g>`;
+ default:return `<g ${g}><circle class="xt-tglow" cy="-30" r="60" fill="url(#xtGlow)"/><path d="M0 -66 L11 -40 40 -38 18 -20 25 8 0 -8 -25 8 -18 -20 -40 -38 -11 -40Z" fill="#facc15" ${OL}/><path d="M0 -66 L11 -40 40 -38 18 -20 0 -28Z" fill="#fff" opacity=".4"/><path d="M0 -28 L18 -20 25 8 0 -8Z" fill="#a16207" opacity=".3"/></g>`}}
+function skirt(id){if(!id)return `<g transform="translate(${CX} 508)"><path d="M-46 0 L-38 -40 H38 L46 0Z" fill="#b91c1c" ${OL}/><path d="M-40 -30 H40" stroke="#fde047" stroke-width="5"/></g>`;
+ const c={red:['#b91c1c','#fff'],green:['#15803d','#facc15'],plaid:['#b91c1c','#14532d']}[id];const sc=[...Array(16)].map((_,i)=>{const a=Math.PI*(i/16),a2=Math.PI*((i+1)/16);return `Q${(Math.cos((a+a2)/2)*206).toFixed(1)} ${(Math.sin((a+a2)/2)*44).toFixed(1)} ${(Math.cos(a2)*196).toFixed(1)} ${(Math.sin(a2)*38).toFixed(1)}`}).join(' ');
+ return `<g transform="translate(${CX} 512)"><path d="M196 0 ${sc} Q-196 -38 0 -38 Q196 -38 196 0Z" fill="${c[0]}" ${OL}/>${id==='plaid'?[...Array(9)].map((_,i)=>`<path d="M${-170+i*42} -34 L${-176+i*44} 36" stroke="${c[1]}" stroke-width="7" opacity=".6"/>`).join('')+`<path d="M-190 0 Q0 22 190 0" stroke="${c[1]}" stroke-width="7" opacity=".6" fill="none"/>`:''}<path d="M-188 6 ${[...Array(15)].map((_,i)=>`L${(-188+(i+1)*25).toFixed(0)} ${(6+Math.sin(Math.PI*(i+1)/16)*30).toFixed(0)}`).join(' ')}" stroke="${id==='plaid'?'#fde047':c[1]}" stroke-width="6" fill="none" stroke-linejoin="round" opacity=".9"/><ellipse cx="0" cy="-10" rx="30" ry="9" fill="#000" opacity=".25"/></g>`}
+/* ---------- the room and the tree ---------- */
+function room(){return `<rect width="${W}" height="${H}" fill="url(#xtWall)"/>${[...Array(9)].map((_,i)=>[...Array(6)].map((_,r)=>`<path transform="translate(${i*96+(r%2)*48} ${30+r*80})" d="M0 -10 L6 0 0 10 -6 0Z" fill="#fde68a" opacity=".16"/>`).join('')).join('')}
+ <rect x="0" y="470" width="${W}" height="14" fill="#fef3c7" ${OL}/>
+ <g transform="translate(50 86)"><rect x="-10" y="-10" width="190" height="230" rx="6" fill="#fef3c7" ${OL}/><rect width="170" height="210" fill="url(#xtNight)" ${OL}/>${[...Array(26)].map((_,i)=>`<circle class="xt-snow" cx="${(i*53)%170}" cy="${(i*37)%200}" r="${1.6+(i%3)*.8}" fill="#fff" style="animation-delay:${(i%7)*.5}s"/>`).join('')}<circle cx="128" cy="40" r="16" fill="#fef9c3"/><path d="M0 180 Q85 166 170 182 V210 H0Z" fill="#f8fafc"/><path d="M85 0 V210 M0 105 H170" stroke="#fef3c7" stroke-width="10"/><path d="M-14 -14 Q40 30 0 120 M184 -14 Q130 30 170 120" stroke="#15803d" stroke-width="12" fill="none" stroke-linecap="round"/></g>
+ <g transform="translate(686 500)"><rect x="-96" y="-180" width="192" height="180" fill="#b45309" ${OL}/>${[...Array(7)].map((_,r)=>[...Array(5)].map((_,c)=>`<rect x="${-94+c*38+(r%2)*19}" y="${-178+r*25}" width="36" height="23" fill="${(r+c)%3?'#c2410c':'#9a3412'}" stroke="#7c2d12" stroke-width="1.5"/>`).join('')).join('')}<rect x="-112" y="-196" width="224" height="20" rx="4" fill="#78350f" ${OL}/><path d="M-54 0 V-90 Q0 -130 54 -90 V0Z" fill="#1c1917" ${OL}/><g class="xt-fire"><path d="M-34 0 Q-40 -34 -16 -52 Q-8 -26 0 -60 Q14 -34 20 -52 Q40 -30 34 0Z" fill="#f97316"/><path d="M-18 0 Q-20 -20 -6 -30 Q0 -16 6 -34 Q18 -16 18 0Z" fill="#fde047"/></g>${[[-70,'#dc2626'],[-20,'#16a34a'],[34,'#2563eb'],[80,'#dc2626']].map(([u,c])=>`<g transform="translate(${u} -178)"><path d="M-11 0 V36 Q-11 48 0 49 H14 Q21 48 19 40 Q16 36 8 36 V0Z" fill="${c}" ${OL}/><rect x="-14" y="-2" width="25" height="11" rx="4" fill="#fff" ${OL}/></g>`).join('')}</g>
+ <rect y="484" width="${W}" height="${H-484}" fill="#92400e"/>${[...Array(6)].map((_,i)=>`<path d="M0 ${496+i*20} H${W}" stroke="#78350f" stroke-width="2.4" opacity=".6"/>`).join('')}${[...Array(8)].map((_,i)=>`<path d="M${(i*137)%W} ${486+(i%5)*20} v20" stroke="#78350f" stroke-width="2" opacity=".5"/>`).join('')}`}
+function tree(){const tiers=[[360,BY],[285,410],[212,332],[146,256],[TY-6,176]];let s=`<rect x="${CX-15}" y="${BY-10}" width="30" height="42" fill="#7c4a26" ${OL}/>`;
+ tiers.forEach(([top,bot],i)=>{const w=hw(bot),n=6;let sc='';for(let k=0;k<n;k++){const xa=CX+w-k*2*w/n,xb=xa-2*w/n;sc+=` Q${((xa+xb)/2).toFixed(1)} ${bot+14} ${xb.toFixed(1)} ${bot}`}
+  const P=`M${CX} ${top} C${CX+w*.3} ${top+30} ${CX+w*.7} ${bot-40} ${CX+w} ${bot}${sc} C${CX-w*.7} ${bot-40} ${CX-w*.3} ${top+30} ${CX} ${top}Z`;
+  s+=`<path d="${P}" fill="${['#166534','#15803d','#16a34a','#15803d','#166534'][i]}" ${OL}/><path d="M${CX} ${top} C${CX+w*.3} ${top+30} ${CX+w*.7} ${bot-40} ${CX+w} ${bot} Q${CX+w*.66} ${bot+12} ${CX+w*.34} ${bot} Q${CX+w*.16} ${(top+bot)/2} ${CX} ${top}Z" fill="#052e16" opacity=".25"/>`;
+  for(let k=0;k<14;k++){const t=(k+.5)/14,x=CX-w*.85+t*w*1.7,y=bot-6-((k*7)%4)*((bot-top)*.12);s+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)} l-5 -11 M${(x+4).toFixed(1)} ${(y-4).toFixed(1)} l5 -10" stroke="#4ade80" stroke-width="2" opacity=".5" stroke-linecap="round"/>`}
+  s+=`<path d="M${CX-w*.5} ${bot-8} Q${CX-w*.2} ${bot-20} ${CX} ${bot-10}" stroke="#86efac" stroke-width="3" opacity=".35" fill="none" stroke-linecap="round"/>`});return s}
+function scene(withSel){let s=room();if(lit)s+=`<rect width="${W}" height="${H}" fill="#0b1026" opacity=".5" pointer-events="none"/>`;
+ s+=skirt(D.skirt)+tree()+lightsArt()+D.g.map((k,r)=>garland(k,r)).join('')+(D.top?topper(D.top):'');
+ s+=D.p.map((p,i)=>piece(p,i)).join('');
+ if(lit)s+=`<g class="xt-merry" pointer-events="none"><text x="${CX}" y="58" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" font-size="46" fill="#fde047" stroke="${INK}" stroke-width="7" paint-order="stroke">Merry Christmas!</text>${[[150,40],[650,44],[230,80],[570,84]].map(([x,y],i)=>`<path class="xt-tw" style="animation-delay:${i*.3}s" transform="translate(${x} ${y})" d="M0 -14 Q2 -2 14 0 Q2 2 0 14 Q-2 2 -14 0 Q-2 -2 0 -14Z" fill="#fde047"/>`).join('')}</g>`;
+ if(!D.p.length&&!D.g.length&&!D.lights&&!D.top)s+=`<text x="${CX}" y="${H-24}" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" font-size="26" fill="#fff" stroke="${INK}" stroke-width="6" paint-order="stroke">Drag decorations onto the tree!</text>`;
+ return DEFS+s}
+function draw(){const sv=$q('.xt-svg');if(!sv)return;sv.innerHTML=page(W,H,'',scene());$q('.xt-wrap').classList.toggle('xt-lit',lit);
+ sv.querySelectorAll('.xt-p').forEach(g=>g.addEventListener('pointerdown',e=>startPlacedDrag(e,g)));
+ sv.querySelectorAll('.xt-g').forEach(g=>g.addEventListener('click',e=>{e.stopPropagation();sel={k:'g',i:+g.dataset.row};draw();msg(`${NAME(D.g[sel.i])} picked. Use the buttons below to take it off.`)}));
+ const b=sv.querySelector('.xt-p.sel,.xt-g.sel');if(b){try{const r=b.getBBox();b.insertAdjacentHTML('afterbegin',`<rect x="${r.x-8}" y="${r.y-8}" width="${r.width+16}" height="${r.height+16}" rx="10" fill="#fef9c3" fill-opacity=".3" stroke="#f59e0b" stroke-width="4" stroke-dasharray="10 6"/>`)}catch(e){}}
+ const st=$q('.xt-status');if(st){const n=D.p.filter(p=>ORN.some(o=>o.id===p.t)).length,g=D.p.length-n;st.textContent=`${n} ornament${n===1?'':'s'}, ${D.g.length} garland${D.g.length===1?'':'s'}${g?`, ${g} present${g===1?'':'s'}`:''}${D.lights?', '+NAME(D.lights).toLowerCase():''}. Drag to move, tap to change.`}
+ const pl=$q('#xtPlug');if(pl){pl.textContent=lit?'🔌 Unplug the lights':'🔌 Plug in the lights';pl.setAttribute('aria-pressed',lit)}
+ tools();drawTrayState()}
+function msg(t){const m=$q('.xt-msg');if(m)m.textContent=t}
+function tools(){const t=$q('.xt-tools');if(!t)return;if(!sel||(sel.k==='p'&&!D.p[sel.i])||(sel.k==='g'&&!D.g[sel.i])){sel=null;t.hidden=true;t.innerHTML='';return}
+ t.hidden=false;t.innerHTML=sel.k==='p'?`<b>${NAME(D.p[sel.i].t)}:</b><button class="btn" data-a="big">➕ Bigger</button><button class="btn" data-a="small">➖ Smaller</button><button class="btn fl-red" data-a="del">🗑 Take off</button><button class="btn" data-a="done">✓ Done</button>`:`<b>${NAME(D.g[sel.i])}:</b><button class="btn fl-red" data-a="del">🗑 Take off</button><button class="btn" data-a="done">✓ Done</button>`;
+ t.querySelectorAll('button').forEach(b=>b.onclick=()=>act(b.dataset.a))}
+function act(a){if(!sel)return;if(sel.k==='g'){if(a==='del'){const k=D.g.splice(sel.i,1)[0];msg(`${NAME(k)} taken off.`)}sel=null;save();draw();return}
+ const p=D.p[sel.i];if(!p){sel=null;draw();return}
+ if(a==='big'){p.s=Math.min(1.8,+((p.s||1)+.2).toFixed(1));msg('Bigger!')}else if(a==='small'){p.s=Math.max(.6,+((p.s||1)-.2).toFixed(1));msg('Smaller!')}else if(a==='del'){D.p.splice(sel.i,1);sel=null;msg(`${NAME(p.t)} taken off.`)}else sel=null;save();draw()}
+function nextSpot(isGift){const list=isGift?GSPOTS:SPOTS,used=D.p.filter(p=>GIFTS.some(g=>g.id===p.t)===isGift);for(const sp of list)if(!used.some(p=>Math.hypot(p.x-sp[0],p.y-sp[1])<20))return sp;const k=used.length;const b=list[k%list.length];return [b[0]+((k*13)%30)-15,b[1]+((k*7)%14)-7]}
+function add(t,x,y){if(D.p.length>=MAX){msg('Wow, what a full tree! Take something off to add more.');return}const isG=GIFTS.some(g=>g.id===t);if(x===undefined)[x,y]=nextSpot(isG);
+ D.p.push({t,x:Math.round(x),y:Math.round(y),s:1});sel=null;save();msg(`${NAME(t)} added!${isG?'':' Drag it anywhere on the tree.'}`);draw()}
+function addGarland(k){if(D.g.length>=4){msg('All four garland rows are full. Tap a garland on the tree to take one off.');return}D.g.push(k);save();msg(`${NAME(k)} draped around the tree!`);draw()}
+function setOpt(key,v){D[key]=D[key]===v?null:v;if(key==='lights'&&!D.lights&&lit)lit=false;save();
+ msg(D[key]?(key==='lights'?`${NAME(v)} strung on the tree. Plug them in to see them glow!`:key==='top'?`The ${NAME(v).toLowerCase()} goes on the very top!`:`${NAME(v)} spread out under the tree.`):`${NAME(v)} taken off.`);draw()}
+function plug(){if(!D.lights&&!lit){D.lights='multi';save();msg('No lights yet, so here is a string of multicolor lights!')}lit=!lit;sel=null;draw();
+ if(lit){const t='Ta-da! Your tree is glowing. Merry Christmas!';msg(t);say(t)}else{msg('Lights off. Keep decorating!')}}
+/* ---------- drag ---------- */
+function svgPt(cx,cy){const sv=$q('.xt-svg');const m=sv.getScreenCTM();const p=sv.createSVGPoint();p.x=cx;p.y=cy;const r=p.matrixTransform(m.inverse());return{x:r.x,y:r.y}}
+function inScene(cx,cy){const r=$q('.xt-svg').getBoundingClientRect();return cx>r.left&&cx<r.right&&cy>r.top&&cy<r.bottom}
+function thumb(t){const isG=GIFTS.some(g=>g.id===t);return isG?`<svg viewBox="-40 -80 80 86">${gift(t)}</svg>`:`<svg viewBox="-30 -14 60 64">${DEFS}${orn(t)}</svg>`}
+function startTrayDrag(e,b){if(e.button>0)return;drag={kind:'tray',t:b.dataset.item,x0:e.clientX,y0:e.clientY,moved:false,g:null}}
+function startPlacedDrag(e,g){e.stopPropagation();const i=+g.dataset.i;const p=svgPt(e.clientX,e.clientY);drag={kind:'placed',i,x0:e.clientX,y0:e.clientY,dx:D.p[i].x-p.x,dy:D.p[i].y-p.y,moved:false};try{$q('.xt-svg').setPointerCapture(e.pointerId)}catch(_){}}
+function move(e){if(!drag)return;if(!drag.moved&&Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>8){drag.moved=true;if(drag.kind==='tray'){const g=document.createElement('div');g.className='fl-ghost';g.innerHTML=thumb(drag.t);document.body.appendChild(g);drag.g=g}}
+ if(!drag.moved)return;e.preventDefault&&e.preventDefault();if(drag.g){drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px'}
+ if(drag.kind==='placed'){const p=svgPt(e.clientX,e.clientY);const s=D.p[drag.i];s.x=Math.round(Math.max(0,Math.min(W,p.x+drag.dx)));s.y=Math.round(Math.max(0,Math.min(H,p.y+drag.dy)));const g=$q(`.xt-p[data-i="${drag.i}"]`);if(g){g.setAttribute('transform',`translate(${s.x} ${s.y}) scale(${s.s||1})`);g.classList.toggle('off',!inScene(e.clientX,e.clientY))}}}
+function up(e){if(!drag)return;const d=drag;drag=null;if(d.g)d.g.remove();
+ if(d.kind==='tray'){if(!d.moved)add(d.t);else if(inScene(e.clientX,e.clientY)){const p=svgPt(e.clientX,e.clientY);add(d.t,p.x,p.y-20)}}
+ else{if(!d.moved){sel=sel&&sel.k==='p'&&sel.i===d.i?null:{k:'p',i:d.i};if(sel)msg(`${NAME(D.p[d.i].t)} picked. Use the buttons below to change it.`)}else if(!inScene(e.clientX,e.clientY)){const t=D.p[d.i].t;D.p.splice(d.i,1);sel=null;msg(`${NAME(t)} taken off.`)}else sel=null;save();draw()}}
+/* ---------- tray ---------- */
+function drawTray(){const t=$q('.xt-items');if(!t)return;root.querySelectorAll('.xt-tab').forEach(b=>{b.classList.toggle('on',b.dataset.tab===tab);b.setAttribute('aria-selected',b.dataset.tab===tab)});
+ const opt=(attr,v,label,art)=>`<button class="fl-opt" ${attr}="${v}" aria-pressed="false">${art}<span>${label}</span></button>`;
+ if(tab==='orn')t.innerHTML=ORN.map(o=>`<button class="fl-opt" data-item="${o.id}" aria-label="Add ${o.n}">${thumb(o.id)}<span>${o.n}</span></button>`).join('');
+ if(tab==='gar')t.innerHTML=GAR.map(g=>opt('data-gar',g.id,g.n,`<svg viewBox="336 170 128 62">${DEFS}${garland(g.id,0).replace(/class="xt-g[^"]*"/,'')}</svg>`)).join('');
+ if(tab==='lit')t.innerHTML=LIGHTS.map(l=>opt('data-lights',l.id,l.n,`<svg viewBox="-60 -20 120 40"><path d="M-56 -8 Q0 24 56 -8" stroke="#14532d" stroke-width="2" fill="none"/>${[-44,-22,0,22,44].map((x,i)=>`<g transform="translate(${x} ${4+(Math.abs(x)<30?6:0)})"><circle r="10" fill="${l.c[i%l.c.length]}" opacity=".35"/><path d="M-4 0 Q-5 9 0 11 Q5 9 4 0Z" fill="${l.c[i%l.c.length]}" stroke="${INK}" stroke-width="1"/></g>`).join('')}</svg>`)).join('');
+ if(tab==='top')t.innerHTML=TOPS.map(o=>opt('data-top',o.id,o.n,`<svg viewBox="${CX-60} ${TY-110} 120 130">${DEFS}${topper(o.id)}</svg>`)).join('');
+ if(tab==='gift')t.innerHTML=SKIRTS.map(o=>opt('data-skirt',o.id,o.n,`<svg viewBox="${CX-215} 460 430 100">${skirt(o.id)}</svg>`)).join('')+GIFTS.map(o=>`<button class="fl-opt" data-item="${o.id}" aria-label="Add ${o.n}">${thumb(o.id)}<span>${o.n}</span></button>`).join('');
+ t.querySelectorAll('[data-item]').forEach(b=>{b.addEventListener('pointerdown',e=>startTrayDrag(e,b));b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();add(b.dataset.item)}})});
+ t.querySelectorAll('[data-gar]').forEach(b=>b.onclick=()=>addGarland(b.dataset.gar));
+ t.querySelectorAll('[data-lights]').forEach(b=>b.onclick=()=>setOpt('lights',b.dataset.lights));
+ t.querySelectorAll('[data-top]').forEach(b=>b.onclick=()=>setOpt('top',b.dataset.top));
+ t.querySelectorAll('[data-skirt]').forEach(b=>b.onclick=()=>setOpt('skirt',b.dataset.skirt));drawTrayState()}
+function drawTrayState(){if(!root)return;[['lights','data-lights'],['top','data-top'],['skirt','data-skirt']].forEach(([k,a])=>root.querySelectorAll(`[${a}]`).forEach(b=>{const on=D[k]===b.getAttribute(a);b.classList.toggle('xt-on',on);b.setAttribute('aria-pressed',on)}));root.querySelectorAll('[data-gar]').forEach(b=>{const on=D.g.includes(b.dataset.gar);b.classList.toggle('xt-on',on);b.setAttribute('aria-pressed',on)})}
+function openTree(el){closeTree();root=el;load();tab='orn';sel=null;lit=false;
+ el.innerHTML=`<span class="step">Step 2: Decorate the tree</span><h3>Decorate the Tree</h3><p class="fl-intro">Drag ornaments onto the tree, drape garlands, string lights, and pick a topper. Tuck presents underneath. Then plug in the lights and watch it glow!</p>
+ <div class="fl-area"><div><div class="xt-wrap"><svg class="xt-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="A Christmas tree in a cozy room"></svg></div>
+ <p class="xt-status fl-status"></p><p class="xt-msg fl-msg" role="status" aria-live="polite"></p><div class="xt-tools fl-tools" hidden></div>
+ <div class="fl-bar"><button class="xt-go" id="xtPlug" aria-pressed="false">🔌 Plug in the lights</button><button class="btn" id="xtClear">↺ Start over</button></div><div class="fl-confirm" id="xtConfirm" hidden><p>Take every decoration off your tree?</p><button class="btn fl-red" id="xtYes">Yes, start over</button><button class="btn" id="xtNo">No, keep it</button></div></div>
+ <div class="xt-tray fl-tray"><div class="xt-tabs fl-tabs" role="tablist">${TABS.map(([k,n])=>`<button class="xt-tab fl-tab" role="tab" data-tab="${k}">${n}</button>`).join('')}</div><div class="xt-items fl-items"></div></div></div>`;
+ el.querySelectorAll('.xt-tab').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;drawTray()});
+ el.querySelector('#xtPlug').onclick=plug;
+ el.querySelector('#xtClear').onclick=()=>{el.querySelector('#xtConfirm').hidden=false;el.querySelector('#xtYes').focus()};
+ el.querySelector('#xtNo').onclick=()=>{el.querySelector('#xtConfirm').hidden=true};
+ el.querySelector('#xtYes').onclick=()=>{D=fresh();sel=null;lit=false;save();el.querySelector('#xtConfirm').hidden=true;msg('All clear! A brand-new tree is ready to decorate.');draw()};
+ addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up);draw();drawTray()}
+function closeTree(){timers.forEach(clearTimeout);timers=[];removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(drag&&drag.g)drag.g.remove();drag=null;try{speechSynthesis.cancel()}catch(e){}root=null}
+return{openTree,closeTree,add,addGarland,setOpt,plug,act,select(k,i){sel={k,i};draw()},get D(){return JSON.parse(JSON.stringify(D))},get lit(){return lit}};
+})();
+function openChristmas(){curBasket='christmas';show('basket');$('bTitle').textContent='Holiday Basket: Christmas';const b=XM_BOOK;
+  $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div><div class="game" id="xtGame"></div></div>`;
+  const read=()=>{location.hash='book/b-xmas/from/basket'};$('bOpen').onclick=read;$('bOpen2').onclick=read;
+  XTREE.openTree($('xtGame'))}
 /* ---------- Fourth of July basket activity: Parade Float Builder (free play: decorate, then start the parade) ---------- */
 const FLOAT=(()=>{
 const{page,kid,lg,OL,INK}=CHPIC.kit;const J=JPIC,{RED,BLUE,CREAM}=J;
@@ -4603,10 +4850,10 @@ function openJuly4(){curBasket='july4';show('basket');$('bTitle').textContent='H
   $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div><div class="game" id="flGame"></div></div>`;
   const read=()=>{location.hash='book/b-jul4/from/basket'};$('bOpen').onclick=read;$('bOpen2').onclick=read;
   FLOAT.openFloat($('flGame'))}
-addEventListener('pagehide',()=>{STUDIO.closeStudio();MRUN.closeRun();TANG.closeTang();CHAIN.closeChain();NYBALL.closeBall();VBAKE.closeBake();TDIS.closeDisguise();LTRAP.closeTrap();TRT.closeRoute();FLOAT.closeFloat();EHUNT.closeHunt()});
+addEventListener('pagehide',()=>{STUDIO.closeStudio();MRUN.closeRun();TANG.closeTang();CHAIN.closeChain();NYBALL.closeBall();VBAKE.closeBake();TDIS.closeDisguise();LTRAP.closeTrap();TRT.closeRoute();FLOAT.closeFloat();EHUNT.closeHunt();XTREE.closeTree()});
 $('bBack').onclick=()=>{location.hash=''};
 
-window.__sw={SMART,EPIC,EHUNT,FLOAT,TRT,LTRAP,TDIS,VBAKE,NYBALL,HOLIDAY,standOrder,BOOKS:ALL,GAME,READ,LAB,STUDIO,MRUN,TANG,CHAIN,newPuzzle,minSteps,go:n=>go(n),get pi(){return pi},get pages(){return pages}};
+window.__sw={XTREE,SMART,EPIC,EHUNT,FLOAT,TRT,LTRAP,TDIS,VBAKE,NYBALL,HOLIDAY,standOrder,BOOKS:ALL,GAME,READ,LAB,STUDIO,MRUN,TANG,CHAIN,newPuzzle,minSteps,go:n=>go(n),get pi(){return pi},get pages(){return pages}};
 route();
 })();
 
