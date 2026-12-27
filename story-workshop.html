@@ -156,6 +156,40 @@ button.bsk:hover svg,.bsk:focus-visible svg{transform:translateY(-4px)}
 .chip i{font-style:normal;color:#8a83a8;font-size:11px}
 .chip.on{background:#ffd21f;transform:scale(1.12)}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.eh-intro{margin:4px 0 10px;color:var(--soft);font-weight:700}
+.eh-sceneWrap{position:relative;border:5px solid #9333ea;border-radius:16px;overflow:hidden;background:#dbeafe}
+.eh-svg{display:block;width:100%;height:auto;touch-action:manipulation}.eh-swipe{display:none;margin:6px 0 0;font:800 16px Nunito,Verdana,serif;color:var(--soft)}.eh-svg:focus{outline:none}
+.eh-spot{cursor:pointer;outline:none}.eh-spot:focus-visible .eh-hit{stroke:#7c3aed;stroke-width:5;stroke-dasharray:10 7}
+.eh-cover{transform-box:fill-box;transform-origin:50% 100%}
+.eh-spot.go .eh-shake{animation:ehShake .55s ease}.eh-spot.go .eh-tip{animation:ehTip .8s ease}.eh-spot.go .eh-lift{animation:ehLift 1s ease}.eh-spot.go .eh-none{animation:ehBump .35s ease}
+@keyframes ehShake{20%{transform:rotate(-5deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}}
+@keyframes ehTip{35%,65%{transform:rotate(-12deg) translateX(-8px)}}
+@keyframes ehLift{30%,65%{transform:translateY(-46px) rotate(-8deg)}}
+@keyframes ehBump{50%{transform:scale(1.04)}}
+.eh-flying>g,.eh-crit>g,.eh-tw{transform-box:fill-box;transform-origin:50% 50%}
+.eh-spark{animation:ehSpark .6s ease-out forwards}@keyframes ehSpark{from{opacity:1;stroke-dasharray:0 60}to{opacity:0;stroke-dasharray:60 60}}
+.eh-c-fly{animation:ehFly 1.9s ease-out forwards}@keyframes ehFly{0%{transform:translate(0,10px) scale(.3);opacity:0}20%{transform:translate(0,-20px) scale(1);opacity:1}100%{transform:translate(60px,-130px) scale(.9);opacity:0}}
+.eh-c-hop{animation:ehHop 1.9s ease-out forwards}@keyframes ehHop{0%{transform:translate(0,10px) scale(.3);opacity:0}20%{transform:translate(0,-34px) scale(1);opacity:1}40%{transform:translate(16px,0)}60%{transform:translate(32px,-24px)}80%{transform:translate(48px,0);opacity:1}100%{transform:translate(56px,0);opacity:0}}
+.eh-c-still{animation:ehStill 1.9s forwards}@keyframes ehStill{0%,85%{opacity:1}100%{opacity:0}}
+.eh-tw{animation:ehTw 1s ease-in-out infinite}@keyframes ehTw{0%,100%{transform:scale(.5);opacity:.5}50%{transform:scale(1.15);opacity:1}}
+.eh-bk.bounce{transform-box:fill-box;transform-origin:50% 100%;animation:ehBump .4s ease}
+.eh-hud{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 2px}
+.eh-count{font:900 22px Nunito,Verdana,serif;color:#6b21a8;background:#f3e8ff;border:3px solid #c084fc;border-radius:999px;padding:6px 16px}
+.eh-slots{display:flex;flex-wrap:wrap;gap:3px}.eh-slot{width:30px;height:36px}.eh-slot.got{animation:ehBump .4s ease}
+.eh-msg{min-height:2.6em;margin:4px 0 8px;font:800 19px/1.35 Nunito,Verdana,serif;color:#6b21a8}
+.eh-bar{display:flex;flex-wrap:wrap;gap:10px}.eh-bar .btn{font-size:20px;min-height:56px;padding:6px 22px}
+.eh-over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(253,244,255,.72);padding:12px}
+.eh-over[hidden]{display:none}
+.eh-card{position:relative;z-index:2;background:#fff;border:5px solid #9333ea;border-radius:20px;padding:12px 22px 16px;text-align:center;max-width:440px;box-shadow:0 8px 0 #6b21a8}
+.eh-card h3{margin:0 0 4px;font:900 28px Nunito,Verdana,serif;color:#6b21a8}.eh-card p{margin:4px 0;font:800 19px Nunito,Verdana,serif}
+.eh-cardart{width:200px;height:auto;display:block;margin:0 auto}
+.eh-small{font-size:16px!important;color:var(--soft)}
+.eh-go{font:900 22px Nunito,Verdana,serif;min-height:60px;padding:6px 28px;margin-top:8px;border-radius:999px;border:4px solid #2b2140;background:linear-gradient(#c084fc,#9333ea);color:#fff;box-shadow:0 5px 0 #581c87;cursor:pointer}
+.eh-go:active{transform:translateY(3px);box-shadow:0 2px 0 #581c87}
+.eh-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}.eh-confetti i{position:absolute;top:-20px;width:12px;height:16px;border-radius:50% 50% 45% 45%;border:1.5px solid #2b2140;animation:ehDrop linear infinite}
+@keyframes ehDrop{to{transform:translateY(620px) rotate(320deg)}}
+@media (max-width:600px){.eh-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.eh-scroll .eh-svg{width:620px;max-width:none}.eh-swipe{display:block}.eh-card h3{font-size:22px}.eh-card p{font-size:16px}.eh-cardart{width:130px}.eh-go{font-size:19px;min-height:52px}.eh-slot{width:24px;height:29px}.eh-count{font-size:19px}}
+@media (prefers-reduced-motion:reduce){.eh-spot.go .eh-cover,.eh-tw,.eh-confetti i{animation:none}}
 .fl-intro{margin:4px 0 10px;color:var(--soft);font-weight:700}
 .fl-area{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:14px;align-items:start}
 .fl-wrap{position:relative;border:5px solid #1d3a8a;border-radius:16px;overflow:hidden;background:#bfe3ff}
@@ -2264,6 +2298,163 @@ const J4_BOOK={id:'b-jul4',grade:'4',basket:'july4',title:'Happy Birthday, Ameri
   {t:'Now it is your turn to join the parade! In this basket, you can build your very own Fourth of July parade float. Cover it with flags, bunting, balloons, stars, and more. Add a big sign and some kids to wave at the crowd. When it is ready, start the parade and watch your float roll down Main Street!'}
  ]};
 
+/* ---------- Easter holiday basket: book (hand-drawn cartoon-realistic, shares the kit from basket 5) ---------- */
+const EPIC=(()=>{
+const{page,kid,lg,rg,T,OL,INK}=CHPIC.kit;
+const hl=(d,w=4,o=.45)=>`<path d="${d}" stroke="#fff" stroke-width="${w}" fill="none" opacity="${o}" stroke-linecap="round"/>`;
+const sh=(d,o=.14)=>`<path d="${d}" fill="#000" opacity="${o}"/>`;
+let uid=0;
+/* pastel egg palettes: [base, deep, accent] */
+const PAL=[['#f9a8d4','#be185d','#fef08a'],['#93c5fd','#1d4ed8','#fbcfe8'],['#fde68a','#d97706','#a5f3fc'],['#a7f3d0','#047857','#fda4af'],['#c4b5fd','#6d28d9','#fef9c3'],['#fdba74','#c2410c','#bfdbfe'],['#99f6e4','#0f766e','#f5d0fe'],['#fecdd3','#e11d48','#bbf7d0']];
+const eggPath=(r,h)=>`M0 ${-h} C${r*.78} ${-h} ${r} ${-h*.5} ${r} ${-h*.36} C${r} ${-h*.1} ${r*.62} 0 0 0 C${-r*.62} 0 ${-r} ${-h*.1} ${-r} ${-h*.36} C${-r} ${-h*.5} ${-r*.78} ${-h} 0 ${-h}Z`;
+/* a decorated egg; 0,0 = bottom center. design 0-5, pal 0-7 */
+function egg(x,y,s=1,design=0,pal=0,rot=0,noShadow){const id='eEg'+(uid++),[a,b,c]=PAL[pal%PAL.length],r=22,h=58,d=eggPath(r,h);let p='';
+ const fl=(fx,fy,col)=>[0,72,144,216,288].map(t=>`<ellipse transform="translate(${fx} ${fy}) rotate(${t})" cy="-4.6" rx="3" ry="4.6" fill="${col}"/>`).join('')+`<circle cx="${fx}" cy="${fy}" r="2.4" fill="#fde047"/>`;
+ switch(design%6){
+  case 0:p=[-46,-33,-20].map((yy,i)=>`<path d="M-30 ${yy} q7.5 -6 15 0 t15 0 t15 0 t15 0" stroke="${i%2?b:c}" stroke-width="5.5" fill="none" stroke-linecap="round"/>`).join('');break;
+  case 1:p=[[-12,-46],[8,-48],[-2,-34],[-16,-24],[14,-30],[4,-18],[-6,-8],[16,-12],[-18,-38]].map(([u,v],i)=>`<circle cx="${u}" cy="${v}" r="${i%3?3.6:4.8}" fill="${i%2?c:b}"/>`).join('');break;
+  case 2:p=`<path d="M-30 -40 H30 V-24 H-30Z" fill="${c}"/><path d="M-30 -40 l6 7 6 -7 6 7 6 -7 6 7 6 -7 6 7 6 -7 6 7 6 -7 M-30 -24 l6 -7 6 7 6 -7 6 7 6 -7 6 7 6 -7 6 7 6 -7 6 7" stroke="${b}" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M-30 -14 H30" stroke="${b}" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/>`;break;
+  case 3:p=`<path d="M-30 -36 q7.5 -7 15 0 t15 0 t15 0 t15 0 V-70 H-30Z" fill="${c}"/><path d="M-30 -36 q7.5 -7 15 0 t15 0 t15 0 t15 0" stroke="${b}" stroke-width="3" fill="none"/>${[-14,0,14].map(u=>`<circle cx="${u}" cy="-22" r="2.6" fill="${b}"/>`).join('')}`;break;
+  case 4:p=fl(-8,-40,c)+fl(10,-24,b)+fl(-12,-14,c)+`<path d="M2 -48 q6 4 4 10 M-20 -28 q4 -4 8 -2" stroke="#16a34a" stroke-width="2" fill="none"/>`;break;
+  default:p=[[-8,-44,1],[10,-36,.8],[-12,-24,.8],[8,-16,1],[-2,-30,.6]].map(([u,v,k],i)=>`<path transform="translate(${u} ${v}) scale(${k})" d="M0 -6 L1.8 -1.8 L6 -1.6 L2.6 1.2 L3.8 5.6 L0 3 L-3.8 5.6 L-2.6 1.2 L-6 -1.6 L-1.8 -1.8Z" fill="${i%2?b:c}"/>`).join('')+`<path d="M-30 -52 H30 M-30 -6 H30" stroke="${b}" stroke-width="3"/>`}
+ return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs>${noShadow?'':`<ellipse cx="2" cy="1" rx="${r*.95}" ry="4" fill="#000" opacity=".16"/>`}<path d="${d}" fill="${a}"/><g clip-path="url(#${id})">${p}<path d="M${r*.25} ${-h} C${r} ${-h*.78} ${r*1.05} ${-h*.18} ${r*.1} 0 H${r+6} V${-h}Z" fill="#000" opacity=".13"/><ellipse cx="${-r*.42}" cy="${-h*.66}" rx="${r*.35}" ry="${h*.22}" fill="#fff" opacity=".28"/></g><path d="${d}" fill="none" stroke="${INK}" stroke-width="2.4"/>${hl(`M${-r*.58} ${-h*.6} Q${-r*.52} ${-h*.8} ${-r*.22} ${-h*.9}`,3.4,.75)}</g>`}
+/* sitting bunny, three-quarter view facing right; 0,0 = ground under the body. o={fur,fur2,flip,ear} */
+function bunny(x,y,s=1,o={}){const f=o.fur||'#e7e2dc',f2=o.fur2||'#c9bfb3',pk='#f9a8c4';
+ return `<g transform="translate(${x} ${y}) scale(${o.flip?-s:s} ${s})"><ellipse cx="0" cy="2" rx="52" ry="8" fill="#000" opacity=".16"/>
+ <g transform="rotate(${o.ear||-14} 6 -104)"><path d="M0 -102 Q-14 -150 -4 -176 Q10 -182 16 -156 Q20 -128 12 -102Z" fill="${f2}" ${OL}/></g>
+ <path d="M-34 0 Q-52 -40 -28 -70 Q-6 -92 20 -76 Q44 -54 34 0Z" fill="${f}" ${OL}/>
+ <path d="M14 -70 Q40 -50 32 -4 Q20 0 12 -2 Q26 -36 14 -70Z" fill="#000" opacity=".08"/>
+ <circle cx="-44" cy="-22" r="14" fill="#fff" ${OL}/>${hl('M-50 -28 q4 -6 10 -4',3,.8)}
+ <path d="M-40 -14 Q-44 -50 -12 -50 Q14 -48 10 -14 Q4 0 -16 2 Q-36 2 -40 -14Z" fill="${f}" ${OL}/><path d="M-30 -40 q-6 10 -4 22 M-20 -44 q-4 12 -2 24" stroke="${f2}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+ <path d="M-44 2 Q-46 -10 -26 -10 Q-2 -8 2 2Z" fill="${f}" ${OL}/>
+ <path d="M8 -46 Q24 -40 26 -16 Q24 -4 18 -2 Q10 -20 2 -34Z" fill="#fff" opacity=".55"/>
+ <ellipse cx="12" cy="-3" rx="9" ry="6" fill="${f}" ${OL}/><ellipse cx="26" cy="-3" rx="9" ry="6" fill="${f}" ${OL}/><path d="M9 -6 v4 M13 -6 v4 M23 -6 v4 M27 -6 v4" stroke="${f2}" stroke-width="1.4"/>
+ <path d="M-12 -92 Q-14 -122 14 -124 Q42 -122 44 -96 Q46 -72 22 -66 Q-8 -64 -12 -92Z" fill="${f}" ${OL}/>
+ <path d="M20 -124 Q40 -118 42 -94 Q42 -76 28 -70 Q36 -94 20 -124Z" fill="#000" opacity=".07"/>
+ <g transform="rotate(${(o.ear||-14)+22} 18 -116)"><path d="M10 -114 Q2 -160 16 -186 Q32 -190 34 -160 Q34 -134 26 -114Z" fill="${f}" ${OL}/><path d="M16 -122 Q12 -156 20 -176 Q28 -174 28 -152 Q28 -134 24 -122Z" fill="${pk}"/><path d="M22 -122 Q24 -150 24 -168" stroke="#fff" stroke-width="2" opacity=".5" fill="none"/></g>
+ <circle cx="36" cy="-80" r="8" fill="#fbcfe8" opacity=".6"/>
+ <ellipse cx="26" cy="-98" rx="6.5" ry="8" fill="#2b1d16"/><circle cx="28" cy="-101" r="2.6" fill="#fff"/><circle cx="24" cy="-95" r="1.2" fill="#fff" opacity=".7"/><path d="M18 -108 q8 -4 14 0" stroke="${INK}" stroke-width="2" fill="none" stroke-linecap="round"/>
+ <path d="M40 -86 Q46 -86 45 -82 Q43 -79 40 -80 Q37 -82 40 -86Z" fill="#f472b6" ${OL}/><path d="M42 -80 Q42 -74 36 -73 M42 -80 Q44 -74 48 -74" stroke="${INK}" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+ <path d="M44 -82 L64 -88 M44 -80 L66 -80 M44 -78 L62 -72" stroke="${INK}" stroke-width="1.1" opacity=".55"/>
+ </g>`}
+/* fluffy chick; 0,0 = feet */
+function chick(x,y,s=1,flip){return `<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})"><ellipse cy="1" rx="16" ry="3.5" fill="#000" opacity=".15"/><path d="M-5 -6 v6 l-5 1 M-5 0 l1 2 M5 -6 v6 l5 1 M5 0 l-1 2" stroke="#f59e0b" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+ <path d="M-18 -18 Q-20 -36 -2 -38 Q18 -38 18 -20 Q16 -4 0 -4 Q-16 -4 -18 -18Z" fill="#fde047" ${OL}/><path d="M4 -36 Q18 -32 16 -16 Q12 -6 4 -5 Q12 -18 4 -36Z" fill="#eab308" opacity=".5"/>
+ <path d="M-14 -20 Q-6 -26 0 -18 Q-6 -12 -14 -20Z" fill="#facc15" ${OL}/>
+ <circle cx="6" cy="-46" r="13" fill="#fde047" ${OL}/><path d="M2 -59 q2 -6 6 -2 q2 -5 5 0" stroke="${INK}" stroke-width="1.8" fill="#fde047"/>
+ <circle cx="10" cy="-48" r="2.6" fill="${INK}"/><circle cx="10.8" cy="-49" r=".9" fill="#fff"/><path d="M17 -46 L25 -43 L17 -40Z" fill="#f97316" ${OL}/><circle cx="12" cy="-41" r="2.6" fill="#fb923c" opacity=".5"/>
+ ${hl('M-2 -54 q2 -4 6 -5',2.4,.7)}</g>`}
+/* lamb; 0,0 = ground center */
+function lamb(x,y,s=1,flip){const puff=[[-30,-46],[-14,-56],[4,-58],[22,-52],[34,-40],[-36,-30],[30,-26],[-20,-24],[0,-24],[16,-26]];
+ return `<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})"><ellipse cy="2" rx="46" ry="6" fill="#000" opacity=".15"/>${[-24,-10,14,28].map(u=>`<path d="M${u} -24 V-2" stroke="#3f3a36" stroke-width="7" stroke-linecap="round"/>`).join('')}
+ ${puff.map(([u,v])=>`<circle cx="${u}" cy="${v}" r="15" fill="#fffaf0" ${OL}/>`).join('')}${puff.slice(0,6).map(([u,v])=>`<path d="M${u-6} ${v} q6 -6 12 0" stroke="#d6d3d1" stroke-width="2" fill="none"/>`).join('')}
+ <path d="M30 -60 Q50 -66 56 -50 Q60 -34 46 -30 Q32 -30 30 -44Z" fill="#57534e" ${OL}/><path d="M34 -60 Q24 -66 22 -56 Q26 -50 34 -54Z" fill="#57534e" ${OL}/><circle cx="38" cy="-66" r="9" fill="#fffaf0" ${OL}/><circle cx="48" cy="-48" r="2.6" fill="#fff"/><circle cx="48" cy="-48" r="1.4" fill="${INK}"/><path d="M52 -36 q2 2 0 4" stroke="#f5f5f4" stroke-width="1.6" fill="none"/></g>`}
+const tulip=(x,y,s=1,c='#f472b6')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 Q2 -30 0 -56" stroke="#15803d" stroke-width="4" fill="none"/><path d="M0 -4 Q-20 -20 -12 -46 Q-2 -26 0 -4Z" fill="#22c55e" ${OL}/><path d="M0 -2 Q16 -18 12 -38 Q4 -22 0 -2Z" fill="#16a34a" ${OL}/>
+ <path d="M-12 -70 Q-14 -52 0 -50 Q14 -52 12 -70 L6 -62 L0 -74 L-6 -62Z" fill="${c}" ${OL}/><path d="M0 -74 L-6 -62 Q-4 -54 0 -51 Q4 -54 6 -62Z" fill="#fff" opacity=".22"/>${hl('M-8 -66 q-1 8 3 12',2.4,.6)}</g>`;
+const daffodil=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 Q-2 -30 2 -60" stroke="#15803d" stroke-width="4" fill="none"/><path d="M-2 0 Q-8 -30 -4 -54" stroke="#22c55e" stroke-width="6" fill="none" stroke-linecap="round"/>
+ <g transform="translate(4 -66) rotate(-12)">${[0,60,120,180,240,300].map(t=>`<ellipse transform="rotate(${t})" cy="-11" rx="7" ry="11" fill="#fde047" stroke="${INK}" stroke-width="1.6"/>`).join('')}<path d="M-7 -4 Q-8 8 0 9 Q8 8 7 -4 Z" fill="#f59e0b" ${OL}/><ellipse cy="-4" rx="7" ry="3.4" fill="#fb923c" ${OL}/></g></g>`;
+const butterfly=(x,y,s=1,c1='#c084fc',c2='#f0abfc')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 Q-20 -24 -26 -8 Q-28 6 0 2Z M0 0 Q20 -24 26 -8 Q28 6 0 2Z" fill="${c1}" ${OL}/><path d="M0 2 Q-16 4 -18 16 Q-6 18 0 4Z M0 2 Q16 4 18 16 Q6 18 0 4Z" fill="${c2}" ${OL}/><circle cx="-14" cy="-8" r="3" fill="#fff" opacity=".7"/><circle cx="14" cy="-8" r="3" fill="#fff" opacity=".7"/><path d="M0 -6 V10" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><path d="M0 -6 q-4 -8 -8 -10 M0 -6 q4 -8 8 -10" stroke="${INK}" stroke-width="1.4" fill="none"/></g>`;
+const cloud=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-50 10 Q-60 -8 -40 -12 Q-36 -32 -14 -28 Q0 -44 20 -30 Q42 -34 44 -12 Q62 -8 54 10Z" fill="#fff" opacity=".92"/><path d="M-50 10 H54" stroke="#e0e7ff" stroke-width="4"/></g>`;
+const sun=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r*1.7}" fill="#fef9c3" opacity=".35"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fde047" ${OL}/>${hl(`M${x-r*.6} ${y-r*.2} Q${x-r*.5} ${y-r*.6} ${x-r*.1} ${y-r*.7}`,4,.6)}`;
+/* blossom tree; 0,0 = foot of the trunk */
+const blossomTree=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-14 0 Q-8 -60 -12 -110 Q-30 -130 -60 -140 M-10 -100 Q20 -130 50 -150 M-12 -110 L-8 -160 M14 0 Q8 -60 12 -112" stroke="${INK}" stroke-width="3" fill="none"/><path d="M-14 0 Q-8 -60 -12 -110 L12 -112 Q8 -60 14 0Z" fill="#8a5a3b" ${OL}/><path d="M-12 -110 Q-30 -130 -60 -140 L-56 -132 Q-28 -120 -6 -100Z M-10 -100 Q20 -130 50 -150 L46 -140 Q20 -120 4 -96Z" fill="#8a5a3b" ${OL}/><path d="M4 -4 Q2 -50 6 -104" stroke="#5c3a24" stroke-width="4" opacity=".5" fill="none"/>
+ ${[[-60,-150,46],[0,-190,56],[54,-160,48],[-30,-200,40],[30,-210,40],[-4,-150,44]].map(([u,v,r],i)=>`<circle cx="${u}" cy="${v}" r="${r}" fill="${['#fbcfe8','#f9a8d4','#fce7f3'][i%3]}" ${OL}/>`).join('')}
+ ${[[-70,-160],[-40,-180],[-10,-210],[20,-180],[50,-170],[70,-150],[-20,-150],[10,-140],[40,-200],[-50,-130]].map(([u,v],i)=>`<g transform="translate(${u} ${v})">${[0,72,144,216,288].map(t=>`<ellipse transform="rotate(${t})" cy="-4" rx="2.6" ry="4" fill="#fff"/>`).join('')}<circle r="1.8" fill="#f472b6"/></g>`).join('')}</g>`;
+/* woven basket with eggs; 0,0 = bottom center */
+const basket=(x,y,s=1,eggs=[[0,1],[3,4],[1,2]])=>{const id='eBk'+(uid++);return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cy="2" rx="62" ry="8" fill="#000" opacity=".16"/>
+ <path d="M-54 -50 Q-58 -120 0 -124 Q58 -120 54 -50" stroke="${INK}" stroke-width="12" fill="none"/><path d="M-54 -50 Q-58 -120 0 -124 Q58 -120 54 -50" stroke="#b07a3a" stroke-width="7" fill="none"/>
+ ${eggs.map(([d,p],i)=>egg(-30+i*30,-44-(i%2)*6,.62,d,p,-14+i*14,true)).join('')}
+ ${[...Array(9)].map((_,i)=>`<path d="M${-50+i*12} -46 l-6 -10 M${-46+i*12} -46 l4 -12" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>`).join('')}
+ <path d="M-58 -50 H58 L46 0 H-46Z" fill="#c68a4a" ${OL}/><defs><clipPath id="${id}"><path d="M-58 -50 H58 L46 0 H-46Z"/></clipPath></defs><g clip-path="url(#${id})">${[0,1,2,3].map(r=>[...Array(10)].map((_,c)=>`<path d="M${-60+c*13+(r%2)*6} ${-44+r*12} q6 -5 12 0" stroke="#8a5a2b" stroke-width="3" fill="none"/>`).join('')).join('')}<path d="M24 -50 L58 -50 L46 0 L16 0Z" fill="#000" opacity=".12"/></g>
+ <rect x="-62" y="-56" width="124" height="10" rx="5" fill="#b07a3a" ${OL}/></g>`};
+const grass=(y0,w,c1,c2)=>`<rect y="${y0}" width="${w}" height="${520-y0}" fill="${c1}"/>`+[...Array(26)].map((_,i)=>`<path d="M${(i*67)%w} ${y0+24+(i*41)%(500-y0-30)} q3 -10 2 -16 m4 16 q3 -12 8 -14" stroke="${c2}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`).join('');
+const picket=(x0,x1,y,h=70)=>{let s='';for(let x=x0;x<x1;x+=34)s+=`<path d="M${x} ${y} V${y-h+10} L${x+11} ${y-h} L${x+22} ${y-h+10} V${y}Z" fill="#fffdf7" ${OL}/><path d="M${x+15} ${y-h+8} V${y}" stroke="#000" stroke-opacity=".08" stroke-width="5"/>`;return `<path d="M${x0-6} ${y-h*.32} H${x1} M${x0-6} ${y-h*.72} H${x1}" stroke="#e7e5e4" stroke-width="9"/>${s}`};
+const KIDS=[{shirt:'#f472b6',pants:'#6d28d9',skin:'#8d5524',sk2:'#6b3e1c',hair:'#111',hairStyle:'curly'},{shirt:'#60a5fa',pants:'#1e3a8a',skin:'#ffdbac',sk2:'#e8b98b',hair:'#a0522d',hairStyle:'long'},{shirt:'#facc15',pants:'#0f766e',skin:'#e0ac69',sk2:'#c68642',hair:'#2a1a10',hairStyle:'short'},{shirt:'#a78bfa',pants:'#334155',skin:'#c68642',sk2:'#8d5524',hair:'#1b1b1b',hairStyle:'long'}];
+const K=(i,o)=>Object.assign({},KIDS[i%KIDS.length],o||{});
+
+return{egg,bunny,chick,lamb,tulip,daffodil,butterfly,cloud,sun,blossomTree,basket,picket,PAL,
+ cover:page(300,400,`${lg('eCs','#bfdbfe','#fdf2f8')}${lg('eCg','#bbf7d0','#4ade80')}`,
+  `<rect width="300" height="400" fill="url(#eCs)"/>${sun(250,170,20)}${cloud(70,160,.6)}
+  <path d="M0 268 Q150 244 300 266 V400 H0Z" fill="url(#eCg)" ${OL}/>${blossomTree(258,300,.62)}
+  ${tulip(16,320,.8,'#f472b6')}${tulip(36,326,.72,'#fde047')}${daffodil(56,330,.7)}${tulip(282,336,.8,'#c084fc')}
+  ${bunny(112,350,.92,{ear:-8})}${basket(212,372,.78,[[0,0],[4,1],[1,2]])}
+  ${egg(40,378,.56,2,4,-10)}${egg(160,388,.5,3,6,12)}${egg(272,384,.52,5,3,-8)}${chick(78,382,.62)}
+  ${butterfly(150,208,.7)}${butterfly(40,236,.5,'#93c5fd','#a7f3d0')}`),
+ p1:`<svg viewBox="0 0 800 500" role="img" aria-label="A spring meadow with blossoming trees, a lamb, baby chicks, tulips, and two children picking flowers">${page(800,500,`${lg('e1s','#bae6fd','#f0f9ff')}${lg('e1g','#bbf7d0','#22c55e')}`,
+  `<rect width="800" height="500" fill="url(#e1s)"/>${sun(690,80,36)}${cloud(180,80,1)}${cloud(470,60,.8)}
+  <path d="M0 250 Q200 220 420 246 T800 236 V320 H0Z" fill="#86efac" ${OL}/><path d="M0 290 Q400 262 800 292 V500 H0Z" fill="url(#e1g)" ${OL}/>
+  ${blossomTree(120,320,1.1)}${blossomTree(720,300,.9)}
+  ${[0,1,2,3,4,5,6,7].map(i=>tulip(250+i*22,420+(i%2)*10,.9,['#f472b6','#fde047','#c084fc','#fb7185'][i%4])).join('')}${[0,1,2].map(i=>daffodil(560+i*24,440,.9)).join('')}
+  ${lamb(640,360,1.1,true)}${lamb(520,330,.7)}${chick(430,454,.9)}${chick(462,460,.8,true)}${chick(408,468,.7)}
+  ${kid(260,330,.72,K(0,{pose:'wave'}))}<g transform="translate(296 322)">${tulip(0,0,.6,'#fde047')}</g>${kid(350,334,.7,K(1,{pose:'down',flip:true}))}
+  ${butterfly(380,190,.9)}${butterfly(560,220,.7,'#fdba74','#fde68a')}${butterfly(200,250,.6,'#93c5fd','#c4b5fd')}`,
+  `${T(400,488,'Spring is a season of new life',28)}`)}</svg>`,
+ p3:`<svg viewBox="0 0 800 500" role="img" aria-label="A child at a window looks up at a big full moon, next to a wall calendar with a Sunday in April circled">${page(800,500,`${lg('e3w','#fef3c7','#fde68a')}${lg('e3n','#1e1b4b','#4338ca')}`,
+  `<rect width="800" height="500" fill="url(#e3w)"/>${[...Array(9)].map((_,i)=>`<path d="M${i*90} 0 V420" stroke="#f59e0b" stroke-opacity=".12" stroke-width="30"/>`).join('')}<rect y="420" width="800" height="80" fill="#b45309"/>${[...Array(5)].map((_,i)=>`<path d="M0 ${432+i*16} H800" stroke="#78350f" stroke-width="2" opacity=".4"/>`).join('')}
+  <g transform="translate(70 70)"><rect x="-6" y="-6" width="292" height="292" rx="10" fill="#fff" ${OL}/><rect x="-6" y="-6" width="292" height="60" rx="10" fill="#c084fc" ${OL}/><text x="140" y="36" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" font-size="30" fill="#fff">APRIL</text>
+   ${['S','M','T','W','T','F','S'].map((d,i)=>`<text x="${20+i*40}" y="78" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" font-size="16" fill="${i===0?'#be185d':INK}">${d}</text>`).join('')}
+   ${[...Array(30)].map((_,i)=>{const c=(i+2)%7,r=Math.floor((i+2)/7);return `<text x="${20+c*40}" y="${110+r*36}" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="800" font-size="17" fill="${c===0?'#be185d':INK}">${i+1}</text>`}).join('')}
+   <circle cx="20" cy="${110+2*36-6}" r="18" fill="none" stroke="#e11d48" stroke-width="4"/>${egg(42,110+2*36+10,.36,1,0,16,true)}<circle cx="${20+6*40}" cy="${110+1*36-6}" r="10" fill="#fde047" ${OL}/></g>
+  <g transform="translate(430 60)"><rect x="-14" y="-14" width="328" height="328" rx="8" fill="#fffdf7" ${OL}/><rect width="300" height="300" fill="url(#e3n)" ${OL}/>${[...Array(26)].map((_,i)=>`<circle cx="${(i*97)%300}" cy="${(i*53)%300}" r="${1+(i%3)*.7}" fill="#fff" opacity=".8"/>`).join('')}
+   <circle cx="200" cy="100" r="80" fill="#fef9c3" opacity=".18"/><circle cx="200" cy="100" r="52" fill="#fefce8" ${OL}/><circle cx="184" cy="88" r="9" fill="#fde68a"/><circle cx="214" cy="116" r="6" fill="#fde68a"/><circle cx="220" cy="82" r="5" fill="#fde68a"/>
+   <path d="M0 240 Q80 220 150 236 T300 226 V300 H0Z" fill="#14532d"/>${[30,90,250].map(u=>`<path d="M${u} 240 l-14 34 h28Z" fill="#166534"/>`).join('')}<path d="M150 0 V300 M0 150 H300" stroke="#fffdf7" stroke-width="10"/></g>
+  <rect x="410" y="380" width="368" height="20" rx="6" fill="#fffdf7" ${OL}/>
+  ${kid(560,320,.95,K(2,{pose:'up',flip:true}))}${tulip(740,380,.8,'#fb7185')}<path d="M722 380 h40 l-6 -30 h-28Z" fill="#c2410c" ${OL}/>`,
+  `${T(400,488,'The Sunday after spring\u2019s first full moon',26)}`)}</svg>`,
+ p5:`<svg viewBox="0 0 800 500" role="img" aria-label="Two children dye eggs in cups of bright color at a kitchen table, with finished eggs drying in a carton">${page(800,500,`${lg('e5w','#ecfeff','#cffafe')}`,
+  `<rect width="800" height="500" fill="url(#e5w)"/>${[...Array(7)].map((_,i)=>`<path d="M0 ${40+i*50} H800" stroke="#a5f3fc" stroke-width="3"/>`).join('')}
+  <g transform="translate(620 60)"><rect width="140" height="160" rx="6" fill="#fff" ${OL}/><rect x="10" y="10" width="120" height="140" fill="#bae6fd"/>${blossomTree(60,150,.42)}<path d="M70 10 V150 M10 80 H130" stroke="#fff" stroke-width="8"/></g>
+  ${kid(250,280,.95,K(3,{pose:'hold'}))}${kid(520,286,.92,K(2,{pose:'push',flip:true}))}
+  <path d="M60 330 H740 L720 360 H80Z" fill="#fbbf24" ${OL}/><rect x="80" y="358" width="640" height="150" fill="#d97706" ${OL}/><path d="M60 330 H740" stroke="#fde68a" stroke-width="4"/>
+  ${[['#ef4444',170],['#3b82f6',250],['#22c55e',330],['#a855f7',410],['#f59e0b',490]].map(([c,u])=>`<g transform="translate(${u} 330)"><path d="M-28 -60 L-22 0 H22 L28 -60Z" fill="#fff" opacity=".8" ${OL}/><path d="M-26 -40 L-22 0 H22 L26 -40Z" fill="${c}" opacity=".85"/><ellipse cy="-40" rx="26" ry="5" fill="${c}"/><path d="M-26 -60 Q0 -54 26 -60" stroke="#fff" stroke-width="3" opacity=".7" fill="none"/></g>`).join('')}
+  <path d="M250 260 L256 300" stroke="#94a3b8" stroke-width="3"/>${egg(256,312,.55,0,1,0,true)}
+  <g transform="translate(610 330)"><path d="M-80 0 V-26 H80 V0Z" fill="#e7e5e4" ${OL}/>${[0,1,2,3,4,5].map(i=>`<path d="M${-74+i*26} -26 q13 12 26 0" fill="#d6d3d1" ${OL}/>`).join('')}${[0,1,2,3,4,5].map(i=>egg(-61+i*26,-28,.48,i,i+1,0,true)).join('')}</g>
+  ${egg(120,328,.6,4,7,-10)}${egg(700,296,.4,3,2,10)}`,
+  `${T(400,488,'Eggs are a sign of new life',28)}`)}</svg>`,
+ p7:`<svg viewBox="0 0 800 500" role="img" aria-label="Early in the morning, a hare tucks a colorful egg into a nest made from a child's bonnet in a garden">${page(800,500,`${lg('e7s','#fde68a','#fbcfe8')}${lg('e7g','#86efac','#16a34a')}`,
+  `<rect width="800" height="500" fill="url(#e7s)"/>${sun(140,250,50)}<path d="M0 260 Q200 230 400 250 T800 240 V500 H0Z" fill="#bbf7d0" ${OL}/>
+  <g transform="translate(560 250)"><path d="M0 0 V-140 L90 -210 L180 -140 V0Z" fill="#fef3c7" ${OL}/><path d="M-14 -136 L90 -220 L194 -136" stroke="#b91c1c" stroke-width="18" fill="none" stroke-linejoin="round"/><rect x="70" y="-80" width="44" height="80" rx="4" fill="#7c2d12" ${OL}/><rect x="16" y="-110" width="40" height="40" fill="#bae6fd" ${OL}/><rect x="126" y="-110" width="40" height="40" fill="#bae6fd" ${OL}/><circle cx="104" cy="-40" r="3" fill="#fde047"/></g>
+  ${picket(0,520,300,80)}<path d="M0 300 Q400 280 800 300 V500 H0Z" fill="url(#e7g)" ${OL}/>
+  ${[0,1,2,3,4].map(i=>tulip(40+i*26,380+(i%2)*8,1,['#f472b6','#fde047','#c084fc'][i%3])).join('')}${[0,1,2].map(i=>daffodil(640+i*30,400,1)).join('')}
+  <g transform="translate(450 420)"><ellipse cy="10" rx="90" ry="14" fill="#000" opacity=".15"/><path d="M-84 0 Q-90 -20 -60 -26 Q0 -34 60 -26 Q90 -20 84 0 Q0 18 -84 0Z" fill="#fde68a" ${OL}/><path d="M-52 -24 Q-50 -76 0 -78 Q50 -76 52 -24" fill="#fef3c7" ${OL}/><path d="M-52 -30 Q0 -20 52 -30" stroke="#f472b6" stroke-width="8" fill="none"/><path d="M50 -28 q30 10 36 36 M54 -24 q20 20 16 40" stroke="#f472b6" stroke-width="6" fill="none" stroke-linecap="round"/>${[...Array(8)].map((_,i)=>`<path d="M${-40+i*10} -28 l-4 -10 M${-36+i*10} -28 l4 -12" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>`).join('')}${egg(-26,-26,.6,0,0,-12,true)}${egg(4,-30,.62,4,3,6,true)}${egg(32,-24,.58,1,1,18,true)}</g>
+  ${bunny(300,440,1.25,{fur:'#c8a27a',fur2:'#9c7a55',ear:-4})}<g transform="translate(366 368)">${egg(0,0,.62,5,4,-30,true)}</g>
+  ${butterfly(240,250,.8,'#fdba74','#fde68a')}`,
+  `${T(400,488,'The Osterhase came from old German stories',26)}`)}</svg>`,
+ p9:`<svg viewBox="0 0 800 500" role="img" aria-label="Children push eggs across the White House lawn with long spoons at the Easter Egg Roll">${page(800,500,`${lg('e9s','#bae6fd','#f0f9ff')}${lg('e9g','#86efac','#15803d')}`,
+  `<rect width="800" height="500" fill="url(#e9s)"/>${cloud(120,70,.9)}${cloud(680,60,.8)}
+  <g transform="translate(400 250)"><rect x="-300" y="-110" width="600" height="110" fill="#f8fafc" ${OL}/>${[...Array(10)].map((_,i)=>`<rect x="${-280+i*60}" y="-90" width="30" height="40" fill="#cbd5e1" ${OL}/>`).join('')}<path d="M-130 0 V-120 Q0 -190 130 -120 V0Z" fill="#fff" ${OL}/><path d="M-150 -120 Q0 -200 150 -120" stroke="${INK}" stroke-width="3" fill="#f1f5f9"/>${[-110,-70,-30,10,50,90].map(u=>`<rect x="${u}" y="-118" width="16" height="118" fill="#fff" ${OL}/><path d="M${u+11} -116 V0" stroke="#000" stroke-opacity=".1" stroke-width="4"/>`).join('')}<path d="M0 -170 V-222" stroke="#8a6a3b" stroke-width="4"/><path d="M2 -222 h40 v24 h-40Z" fill="#c8102e" ${OL}/><path d="M2 -222 h16 v12 h-16Z" fill="#1d3a8a"/><path d="M18 -214 h24 M18 -206 h24" stroke="#fff" stroke-width="3"/></g>
+  <path d="M0 260 Q400 240 800 260 V500 H0Z" fill="url(#e9g)" ${OL}/>${[0,1,2,3].map(i=>`<path d="M${80+i*190} 300 L${30+i*220} 470" stroke="#fff" stroke-width="3" stroke-dasharray="10 8" opacity=".85"/>`).join('')}
+  ${[0,1,2].map(i=>{const u=150+i*220,p=i;return kid(u,330+i*6,.78,K(i,{pose:'push'}))+`<path d="M${u+64} ${336+i*6} L${u+112} ${410+i*6}" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/><ellipse cx="${u+114}" cy="${412+i*6}" rx="12" ry="6" fill="#cbd5e1" ${OL}/>`+egg(u+136,430+i*6,.55,i+1,p+2,70)}).join('')}
+  ${egg(80,460,.5,3,5,-20)}${egg(740,450,.5,0,7,30)}`,
+  `${T(400,488,'The White House Easter Egg Roll began in 1878',26)}`)}</svg>`,
+ p11:`<svg viewBox="0 0 800 500" role="img" aria-label="A table of Easter treats: a chocolate bunny, braided bread with colored eggs, hot cross buns, marshmallow chicks, and jelly beans">${page(800,500,`${lg('e11w','#fdf2f8','#fce7f3')}${rg('e11c','#a16207','#451a03')}`,
+  `<rect width="800" height="500" fill="url(#e11w)"/>${[...Array(10)].map((_,i)=>`<circle cx="${40+i*80}" cy="40" r="10" fill="#fbcfe8"/>`).join('')}<path d="M0 60 H800" stroke="#f9a8d4" stroke-width="4"/>
+  <path d="M30 300 H770 L800 500 H0Z" fill="#fffdf7" ${OL}/>${[...Array(9)].map((_,i)=>`<path d="M${30+i*92} 300 L${i*100} 500" stroke="#bae6fd" stroke-width="10" opacity=".6"/>`).join('')}${[0,1,2].map(i=>`<path d="M${22-i*8} ${340+i*50} H${778+i*8}" stroke="#bae6fd" stroke-width="10" opacity=".6"/>`).join('')}
+  <g transform="translate(150 330)"><ellipse cy="6" rx="70" ry="12" fill="#000" opacity=".15"/><rect x="-60" y="-14" width="120" height="20" rx="6" fill="#fde047" ${OL}/><path d="M-34 -14 Q-50 -60 -26 -90 Q-30 -150 -14 -170 Q-4 -150 -8 -120 Q0 -124 6 -120 Q4 -160 18 -176 Q32 -150 18 -110 Q40 -90 34 -50 Q40 -30 30 -14Z" fill="url(#e11c)" ${OL}/>${hl('M-24 -80 Q-34 -50 -24 -20',5,.4)}<circle cx="10" cy="-96" r="4" fill="#fff"/><path d="M-30 -34 Q0 -24 30 -34" stroke="#f472b6" stroke-width="8" fill="none"/><path d="M0 -30 l-12 -10 v16Z M0 -30 l12 -10 v16Z" fill="#f472b6" ${OL}/></g>
+  <g transform="translate(400 380)"><ellipse cy="14" rx="140" ry="20" fill="#000" opacity=".15"/>${[0,1,2,3,4,5,6,7].map(i=>{const a=i/8*Math.PI*2;return `<ellipse cx="${Math.cos(a)*88}" cy="${Math.sin(a)*30-6}" rx="44" ry="24" fill="#d97706" ${OL}/><path d="M${Math.cos(a)*88-26} ${Math.sin(a)*30-14} q26 -12 52 0" stroke="#fbbf24" stroke-width="4" fill="none"/>`}).join('')}<ellipse cy="-6" rx="48" ry="12" fill="#fffdf7"/>${[0,1,2,3,4].map(i=>{const a=(i/5)*Math.PI*2+.3;return egg(Math.cos(a)*88,Math.sin(a)*30-8,.5,i,i,0,true)}).join('')}</g>
+  <g transform="translate(640 330)"><ellipse cy="6" rx="90" ry="14" fill="#fff" ${OL}/>${[[-40,-10],[0,-14],[40,-10],[-20,-40],[20,-40]].map(([u,v])=>`<g transform="translate(${u} ${v})"><path d="M-22 10 Q-26 -20 0 -22 Q26 -20 22 10Z" fill="#c2410c" ${OL}/><path d="M-18 -4 Q0 -14 18 -4" stroke="#fdba74" stroke-width="3" fill="none"/><path d="M-14 -8 H14 M0 -18 V6" stroke="#fffdf7" stroke-width="5" stroke-linecap="round"/></g>`).join('')}</g>
+  ${chick(250,440,.9)}${chick(282,446,.8,true)}${chick(560,454,.85)}
+  <g transform="translate(680 440)"><path d="M-50 -30 Q-50 20 0 22 Q50 20 50 -30Z" fill="#bae6fd" opacity=".9" ${OL}/>${[...Array(14)].map((_,i)=>`<ellipse cx="${-36+(i%7)*12}" cy="${-30+Math.floor(i/7)*10}" rx="6" ry="4" fill="${['#f472b6','#fde047','#a855f7','#22c55e','#fb923c','#ef4444','#60a5fa'][i%7]}" ${OL}/>`).join('')}</g>`,
+  `${T(400,488,'Easter treats are shaped like spring',28)}`)}</svg>`
+};
+})();
+const EA_BOOK={id:'b-easter',grade:'4',basket:'easter',title:'Hop into Spring: The Story of Easter',color:'#9333ea',
+ coverSpec:{bg:'#fdf2f8',raw:EPIC.cover},
+ pages:[
+  {h:'Spring Is Here!',t:'After a long, chilly winter, the days grow longer and warmer. Green shoots push up through the soil, birds build nests, and baby animals are born. Spring is a season of new life. One of the best-known spring holidays is Easter.',pic:{raw:EPIC.p1}},
+  {t:'Easter is the most important holiday of the year for Christians. They believe that Jesus rose from the dead on the first Easter Sunday. Many families go to church on Easter morning, sing joyful songs, and share a special meal together. For many people, Easter is a celebration of hope.'},
+  {h:'A Holiday That Moves',t:'Easter does not land on the same date every year. It is always on a Sunday sometime between March 22 and April 25. Easter comes on the first Sunday after the first full moon of spring. To find it, people have to check both the calendar and the moon!',pic:{raw:EPIC.p3}},
+  {t:'The English name Easter may come from an old word for spring. In many other languages, the holiday\u2019s name comes from Pascha, an old word for Passover. Passover is a Jewish holiday that happens around the same time of year. In Spanish, Easter is called Pascua, and in French it is P\u00e2ques.'},
+  {h:'Why Eggs?',t:'Eggs are a symbol of spring and new life, because a baby chick hatches out of an egg. Long ago, many people did not eat eggs during the weeks before Easter. When Easter finally came, they had lots of eggs to share, so they decorated them and gave them as gifts.',pic:{raw:EPIC.p5}},
+  {t:'People decorate eggs in many ways. Some dip hard-boiled eggs in bright dye. In Ukraine, artists draw designs on eggs with hot wax, then dye them again and again to make pysanky (say it PIH-san-kee). These eggs are covered in tiny, beautiful patterns. Some families even use onion skins to dye eggs a deep reddish brown.'},
+  {h:'The Easter Bunny',t:'Where did the Easter Bunny come from? Long ago in Germany, children told stories about an egg-bringing hare called the Osterhase (say it OH-ster-hah-zuh). In the 1700s, German families who moved to Pennsylvania brought the story with them. Children made nests out of their caps and bonnets for the hare to fill with colorful eggs.',pic:{raw:EPIC.p7}},
+  {t:'Rabbits and hares have lots of babies every spring, so they became another symbol of new life. Over time, the bonnet nests turned into Easter baskets, and the hare became the Easter Bunny. Today many children wake up on Easter morning to find baskets filled with eggs, jelly beans, and chocolate bunnies.'},
+  {h:'Egg Hunts and Egg Rolls',t:'Egg hunts are a favorite Easter game. Grown-ups hide eggs in the yard, and kids search to find them. Since 1878, children have come to the White House lawn for the Easter Egg Roll. They use long spoons to push eggs across the grass, and every child goes home with a souvenir egg.',pic:{raw:EPIC.p9}},
+  {t:'Easter is celebrated in different ways around the world. In Poland, families carry baskets of food to church to be blessed. In Greece, people dye eggs red and tap them together to see whose egg cracks last. In Bermuda, families fly bright homemade kites on Good Friday, the Friday before Easter.'},
+  {h:'Springtime Sweets',t:'Many Easter treats are shaped like spring things. There are chocolate bunnies, candy eggs, and marshmallow chicks. Some families bake hot cross buns, which are sweet rolls with a cross on top. Others make braided breads with colorful eggs baked right into the dough.',pic:{raw:EPIC.p11}},
+  {t:'Now it is your turn to go on an egg hunt! In this basket, you will search a spring garden for hidden Easter eggs. Peek behind the flowers, under the pots, and inside the bushes. Every hunt is different, so you never know where the eggs will be. Look carefully, and happy hunting!'}
+ ]};
+
 /* ---------- Finished picture-book art (made by Elle, see DESIGN-GUIDELINES.md). Labels stay real text on top; the code drawing underneath shows if a picture fails to load. ---------- */
 (()=>{
 const INK='#2b2140',F='font-family="Nunito,Verdana,serif" font-weight="900"';
@@ -2352,10 +2543,10 @@ const ART={
   8:L(700,110,'3… 2… 1… HAPPY NEW YEAR!',78),
   10:L(1190,410,'…in with the new!',52)+L(1260,790,'out with the old…',52)}
 };
-for(const b of BOOKS.concat([CH_BOOK,NY_BOOK,GV_BOOK,TG_BOOK,SM_BOOK,ELEC_BOOK,BABE_BOOK,VD_BOOK,TK_BOOK,SP_BOOK,HW_BOOK,J4_BOOK])){const m=ART[b.id];if(!m)continue;b.coverSpec.img=`art/${b.id}/cover.jpg`;
+for(const b of BOOKS.concat([CH_BOOK,NY_BOOK,GV_BOOK,TG_BOOK,SM_BOOK,ELEC_BOOK,BABE_BOOK,VD_BOOK,TK_BOOK,SP_BOOK,HW_BOOK,J4_BOOK,EA_BOOK])){const m=ART[b.id];if(!m)continue;b.coverSpec.img=`art/${b.id}/cover.jpg`;
  (b.pages||[]).forEach((p,i)=>{if(p.pic&&m[i]!==undefined){p.pic.img=`art/${b.id}/p${String(i+1).padStart(2,'0')}.jpg`;p.pic.lab=m[i]}})}
 })();
-const ALL=BOOKS.concat([BABE_BOOK,ELEC_BOOK,SM_BOOK,GV_BOOK,TG_BOOK,CH_BOOK,NY_BOOK,VD_BOOK,TK_BOOK,SP_BOOK,HW_BOOK,J4_BOOK]),BYID=Object.fromEntries(ALL.map(b=>[b.id,b]));
+const ALL=BOOKS.concat([BABE_BOOK,ELEC_BOOK,SM_BOOK,GV_BOOK,TG_BOOK,CH_BOOK,NY_BOOK,VD_BOOK,TK_BOOK,SP_BOOK,HW_BOOK,J4_BOOK,EA_BOOK]),BYID=Object.fromEntries(ALL.map(b=>[b.id,b]));
 let toastT=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -2408,7 +2599,7 @@ const LIST=[
  {id:'christmas',name:'Christmas',emoji:'🎄',date:y=>new Date(y,11,25),open:false},
  {id:'valentines',name:"Valentine's Day",emoji:'💝',date:y=>new Date(y,1,14),open:true},
  {id:'stpatricks',name:"St. Patrick's Day",emoji:'🍀',date:y=>new Date(y,2,17),open:true},
- {id:'easter',name:'Easter',emoji:'🐣',date:easter,open:false},
+ {id:'easter',name:'Easter',emoji:'🐣',date:easter,open:true},
  {id:'july4',name:'Fourth of July',emoji:'🎆',date:y=>new Date(y,6,4),open:true},
  {id:'newyear',name:"New Year's",emoji:'🎉',date:y=>new Date(y,0,1),start:y=>new Date(y-1,11,26),open:true,open_fn:'openNewYear'}];
 function windows(y){return LIST.map(h=>{const d=h.date(y);return{h,day:d,start:h.start?h.start(y):new Date(d.getFullYear(),d.getMonth(),d.getDate()-21),end:d}})}
@@ -2449,7 +2640,7 @@ drawClock();setInterval(drawClock,15000);
 /* ---------- views + routing ---------- */
 const VIEWS=['room','reader','basket'];let backTo='',lastFocus=null;
 function show(v){VIEWS.forEach(x=>$(x).hidden=x!==v);window.scrollTo(0,0)}
-function route(){const h=decodeURIComponent(location.hash.slice(1));READ.stop();if(!/^basket\/2/.test(h))LAB.closeLab();if(!/^basket\/3/.test(h))STUDIO.closeStudio();if(!/^basket\/4/.test(h))MRUN.closeRun();if(!/^basket\/6/.test(h))TANG.closeTang();if(!/^basket\/5/.test(h))CHAIN.closeChain();if(!/^basket\/newyear/.test(h))NYBALL.closeBall();if(!/^basket\/valentines/.test(h))VBAKE.closeBake();if(!/^basket\/thanksgiving/.test(h))TDIS.closeDisguise();if(!/^basket\/stpatricks/.test(h))LTRAP.closeTrap();if(!/^basket\/halloween/.test(h))TRT.closeRoute();if(!/^basket\/july4/.test(h))FLOAT.closeFloat();
+function route(){const h=decodeURIComponent(location.hash.slice(1));READ.stop();if(!/^basket\/2/.test(h))LAB.closeLab();if(!/^basket\/3/.test(h))STUDIO.closeStudio();if(!/^basket\/4/.test(h))MRUN.closeRun();if(!/^basket\/6/.test(h))TANG.closeTang();if(!/^basket\/5/.test(h))CHAIN.closeChain();if(!/^basket\/newyear/.test(h))NYBALL.closeBall();if(!/^basket\/valentines/.test(h))VBAKE.closeBake();if(!/^basket\/thanksgiving/.test(h))TDIS.closeDisguise();if(!/^basket\/stpatricks/.test(h))LTRAP.closeTrap();if(!/^basket\/halloween/.test(h))TRT.closeRoute();if(!/^basket\/july4/.test(h))FLOAT.closeFloat();if(!/^basket\/easter/.test(h))EHUNT.closeHunt();
   let m;if((m=h.match(/^book\/([\w-]+)(?:\/from\/(\w+))?/))&&BYID[m[1]]){openBook(BYID[m[1]],m[2]);return}
   if(h==='basket/newyear'){openNewYear();return}
   if(h==='basket/valentines'){openValentine();return}
@@ -2457,6 +2648,7 @@ function route(){const h=decodeURIComponent(location.hash.slice(1));READ.stop();
   if(h==='basket/stpatricks'){openStPatricks();return}
   if(h==='basket/halloween'){openHalloween();return}
   if(h==='basket/july4'){openJuly4();return}
+  if(h==='basket/easter'){openEaster();return}
   if((m=h.match(/^basket\/(\d)/))){openBasket(+m[1]);return}
   show('room');if(lastFocus){const el=document.querySelector(lastFocus);if(el){el.focus({preventScroll:true});el.scrollIntoView({block:'center'})}}}
 addEventListener('hashchange',route);
@@ -3739,7 +3931,7 @@ const THUMB={hat:'-110 -280 220 130',hair:'-90 -235 180 170',eyes:'-60 -185 120 
 function turkey(mood){const w=D.worn,has=s=>!!w[s];
  const pc=s=>{if(!has(s))return '';const m=IMG[w[s]];return `<image class="td-wimg" data-slot="${s}" href="${GT}${m[0]}.png" x="${TX}" y="${TY}" width="${1024*TK}" height="${1024*TK}" style="pointer-events:none"/>`};
  const hits=Object.keys(w).map(s=>{const m=IMG[w[s]],q=6;return{s,m,a:(m[3]-m[1])*(m[4]-m[2]),r:`<rect class="td-worn" data-slot="${s}" data-id="${w[s]}" x="${TX+(m[1]-q)*TK}" y="${TY+(m[2]-q)*TK}" width="${(m[3]-m[1]+2*q)*TK}" height="${(m[4]-m[2]+2*q)*TK}" fill="transparent"/>`}}).sort((x,y)=>y.a-x.a).map(h=>h.r).join('');
- const art=`<g class="td-art" transform="translate(0 190) scale(.85) translate(0 -190)"><ellipse cx="0" cy="188" rx="150" ry="16" fill="#000" opacity=".16"/>${pc('back')}<image href="${GT}turkey-${TMOOD[mood]||'happy'}.png" x="${TX}" y="${TY}" width="${1024*TK}" height="${1024*TK}" style="pointer-events:none" onerror="const a=this.parentNode;a.previousElementSibling.style.display='';a.remove()"/>${pc('body')}${pc('prop')}${pc('hair')}${pc('face')}${pc('eyes')}${pc('hat')}${hits}</g>`;
+ const art=`<g class="td-art" transform="translate(0 190) scale(.85) translate(0 -190)"><ellipse cx="0" cy="188" rx="150" ry="16" fill="#000" opacity=".16"/>${pc('back')}<image href="${GT}turkey-${TMOOD[mood]||'happy'}.png" x="${TX}" y="${TY}" width="${1024*TK}" height="${1024*TK}" style="pointer-events:none" onerror="const a=this.parentNode,f=a.previousElementSibling;f.style.display='';f.querySelectorAll('.td-worn0').forEach(e=>e.setAttribute('class','td-worn'));a.remove()"/>${pc('body')}${pc('prop')}${pc('hair')}${pc('face')}${pc('eyes')}${pc('hat')}${hits}</g>`;
  return `<g transform="translate(${OX} ${OY}) scale(${SC})"><g class="td-turkey${mood==='joy'?' hop':''}"><g style="display:none">${turkey0(mood)}</g>${art}</g></g>`}
 function turkey0(mood){const w=D.worn,has=s=>!!w[s];
  const feathers=[...Array(11)].map((_,i)=>{const a=(-168+i*15.6)*Math.PI/180,L=210,x=Math.cos(a)*L,y=-30+Math.sin(a)*L,r=(-168+i*15.6)+90;
@@ -4107,6 +4299,105 @@ function openHalloween(){curBasket='halloween';show('basket');$('bTitle').textCo
   $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div><div class="game" id="trGame"></div></div>`;
   const read=()=>{location.hash='book/b-hw/from/basket'};$('bOpen').onclick=read;$('bOpen2').onclick=read;
   TRT.openRoute($('trGame'))}
+/* ---------- Easter basket activity: Easter Egg Hunt (eggs hide in different spots every round) ---------- */
+const EHUNT=(()=>{
+const{page,lg,OL,INK}=CHPIC.kit;const E=EPIC;
+const KEY='swEggHunt',W=900,H=560,EGGS=10,ES=.62,BX=78,BY=548;
+const hl=(d,w=4,o=.45)=>`<path d="${d}" stroke="#fff" stroke-width="${w}" fill="none" opacity="${o}" stroke-linecap="round"/>`;
+const leafBall=(cx,cy,r,c1,c2,seed=0)=>{let s=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${c1}" ${OL}/>`;for(let i=0;i<9;i++){const a=(i*2.4+seed),d=r*(.35+.5*((i*37+seed*13)%10)/10);s+=`<circle cx="${(cx+Math.cos(a)*d).toFixed(1)}" cy="${(cy+Math.sin(a)*d*.8).toFixed(1)}" r="${(r*.42).toFixed(1)}" fill="${i%2?c1:c2}" stroke="${INK}" stroke-width="1.6"/>`}return s+`<path d="M${cx-r*.6} ${cy-r*.4} q${r*.2} ${-r*.3} ${r*.5} ${-r*.4}" stroke="#fff" stroke-width="4" opacity=".35" fill="none" stroke-linecap="round"/>`};
+const bushArt=(cx,base,w,h,seed=0,bloom='#f9a8d4')=>{const parts=[[0,-h*.55,w*.42],[-w*.3,-h*.36,w*.3],[w*.3,-h*.38,w*.32],[-w*.12,-h*.22,w*.3],[w*.16,-h*.2,w*.3]];let s=`<ellipse cx="${cx}" cy="${base}" rx="${w*.55}" ry="${h*.08}" fill="#000" opacity=".16"/>`;parts.forEach(([u,v,r],i)=>s+=leafBall(cx+u,base+v,r,i%2?'#16a34a':'#22c55e','#15803d',seed+i));
+ [[-.3,-.6],[.1,-.75],[.32,-.5],[-.1,-.35],[.25,-.25],[-.38,-.28]].forEach(([u,v])=>{s+=`<g transform="translate(${(cx+u*w).toFixed(1)} ${(base+v*h).toFixed(1)})">${[0,72,144,216,288].map(t=>`<ellipse transform="rotate(${t})" cy="-4" rx="2.8" ry="4.4" fill="${bloom}"/>`).join('')}<circle r="2" fill="#fde047"/></g>`});return s};
+const grassTuft=(cx,base,w,h)=>{let s='';for(let i=0;i<24;i++){const x=cx-w/2+i*w/23,hh=h*(.7+.3*((i*7)%5)/4),bend=(i%2?1:-1)*(8+(i%3)*4);s+=`<path d="M${x-5} ${base} Q${x+bend*.4} ${base-hh*.6} ${x+bend} ${base-hh} Q${x+bend*.3} ${base-hh*.5} ${x+7} ${base}Z" fill="${['#4ade80','#22c55e','#16a34a'][i%3]}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>`}return s};
+/* hiding spots: n = name for messages, c = cover drawing (drawn in front of the egg), e = hidden egg spot [x,y,rot], p = peeking egg spot [x,y,rot], a = how the cover moves, h = tap area */
+const SPOTS=[
+ {id:'nest',n:'the bird nest',a:'shake',e:[205,226,0],p:[205,192,-8],h:[160,160,90,64],c:()=>`<path d="M162 186 Q164 226 205 228 Q246 226 248 186 Z" fill="#a16207" ${OL}/>${[0,1,2,3].map(i=>`<path d="M${166+i*2} ${190+i*6} Q205 ${200+i*6} ${244-i*2} ${190+i*6}" stroke="#78350f" stroke-width="2.4" fill="none"/>`).join('')}${[...Array(8)].map((_,i)=>`<path d="M${168+i*10} 186 l${i%2?6:-6} -8" stroke="#a16207" stroke-width="3" stroke-linecap="round"/>`).join('')}<path d="M160 186 Q205 176 250 186" stroke="#78350f" stroke-width="5" fill="none"/>`},
+ {id:'tree',n:'the tree trunk',a:'none',e:[124,418,0],p:[94,374,-22],h:[92,300,70,130],c:()=>`<path d="M100 430 Q108 360 104 300 L146 300 Q142 360 152 430Z" fill="#8a5a3b" ${OL}/><path d="M132 304 Q128 360 138 428" stroke="#5c3a24" stroke-width="5" opacity=".5" fill="none"/><path d="M112 330 q6 10 2 22 M120 380 q-4 12 2 22" stroke="#5c3a24" stroke-width="2.4" fill="none"/><ellipse cx="126" cy="350" rx="10" ry="14" fill="#3b2416" ${OL}/>${[96,156].map(x=>`<path d="M${x} 430 q${x<120?-10:10} 2 ${x<120?-16:16} 6" stroke="#8a5a3b" stroke-width="8" stroke-linecap="round"/>`).join('')}`},
+ {id:'grass',n:'the tall grass',a:'shake',e:[350,344,0],p:[406,350,24],h:[300,270,110,80],c:()=>grassTuft(355,346,110,78)},
+ {id:'bath',n:'the birdbath',a:'shake',e:[470,294,0],p:[470,252,-6],h:[418,224,104,120],c:()=>`<ellipse cx="470" cy="342" rx="36" ry="7" fill="#000" opacity=".15"/><path d="M450 340 L456 274 H484 L490 340Z" fill="#cbd5e1" ${OL}/><path d="M446 340 H494 V332 H446Z" fill="#94a3b8" ${OL}/><path d="M418 252 Q420 276 470 278 Q520 276 522 252Z" fill="#e2e8f0" ${OL}/><ellipse cx="470" cy="252" rx="52" ry="10" fill="#bae6fd" ${OL}/>${hl('M436 252 q20 -6 44 -4',3,.8)}<path d="M478 270 V338" stroke="#000" stroke-opacity=".1" stroke-width="8"/>`},
+ {id:'fence',n:'the fence',a:'shake',e:[590,300,0],p:[604,252,-14],h:[560,230,80,80],c:()=>`${[562,596].map(x=>`<path d="M${x} 300 V246 L${x+15} 234 L${x+30} 246 V300Z" fill="#fffdf7" ${OL}/>`).join('')}<path d="M596 300 V246 L611 234 L626 246 V300Z" fill="#fff7ed" ${OL} transform="rotate(4 611 300)"/><circle cx="611" cy="262" r="2.4" fill="#94a3b8"/>`},
+ {id:'daff',n:'the daffodils',a:'shake',e:[700,346,0],p:[750,358,20],h:[650,262,110,92],c:()=>grassTuft(702,352,96,52)+[0,1,2,3,4].map(i=>E.daffodil(662+i*20,352-(i%2)*6,.95)).join('')},
+ {id:'hedge',n:'the hedge',a:'shake',e:[840,348,0],p:[774,352,-18],h:[770,230,130,124],c:()=>bushArt(844,350,150,130,3,'#fde68a')},
+ {id:'boots',n:'the rain boots',a:'tip',e:[760,424,0],p:[814,428,22],h:[730,346,104,90],c:()=>`<ellipse cx="784" cy="430" rx="46" ry="7" fill="#000" opacity=".15"/>${[[758,'#facc15'],[794,'#fb7185']].map(([x,c])=>`<path d="M${x-14} 360 V418 Q${x-14} 428 ${x-4} 428 H${x+22} Q${x+26} 418 ${x+12} 412 V360Z" fill="${c}" ${OL}/><ellipse cx="${x-1}" cy="360" rx="14" ry="4.6" fill="#7c2d12" ${OL}/><path d="M${x-14} 414 H${x+18}" stroke="${INK}" stroke-width="2"/>${hl(`M${x-8} 368 V404`,4,.5)}`).join('')}`},
+ {id:'tulips',n:'the tulips',a:'shake',e:[396,452,0],p:[468,462,20],h:[330,370,140,90],c:()=>grassTuft(398,458,138,50)+[0,1,2,3,4,5,6].map(i=>E.tulip(338+i*20,456-(i%2)*6,1.05,['#f472b6','#fde047','#c084fc','#fb7185'][i%4])).join('')},
+ {id:'rock',n:'the big rock',a:'tip',e:[560,432,0],p:[614,436,22],h:[512,378,104,64],c:()=>`<ellipse cx="560" cy="436" rx="54" ry="8" fill="#000" opacity=".16"/><path d="M510 434 Q506 396 536 384 Q566 372 594 390 Q614 404 610 434Z" fill="#a8a29e" ${OL}/><path d="M566 380 Q604 392 606 432 L584 434 Q592 404 566 380Z" fill="#000" opacity=".1"/>${hl('M526 400 q10 -12 26 -14',5,.5)}<path d="M540 412 q10 4 18 0 M574 404 q6 6 4 14" stroke="#78716c" stroke-width="2" fill="none"/><path d="M516 430 q20 -6 40 -2" stroke="#4ade80" stroke-width="5" stroke-linecap="round"/>`},
+ {id:'shrub',n:'the little bush',a:'shake',e:[696,444,0],p:[646,448,-16],h:[640,372,112,78],c:()=>bushArt(698,446,112,92,7,'#c4b5fd')},
+ {id:'bush',n:'the big bush',a:'shake',e:[196,494,0],p:[302,498,22],h:[120,378,150,124],c:()=>bushArt(196,498,170,150,1,'#f9a8d4')},
+ {id:'log',n:'the hollow log',a:'none',e:[330,540,0],p:[296,540,-74],h:[272,484,140,66],c:()=>`<ellipse cx="340" cy="544" rx="66" ry="8" fill="#000" opacity=".16"/><path d="M290 500 H392 Q406 520 392 540 H290Z" fill="#92400e" ${OL}/>${[0,1,2].map(i=>`<path d="M300 ${508+i*11} H384" stroke="#78350f" stroke-width="2.4" opacity=".7"/>`).join('')}<ellipse cx="290" cy="520" rx="12" ry="20" fill="#d6a35f" ${OL}/><ellipse cx="290" cy="520" rx="7" ry="13" fill="#3b2416"/><path d="M350 500 q8 -14 20 -10" stroke="#16a34a" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="370" cy="492" rx="8" ry="4" fill="#22c55e" ${OL}/>`},
+ {id:'pot',n:'the flower pot',a:'lift',e:[452,542,0],p:[492,542,24],h:[410,466,92,82],c:()=>`<ellipse cx="452" cy="546" rx="44" ry="7" fill="#000" opacity=".16"/><path d="M418 544 L428 484 H476 L486 544Z" fill="#ea580c" ${OL}/><path d="M422 484 H482 V472 H422Z" fill="#c2410c" ${OL}/><path d="M462 486 L472 542" stroke="#000" stroke-opacity=".12" stroke-width="10"/>${hl('M434 494 L428 532',4,.4)}<ellipse cx="452" cy="472" rx="7" ry="3" fill="#7c2d12"/>`},
+ {id:'can',n:'the watering can',a:'tip',e:[590,540,0],p:[628,540,26],h:[540,460,124,90],c:()=>`<ellipse cx="590" cy="545" rx="48" ry="7" fill="#000" opacity=".16"/><path d="M556 542 V486 Q556 476 566 476 H614 Q624 476 624 486 V542Z" fill="#38bdf8" ${OL}/><path d="M624 506 L664 470 L672 478 L630 520Z" fill="#38bdf8" ${OL}/><ellipse cx="668" cy="472" rx="9" ry="6" fill="#7dd3fc" ${OL} transform="rotate(-40 668 472)"/><path d="M560 486 Q590 448 620 486" stroke="${INK}" stroke-width="8" fill="none"/><path d="M560 486 Q590 448 620 486" stroke="#0ea5e9" stroke-width="4" fill="none"/><path d="M604 480 V540" stroke="#000" stroke-opacity=".1" stroke-width="10"/>${hl('M564 492 V530',4,.5)}`},
+ {id:'barrow',n:'the wheelbarrow',a:'shake',e:[812,518,0],p:[806,494,-8],h:[740,450,150,100],c:()=>`<ellipse cx="814" cy="548" rx="70" ry="7" fill="#000" opacity=".16"/><path d="M744 476 L890 476 L866 520 L770 520Z" fill="#16a34a" ${OL}/><path d="M748 476 H886" stroke="#86efac" stroke-width="4"/><path d="M866 520 L900 500 M780 520 L776 544 M844 520 L850 544" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><circle cx="760" cy="528" r="16" fill="#334155" ${OL}/><circle cx="760" cy="528" r="6" fill="#cbd5e1"/><path d="M856 482 L870 516" stroke="#000" stroke-opacity=".12" stroke-width="10"/>`}];
+/* surprise critters for empty spots */
+const CRIT=[
+ {n:'a butterfly',d:()=>E.butterfly(0,0,1,'#c084fc','#f0abfc'),fx:'fly'},
+ {n:'a fluffy chick',d:()=>E.chick(0,20,1),fx:'hop'},
+ {n:'a ladybug',d:()=>`<ellipse cx="0" cy="0" rx="16" ry="13" fill="#ef4444" ${OL}/><path d="M0 -13 V13" stroke="${INK}" stroke-width="2"/><circle cx="0" cy="-14" r="7" fill="${INK}"/>${[[-7,-4],[7,-4],[-8,6],[8,6]].map(([u,v])=>`<circle cx="${u}" cy="${v}" r="3" fill="${INK}"/>`).join('')}<circle cx="-2" cy="-16" r="1.4" fill="#fff"/>`,fx:'fly'},
+ {n:'a bumblebee',d:()=>`<ellipse cx="-4" cy="-14" rx="9" ry="12" fill="#e0f2fe" opacity=".85" ${OL} transform="rotate(-20 -4 -14)"/><ellipse cx="8" cy="-14" rx="9" ry="12" fill="#e0f2fe" opacity=".85" ${OL} transform="rotate(20 8 -14)"/><ellipse cx="0" cy="0" rx="18" ry="12" fill="#facc15" ${OL}/><path d="M-6 -11 V11 M4 -11 V11" stroke="${INK}" stroke-width="4"/><circle cx="14" cy="-2" r="2" fill="${INK}"/>`,fx:'fly'},
+ {n:'a little frog',d:()=>`<ellipse cx="0" cy="8" rx="22" ry="14" fill="#4ade80" ${OL}/><circle cx="-10" cy="-6" r="8" fill="#4ade80" ${OL}/><circle cx="10" cy="-6" r="8" fill="#4ade80" ${OL}/><circle cx="-10" cy="-7" r="3.4" fill="${INK}"/><circle cx="10" cy="-7" r="3.4" fill="${INK}"/><path d="M-10 10 Q0 16 10 10" stroke="${INK}" stroke-width="2" fill="none"/><circle cx="-14" cy="12" r="3" fill="#f9a8d4" opacity=".6"/><circle cx="14" cy="12" r="3" fill="#f9a8d4" opacity=".6"/>`,fx:'hop'},
+ {n:'a snail',d:()=>`<path d="M-24 12 Q0 14 22 12 Q26 0 18 -2 L-18 6 Q-26 8 -24 12Z" fill="#fde68a" ${OL}/><circle cx="2" cy="-4" r="15" fill="#f59e0b" ${OL}/><path d="M2 -4 m-9 0 a9 9 0 1 1 9 9 a5 5 0 1 1 -4 -6" stroke="#92400e" stroke-width="2.4" fill="none"/><path d="M18 -2 l2 -14 M22 0 l8 -12" stroke="${INK}" stroke-width="2"/><circle cx="20" cy="-16" r="2" fill="${INK}"/><circle cx="30" cy="-12" r="2" fill="${INK}"/>`,fx:'hop'}];
+let root=null,eggs={},found=[],looked={},round=0,busy=0,hintT=0,timers=[];
+const $q=s=>root&&root.querySelector(s);
+const RM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+function save(o){try{localStorage.setItem(KEY,JSON.stringify(Object.assign(load(),o)))}catch(e){}}
+function say(t){try{if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t));u.rate=1.02;u.pitch=1.15;speechSynthesis.speak(u)}}catch(e){}}
+function msg(t){const m=$q('.eh-msg');if(m)m.textContent=t}
+/* a fresh hunt: pick which spots get eggs, which eggs peek out, and each egg's design */
+function newRound(){round++;found=[];looked={};clearTimeout(hintT);timers.forEach(clearTimeout);timers=[];
+ const spots=shuffle(SPOTS.map((_,i)=>i)).slice(0,EGGS),looks=shuffle([...Array(36)].map((_,i)=>[i%6,Math.floor(i/6)%8]).concat([...Array(12)].map((_,i)=>[i%6,6+i%2]))).slice(0,EGGS),peek=new Set(shuffle(spots).slice(0,4));
+ eggs={};spots.forEach((s,k)=>eggs[s]={d:looks[k][0],p:looks[k][1],peek:peek.has(s)});
+ draw();updHud();msg(`${EGGS} eggs are hidden in the garden. Tap anything to look behind it, under it, or inside it!`)}
+function eggAt(i,big){const g=eggs[i],sp=SPOTS[i],[x,y,r]=g.peek?sp.p:sp.e;return E.egg(x,y,ES*(big||1),g.d,g.p,r)}
+function scene(){let s=`<rect width="${W}" height="${H}" fill="url(#ehSky)"/>${E.sun(800,70,34)}${E.cloud(300,70,1)}${E.cloud(620,110,.7)}
+ <path d="M0 250 Q220 222 450 244 T900 236 V320 H0Z" fill="#a7f3d0" ${OL}/>${E.picket(250,900,300,76)}<path d="M0 296 Q450 270 900 298 V${H} H0Z" fill="url(#ehGrass)" ${OL}/>
+ ${[...Array(22)].map((_,i)=>`<path d="M${(i*131)%W} ${330+(i*47)%210} q2 -9 1 -14 m4 14 q3 -10 7 -12" stroke="#15803d" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".7"/>`).join('')}
+ ${[[260,470],[300,486],[520,480],[560,494],[620,476]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="${18+i%2*4}" ry="7" fill="#e7e5e4" ${OL}/>`).join('')}
+ <g>${E.blossomTree(126,430,1.18).replace(/<path d="M-14 0 Q-8 -60 -12 -110 L12 -112 Q8 -60 14 0Z"[^>]*\/>/,'')}</g>`;
+ SPOTS.forEach((sp,i)=>{const has=eggs[i]&&!found.includes(i);
+  s+=`<g class="eh-spot${looked[i]?' looked':''}" data-i="${i}" tabindex="0" role="button" aria-label="Look in ${sp.n}">${has?`<g class="eh-egg">${eggAt(i)}</g>`:''}<g class="eh-cover eh-${sp.a}">${sp.c()}</g><rect class="eh-hit" x="${sp.h[0]}" y="${sp.h[1]}" width="${sp.h[2]}" height="${sp.h[3]}" rx="16" fill="transparent"/></g>`});
+ s+=`<g class="eh-basket">${basketArt()}</g><g class="eh-fx"></g>`;return s}
+function basketArt(){const shown=found.slice(-6).map(i=>[eggs[i].d,eggs[i].p]);return E.basket(BX,BY,.9,shown.length?shown.slice(-3):[]).replace('<g transform','<g class="eh-bk" transform')+(found.length>3?found.slice(-6,-3).map((i,k)=>E.egg(BX-28+k*28,BY-78-(k%2)*5,.5,eggs[i].d,eggs[i].p,-12+k*12,true)).join(''):'')}
+function draw(){const sv=$q('.eh-svg');if(!sv)return;sv.innerHTML=page(W,H,`${lg('ehSky','#bfdbfe','#fdf4ff')}${lg('ehGrass','#bbf7d0','#4ade80')}`,scene());
+ sv.querySelectorAll('.eh-spot').forEach(g=>{g.addEventListener('click',()=>look(+g.dataset.i));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();look(+g.dataset.i)}})})}
+function updHud(){const c=$q('.eh-count');if(c)c.textContent=`${found.length} of ${EGGS} eggs found`;
+ const row=$q('.eh-slots');if(row)row.innerHTML=[...Array(EGGS)].map((_,k)=>{const i=found[k];return `<svg viewBox="-30 -66 60 70" class="eh-slot${i!==undefined?' got':''}" aria-hidden="true">${i!==undefined?E.egg(0,0,1,eggs[i].d,eggs[i].p,0,true):`<path d="${'M0 -58 C17 -58 22 -29 22 -21 C22 -6 14 0 0 0 C-14 0 -22 -6 -22 -21 C-22 -29 -17 -58 0 -58Z'}" fill="none" stroke="#c4b5fd" stroke-width="3" stroke-dasharray="6 5"/>`}</svg>`}).join('')}
+function look(i){if(!root||!SPOTS[i]||$q('.eh-over:not([hidden])'))return;const sp=SPOTS[i],g=$q(`.eh-spot[data-i="${i}"]`);if(!g)return;
+ g.classList.remove('go');void g.getBBox();g.classList.add('go');clearSparkle();
+ if(eggs[i]&&!found.includes(i)){found.push(i);looked[i]=1;const left=EGGS-found.length;
+  const t=left?rnd([`You found an egg in ${sp.n}!`,`An egg was hiding in ${sp.n}!`,`Egg-cellent! There was one in ${sp.n}.`,`Nice looking! ${sp.n[0].toUpperCase()+sp.n.slice(1)} had an egg.`])+` ${left} to go.`:'You found the last egg!';msg(t);say(t);flyEgg(i,g);updHud();if(!left)timers.push(setTimeout(finish,RM()?400:1500))}
+ else{const c=rnd(CRIT);const t=looked[i]?`Nothing in ${sp.n} but ${c.n}. Keep looking!`:rnd([`No egg in ${sp.n}, just ${c.n}!`,`Peek-a-boo! Only ${c.n} in ${sp.n}.`,`Hmm, ${c.n} lives in ${sp.n}. No egg here.`]);looked[i]=1;g.classList.add('looked');msg(t);say(t);critter(i,c)}}
+function flyEgg(i,g){const eg=g.querySelector('.eh-egg');const sp=SPOTS[i],[x,y]=eggs[i].peek?sp.p:sp.e;const fx=$q('.eh-fx');
+ const done=()=>{const b=$q('.eh-basket');if(b){b.innerHTML=basketArt();const bk=b.querySelector('.eh-bk');if(bk&&!RM()){bk.classList.add('bounce')}}};
+ if(eg)eg.remove();if(RM()||!fx){done();return}
+ fx.insertAdjacentHTML('beforeend',`<g class="eh-flying"><g>${E.egg(x,y,ES,eggs[i].d,eggs[i].p,0)}${[...Array(8)].map((_,k)=>{const a=k/8*Math.PI*2;return `<path class="eh-spark" d="M${x} ${y-20} l${(Math.cos(a)*34).toFixed(1)} ${(Math.sin(a)*34).toFixed(1)}" stroke="${['#fde047','#f9a8d4','#a5f3fc','#c4b5fd'][k%4]}" stroke-width="4" stroke-linecap="round"/>`}).join('')}</g></g>`);
+ const fl=fx.lastElementChild,inner=fl.firstElementChild,dx=BX-x,dy=BY-60-y;
+ try{inner.animate([{transform:'translate(0px,0px) scale(1)'},{transform:'translate(0px,-70px) scale(1.35)',offset:.35},{transform:`translate(${dx}px,${dy}px) scale(.7)`}],{duration:1000,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>{fl.remove();done()}}catch(e){fl.remove();done()}}
+function critter(i,c){const fx=$q('.eh-fx');if(!fx)return;const sp=SPOTS[i],x=sp.h[0]+sp.h[2]/2,y=sp.h[1]+sp.h[3]*.4;
+ fx.insertAdjacentHTML('beforeend',`<g class="eh-crit" transform="translate(${x} ${y})"><g class="eh-c-${RM()?'still':c.fx}">${c.d()}</g></g>`);const el=fx.lastElementChild;timers.push(setTimeout(()=>el.remove(),1900))}
+function clearSparkle(){const fx=$q('.eh-fx');if(fx)fx.querySelectorAll('.eh-hint').forEach(e=>e.remove())}
+function hint(){if(!root)return;const left=Object.keys(eggs).map(Number).filter(i=>!found.includes(i));if(!left.length)return;const i=rnd(left),sp=SPOTS[i],[x,y]=eggs[i].peek?sp.p:sp.e;clearSparkle();
+ const fx=$q('.eh-fx');const ox=x+(Math.random()<.5?-1:1)*(18+Math.random()*16),oy=y-24-Math.random()*20;
+ fx.insertAdjacentHTML('beforeend',`<g class="eh-hint" transform="translate(${ox.toFixed(0)} ${oy.toFixed(0)})">${[[0,0,1],[-22,14,.6],[20,-16,.7],[16,18,.5]].map(([u,v,k],n)=>`<path class="eh-tw" style="animation-delay:${n*.2}s" transform="translate(${u} ${v}) scale(${k})" d="M0 -18 Q3 -3 18 0 Q3 3 0 18 Q-3 3 -18 0 Q-3 -3 0 -18Z" fill="#fde047" stroke="#fff" stroke-width="2"/>`).join('')}</g>`);
+ const t=`Psst! Something is sparkling over there. Take a look!`;msg(t);say(t);clearTimeout(hintT);hintT=setTimeout(clearSparkle,4200)}
+function finish(){if(!root)return;const st=load(),hunts=(st.hunts||0)+1;save({hunts});const ov=$q('.eh-over');ov.hidden=false;
+ ov.innerHTML=`<div class="eh-card"><svg viewBox="-80 -200 260 220" class="eh-cardart" aria-hidden="true">${E.bunny(0,0,.9,{ear:-6})}${E.basket(120,0,.7,found.slice(0,3).map(i=>[eggs[i].d,eggs[i].p]))}</svg><h3>You found all ${EGGS} eggs!</h3><p>Happy Easter! Your basket is full.</p><p class="eh-small">Egg hunts finished: <b>${hunts}</b></p><button class="eh-go" id="ehAgain">🐣 Hunt again</button><p class="eh-small">The eggs hide in new places every time.</p></div>`+(RM()?'':`<div class="eh-confetti">${[...Array(36)].map((_,k)=>`<i style="left:${(k*29)%100}%;background:${['#f9a8d4','#fde047','#a5f3fc','#c4b5fd','#bbf7d0'][k%5]};animation-delay:${(k%9)*.15}s;animation-duration:${2.2+(k%4)*.4}s"></i>`).join('')}</div>`);
+ $q('#ehAgain').onclick=()=>{ov.hidden=true;ov.innerHTML='';newRound();const s=$q('.eh-svg');if(s)s.focus({preventScroll:true})};
+ const t=`Hooray! You found all ${EGGS} eggs. Happy Easter!`;msg(t);say(t);try{const r=$q('.eh-sceneWrap').getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)$q('.eh-sceneWrap').scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}$q('#ehAgain').focus({preventScroll:true})}
+function openHunt(el){closeHunt();root=el;round=0;
+ el.innerHTML=`<span class="step">Step 2: Go on an egg hunt</span><h3>Easter Egg Hunt</h3><p class="eh-intro">The Easter Bunny hid ${EGGS} eggs in this spring garden. Tap the flowers, bushes, pots, and other hiding spots to look for them. Some eggs are peeking out, and some are tucked out of sight!</p>
+ <div class="eh-sceneWrap"><div class="eh-scroll"><svg class="eh-svg" viewBox="0 0 ${W} ${H}" role="group" aria-label="A spring garden with hidden Easter eggs" tabindex="-1"></svg></div><div class="eh-over" hidden></div></div><p class="eh-swipe">👉 Swipe the garden sideways to see all of it.</p>
+ <div class="eh-hud"><b class="eh-count"></b><div class="eh-slots"></div></div><p class="eh-msg" role="status" aria-live="polite"></p>
+ <div class="eh-bar"><button class="btn" id="ehHint">✨ Hint</button><button class="btn" id="ehNew">🔄 New hunt</button></div>`;
+ el.querySelector('#ehHint').onclick=hint;el.querySelector('#ehNew').onclick=()=>{const o=$q('.eh-over');o.hidden=true;o.innerHTML='';newRound()};
+ newRound()}
+function closeHunt(){clearTimeout(hintT);timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}root=null}
+return{openHunt,closeHunt,look,hint,newRound,SPOTS,EGGS,get eggs(){return JSON.parse(JSON.stringify(eggs))},get found(){return found.slice()},get round(){return round}};
+})();
+function openEaster(){curBasket='easter';show('basket');$('bTitle').textContent='Holiday Basket: Easter';const b=EA_BOOK;
+  $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div><div class="game" id="ehGame"></div></div>`;
+  const read=()=>{location.hash='book/b-easter/from/basket'};$('bOpen').onclick=read;$('bOpen2').onclick=read;
+  EHUNT.openHunt($('ehGame'))}
 /* ---------- Fourth of July basket activity: Parade Float Builder (free play: decorate, then start the parade) ---------- */
 const FLOAT=(()=>{
 const{page,kid,lg,OL,INK}=CHPIC.kit;const J=JPIC,{RED,BLUE,CREAM}=J;
@@ -4280,10 +4571,10 @@ function openJuly4(){curBasket='july4';show('basket');$('bTitle').textContent='H
   $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div><div class="game" id="flGame"></div></div>`;
   const read=()=>{location.hash='book/b-jul4/from/basket'};$('bOpen').onclick=read;$('bOpen2').onclick=read;
   FLOAT.openFloat($('flGame'))}
-addEventListener('pagehide',()=>{STUDIO.closeStudio();MRUN.closeRun();TANG.closeTang();CHAIN.closeChain();NYBALL.closeBall();VBAKE.closeBake();TDIS.closeDisguise();LTRAP.closeTrap();TRT.closeRoute();FLOAT.closeFloat()});
+addEventListener('pagehide',()=>{STUDIO.closeStudio();MRUN.closeRun();TANG.closeTang();CHAIN.closeChain();NYBALL.closeBall();VBAKE.closeBake();TDIS.closeDisguise();LTRAP.closeTrap();TRT.closeRoute();FLOAT.closeFloat();EHUNT.closeHunt()});
 $('bBack').onclick=()=>{location.hash=''};
 
-window.__sw={FLOAT,TRT,LTRAP,TDIS,VBAKE,NYBALL,HOLIDAY,standOrder,BOOKS:ALL,GAME,READ,LAB,STUDIO,MRUN,TANG,CHAIN,newPuzzle,minSteps,go:n=>go(n),get pi(){return pi},get pages(){return pages}};
+window.__sw={EPIC,EHUNT,FLOAT,TRT,LTRAP,TDIS,VBAKE,NYBALL,HOLIDAY,standOrder,BOOKS:ALL,GAME,READ,LAB,STUDIO,MRUN,TANG,CHAIN,newPuzzle,minSteps,go:n=>go(n),get pi(){return pi},get pages(){return pages}};
 route();
 })();
 
