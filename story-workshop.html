@@ -156,6 +156,27 @@ button.bsk:hover svg,.bsk:focus-visible svg{transform:translateY(-4px)}
 .chip i{font-style:normal;color:#8a83a8;font-size:11px}
 .chip.on{background:#ffd21f;transform:scale(1.12)}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tr-intro{margin:4px 0 10px;color:var(--soft);font-weight:700}
+.tr-pick{border:4px solid #2b2140;border-radius:16px;background:linear-gradient(#2e1065,#6d28d9);color:#fff;padding:14px;text-align:center}.tr-pick h4{margin:0 0 10px;font:900 24px Nunito,Verdana,serif}
+.tr-costs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
+.tr-cost{border:4px solid #c4b5fd;border-radius:16px;background:#ede9fe;color:#24203d;padding:6px;cursor:pointer;font:900 17px Nunito,Verdana,serif;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:120px}.tr-cost svg{width:100%;max-width:120px;height:150px}.tr-cost.on{border-color:#f97316;box-shadow:0 0 0 4px #fdba74;background:#fff7ed}
+.tr-rule{font:800 18px/1.4 Nunito,Verdana,serif;margin:6px auto 10px;max-width:640px}.tr-best{font:900 18px Nunito,Verdana,serif;color:#fde047;margin:0 0 10px}
+.tr-btn{font:900 22px Nunito,Verdana,serif;min-height:64px;padding:6px 26px;border-radius:999px;border:4px solid #2b2140;background:#e2e8f0;color:#24203d;box-shadow:0 5px 0 #2b2140;cursor:pointer}.tr-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #2b2140}.tr-btn[disabled]{opacity:.55;cursor:default}
+.tr-start,.tr-knock{background:linear-gradient(#fb923c,#ea580c);color:#fff}.tr-skip{background:#f1f5f9}.tr-next{background:linear-gradient(#a78bfa,#7c3aed);color:#fff}
+.tr-hud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}.tr-chip{background:#2e1065;color:#fff;border-radius:999px;padding:8px 14px;font:800 18px Nunito,Verdana,serif}.tr-chip b{color:#fde047;font-size:22px}.tr-score{background:#c2410c}
+.tr-bag{display:flex;flex-wrap:wrap;gap:2px}.tr-bag svg{width:34px;height:34px;background:#fff7ed;border-radius:50%;border:2px solid #fdba74}.tr-bag svg.tr-meh{background:#fee2e2;border-color:#fca5a5}
+.tr-sceneWrap{border:5px solid #2b2140;border-radius:16px;overflow:hidden;background:#1e1b4b}
+.tr-svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}.tr-house{cursor:pointer}
+.tr-house .tr-door{transition:transform .45s ease}.tr-house.open .tr-door{transform:scaleX(.16)}
+.tr-walking .tr-bob{animation:trBob .28s ease-in-out infinite alternate}@keyframes trBob{to{transform:translateY(-7px)}}
+.tr-pop{animation:trPop .35s ease-out}@keyframes trPop{from{opacity:0;transform:translateY(30px)}}
+.tr-msg{min-height:1.5em;margin:10px 0 8px;font:800 20px/1.35 Nunito,Verdana,serif;color:#c2410c}
+.tr-ctl{display:flex;flex-wrap:wrap;gap:12px}.tr-ctl .tr-btn{flex:1 1 200px}.tr-tip{margin:10px 0 0;color:var(--soft);font-weight:700}
+.tr-result{background:#fff7ed;color:#24203d;border:4px solid #2b2140;border-radius:16px;padding:14px 16px;margin-top:10px;box-shadow:0 5px 0 #2b2140;animation:tgIn .4s ease}.tr-result h4{margin:0 0 4px;font:900 28px Nunito,Verdana,serif;color:#c2410c}.tr-result p{margin:6px 0;font:700 18px/1.4 Nunito,Verdana,serif}.tr-big{font-size:22px!important}.tr-big b{font-size:30px;color:#c2410c}
+.tr-list{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}.tr-list li{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #fed7aa;border-radius:12px;padding:4px 10px;font:800 17px Nunito,Verdana,serif}.tr-list svg{width:40px;height:40px;flex:none}.tr-list span{flex:1}.tr-plus{color:#15803d}.tr-minus{color:#b91c1c}
+.tr-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.tr-acts .btn{min-height:56px}
+@media (max-width:700px){.tr-costs{grid-template-columns:repeat(2,1fr)}.tr-cost svg{height:120px}.tr-chip{font-size:16px}.tr-btn{font-size:20px}}
+@media (prefers-reduced-motion:reduce){.tr-walking .tr-bob,.tr-pop{animation:none}}
 .lt-intro{margin:4px 0 10px;color:var(--soft);font-weight:700}
 .lt-area{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:14px;align-items:start}
 .lt-sceneWrap{position:relative;border:5px solid #2b2140;border-radius:16px;overflow:hidden;background:#bfe3ff}
@@ -2024,7 +2045,147 @@ const SP_BOOK={id:'b-sp',grade:'4',basket:'stpatricks',title:'Luck of the Irish:
   {t:'Here is a secret: you can never reach the end of a rainbow, because a rainbow moves as you move! Now it is your turn to try to outsmart a leprechaun. In this basket, you can build a trap, choose some tasty bait, set it for the night, and see what the leprechaun leaves behind in the morning.'}
  ]};
 
-const ALL=BOOKS.concat([BABE_BOOK,ELEC_BOOK,SM_BOOK,GV_BOOK,TG_BOOK,CH_BOOK,NY_BOOK,VD_BOOK,TK_BOOK,SP_BOOK]),BYID=Object.fromEntries(ALL.map(b=>[b.id,b]));
+/* ---------- Halloween holiday basket: book (hand-drawn cartoon-realistic, shares the kit from basket 5; friendly, never scary) ---------- */
+const HWPIC=(()=>{
+const{page,kid,lg,rg,T,OL,INK}=CHPIC.kit;
+const hl=(d,w=4,o=.45)=>`<path d="${d}" stroke="#fff" stroke-width="${w}" fill="none" opacity="${o}" stroke-linecap="round"/>`;
+/* a friendly jack-o'-lantern; 0,0 = bottom center */
+const jack=(x,y,s=1,face=0,lit=true)=>{const eyes=[`<path d="M-14 -30 l7 -10 l7 10Z M7 -30 l7 -10 l7 10Z" fill="#fde047"/>`,`<circle cx="-10" cy="-32" r="5.5" fill="#fde047"/><circle cx="10" cy="-32" r="5.5" fill="#fde047"/>`,`<path d="M-16 -32 q6 -8 12 0Z M4 -32 q6 -8 12 0Z" fill="#fde047"/>`][face%3];
+ const mouth=[`<path d="M-15 -18 Q0 -4 15 -18 Q0 -12 -15 -18Z" fill="#fde047"/>`,`<path d="M-14 -19 Q0 -6 14 -19 L8 -17 L5 -13 L1 -16 L-3 -12 L-7 -16Z" fill="#fde047"/>`,`<path d="M-12 -18 Q0 -8 12 -18" stroke="#fde047" stroke-width="5" fill="none" stroke-linecap="round"/>`][face%3];
+ return `<g transform="translate(${x} ${y}) scale(${s})">${lit?`<ellipse cy="-24" rx="34" ry="28" fill="#fb923c" opacity=".25"/>`:''}<path d="M0 -46 Q-28 -48 -28 -24 Q-28 0 0 0 Q28 0 28 -24 Q28 -48 0 -46Z" fill="#f97316" ${OL}/><path d="M0 -46 Q-12 -40 -12 -23 Q-12 -4 0 0 M0 -46 Q12 -40 12 -23 Q12 -4 0 0" stroke="#c2410c" stroke-width="2" fill="none"/><path d="M-2 -45 Q-4 -54 2 -58 L6 -55 Q2 -52 3 -45Z" fill="#65a30d" ${OL}/>${lit?eyes+mouth:''}${hl('M-20 -34 Q-22 -24 -18 -14',3,.35)}</g>`};
+const bat=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 Q-8 -6 -14 -2 Q-18 -8 -26 -6 Q-22 0 -24 6 Q-14 2 -8 6 Q-4 2 0 6 Q4 2 8 6 Q14 2 24 6 Q22 0 26 -6 Q18 -8 14 -2 Q8 -6 0 0Z" fill="#3b0764"/><circle cx="-2" cy="0" r="1.2" fill="#fde047"/><circle cx="2" cy="0" r="1.2" fill="#fde047"/></g>`;
+const moon=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r*1.6}" fill="#fef9c3" opacity=".18"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fef9c3" ${OL}/><circle cx="${x-r*.3}" cy="${y-r*.2}" r="${r*.18}" fill="#fde68a"/><circle cx="${x+r*.35}" cy="${y+r*.3}" r="${r*.12}" fill="#fde68a"/>`;
+const tree=(x,y,s,c='#ea580c')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-8 0 L-6 -70 Q-20 -90 -30 -96 M-6 -70 L6 -70 L8 0Z" fill="#78350f" ${OL}/>${[[-30,-110,40],[10,-130,44],[30,-96,36],[-14,-80,34]].map(([a,b,r],i)=>`<circle cx="${a}" cy="${b}" r="${r}" fill="${[c,'#f59e0b','#dc2626','#fbbf24'][i]}" ${OL}/>`).join('')}</g>`;
+const stars=(n,w,h,seed=1)=>[...Array(n)].map((_,i)=>`<circle cx="${(i*137*seed+31)%w}" cy="${(i*71*seed+17)%h}" r="${1+(i%3)*.6}" fill="#fff" opacity="${.5+(i%2)*.4}"/>`).join('');
+/* house: 0,0 = bottom center of the front wall; o={wall,roof,trim,door,pumpkins,deco:{lights,bats,ghost,wreath},open} */
+const house=(x,y,s,o={})=>{const w=o.wall||'#a78bfa',r=o.roof||'#4c1d95',tr=o.trim||'#f8fafc',dr=o.door||'#7c2d12',n=o.pumpkins||0,d=o.deco||{};
+ const win=(cx,cy,ww=50,hh=52)=>`<rect x="${cx-ww/2}" y="${cy-hh/2}" width="${ww}" height="${hh}" fill="#fde68a" ${OL}/><rect x="${cx-ww/2}" y="${cy-hh/2}" width="${ww}" height="${hh}" fill="url(#hwGlow)"/><path d="M${cx} ${cy-hh/2} v${hh} M${cx-ww/2} ${cy} h${ww}" stroke="${tr}" stroke-width="5"/><rect x="${cx-ww/2-5}" y="${cy+hh/2}" width="${ww+10}" height="7" fill="${tr}" ${OL}/>`;
+ const pk=[[-56,-4,1],[56,-4,1],[-100,10,.85]].slice(0,n).map(([a,b,c],i)=>jack(a,b,c,i+(o.seed||0))).join('');
+ return `<g transform="translate(${x} ${y}) scale(${s})">
+ <rect x="-136" y="-196" width="272" height="196" fill="${w}" ${OL}/>${[...Array(9)].map((_,i)=>`<path d="M-136 ${-176+i*20} H136" stroke="#000" stroke-opacity=".08" stroke-width="2"/>`).join('')}<path d="M70 -196 H136 V0 H70Z" fill="#000" opacity=".1"/>
+ <path d="M-158 -190 L0 -300 L158 -190Z" fill="${r}" ${OL}/><path d="M-158 -190 L0 -300 L158 -190" fill="none" stroke="${tr}" stroke-width="6"/>${[0,1,2].map(i=>`<path d="M${-120+i*30} ${-196-i*18} L${120-i*30} ${-196-i*18}" stroke="#000" stroke-opacity=".15" stroke-width="3"/>`).join('')}
+ <rect x="80" y="-300" width="26" height="70" fill="#9a3412" ${OL}/>
+ ${win(0,-232,40,40)}${win(-86,-118)}${win(86,-118)}
+ ${d.ghost?`<g transform="translate(86 -118)"><path d="M-14 16 Q-16 -14 0 -16 Q16 -14 14 16 L9 11 L4 16 L0 11 L-4 16 L-9 11Z" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="-5" cy="-2" r="2.4" fill="${INK}"/><circle cx="5" cy="-2" r="2.4" fill="${INK}"/><path d="M-3 5 q3 3 6 0" stroke="${INK}" stroke-width="1.8" fill="none"/></g>`:''}
+ <path d="M-62 -136 H62 L50 -150 H-50Z" fill="${r}" ${OL}/><rect x="-56" y="-136" width="8" height="126" fill="${tr}" ${OL}/><rect x="48" y="-136" width="8" height="126" fill="${tr}" ${OL}/>
+ <rect x="-30" y="-124" width="60" height="114" fill="#fde047" ${OL}/><rect x="-30" y="-124" width="60" height="114" fill="url(#hwDoorIn)"/>
+ <g class="tr-door" style="transform-box:fill-box;transform-origin:0% 50%;${o.open?'transform:scaleX(.18)':''}"><rect x="-30" y="-124" width="60" height="114" fill="${dr}" ${OL}/><rect x="-20" y="-112" width="40" height="36" rx="4" fill="#000" opacity=".15"/><rect x="-20" y="-66" width="40" height="44" rx="4" fill="#000" opacity=".15"/><circle cx="20" cy="-64" r="4" fill="#facc15" ${OL}/>${d.wreath?`<circle cx="0" cy="-96" r="15" fill="none" stroke="#ea580c" stroke-width="8"/><circle cx="0" cy="-96" r="15" fill="none" stroke="${INK}" stroke-width="1.5" stroke-dasharray="4 5"/><path d="M-6 -82 l6 6 l6 -6" fill="#7c3aed"/>`:''}</g>
+ <circle cx="-44" cy="-128" r="6" fill="#fef08a"/><circle cx="-44" cy="-128" r="14" fill="#fef08a" opacity=".35"/>
+ <path d="M-70 -10 H70 V2 H-70Z M-60 2 H60 V12 H-60Z M-50 12 H50 V22 H-50Z" fill="#d6d3d1" ${OL}/>
+ ${d.lights?`<path d="M-150 -192 Q-75 -178 0 -192 Q75 -178 150 -192" stroke="#1f2937" stroke-width="2" fill="none"/>${[...Array(11)].map((_,i)=>{const t=i/10,xx=-150+300*t,yy=-192+14*Math.sin(Math.PI*((t*2)%1))+5;return `<ellipse cx="${xx.toFixed(0)}" cy="${yy.toFixed(0)}" rx="4" ry="6" fill="${['#f97316','#a855f7','#84cc16'][i%3]}"/>`}).join('')}`:''}
+ ${d.bats?`${bat(-110,-250,1.1)}${bat(-70,-272,.8)}${bat(120,-262,.9)}`:''}
+ ${d.web?`<path d="M-136 -196 L-96 -196 M-136 -196 L-136 -156 M-136 -196 L-106 -166 M-120 -196 Q-122 -182 -136 -180 M-108 -196 Q-112 -172 -136 -168" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/>`:''}
+ ${pk}</g>`};
+/* grown-up in a doorway (upper body only, the door frame hides the rest); 0,0 = porch floor at door center */
+const adult=(x,y,s,o={})=>{const sk=o.skin||'#e0ac69',hr=o.hair||'#3f2a1d',top=o.top||'#0ea5e9';
+ const hair=o.style==='bun'?`<path d="M-15 -94 Q-16 -110 0 -110 Q16 -110 15 -94 Q10 -102 0 -102 Q-10 -102 -15 -94Z" fill="${hr}" ${OL}/><circle cy="-114" r="7" fill="${hr}" ${OL}/>`:o.style==='long'?`<path d="M-16 -92 Q-18 -112 0 -112 Q18 -112 16 -92 L18 -70 Q10 -68 10 -80 Q8 -100 0 -100 Q-8 -100 -10 -80 Q-10 -68 -18 -70Z" fill="${hr}" ${OL}/>`:o.style==='bald'?'':`<path d="M-15 -92 Q-16 -110 0 -110 Q16 -110 15 -92 Q10 -100 0 -100 Q-10 -100 -15 -92Z" fill="${hr}" ${OL}/>`;
+ return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-22 -10 L-24 -60 Q-22 -72 0 -74 Q22 -72 24 -60 L22 -10Z" fill="${top}" ${OL}/><path d="M-5 -82 v8 h10 v-8" fill="${sk}" ${OL}/><ellipse cy="-92" rx="14" ry="16" fill="${sk}" ${OL}/>${hair}<circle cx="-5" cy="-93" r="2" fill="${INK}"/><circle cx="5" cy="-93" r="2" fill="${INK}"/><path d="M-5 -85 q5 4 10 0" stroke="${INK}" stroke-width="2" fill="none" stroke-linecap="round"/>${o.glasses?`<circle cx="-5" cy="-93" r="5" fill="none" stroke="${INK}" stroke-width="1.6"/><circle cx="5" cy="-93" r="5" fill="none" stroke="${INK}" stroke-width="1.6"/>`:''}${o.hat?`<path d="M-20 -104 H20 M-10 -104 L4 -138 L10 -104" fill="#6d28d9" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/><path d="M-22 -104 H22" stroke="#6d28d9" stroke-width="6" stroke-linecap="round"/>`:''}<path d="M-22 -60 Q-30 -40 -16 -36 M22 -60 Q30 -40 16 -36" stroke="${top}" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="-14" cy="-36" r="5" fill="${sk}" ${OL}/><circle cx="14" cy="-36" r="5" fill="${sk}" ${OL}/></g>`};
+/* candy and fruit pictures (0,0 = center, about 50 units across) */
+const item=(id,x=0,y=0,s=1)=>{const g=`transform="translate(${x} ${y}) scale(${s})"`;switch(id){
+ case'lolli':return `<g ${g}><path d="M0 4 L0 34" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/><path d="M0 4 L0 34" stroke="${INK}" stroke-width="1.5" fill="none" opacity=".4"/><circle cy="-10" r="18" fill="#ec4899" ${OL}/><path d="M0 -10 m-12 0 a12 12 0 1 1 12 12 a8 8 0 1 1 -8 -8" stroke="#fdf2f8" stroke-width="4" fill="none"/></g>`;
+ case'wrap':return `<g ${g}><path d="M-34 -10 L-18 -2 L-34 8Z M34 -10 L18 -2 L34 8Z" fill="#a855f7" ${OL}/><rect x="-20" y="-14" width="40" height="24" rx="11" fill="#c084fc" ${OL}/>${hl('M-12 -8 h20',3,.6)}</g>`;
+ case'corn':return `<g ${g}>${[[-13,-14],[13,14]].map(([a,r])=>`<g transform="translate(${a} 2) rotate(${r})"><path d="M-14 16 Q-15 20 -10 21 L10 21 Q15 20 14 16 L3 -19 Q0 -24 -3 -19Z" fill="#fff" ${OL}/><path d="M-14 16 Q-15 20 -10 21 L10 21 Q15 20 14 16 L11.2 7 L-11.2 7Z" fill="#fde047"/><path d="M-11.2 7 L11.2 7 L6.4 -8 L-6.4 -8Z" fill="#f97316"/><path d="M-14 16 Q-15 20 -10 21 L10 21 Q15 20 14 16 L3 -19 Q0 -24 -3 -19Z" fill="none" ${OL}/>${hl('M-6 12 L-2 -6',2.5,.5)}</g>`).join('')}</g>`;
+ case'choc':return `<g ${g}><rect x="-28" y="-16" width="56" height="32" rx="4" fill="#78350f" ${OL}/><rect x="-28" y="-16" width="30" height="32" fill="#dc2626" ${OL}/>${[0,1].map(r=>[0,1,2].map(c=>`<rect x="${6+c*7}" y="${-12+r*13}" width="5" height="10" fill="#92400e" stroke="#451a03" stroke-width="1"/>`).join('')).join('')}${hl('M-24 -10 h18',3,.5)}</g>`;
+ case'king':return `<g ${g}><rect x="-40" y="-20" width="80" height="40" rx="5" fill="#78350f" ${OL}/><rect x="-40" y="-20" width="44" height="40" fill="#facc15" ${OL}/><path d="M-30 0 l6 -10 l6 10 l6 -10 l6 10" stroke="#b45309" stroke-width="3" fill="none"/>${[0,1].map(r=>[0,1,2].map(c=>`<rect x="${10+c*9}" y="${-15+r*16}" width="7" height="13" fill="#92400e" stroke="#451a03" stroke-width="1"/>`).join('')).join('')}${hl('M-34 -14 h26',3,.6)}</g>`;
+ case'apple':return `<g ${g}><path d="M0 -12 Q-12 -22 -20 -10 Q-26 6 -14 18 Q-6 24 0 18 Q6 24 14 18 Q26 6 20 -10 Q12 -22 0 -12Z" fill="#dc2626" ${OL}/><path d="M0 -12 Q2 -20 4 -24" stroke="#78350f" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M4 -20 Q14 -26 16 -18 Q8 -14 4 -20Z" fill="#65a30d" ${OL}/>${hl('M-14 -6 Q-16 2 -12 8',3,.55)}</g>`;
+ case'banana':return `<g ${g}><path d="M-26 -8 Q-20 22 14 18 Q28 14 30 4 Q20 12 4 10 Q-16 6 -22 -12Z" fill="#fde047" ${OL}/><path d="M-22 -12 L-26 -18 L-21 -18Z" fill="#78350f" ${OL}/><path d="M-18 -2 Q-8 12 14 12" stroke="#ca8a04" stroke-width="2" fill="none"/></g>`;
+ case'raisin':return `<g ${g}><path d="M-16 -20 H16 V22 H-16Z" fill="#dc2626" ${OL}/><path d="M-16 -20 L-10 -28 H22 L16 -20Z M16 -20 L22 -28 V14 L16 22Z" fill="#b91c1c" ${OL}/><circle cy="0" r="10" fill="#fde047" ${OL}/>${[[-4,-2],[3,-3],[0,4]].map(([a,b])=>`<ellipse cx="${a}" cy="${b}" rx="3" ry="2.4" fill="#581c87"/>`).join('')}</g>`;
+ case'soulcake':return `<g ${g}><ellipse rx="22" ry="10" fill="#d97706" ${OL}/><path d="M-8 -2 h16 M0 -8 v12" stroke="#fef3c7" stroke-width="3"/></g>`;
+ default:return ''}};
+/* trick-or-treater in costume with a pumpkin bucket; 0,0 = kid waist (kit coordinates) */
+const COST={
+ witch:{look:{shirt:'#7c3aed',pants:'#4c1d95',skin:'#8d5524',sk2:'#6b3e1c',hair:'#111',hairStyle:'curly',shoe:'#111'},name:'Witch'},
+ cat:{look:{shirt:'#1f2937',pants:'#111827',skin:'#ffdbac',sk2:'#e8b98b',hair:'#a0522d',hairStyle:'long',shoe:'#111'},name:'Black cat'},
+ astro:{look:{shirt:'#f1f5f9',pants:'#e2e8f0',skin:'#e0ac69',sk2:'#c68642',hair:'#1b1b1b',hairStyle:'short',shoe:'#475569'},name:'Astronaut'},
+ hero:{look:{shirt:'#dc2626',pants:'#1e3a8a',skin:'#f1c27d',sk2:'#d9a066',hair:'#facc15',hairStyle:'short',shoe:'#facc15'},name:'Superhero'}};
+const trickKid=(x,y,s,c='witch',o={})=>{const L=COST[c].look;
+ const pre=c==='hero'?`<path d="M-24 -6 Q-44 60 -36 112 L36 112 Q44 60 24 -6Z" fill="#facc15" ${OL}/>`:c==='cat'?`<path d="M-18 50 Q-60 60 -58 20 Q-56 0 -46 6" stroke="#1f2937" stroke-width="9" fill="none" stroke-linecap="round"/>`:'';
+ const post=c==='witch'?`<path d="M-44 -74 Q0 -88 44 -74 Q0 -64 -44 -74Z" fill="#4c1d95" ${OL}/><path d="M-26 -76 L8 -150 Q14 -132 26 -78Z" fill="#6d28d9" ${OL}/><path d="M-24 -84 Q0 -92 25 -86 L26 -78 Q0 -84 -26 -76Z" fill="#f97316" ${OL}/>`
+  :c==='cat'?`<path d="M-26 -66 L-22 -96 L-6 -78Z M26 -66 L22 -96 L6 -78Z" fill="#1f2937" ${OL}/><path d="M-20 -72 L-19 -86 L-12 -77Z M20 -72 L19 -86 L12 -77Z" fill="#f9a8d4"/><path d="M-10 -40 h-18 M-10 -36 l-16 4 M10 -40 h18 M10 -36 l16 4" stroke="${INK}" stroke-width="1.6"/><ellipse cx="0" cy="-41" rx="3" ry="2.4" fill="#f472b6"/>`
+  :c==='astro'?`<circle cy="-46" r="42" fill="#bae6fd" opacity=".28"/><circle cy="-46" r="42" fill="none" stroke="#e2e8f0" stroke-width="7"/><circle cy="-46" r="42" fill="none" ${OL}/><path d="M-28 -70 Q-18 -82 -2 -84" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/><rect x="-14" y="10" width="28" height="18" rx="3" fill="#94a3b8" ${OL}/><circle cx="-6" cy="19" r="3" fill="#ef4444"/><circle cx="4" cy="19" r="3" fill="#22c55e"/>`
+  :`<path d="M-27 -54 Q0 -60 27 -54 L26 -42 Q14 -38 8 -46 Q0 -42 -8 -46 Q-14 -38 -26 -42Z" fill="#1e3a8a" ${OL}/><circle cx="-11" cy="-48" r="3" fill="#fff"/><circle cx="11" cy="-48" r="3" fill="#fff"/><path d="M-8 20 L0 8 L8 20 L0 32Z" fill="#facc15" ${OL}/>`;
+ const bucket=o.noBucket?'':`<g transform="translate(40 76)"><path d="M-4 -24 Q0 -40 4 -24" stroke="${INK}" stroke-width="3" fill="none"/><path d="M-14 -22 Q-20 -24 -20 -10 Q-20 4 0 4 Q20 4 20 -10 Q20 -24 14 -22Z" fill="#f97316" ${OL}/><path d="M-8 -12 l3 -5 l3 5Z M2 -12 l3 -5 l3 5Z" fill="${INK}"/><path d="M-8 -5 Q0 1 8 -5" stroke="${INK}" stroke-width="2" fill="none"/>${o.full?`<circle cx="-8" cy="-24" r="5" fill="#ec4899" ${OL}/><circle cx="4" cy="-26" r="5" fill="#a855f7" ${OL}/><circle cx="12" cy="-23" r="4" fill="#fde047" ${OL}/>`:''}</g>`;
+ return `<g transform="translate(${x} ${y}) scale(${o.flip?-s:s} ${s})">${pre}${kid(0,0,1,Object.assign({pose:'down'},L))}${post}${bucket}</g>`};
+const SG=(id,c)=>`<radialGradient id="${id}"><stop offset="0" stop-color="${c}" stop-opacity=".75"/><stop offset=".55" stop-color="${c}" stop-opacity=".25"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`;
+const GLOW=`${rg('hwGlow','#fff7c2','#fbbf24')}${lg('hwDoorIn','#fef08a','#f59e0b')}`;
+const night=(id,w,h)=>`${lg(id,'#1e1b4b','#7c3aed')}`;
+return{jack,bat,moon,tree,stars,house,adult,item,trickKid,COST,GLOW,
+ cover:page(300,400,`${night('hwCs')}${GLOW}${lg('hwCg','#3f6212','#1a2e05')}`,
+  `<rect width="300" height="400" fill="url(#hwCs)"/>${stars(26,300,170,3)}${moon(236,60,24)}${bat(70,70,.9)}${bat(110,52,.6)}
+  ${house(150,300,.62,{wall:'#fdba74',roof:'#7c2d12',pumpkins:0,deco:{lights:true,ghost:true,wreath:true}})}
+  <path d="M0 300 H300 V400 H0Z" fill="url(#hwCg)" ${OL}/><path d="M0 330 H300 V350 H0Z" fill="#a8a29e" ${OL}/><path d="M138 314 L162 314 L172 330 L128 330Z" fill="#d6d3d1" ${OL}/>
+  ${jack(40,320,.9,0)}${jack(262,322,.8,1)}${jack(214,324,.6,2)}
+  ${trickKid(96,272,.5,'witch',{full:true})}${trickKid(196,276,.48,'astro',{flip:true,full:true})}`),
+ p1:`<svg viewBox="0 0 800 500" role="img" aria-label="A neighborhood at dusk on Halloween, with glowing jack-o'-lanterns on every porch">${page(800,500,`${lg('h1s','#312e81','#fb923c')}${GLOW}`,
+  `<rect width="800" height="500" fill="url(#h1s)"/>${stars(18,800,140,2)}${moon(680,80,30)}${bat(150,70,1)}${bat(200,96,.7)}
+  ${tree(60,380,1.1)}${house(250,380,.82,{wall:'#fdba74',roof:'#7c2d12',pumpkins:3,deco:{lights:true}})}${house(560,380,.82,{wall:'#86efac',roof:'#14532d',door:'#1e3a8a',pumpkins:2,deco:{bats:true,wreath:true},seed:1})}${tree(760,384,1)}
+  <path d="M0 380 H800 V500 H0Z" fill="#3f6212" ${OL}/><path d="M0 414 H800 V446 H0Z" fill="#a8a29e" ${OL}/><path d="M0 446 H800 V500 H0Z" fill="#475569"/>${[0,1,2,3,4].map(i=>`<path d="M${40+i*170} 474 h70" stroke="#fde047" stroke-width="5"/>`).join('')}
+  ${[-1,1].map((k,i)=>`<path d="M${(i?560:250)-24} 398 H${(i?560:250)+24} L${(i?560:250)+30} 414 H${(i?560:250)-30}Z" fill="#d6d3d1" ${OL}/>`).join('')}
+  ${trickKid(390,330,.62,'cat')}${trickKid(700,330,.6,'hero',{flip:true})}`,
+  `${T(400,488,'October 31: All Hallows\u2019 Eve',28)}`)}</svg>`,
+ p3:`<svg viewBox="0 0 800 500" role="img" aria-label="Long ago, Celtic families celebrate Samhain around a big bonfire on a hilltop">${page(800,500,`${lg('h3s','#1e1b4b','#9a3412')}${SG('h3f','#fb923c')}`,
+  `<rect width="800" height="500" fill="url(#h3s)"/>${stars(24,800,180,5)}${moon(130,90,26)}<path d="M0 300 Q200 230 420 260 T800 250 V500 H0Z" fill="#14532d" ${OL}/><path d="M0 360 Q260 320 520 350 T800 340 V500 H0Z" fill="#1a2e05" opacity=".7"/>
+  <circle cx="420" cy="330" r="230" fill="url(#h3f)"/>
+  <g transform="translate(420 410) scale(1.35)">${[-40,-20,0,20,40].map(a=>`<path d="M${a} 10 L${-a*.4} -30" stroke="#78350f" stroke-width="12" stroke-linecap="round"/>`).join('')}<path d="M-50 4 Q-60 -40 -24 -70 Q-30 -40 -8 -60 Q-6 -110 18 -120 Q8 -80 30 -64 Q40 -88 52 -84 Q40 -50 56 -30 Q60 0 40 8Z" fill="#f97316" ${OL}/><path d="M-30 4 Q-34 -30 -10 -46 Q-4 -24 10 -36 Q14 -60 26 -66 Q22 -40 36 -24 Q40 0 24 6Z" fill="#fde047"/></g>
+  ${[[230,330,'#7c2d12','#e0ac69','long'],[300,350,'#365314','#f1c27d','short'],[560,345,'#57534e','#c68642','long'],[630,325,'#9a3412','#ffdbac','curly']].map(([x,y,c,sk,hs],i)=>`<g transform="translate(${x} ${y}) scale(.72)"><path d="M-30 -8 Q-46 60 -38 104 L38 104 Q46 60 30 -8Z" fill="${['#57534e','#7c2d12','#365314','#44403c'][i]}" ${OL}/></g>`+kid(x,y,.72,{pose:i%2?'up':'wave',shirt:c,pants:'#44403c',skin:sk,sk2:'#00000022',hair:['#7c2d12','#111','#3f2a1d','#a0522d'][i],hairStyle:hs,flip:i>1,shoe:'#57534e'})+`<circle cx="${x}" cy="${y-6}" r="5" fill="#facc15" ${OL}/>`).join('')}
+  ${[...Array(10)].map((_,i)=>`<circle cx="${380+(i*23)%90}" cy="${220-(i*37)%90}" r="3" fill="#fde047" opacity=".8"/>`).join('')}`,
+  `${T(400,488,'Samhain: more than 2,000 years ago',28)}`)}</svg>`,
+ p5:`<svg viewBox="0 0 800 500" role="img" aria-label="An old carved turnip lantern next to a big pumpkin jack-o'-lantern on a table">${page(800,500,`${lg('h5w','#44403c','#1c1917')}${SG('h5l','#fde68a')}`,
+  `<rect width="800" height="500" fill="url(#h5w)"/><circle cx="400" cy="280" r="300" fill="url(#h5l)" opacity=".7"/><rect x="560" y="60" width="160" height="150" fill="#1e1b4b" ${OL}/>${stars(8,150,130,7).replace(/cx="(\d+)" cy="(\d+)"/g,(m,a,b)=>`cx="${565+ +a}" cy="${65+ +b}"`)}<path d="M640 60 v150 M560 135 h160" stroke="#78716c" stroke-width="8"/>
+  <path d="M0 360 H800 V500 H0Z" fill="#92400e" ${OL}/>${[0,1,2].map(i=>`<path d="M0 ${390+i*36} H800" stroke="#78350f" stroke-width="3" opacity=".6"/>`).join('')}
+  <g transform="translate(260 370)"><ellipse cy="-6" rx="70" ry="14" fill="#000" opacity=".2"/><path d="M0 -130 Q-66 -126 -70 -66 Q-70 -10 0 -4 Q70 -10 70 -66 Q66 -126 0 -130Z" fill="#f5f5f4" ${OL}/><path d="M0 -130 Q-66 -126 -70 -66 Q-50 -100 0 -104 Q50 -100 70 -66 Q66 -126 0 -130Z" fill="#a855f7" opacity=".85"/><path d="M-4 -128 Q-12 -160 -30 -170 M2 -128 Q10 -166 26 -172" stroke="#65a30d" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-36 -64 l12 -16 l12 16Z M12 -64 l12 -16 l12 16Z M-30 -38 Q0 -20 30 -38 Q0 -30 -30 -38Z" fill="#fde047" stroke="${INK}" stroke-width="1.6"/></g>
+  ${jack(540,372,3.1,1)}
+  ${T(260,160,'turnip',24)}${T(540,170,'pumpkin',24)}`,
+  `${T(400,488,'From turnip lanterns to pumpkins',28)}`)}</svg>`,
+ p7:`<svg viewBox="0 0 800 500" role="img" aria-label="Long ago in Scotland, two children in simple costumes sing at a cottage door, and a woman hands them soul cakes">${page(800,500,`${lg('h7s','#1e3a8a','#6d28d9')}${GLOW}`,
+  `<rect width="800" height="500" fill="url(#h7s)"/>${stars(20,800,160,4)}${moon(110,80,24)}
+  <path d="M320 380 V190 H760 V380Z" fill="#e7e5e4" ${OL}/>${[...Array(18)].map((_,i)=>`<ellipse cx="${340+(i*61)%410}" cy="${210+(i*37)%160}" rx="14" ry="9" fill="#a8a29e" opacity=".5"/>`).join('')}<path d="M300 196 Q330 120 540 116 Q750 120 780 196Z" fill="#ca8a04" ${OL}/>${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${340+i*55} 130 Q${344+i*55} 160 ${338+i*55} 194" stroke="#a16207" stroke-width="2" fill="none"/>`).join('')}
+  <rect x="420" y="250" width="74" height="130" fill="#fde047" ${OL}/><rect x="420" y="250" width="74" height="130" fill="url(#hwDoorIn)"/><path d="M420 250 L400 256 V386 L420 380Z" fill="#78350f" ${OL}/>
+  <rect x="600" y="250" width="70" height="60" fill="#fde68a" ${OL}/><path d="M635 250 v60 M600 280 h70" stroke="#57534e" stroke-width="5"/>
+  ${adult(457,380,1.05,{skin:'#ffdbac',hair:'#9ca3af',top:'#166534',style:'bun'})}${item('soulcake',474,342,.8)}
+  <path d="M0 380 H800 V500 H0Z" fill="#365314" ${OL}/><path d="M400 380 L500 380 L520 500 L360 500Z" fill="#a8a29e" opacity=".8"/>
+  ${kid(270,360,.78,{pose:'wave',shirt:'#9a3412',pants:'#44403c',skin:'#ffdbac',sk2:'#e8b98b',hair:'#b45309',hairStyle:'long',shoe:'#44403c'})}<path d="M250 314 Q270 308 290 314 L288 328 Q270 332 252 328Z" fill="#fef3c7" ${OL}/><ellipse cx="262" cy="321" rx="4" ry="3" fill="${INK}"/><ellipse cx="278" cy="321" rx="4" ry="3" fill="${INK}"/>
+  ${kid(180,362,.74,{pose:'up',shirt:'#57534e',pants:'#292524',skin:'#c68642',sk2:'#8d5524',hair:'#111',hairStyle:'curly',shoe:'#292524'})}
+  ${[0,1,2].map(i=>`<g transform="translate(${200+i*34} ${220-i*22}) rotate(-12)"><ellipse rx="7" ry="5" fill="#fef9c3"/><path d="M6 0 V-24 Q14 -20 16 -10" stroke="#fef9c3" stroke-width="3" fill="none" stroke-linecap="round"/></g>`).join('')}`,
+  `${T(400,488,'Guising: a song or a joke for a treat',28)}`)}</svg>`,
+ p9:`<svg viewBox="0 0 800 500" role="img" aria-label="Kids in homemade costumes from long ago ring a doorbell while a smiling neighbor holds out a bowl of candy">${page(800,500,`${night('h9s')}${GLOW}`,
+  `<rect width="800" height="500" fill="url(#h9s)"/>${stars(22,800,150,6)}${moon(700,70,26)}${bat(120,80,1)}
+  ${house(470,400,1.1,{wall:'#fde68a',roof:'#9a3412',trim:'#fff',door:'#166534',pumpkins:2,deco:{wreath:true},open:true,seed:2})}
+  ${adult(470,389,1.1,{skin:'#8d5524',hair:'#111',top:'#db2777',style:'short',glasses:true})}<g transform="translate(470 344)"><path d="M-32 0 Q-30 22 0 24 Q30 22 32 0Z" fill="#0ea5e9" ${OL}/>${item('wrap',-14,-6,.5)}${item('lolli',10,-12,.5)}${item('choc',0,0,.5)}</g>
+  <path d="M0 400 H800 V500 H0Z" fill="#3f6212" ${OL}/><path d="M410 424 L530 424 L560 500 L380 500Z" fill="#d6d3d1" ${OL}/>
+  <g transform="translate(270 350)"><path d="M-42 120 Q-50 0 -34 -60 Q-20 -96 0 -96 Q20 -96 34 -60 Q50 0 42 120 L30 110 L18 120 L6 110 L-6 120 L-18 110 L-30 120Z" fill="#f8fafc" ${OL}/><ellipse cx="-12" cy="-54" rx="7" ry="9" fill="${INK}"/><ellipse cx="12" cy="-54" rx="7" ry="9" fill="${INK}"/><path d="M-10 -30 Q0 -22 10 -30" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M30 10 Q60 20 60 50" stroke="#e2e8f0" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M50 50 Q48 76 68 76 Q88 76 86 50Z" fill="#fef3c7" ${OL}/></g>
+  ${kid(640,360,.86,{pose:'wave',shirt:'#b91c1c',pants:'#1d4ed8',skin:'#f1c27d',sk2:'#d9a066',hair:'#5b3a1e',hairStyle:'short',shoe:'#78350f',flip:true})}<g transform="translate(640 314)"><path d="M-40 -16 Q0 -30 40 -16 Q30 -10 0 -12 Q-30 -10 -40 -16Z" fill="#a16207" ${OL}/><path d="M-22 -18 Q-20 -50 0 -50 Q20 -50 22 -18Z" fill="#ca8a04" ${OL}/></g>`,
+  `${T(400,488,'\u201cTrick or treat!\u201d',30)}`)}</svg>`,
+ p11:`<svg viewBox="0 0 800 500" role="img" aria-label="Two kids pick out pumpkins at a sunny pumpkin patch with hay bales and a red barn">${page(800,500,`${lg('h11s','#7dd3fc','#fef3c7')}${lg('h11g','#84cc16','#4d7c0f')}`,
+  `<rect width="800" height="500" fill="url(#h11s)"/><circle cx="110" cy="80" r="40" fill="#fde047" ${OL}/>
+  <g transform="translate(640 250)"><rect x="-80" y="-80" width="160" height="110" fill="#b91c1c" ${OL}/><path d="M-96 -76 L0 -140 L96 -76Z" fill="#7f1d1d" ${OL}/><rect x="-30" y="-30" width="60" height="60" fill="#7f1d1d" ${OL}/><path d="M-30 -30 L30 30 M30 -30 L-30 30" stroke="#fff" stroke-width="5"/></g>
+  ${tree(450,270,.8,'#f59e0b')}
+  <path d="M0 270 Q400 240 800 270 V500 H0Z" fill="url(#h11g)" ${OL}/>${[...Array(9)].map((_,i)=>`<path d="M${i*100} ${300+(i%2)*40} q50 -20 100 0" stroke="#3f6212" stroke-width="4" fill="none"/>`).join('')}
+  ${[[80,330,.9],[160,360,1.2],[520,340,1],[600,380,1.4],[700,330,.8],[450,420,1.1],[60,440,1.3],[740,450,1.2],[330,450,.8]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -44 Q-30 -46 -32 -22 Q-32 0 0 0 Q32 0 32 -22 Q30 -46 0 -44Z" fill="#f97316" ${OL}/><path d="M0 -44 Q-12 -38 -12 -22 Q-12 -4 0 0 M0 -44 Q12 -38 12 -22 Q12 -4 0 0" stroke="#c2410c" stroke-width="2" fill="none"/><path d="M-2 -43 Q-4 -52 2 -56 L6 -53 Q2 -50 3 -43Z" fill="#65a30d" ${OL}/></g>`).join('')}
+  <g transform="translate(400 330)"><rect x="-60" y="-34" width="120" height="44" rx="6" fill="#facc15" ${OL}/>${[0,1,2].map(i=>`<path d="M-56 ${-22+i*12} H56" stroke="#ca8a04" stroke-width="2"/>`).join('')}</g>
+  ${kid(260,330,.82,{pose:'down',shirt:'#0ea5e9',pants:'#1e3a8a',skin:'#8d5524',sk2:'#6b3e1c',hair:'#111',hairStyle:'curly'})}<g transform="translate(262 392)"><path d="M0 -40 Q-32 -42 -34 -20 Q-34 2 0 2 Q34 2 34 -20 Q32 -42 0 -40Z" fill="#fb923c" ${OL}/><path d="M-2 -39 Q-4 -48 2 -52 L6 -49 Q2 -46 3 -39Z" fill="#65a30d" ${OL}/></g>
+  ${kid(400,330,.8,{pose:'wave',shirt:'#ec4899',pants:'#6d28d9',skin:'#ffdbac',sk2:'#e8b98b',hair:'#ca8a04',hairStyle:'long',flip:true})}`,
+  `${T(400,488,'Illinois grows the most pumpkins in the U.S.',26)}`)}</svg>`
+};
+})();
+const HW_BOOK={id:'b-hw',grade:'4',basket:'halloween',title:'Trick or Treat: The Story of Halloween',color:'#ea580c',
+ coverSpec:{bg:'#ede9fe',raw:HWPIC.cover},
+ pages:[
+  {h:'All Hallows\u2019 Eve',t:'Every year on October 31, kids put on costumes, grown-ups light jack-o\u2019-lanterns, and whole neighborhoods glow orange. This is Halloween! The name comes from All Hallows\u2019 Eve, which means \u201cthe evening before All Hallows\u2019 Day.\u201d All Hallows\u2019 Day, also called All Saints\u2019 Day, is on November 1.',pic:{raw:HWPIC.p1}},
+  {t:'Halloween is a mix of very old traditions from many places. Some come from ancient harvest festivals. Some come from church holidays. Others started in North America only about a hundred years ago. Over time, all of these customs blended together into the holiday we celebrate today.'},
+  {h:'Samhain',t:'More than 2,000 years ago, the Celtic people of Ireland, Scotland, and nearby lands celebrated a festival called Samhain (say it SOW-in). It marked the end of the harvest and the start of the dark, cold winter. Families gathered around huge bonfires on the hilltops to celebrate together.',pic:{raw:HWPIC.p3}},
+  {t:'Many people believed that on the night of Samhain, the spirit world came very close to ours. Some people wore disguises so spirits would not recognize them. Much later, church leaders set All Saints\u2019 Day on November 1, and the old Samhain customs slowly mixed with the new holiday.'},
+  {h:'Turnip Lanterns',t:'Long ago in Ireland and Scotland, people carved faces into turnips and potatoes and put glowing coals or candles inside. An old Irish folk tale tells of a man called Stingy Jack, who wandered through the night carrying a carved turnip lantern. That is where the name jack-o\u2019-lantern comes from.',pic:{raw:HWPIC.p5}},
+  {t:'In the 1800s, many families from Ireland and Scotland moved to the United States. They brought their Halloween traditions with them. In America they found pumpkins, which are bigger and softer than turnips and much easier to carve. Before long, the pumpkin jack-o\u2019-lantern became the symbol of Halloween.'},
+  {h:'Souling and Guising',t:'Trick-or-treating has very old roots. Hundreds of years ago in Britain, people went door to door in early November asking for small round treats called soul cakes. In Scotland and Ireland, children went guising. They dressed in costumes and sang a song, told a joke, or recited a poem to earn a treat.',pic:{raw:HWPIC.p7}},
+  {t:'Not every Halloween custom was so polite. In the early 1900s, some kids in America played pranks on Halloween night, like hiding garden gates or tipping over outhouses. Many towns began planning Halloween parties and parades instead. They hoped treats and fun would keep everyone out of trouble.'},
+  {h:'\u201cTrick or Treat!\u201d',t:'By the 1920s, newspapers in Canada and the United States were printing the words \u201ctrick or treat.\u201d During World War II, sugar was rationed, so candy was hard to get. After the war ended, trick-or-treating spread across the country. Kids in homemade costumes rang doorbells, and neighbors handed out treats.',pic:{raw:HWPIC.p9}},
+  {t:'Today, trick-or-treating is a favorite tradition. Here are some smart safety tips: go with a grown-up or a group, carry a flashlight, walk on the sidewalk, and only visit houses with their porch lights on. Have a grown-up check your candy before you eat it. And always remember to say thank you!'},
+  {h:'Pumpkin Patches',t:'Did you know a pumpkin is a fruit? Pumpkins grow on long vines, and they are full of seeds. Illinois grows more pumpkins than any other state in the country, and many of them become canned pumpkin for pies. Every fall, families visit pumpkin patches to find the perfect pumpkin to carve.',pic:{raw:HWPIC.p11}},
+  {t:'Now it is your turn to go trick-or-treating! In this basket, you will walk down a Halloween street and choose which houses to visit. Most houses hand out candy, but a few give out fruit. Fruit is healthy, but tonight you are hunting for candy! Look for clues, choose wisely, and fill your bag.'}
+ ]};
+
+const ALL=BOOKS.concat([BABE_BOOK,ELEC_BOOK,SM_BOOK,GV_BOOK,TG_BOOK,CH_BOOK,NY_BOOK,VD_BOOK,TK_BOOK,SP_BOOK,HW_BOOK]),BYID=Object.fromEntries(ALL.map(b=>[b.id,b]));
 let toastT=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -2072,7 +2233,7 @@ function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=
 function thanksgiving(y){const first=new Date(y,10,1),off=(4-first.getDay()+7)%7;return new Date(y,10,1+off+21)}
 /* open:false = Coming Soon until that holiday's own prompt adds its book and activity */
 const LIST=[
- {id:'halloween',name:'Halloween',emoji:'🎃',date:y=>new Date(y,9,31),open:false},
+ {id:'halloween',name:'Halloween',emoji:'🎃',date:y=>new Date(y,9,31),open:true},
  {id:'thanksgiving',name:'Thanksgiving',emoji:'🦃',date:thanksgiving,open:true},
  {id:'christmas',name:'Christmas',emoji:'🎄',date:y=>new Date(y,11,25),open:false},
  {id:'valentines',name:"Valentine's Day",emoji:'💝',date:y=>new Date(y,1,14),open:true},
@@ -2118,12 +2279,13 @@ drawClock();setInterval(drawClock,15000);
 /* ---------- views + routing ---------- */
 const VIEWS=['room','reader','basket'];let backTo='',lastFocus=null;
 function show(v){VIEWS.forEach(x=>$(x).hidden=x!==v);window.scrollTo(0,0)}
-function route(){const h=decodeURIComponent(location.hash.slice(1));READ.stop();if(!/^basket\/2/.test(h))LAB.closeLab();if(!/^basket\/3/.test(h))STUDIO.closeStudio();if(!/^basket\/4/.test(h))MRUN.closeRun();if(!/^basket\/6/.test(h))TANG.closeTang();if(!/^basket\/5/.test(h))CHAIN.closeChain();if(!/^basket\/newyear/.test(h))NYBALL.closeBall();if(!/^basket\/valentines/.test(h))VBAKE.closeBake();if(!/^basket\/thanksgiving/.test(h))TDIS.closeDisguise();if(!/^basket\/stpatricks/.test(h))LTRAP.closeTrap();
+function route(){const h=decodeURIComponent(location.hash.slice(1));READ.stop();if(!/^basket\/2/.test(h))LAB.closeLab();if(!/^basket\/3/.test(h))STUDIO.closeStudio();if(!/^basket\/4/.test(h))MRUN.closeRun();if(!/^basket\/6/.test(h))TANG.closeTang();if(!/^basket\/5/.test(h))CHAIN.closeChain();if(!/^basket\/newyear/.test(h))NYBALL.closeBall();if(!/^basket\/valentines/.test(h))VBAKE.closeBake();if(!/^basket\/thanksgiving/.test(h))TDIS.closeDisguise();if(!/^basket\/stpatricks/.test(h))LTRAP.closeTrap();if(!/^basket\/halloween/.test(h))TRT.closeRoute();
   let m;if((m=h.match(/^book\/([\w-]+)(?:\/from\/(\w+))?/))&&BYID[m[1]]){openBook(BYID[m[1]],m[2]);return}
   if(h==='basket/newyear'){openNewYear();return}
   if(h==='basket/valentines'){openValentine();return}
   if(h==='basket/thanksgiving'){openThanksgiving();return}
   if(h==='basket/stpatricks'){openStPatricks();return}
+  if(h==='basket/halloween'){openHalloween();return}
   if((m=h.match(/^basket\/(\d)/))){openBasket(+m[1]);return}
   show('room');if(lastFocus){const el=document.querySelector(lastFocus);if(el){el.focus({preventScroll:true});el.scrollIntoView({block:'center'})}}}
 addEventListener('hashchange',route);
@@ -3625,10 +3787,126 @@ function openStPatricks(){curBasket='stpatricks';show('basket');$('bTitle').text
   $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div><div class="game" id="ltGame"></div></div>`;
   const read=()=>{location.hash='book/b-sp/from/basket'};$('bOpen').onclick=read;$('bOpen2').onclick=read;
   LTRAP.openTrap($('ltGame'))}
-addEventListener('pagehide',()=>{STUDIO.closeStudio();MRUN.closeRun();TANG.closeTang();CHAIN.closeChain();NYBALL.closeBall();VBAKE.closeBake();TDIS.closeDisguise();LTRAP.closeTrap()});
+/* ---------- Halloween basket activity: Trick-or-Treat Route (door to door: knock or skip; candy adds points, fruit takes some away; every street is shuffled fresh) ---------- */
+const TRT=(()=>{
+const{page,OL,INK,lg}=CHPIC.kit;const P=HWPIC;
+const KEY='swTrickTreat',W=800,H=500,N=10,GAP=400,X0=420,GY=388,HS=.82,KS=.62,KY=360;
+const CANDY=[{id:'lolli',n:'Lollipop',v:[2,3]},{id:'wrap',n:'Taffy',v:[2,3]},{id:'corn',n:'Candy corn',v:[3,4]},{id:'choc',n:'Chocolate bar',v:[4,5]}];
+const KING={id:'king',n:'GIANT chocolate bar',v:[8,8]};
+const FRUIT=[{id:'apple',n:'Apple',v:[-2,-3]},{id:'banana',n:'Banana',v:[-2,-3]},{id:'raisin',n:'Box of raisins',v:[-3,-4]}];
+const CHANCE=[.3,.5,.72,.9];
+const LOOKS=[['#a78bfa','#4c1d95','#7c2d12'],['#fdba74','#7c2d12','#1e3a8a'],['#86efac','#14532d','#7c2d12'],['#93c5fd','#1e3a8a','#b91c1c'],['#fde68a','#9a3412','#166534'],['#f9a8d4','#831843','#1f2937'],['#cbd5e1','#334155','#7c3aed'],['#fca5a5','#7f1d1d','#14532d']];
+const FOLKS=[{skin:'#8d5524',hair:'#111',top:'#db2777',style:'short',glasses:true},{skin:'#ffdbac',hair:'#9ca3af',top:'#166534',style:'bun'},{skin:'#e0ac69',hair:'#3f2a1d',top:'#0ea5e9',style:'long',hat:true},{skin:'#c68642',hair:'#111',top:'#f59e0b',style:'bald'},{skin:'#f1c27d',hair:'#a0522d',top:'#7c3aed',style:'long'},{skin:'#6b3e1c',hair:'#1b1b1b',top:'#dc2626',style:'bun',glasses:true}];
+let root=null,S=null,st='pick',cost='witch',best=0,timers=[],rig=null,lastSig='',busy=false;
+const RM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+const $q=s=>root&&root.querySelector(s);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const later=(f,ms)=>{timers.push(setTimeout(()=>{if(root)f()},ms))};
+const HX=i=>X0+i*GAP;
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY))||{};best=+o.best||0;if(P.COST[o.cost])cost=o.cost}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({best,cost}))}catch(e){}}
+function say(t){try{if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t));u.rate=1;u.pitch=1.1;speechSynthesis.speak(u)}}catch(e){}}
+const an=n=>(/^[AEIOU]/i.test(n)?'an ':'a ')+n.toLowerCase().replace('giant','GIANT');
+/* a brand-new street every round: candy/fruit, prizes, point values, looks and clues are all re-rolled */
+function genStreet(){if(rig){const r=rig;rig=null;return r.map((o,i)=>Object.assign(baseHouse(i),o))}
+ for(let tries=0;tries<200;tries++){const hs=[...Array(N)].map((_,i)=>{const h=baseHouse(i);h.candy=Math.random()<CHANCE[h.pumpkins];const it=h.candy?rnd(CANDY):rnd(FRUIT);h.item=it.id;h.name=it.n;const lo=Math.abs(it.v[0]),hi=Math.abs(it.v[1]);h.val=(h.candy?1:-1)*ri(Math.min(lo,hi),Math.max(lo,hi));return h});
+  const f=hs.filter(h=>!h.candy).length;if(f<2||f>5)continue;const sig=hs.map(h=>h.candy?1:0).join('');if(sig===lastSig)continue;
+  if(Math.random()<.35){const k=hs.filter(h=>h.candy&&h.pumpkins>=2);if(k.length){const h=rnd(k);h.item='king';h.name=KING.n;h.val=8}}
+  lastSig=sig;return hs}
+ return [...Array(N)].map((_,i)=>Object.assign(baseHouse(i),{candy:true,item:'lolli',name:'Lollipop',val:2}))}
+function baseHouse(i){const L=rnd(LOOKS);return{i,pumpkins:ri(0,3),wall:L[0],roof:L[1],door:L[2],folk:rnd(FOLKS),deco:{lights:Math.random()<.4,bats:Math.random()<.35,ghost:Math.random()<.3,wreath:Math.random()<.5,web:Math.random()<.3},seed:ri(0,2),state:'new'}}
+/* ---------- scene ---------- */
+function lamp(x){return `<g transform="translate(${x} 412)"><path d="M-3 0 V-118" stroke="#1f2937" stroke-width="6"/><path d="M-3 -118 q0 -14 16 -14" stroke="#1f2937" stroke-width="5" fill="none"/><path d="M4 -136 h20 l-4 12 h-12Z" fill="#334155" ${OL}/><circle cx="14" cy="-118" r="26" fill="#fef08a" opacity=".25"/><ellipse cx="14" cy="-122" rx="6" ry="4" fill="#fef9c3"/></g>`}
+function bush(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="-14" r="16" fill="#166534" ${OL}/><circle cx="12" cy="-4" r="18" fill="#15803d" ${OL}/><circle cx="0" cy="-14" r="14" fill="#16a34a" ${OL}/></g>`}
+function mailbox(x,n){return `<g transform="translate(${x} 410)"><path d="M0 0 V-34" stroke="#78350f" stroke-width="6"/><path d="M-14 -34 V-50 Q-14 -60 0 -60 Q14 -60 14 -50 V-34Z" fill="#1f2937" ${OL}/><text x="0" y="-41" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" font-size="13" fill="#fff">${n}</text></g>`}
+function houseG(h){return `<g class="tr-house${h.state==='knocked'?' open':''}" data-h="${h.i}">${P.house(HX(h.i),GY,HS,{wall:h.wall,roof:h.roof,door:h.door,pumpkins:h.pumpkins,deco:h.deco,seed:h.seed})}<g class="tr-porch"></g></g>`}
+function kidG(){return `<g class="tr-kid" style="transform:translateX(${kidX()}px)"><g class="tr-bob">${P.trickKid(0,KY,KS,cost,{full:S&&S.bag.some(b=>b.val>0)})}</g></g>`}
+const kidX=()=>S?(S.i<0?HX(0)-460:S.i>=N?HX(N-1)+260:HX(S.i)-150):HX(0)-150;
+const camX=()=>S?(S.i<0?HX(0)-450-120:S.i>=N?HX(N-1)+410-450:HX(S.i)-450):HX(0)-450;
+function world(){const end=HX(N-1)+410;let s='';
+ s+=`<rect x="${HX(0)-900}" y="${GY-6}" width="${end-HX(0)+1700}" height="30" fill="#3f6212"/>`;
+ s+='<g>';for(let x=HX(0)-860,k=0;x<end+700;x+=170,k++)s+=P.tree(x+(k%2)*40,GY-2,.75+(k%3)*.12,['#ea580c','#b45309','#9a3412'][k%3]);s+=`</g><rect x="${HX(0)-900}" y="200" width="${end-HX(0)+1700}" height="${GY-198}" fill="#1e1b4b" opacity=".42"/>`;
+ S.houses.forEach(h=>{s+=houseG(h)});
+ S.houses.forEach(h=>{const x=HX(h.i);s+=`<path d="M${x-30} ${GY+21} H${x+30} L${x+36} 412 H${x-36}Z" fill="#d6d3d1" ${OL}/>${mailbox(x-118,h.i+1)}${bush(x+150,GY+18,.9)}${h.i<N-1?lamp(x+GAP/2):''}`});
+ s+=`<path d="M${HX(0)-900} 410 H${end+800} V440 H${HX(0)-900}Z" fill="#a8a29e" ${OL}/>${[...Array(Math.ceil((end-HX(0)+1700)/60))].map((_,k)=>`<path d="M${HX(0)-900+k*60} 410 v30" stroke="#78716c" stroke-width="2"/>`).join('')}<path d="M${HX(0)-900} 440 H${end+800} V${H} H${HX(0)-900}Z" fill="#475569"/>${[...Array(Math.ceil((end-HX(0)+1700)/150))].map((_,k)=>`<path d="M${HX(0)-880+k*150} 472 h70" stroke="#fde047" stroke-width="5"/>`).join('')}`;
+ s+=`<g transform="translate(${end} 410)"><path d="M0 0 V-120" stroke="#78350f" stroke-width="8"/><rect x="-86" y="-160" width="172" height="58" rx="10" fill="#f97316" ${OL}/><text x="0" y="-136" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" font-size="18" fill="#fff" stroke="${INK}" stroke-width="4" paint-order="stroke">END OF</text><text x="0" y="-114" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" font-size="18" fill="#fff" stroke="${INK}" stroke-width="4" paint-order="stroke">THE STREET</text>${P.jack(-60,0,.9,1)}${P.jack(60,0,.8,0)}</g>`;
+ return s}
+function drawScene(){const sv=$q('.tr-svg');if(!sv)return;
+ const sky=`<rect width="${W}" height="${H}" fill="url(#trSky)"/>${P.stars(30,W,220,4)}${P.moon(690,74,30)}${P.bat(140,60,1)}${P.bat(186,84,.7)}${P.bat(560,110,.6)}`;
+ sv.innerHTML=page(W,H,`${lg('trSky','#1e1b4b','#7c3aed')}${P.GLOW}`,`${sky}<g class="tr-world" style="transform:translateX(${-camX()}px)">${world()}${kidG()}<g class="tr-fx"></g></g>`);
+ sv.querySelectorAll('.tr-house').forEach(g=>g.addEventListener('click',e=>{if(st==='decide'&&+g.dataset.h===S.i)knock()}))}
+/* ---------- moving ---------- */
+function dur(){return RM()?220:850}
+function moveTo(k){S.i=k;st='walk';busy=true;ctl();const w=$q('.tr-world'),kd=$q('.tr-kid');const d=dur();
+ [w,kd].forEach(e=>{if(e)e.style.transition=`transform ${d}ms ease-in-out`});if(kd)kd.classList.add('tr-walking');
+ if(w)w.style.transform=`translateX(${-camX()}px)`;if(kd)kd.style.transform=`translateX(${kidX()}px)`;
+ later(()=>{if(kd)kd.classList.remove('tr-walking');busy=false;if(S.i>=N)finish();else{st='decide';ctl();const h=S.houses[S.i];const p=h.pumpkins;msg(`House ${S.i+1}. ${p?`${p} jack-o\u2019-lantern${p>1?'s':''} on the porch.`:'No jack-o\u2019-lanterns here.'} Knock or skip?`)}},d+40)}
+function knock(){if(st!=='decide'||busy)return;const h=S.houses[S.i];h.state='knocked';st='reveal';busy=true;ctl();
+ const g=root.querySelector(`.tr-house[data-h="${h.i}"]`);if(g)g.classList.add('open');
+ const x=HX(h.i),porch=g&&g.querySelector('.tr-porch');
+ const dish=h.candy?`<g transform="translate(${x} ${GY-30*HS})"><path d="M-26 0 Q-24 18 0 20 Q24 18 26 0Z" fill="#0ea5e9" ${OL}/>${P.item('wrap',-12,-4,.4)}${P.item('lolli',8,-10,.4)}</g>`:`<g transform="translate(${x} ${GY-30*HS})"><path d="M-26 0 Q-24 18 0 20 Q24 18 26 0Z" fill="#a16207" ${OL}/><path d="M-26 0 Q0 -16 26 0" stroke="#78350f" stroke-width="3" fill="none"/>${P.item('apple',-10,-6,.4)}${P.item('banana',10,-4,.38)}</g>`;
+ if(porch)porch.innerHTML=P.adult(x,GY,HS,h.folk)+dish;
+ S.score+=h.val;S.bag.push({id:h.item,n:h.name,val:h.val});
+ const good=h.val>0,king=h.item==='king';
+ const line=king?`WOW! A GIANT chocolate bar! Plus 8 points!`:good?`${rnd(['Happy Halloween!','Great costume!','Treat time!','Here you go!'])} You got ${an(h.name)}. Plus ${h.val} points!`:`Oops, ${an(h.name)}. Healthy, but it\u2019s not candy! Minus ${-h.val} points.`;
+ const fx=$q('.tr-fx');const pop=`<g class="tr-pop"><g transform="translate(${x} ${GY-150})"><circle r="46" fill="${good?'#fef9c3':'#fee2e2'}" stroke="${good?'#ca8a04':'#b91c1c'}" stroke-width="5"/>${P.item(h.item,0,0,king?.95:1.15)}</g><text x="${x+52}" y="${GY-170}" font-family="Nunito,Verdana,serif" font-weight="900" font-size="34" fill="${good?'#facc15':'#fca5a5'}" stroke="${INK}" stroke-width="6" paint-order="stroke">${good?'+':'\u2212'}${Math.abs(h.val)}</text></g>`;
+ if(fx)fx.insertAdjacentHTML('beforeend',pop);
+ msg(line);say(line);hud();
+ const fly=()=>{const pg=fx&&fx.lastElementChild;if(!pg)return;const dx=(kidX()+40*KS)-x,dy=(KY+60*KS)-(GY-150);
+  if(!RM()&&pg.animate){pg.animate([{transform:'translate(0px,0px)',opacity:1},{transform:`translate(${dx}px,${dy}px)`,opacity:0}],{duration:600,easing:'ease-in',fill:'forwards'})}else pg.style.opacity=0;
+  later(()=>{pg.remove();const b=$q('.tr-bob');if(b&&good)b.innerHTML=P.trickKid(0,KY,KS,cost,{full:true})},620)};
+ later(fly,RM()?500:1100);later(()=>{busy=false;ctl()},RM()?300:700)}
+function skip(){if(st!=='decide'||busy)return;S.houses[S.i].state='skipped';msg(`You skipped house ${S.i+1}. On to the next one!`);moveTo(S.i+1)}
+function next(){if(st!=='reveal'||busy)return;moveTo(S.i+1)}
+/* ---------- screens ---------- */
+function msg(t){const m=$q('.tr-msg');if(m)m.textContent=t}
+function hud(){const h=$q('.tr-hud');if(!h||!S)return;const n=Math.min(S.i+1,N);
+ h.innerHTML=`<span class="tr-chip">\ud83c\udfe0 House <b>${S.i<0?0:n}</b> of ${N}</span><span class="tr-chip tr-score">\ud83c\udf83 Treat bag: <b>${S.score}</b> point${Math.abs(S.score)===1?'':'s'}</span><span class="tr-bag" aria-label="In your bag: ${S.bag.map(b=>b.n).join(', ')||'nothing yet'}">${S.bag.map(b=>`<svg viewBox="-45 -45 90 90" class="${b.val>0?'':'tr-meh'}">${P.item(b.id,0,0,b.id==='king'?.8:1)}</svg>`).join('')}</span>`}
+function ctl(){const c=$q('.tr-ctl');if(!c)return;
+ if(st==='decide')c.innerHTML=`<button class="tr-btn tr-knock" id="trKnock">\ud83d\udeaa Knock</button><button class="tr-btn tr-skip" id="trSkip">Skip \u27a1</button>`;
+ else if(st==='reveal')c.innerHTML=`<button class="tr-btn tr-next" id="trNext" ${busy?'disabled':''}>${S.i===N-1?'Finish the street \ud83c\udfc1':'Keep walking \u27a1'}</button>`;
+ else c.innerHTML=`<button class="tr-btn" disabled>\ud83d\udeb6 Walking\u2026</button>`;
+ const k=$q('#trKnock'),s=$q('#trSkip'),n=$q('#trNext');if(k)k.onclick=knock;if(s)s.onclick=skip;if(n)n.onclick=next;hud()}
+function picker(){st='pick';S=null;const el=$q('.tr-play');
+ el.innerHTML=`<div class="tr-pick"><h4>Pick your trick-or-treater</h4><div class="tr-costs">${Object.entries(P.COST).map(([k,c])=>`<button class="tr-cost${k===cost?' on':''}" data-c="${k}" aria-pressed="${k===cost}"><svg viewBox="-70 -160 140 300">${P.trickKid(0,0,1,k)}</svg><span>${c.name}</span></button>`).join('')}</div>
+ <p class="tr-rule">\ud83c\udf6c Candy adds points. \ud83c\udf4e Fruit takes points away. <b>Clue:</b> houses with more jack-o\u2019-lanterns usually give candy\u2026 usually!</p>${best?`<p class="tr-best">\u2b50 Your best score: ${best}</p>`:''}<button class="tr-btn tr-start" id="trStart">\ud83c\udf83 Start trick-or-treating</button></div>`;
+ el.querySelectorAll('.tr-cost').forEach(b=>b.onclick=()=>{cost=b.dataset.c;save();el.querySelectorAll('.tr-cost').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)})});
+ el.querySelector('#trStart').onclick=()=>start()}
+function start(c){if(c&&P.COST[c])cost=c;save();S={houses:genStreet(),i:-1,score:0,bag:[]};
+ $q('.tr-play').innerHTML=`<div class="tr-hud"></div><div class="tr-sceneWrap"><svg class="tr-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Your trick-or-treater on a Halloween street"></svg></div><p class="tr-msg" role="status" aria-live="polite"></p><div class="tr-ctl"></div><p class="tr-tip">Clue: more jack-o\u2019-lanterns usually means candy. Keys: \u2191 knock, \u2192 skip or keep walking.</p><div class="tr-result" hidden></div>`;
+ drawScene();ctl();msg('Here we go! Walk up to the first house.');later(()=>moveTo(0),RM()?60:350)}
+function finish(){st='done';ctl();const c=$q('.tr-ctl');if(c)c.innerHTML='';
+ const max=S.houses.reduce((a,h)=>a+Math.max(0,h.val),0),pb=S.score>best;if(pb){best=S.score;save()}
+ const grp={};S.bag.forEach(b=>{(grp[b.id]=grp[b.id]||{n:b.n,c:0,p:0,id:b.id});grp[b.id].c++;grp[b.id].p+=b.val});
+ const sk=S.houses.filter(h=>h.state==='skipped'),skF=sk.filter(h=>!h.candy),skC=sk.filter(h=>h.candy);
+ const f=max?S.score/max:0;const head=f>=.9?'Candy champion!':f>=.6?'Sweet route!':S.score>0?'Nice trick-or-treating!':'What a wild night!';
+ const r=$q('.tr-result');r.hidden=false;
+ r.innerHTML=`<h4>\ud83c\udf83 ${head}</h4><p class="tr-big">Your treat bag: <b>${S.score}</b> point${Math.abs(S.score)===1?'':'s'}</p>
+ <ul class="tr-list">${Object.values(grp).map(g=>`<li><svg viewBox="-45 -45 90 90">${P.item(g.id,0,0,g.id==='king'?.8:1)}</svg><span>${g.n}${g.c>1?` \u00d7 ${g.c}`:''}</span><b class="${g.p>0?'tr-plus':'tr-minus'}">${g.p>0?'+':'\u2212'}${Math.abs(g.p)}</b></li>`).join('')||'<li><span>Your bag is empty! Try knocking on a few doors next time.</span></li>'}</ul>
+ ${sk.length?`<p>You skipped ${sk.length} house${sk.length>1?'s':''}: ${skF.length?`${skF.length} had fruit${skF.length?' (nice dodge!)':''}`:''}${skF.length&&skC.length?' and ':''}${skC.length?`${skC.length} had candy`:''}.</p>`:'<p>You knocked on every door on the street!</p>'}
+ <p>Best possible score on this street: <b>${max}</b>.${pb?' \u2b50 New personal best!':` Your best ever: ${best}.`}</p>
+ <div class="tr-acts"><button class="tr-btn tr-start" id="trAgain">\ud83d\udd04 Play again (new street)</button><button class="btn" id="trCost">\ud83c\udfad Change costume</button></div>`;
+ r.querySelector('#trAgain').onclick=()=>start();r.querySelector('#trCost').onclick=picker;
+ const line=`${head} Your treat bag is worth ${S.score} points.`;msg(line);say(line);r.querySelector('#trAgain').focus({preventScroll:true});try{r.scrollIntoView({behavior:RM()?'auto':'smooth',block:'nearest'})}catch(e){}}
+function key(e){if(!root||!S||e.altKey||e.ctrlKey||e.metaKey)return;const t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;
+ if(e.key==='ArrowRight'){if(st==='decide'){e.preventDefault();skip()}else if(st==='reveal'){e.preventDefault();next()}}
+ else if(e.key==='ArrowUp'||e.key==='k'||e.key==='K'){if(st==='decide'){e.preventDefault();knock()}}}
+function openRoute(el){closeRoute();root=el;load();
+ el.innerHTML=`<span class="step">Step 2: Go trick-or-treating</span><h3>Trick-or-Treat Route</h3><p class="tr-intro">Walk down the street house by house. At each door, decide: knock, or skip it and keep walking? Finish the street with the most points you can!</p><div class="tr-play"></div>`;
+ addEventListener('keydown',key);picker()}
+function closeRoute(){timers.forEach(clearTimeout);timers=[];removeEventListener('keydown',key);try{speechSynthesis.cancel()}catch(e){}root=null;S=null;st='pick';busy=false}
+return{openRoute,closeRoute,start,knock,skip,next,genStreet,get st(){return st},get busy(){return busy},get S(){return S&&JSON.parse(JSON.stringify(S))},get best(){return best},_rig(a){rig=a}};
+})();
+
+function openHalloween(){curBasket='halloween';show('basket');$('bTitle').textContent='Holiday Basket: Halloween';const b=HW_BOOK;
+  $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div><div class="game" id="trGame"></div></div>`;
+  const read=()=>{location.hash='book/b-hw/from/basket'};$('bOpen').onclick=read;$('bOpen2').onclick=read;
+  TRT.openRoute($('trGame'))}
+addEventListener('pagehide',()=>{STUDIO.closeStudio();MRUN.closeRun();TANG.closeTang();CHAIN.closeChain();NYBALL.closeBall();VBAKE.closeBake();TDIS.closeDisguise();LTRAP.closeTrap();TRT.closeRoute()});
 $('bBack').onclick=()=>{location.hash=''};
 
-window.__sw={LTRAP,TDIS,VBAKE,NYBALL,HOLIDAY,standOrder,BOOKS:ALL,GAME,READ,LAB,STUDIO,MRUN,TANG,CHAIN,newPuzzle,minSteps,go:n=>go(n),get pi(){return pi},get pages(){return pages}};
+window.__sw={TRT,LTRAP,TDIS,VBAKE,NYBALL,HOLIDAY,standOrder,BOOKS:ALL,GAME,READ,LAB,STUDIO,MRUN,TANG,CHAIN,newPuzzle,minSteps,go:n=>go(n),get pi(){return pi},get pages(){return pages}};
 route();
 })();
 
