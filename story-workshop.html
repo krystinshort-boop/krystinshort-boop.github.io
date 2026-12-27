@@ -156,6 +156,27 @@ button.bsk:hover svg,.bsk:focus-visible svg{transform:translateY(-4px)}
 .chip i{font-style:normal;color:#8a83a8;font-size:11px}
 .chip.on{background:#ffd21f;transform:scale(1.12)}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lt-intro{margin:4px 0 10px;color:var(--soft);font-weight:700}
+.lt-area{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:14px;align-items:start}
+.lt-sceneWrap{position:relative;border:5px solid #2b2140;border-radius:16px;overflow:hidden;background:#bfe3ff}
+.lt-svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.lt-st{cursor:grab}.lt-st.off{opacity:.35}
+.lt-star{animation:ltTw 1.6s ease-in-out infinite}@keyframes ltTw{50%{opacity:.25}}
+.lt-sceneWrap.dark .lt-svg{animation:ltDim .8s ease}@keyframes ltDim{from{filter:brightness(1.6)}}
+.lt-clock{position:absolute;left:50%;top:8%;transform:translateX(-50%);background:rgba(15,23,42,.85);color:#fef9c3;border:3px solid #fef9c3;border-radius:999px;padding:8px 18px;font:900 clamp(15px,2.4vw,22px) Nunito,Verdana,serif;white-space:nowrap;animation:tgIn .4s ease}
+.lt-peek{animation:ltPeek .6s ease-out}@keyframes ltPeek{from{transform:translateX(40px);opacity:0}}.lt-peek.poof{animation:ltPoof .7s ease-in forwards}@keyframes ltPoof{to{opacity:0;transform:translateY(-30px) scale(.6)}}
+.lt-status{margin:8px 0 2px;color:var(--soft);font-weight:700}.lt-msg{min-height:1.5em;margin:2px 0 8px;font:800 18px Nunito,Verdana,serif;color:#15803d}
+.lt-result{background:#fefce8;color:#24203d;border:4px solid #2b2140;border-radius:16px;padding:12px 16px;margin-bottom:10px;box-shadow:0 5px 0 #2b2140;animation:tgIn .4s ease}.lt-result h4{margin:0 0 6px;font:900 24px Nunito,Verdana,serif;color:#15803d}.lt-result p{margin:0 0 10px;font:700 18px/1.4 Nunito,Verdana,serif}
+.lt-acts,.lt-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.lt-acts .btn,.lt-bar .btn{min-height:56px}
+.lt-go{font:900 22px Nunito,Verdana,serif;min-height:64px;padding:6px 26px;border-radius:999px;border:4px solid #2b2140;background:linear-gradient(#4ade80,#15803d);color:#fff;box-shadow:0 5px 0 #14532d;cursor:pointer}.lt-go:active{transform:translateY(3px);box-shadow:0 2px 0 #14532d}.lt-go[disabled]{opacity:.5}
+.lt-confirm{margin-top:8px;background:#fff4f4;color:#24203d;border:3px solid #b91c1c;border-radius:12px;padding:10px 12px}.lt-confirm p{margin:0 0 8px;font:800 17px Nunito,Verdana,serif}.lt-confirm .btn{margin:0 6px 6px 0;min-height:52px}.btn.lt-red{background:#dc2626;color:#fff}
+.lt-tray{border:4px solid #2b2140;border-radius:16px;background:var(--card);padding:10px}
+.lt-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:8px}
+.lt-tab{min-height:50px;border-radius:12px;border:3px solid var(--ink);background:var(--card);color:var(--ink);font:900 16px Nunito,Verdana,serif;cursor:pointer}.lt-tab.on{background:#15803d;color:#fff}.lt-tab.done:not(.on)::after{content:' ✓';color:#15803d}
+.lt-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.lt-opt{border:3px solid #cbd5e1;border-radius:14px;background:#fff;color:#24203d;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;font:800 14px/1.1 Nunito,Verdana,serif;cursor:pointer;min-height:104px;touch-action:none}.lt-opt svg{width:80px;height:62px}.lt-opt.on{border-color:#15803d;box-shadow:0 0 0 3px #86efac;background:#f0fdf4}.lt-opt[disabled],.lt-tab[disabled]{opacity:.5}
+.lt-ghost{position:fixed;width:96px;height:96px;margin:-48px 0 0 -48px;pointer-events:none;z-index:99;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}.lt-ghost svg{width:100%;height:100%}
+@media (max-width:860px){.lt-area{grid-template-columns:1fr}.lt-go{width:100%}.lt-tabs{grid-template-columns:repeat(4,1fr)}.lt-tab{font-size:13px}.lt-items{grid-template-columns:repeat(3,1fr)}.lt-opt{min-height:90px;font-size:13px}.lt-opt svg{width:64px;height:50px}}
 .td-intro{margin:4px 0 10px;color:var(--soft);font-weight:700}
 .td-area{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:14px;align-items:start}
 .td-sceneWrap{position:relative;border:5px solid #2b2140;border-radius:16px;overflow:hidden;background:#bfdbfe}
@@ -1837,6 +1858,14 @@ const ART={
  'k-shapes':{...E(0,1,2,3,4,5,6),7:L(768,110,'●  ■  ▲  ▬',70)},
  'g1-bakery':{...E(0,1,3,5,7),2:X(848,773)+X(1200,773),4:X(243,773)+X(504,773)+X(768,773)+X(1024,773)+X(1291,773),6:X(467,603)+X(773,589)+X(1061,589)+X(288,757)+X(611,763)+X(920,768)+X(1253,757)},
  'g1-map':{3:L(430,110,'LEFT',64)+L(1100,110,'RIGHT',64),6:L(560,120,'near',60)+L(1290,380,'far',60)+A(1290,400,1285,450)},
+ 'g1-parade':E(0,1,2,3,4,5,6,7,8),
+ 'g1-recess':E(0,1,2,3,4,5,6,7),
+ 'g1-sunflower':{...E(0,1,3,4,5,6,7),2:L(880,820,'root',64)+A(820,800,720,790)},
+ 'g2-garden':{...E(0,2,7,9),4:L(560,600,'Clue!',66)+A(600,640,640,715)},
+ 'g2-habitats':E(0,1,3,5,8),
+ 'g2-lemonade':{0:L(280,705,'LEMONADE',44),9:L(277,705,'LEMONADE',44),2:L(464,775,'$1',60)+L(1037,745,'25¢',56)+L(1331,745,'25¢',56)+L(768,950,'$1.00 − 50¢ = 50¢',64),5:L(475,740,'25¢',64)+L(1061,740,'25¢',64)+L(768,900,'$1.50 … $1.75 … $2.00',64),7:L(160,640,'10¢',48)+L(387,640,'10¢',48)+L(608,640,'10¢',48)+L(827,640,'10¢',48)+L(1067,668,'5¢',48)+L(1347,668,'5¢',48)+L(768,870,'10 + 10 + 10 + 10 + 5 + 5 = 50¢',60)},
+ 'g2-pumpkin':{...E(0,2,4,8),6:`<text x="1096" y="200" font-size="30" text-anchor="middle" ${F} fill="#facc15" stroke="${INK}" stroke-width="5" paint-order="stroke">1st</text>`},
+ 'g2-treehouse':{...E(0,6,8),3:L(480,240,'12 inches = 1 foot',56)+A(500,275,545,390)+L(873,765,'6 ft',58)},
  'b-ny':{0:L(1010,110,'almost midnight!',54)+A(1180,110,1230,130)+L(1310,640,'10… 9… 8…',64),
   2:L(620,250,'down it slides…',58)+L(620,350,'…at midnight!',58),
   4:L(768,1000,'My resolution: read 20 books this year!',54),
@@ -1926,7 +1955,76 @@ const TK_BOOK={id:'b-tk',grade:'4',basket:'thanksgiving',title:'Giving Thanks: T
   {t:'Now it is your turn to help a turkey! In this basket, there is a turkey who is very nervous about Thanksgiving dinner. Help it hide by choosing a disguise. Add hats, glasses, costumes, and props, then pick the perfect hiding place. Press the button to ask the turkey how its disguise looks. Do not worry, nobody is getting eaten!'}
  ]};
 
-const ALL=BOOKS.concat([BABE_BOOK,ELEC_BOOK,SM_BOOK,GV_BOOK,TG_BOOK,CH_BOOK,NY_BOOK,VD_BOOK,TK_BOOK]),BYID=Object.fromEntries(ALL.map(b=>[b.id,b]));
+/* ---------- St. Patrick's Day holiday basket: book (hand-drawn cartoon-realistic, shares the kit from basket 5) ---------- */
+const SPPIC=(()=>{
+const{page,kid,lg,rg,T,OL,INK}=CHPIC.kit;
+const clover=(x,y,s,c='#16a34a',four=false)=>{const lf=a=>`<path transform="rotate(${a})" d="M0 0 C-10 -6 -14 -20 -6 -24 C-2 -26 0 -22 0 -20 C0 -22 2 -26 6 -24 C14 -20 10 -6 0 0Z" fill="${c}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>`;return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 Q4 16 10 26" stroke="#15803d" stroke-width="3" fill="none" stroke-linecap="round"/>${(four?[0,90,180,270]:[0,120,240]).map(lf).join('')}<path d="M-6 -14 q2 -4 5 -4" stroke="#fff" stroke-width="1.6" opacity=".5" fill="none"/></g>`};
+const sheep=(x,y,s,f=1)=>`<g transform="translate(${x} ${y}) scale(${s*f} ${s})"><path d="M-14 0 v14 M12 0 v14" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>${[[-18,-8],[-6,-14],[8,-14],[18,-6],[6,-2],[-8,-2]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="11" fill="#f8fafc" ${OL}/>`).join('')}<ellipse cx="26" cy="-14" rx="9" ry="11" fill="#334155" ${OL}/><circle cx="29" cy="-16" r="2" fill="#fff"/></g>`;
+const rainbow=(cx,cy,r,w=12,op=1)=>['#ef4444','#f97316','#facc15','#22c55e','#3b82f6','#6366f1','#a855f7'].map((c,i)=>`<path d="M${cx-r+i*w} ${cy} A${r-i*w} ${r-i*w} 0 0 1 ${cx+r-i*w} ${cy}" stroke="${c}" stroke-width="${w}" fill="none" opacity="${op}"/>`).join('');
+const pot=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-34 -24 Q-44 20 -20 30 L20 30 Q44 20 34 -24Z" fill="#1f2937" ${OL}/>${[...Array(9)].map((_,i)=>`<circle cx="${-26+i*6.5}" cy="${-28-(i%3)*4}" r="8" fill="#facc15" stroke="#a16207" stroke-width="1.6"/>`).join('')}<rect x="-38" y="-28" width="76" height="10" rx="5" fill="#374151" ${OL}/><path d="M-26 0 Q-28 14 -18 22" stroke="#fff" stroke-width="3" opacity=".3" fill="none"/></g>`;
+const lep=(x,y,s,pose='')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-16 30 l-4 26 M16 30 l4 26" stroke="#14532d" stroke-width="10" stroke-linecap="round"/><path d="M-24 56 h12 M20 56 h12" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M-30 32 Q-34 -20 0 -24 Q34 -20 30 32Z" fill="#15803d" ${OL}/><rect x="-30" y="10" width="60" height="9" fill="${INK}"/><rect x="-7" y="8" width="14" height="13" fill="none" stroke="#facc15" stroke-width="3"/><circle cy="-46" r="22" fill="#fcd5b5" ${OL}/><path d="M-22 -40 Q-26 -10 0 -6 Q26 -10 22 -40 Q12 -26 0 -28 Q-12 -26 -22 -40Z" fill="#ea580c" ${OL}/><circle cx="-8" cy="-50" r="3" fill="${INK}"/><circle cx="8" cy="-50" r="3" fill="${INK}"/><path d="M-6 -38 q6 5 12 0" stroke="${INK}" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="-15" cy="-42" r="4" fill="#f87171" opacity=".5"/><circle cx="15" cy="-42" r="4" fill="#f87171" opacity=".5"/>${pose==='tip'?`<g transform="translate(26 -96) rotate(20)"><rect x="-16" y="-30" width="32" height="30" fill="#166534" ${OL}/><rect x="-26" y="-2" width="52" height="7" rx="3" fill="#166534" ${OL}/></g><path d="M24 -10 Q40 -40 30 -70" stroke="#15803d" stroke-width="10" fill="none" stroke-linecap="round"/>`:`<rect x="-16" y="-98" width="32" height="32" fill="#166534" ${OL}/><rect x="-26" y="-70" width="52" height="7" rx="3" fill="#166534" ${OL}/><rect x="-16" y="-80" width="32" height="6" fill="${INK}"/><rect x="-5" y="-82" width="10" height="10" fill="none" stroke="#facc15" stroke-width="2.4"/>`}</g>`;
+const cottage=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-60" y="-50" width="120" height="50" fill="#f8fafc" ${OL}/><path d="M-70 -48 Q-60 -92 0 -94 Q60 -92 70 -48Z" fill="#ca8a04" ${OL}/>${[-50,-30,-10,10,30,50].map(v=>`<path d="M${v} -88 Q${v+2} -70 ${v} -50" stroke="#a16207" stroke-width="2" fill="none"/>`).join('')}<rect x="-12" y="-34" width="24" height="34" fill="#dc2626" ${OL}/><rect x="-46" y="-36" width="20" height="18" fill="#bae6fd" ${OL}/><rect x="26" y="-36" width="20" height="18" fill="#bae6fd" ${OL}/><rect x="30" y="-104" width="14" height="22" fill="#78716c" ${OL}/></g>`;
+const wall=(x1,y1,x2,y2)=>{let s='';const n=Math.round(Math.hypot(x2-x1,y2-y1)/22);for(let i=0;i<n;i++){const x=x1+(x2-x1)*i/n,y=y1+(y2-y1)*i/n;s+=`<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="13" ry="9" fill="${['#a8a29e','#78716c','#d6d3d1'][i%3]}" stroke="${INK}" stroke-width="1.5"/><ellipse cx="${(x+11).toFixed(0)}" cy="${(y-10).toFixed(0)}" rx="11" ry="8" fill="${['#d6d3d1','#a8a29e','#78716c'][i%3]}" stroke="${INK}" stroke-width="1.5"/>`}return s};
+return{
+ cover:page(300,400,`${lg('spCs','#bae6fd','#dcfce7')}${lg('spCg','#4ade80','#15803d')}`,
+  `<rect width="300" height="400" fill="url(#spCs)"/>${rainbow(150,300,190,11,.85)}<path d="M0 270 Q80 240 160 262 T300 250 V400 H0Z" fill="url(#spCg)" ${OL}/>${[...Array(16)].map((_,i)=>clover(18+(i*37)%280,300+(i*23)%90,.7+(i%3)*.15,['#16a34a','#22c55e','#15803d'][i%3],i===7)).join('')}
+  ${pot(220,330,1.1)}${lep(110,320,1.05,'tip')}`),
+ p1:`<svg viewBox="0 0 800 500" role="img" aria-label="Green Irish hills with stone walls, sheep, a white cottage and a rainbow">${page(800,500,`${lg('s1s','#bae6fd','#e0f2fe')}${lg('s1g','#4ade80','#16a34a')}${lg('s1h','#22c55e','#15803d')}`,
+  `<rect width="800" height="500" fill="url(#s1s)"/>${rainbow(560,300,240,12,.8)}<path d="M0 220 Q160 150 320 200 T640 170 T800 190 V500 H0Z" fill="url(#s1h)" ${OL}/><path d="M0 300 Q200 250 420 290 T800 280 V500 H0Z" fill="url(#s1g)" ${OL}/>
+  ${wall(0,330,800,300)}${wall(260,500,420,300)}${cottage(600,280,1)}${sheep(140,400,1.2)}${sheep(220,430,1.1,-1)}${sheep(520,420,1.1)}${sheep(690,440,1.2,-1)}${sheep(110,250,.6)}${sheep(170,240,.6,-1)}
+  <path d="M120 120 q20 -14 40 0 q20 -14 40 0" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round" opacity=".8"/>`,
+  `${T(400,484,'Ireland: the Emerald Isle',28)}`)}</svg>`,
+ p3:`<svg viewBox="0 0 800 500" role="img" aria-label="Long ago, a teenage boy named Patrick watches over sheep on a misty Irish hillside">${page(800,500,`${lg('s3s','#cbd5e1','#e2e8f0')}${lg('s3g','#65a30d','#3f6212')}`,
+  `<rect width="800" height="500" fill="url(#s3s)"/><path d="M0 210 Q200 160 400 200 T800 180 V500 H0Z" fill="#94a3b8" opacity=".7"/><path d="M0 280 Q260 220 520 270 T800 260 V500 H0Z" fill="url(#s3g)" ${OL}/>${[0,1,2].map(i=>`<path d="M${i*300-40} ${260+i*30} Q${i*300+160} ${240+i*30} ${i*300+360} ${262+i*30}" stroke="#f1f5f9" stroke-width="26" fill="none" opacity=".55" stroke-linecap="round"/>`).join('')}
+  ${sheep(500,380,1.3)}${sheep(600,410,1.2,-1)}${sheep(690,370,1.1)}${sheep(560,450,1.3,-1)}
+  <g transform="translate(250 330)"><path d="M-30 110 Q-40 20 -24 -20 Q0 -36 24 -20 Q40 20 30 110Z" fill="#a16207" ${OL}/><path d="M-30 110 Q-34 60 -26 30 L26 30 Q34 60 30 110Z" fill="#854d0e" opacity=".5"/><path d="M-28 -18 Q-40 40 -36 80" stroke="#7c2d12" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M60 -110 L50 110" stroke="#78350f" stroke-width="7" stroke-linecap="round"/><path d="M60 -110 q14 -6 14 10" stroke="#78350f" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M26 -14 Q46 0 54 -40" stroke="#a16207" stroke-width="14" fill="none" stroke-linecap="round"/><circle cy="-54" r="26" fill="#f1c27d" ${OL}/><path d="M-28 -56 Q-30 -88 0 -88 Q30 -88 28 -56 Q20 -74 0 -74 Q-20 -74 -28 -56Z" fill="#7c4a1e" ${OL}/><path d="M-10 -56 q3 -3 6 0 M6 -56 q3 -3 6 0" stroke="${INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-6 -42 q6 3 12 0" stroke="${INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>`,
+  `${T(400,484,'Patrick lived about 1,600 years ago',28)}`)}</svg>`,
+ p5:`<svg viewBox="0 0 800 500" role="img" aria-label="A girl looks through a magnifying glass at a clover patch and finds a rare four-leaf clover">${page(800,500,`${lg('s5s','#dcfce7','#bbf7d0')}`,
+  `<rect width="800" height="500" fill="url(#s5s)"/>${[...Array(60)].map((_,i)=>clover(20+(i*67)%780,240+(i*41)%250,1.1+(i%4)*.2,['#16a34a','#22c55e','#15803d','#4ade80'][i%4])).join('')}
+  ${kid(230,300,1.05,{pose:'hold',shirt:'#f59e0b',skin:'#ffdbac',sk2:'#e8b98b',hair:'#a0522d',hairStyle:'long',pants:'#166534'})}
+  <g transform="translate(480 330)"><circle r="70" fill="#ecfccb" opacity=".6"/>${clover(0,10,3.2,'#22c55e',true)}<circle r="74" fill="none" stroke="#475569" stroke-width="12"/><circle r="74" fill="none" stroke="${INK}" stroke-width="3"/><path d="M52 52 L120 120" stroke="#78350f" stroke-width="18" stroke-linecap="round"/><path d="M-40 -40 Q-30 -56 -10 -60" stroke="#fff" stroke-width="6" opacity=".7" fill="none" stroke-linecap="round"/></g>`,
+  `${T(400,484,'About 1 in 10,000 clovers has four leaves',26)}`)}</svg>`,
+ p7:`<svg viewBox="0 0 800 500" role="img" aria-label="A friendly leprechaun cobbler sits at a tiny workbench making a shoe, with a pot of gold beside him">${page(800,500,`${lg('s7w','#78350f','#451a03')}${rg('s7l','#fde68a','#f59e0b')}`,
+  `<rect width="800" height="500" fill="url(#s7w)"/><circle cx="560" cy="130" r="140" fill="url(#s7l)" opacity=".35"/>${[...Array(8)].map((_,i)=>`<path d="M${i*110} 0 Q${i*110+30} 160 ${i*110-10} 360" stroke="#3b1a05" stroke-width="3" fill="none" opacity=".4"/>`).join('')}<path d="M0 360 H800 V500 H0Z" fill="#a16207" ${OL}/>${[0,1,2,3].map(i=>`<path d="M0 ${380+i*30} H800" stroke="#78350f" stroke-width="2" opacity=".5"/>`).join('')}
+  ${[...Array(8)].map((_,i)=>clover(40+i*100,470,.9,'#22c55e')).join('')}
+  <rect x="380" y="290" width="260" height="20" rx="4" fill="#d97706" ${OL}/><path d="M400 310 v60 M620 310 v60" stroke="#92400e" stroke-width="10"/>
+  ${lep(300,300,1.5)}<path d="M330 240 Q370 250 420 270" stroke="#15803d" stroke-width="14" fill="none" stroke-linecap="round"/>
+  <g transform="translate(470 270)"><path d="M-30 18 Q-34 -6 -10 -10 L30 -8 Q40 -4 38 18Z" fill="#7c2d12" ${OL}/><path d="M-10 -10 L-6 -24 L14 -22 L12 -8" fill="#9a3412" ${OL}/><path d="M-30 18 H38" stroke="${INK}" stroke-width="4"/><circle cx="20" cy="-14" r="3" fill="#facc15"/></g>
+  <path d="M560 270 l40 -20 M570 280 l10 -40" stroke="#475569" stroke-width="6" stroke-linecap="round"/>${pot(680,330,1.3)}`,
+  `${T(400,484,'In old stories, leprechauns are shoemakers',28)}`)}</svg>`,
+ p9:`<svg viewBox="0 0 800 500" role="img" aria-label="A St. Patrick's Day parade crosses a bridge over a river dyed bright green">${page(800,500,`${lg('s9s','#bae6fd','#e0f2fe')}`,
+  `<rect width="800" height="500" fill="url(#s9s)"/>${[[40,120,200],[150,90,260],[260,130,180],[560,110,240],[670,90,280],[740,120,200]].map(([x,w,h],i)=>`<rect x="${x}" y="${330-h}" width="${w}" height="${h}" fill="${['#94a3b8','#cbd5e1','#a8a29e','#64748b','#94a3b8','#cbd5e1'][i]}" ${OL}/>${[...Array(Math.floor(h/40))].map((_,r)=>`<path d="M${x+12} ${350-h+r*40} h${w-24}" stroke="#e2e8f0" stroke-width="8" stroke-dasharray="12 10"/>`).join('')}`).join('')}
+  <path d="M0 380 Q400 370 800 384 V500 H0Z" fill="#16a34a" ${OL}/>${[0,1,2,3].map(i=>`<path d="M${30+i*200} 420 q30 -10 60 0 t60 0" stroke="#86efac" stroke-width="4" fill="none"/>`).join('')}
+  <path d="M0 330 H800 V350 H0Z" fill="#e7e5e4" ${OL}/><path d="M0 350 Q100 400 200 350 Q300 400 400 350 Q500 400 600 350 Q700 400 800 350" fill="#a8a29e" ${OL}/>
+  ${[0,1,2,3,4,5].map(i=>`<g transform="translate(${110+i*112} 320)"><rect x="-13" y="-56" width="26" height="42" rx="6" fill="${i%2?'#15803d':'#fff'}" ${OL}/><circle cy="-68" r="12" fill="${['#ffdbac','#8d5524','#e0ac69','#c68642','#f1c27d','#6b3e1c'][i]}" ${OL}/><path d="M-12 -80 h24 v-12 h-24Z" fill="#15803d" ${OL}/><path d="M-7 -14 v20 M7 -14 v20" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>${i===1?`<circle cx="20" cy="-40" r="14" fill="#fef3c7" ${OL}/>`:i===4?`<path d="M14 -48 l18 -16" stroke="#ca8a04" stroke-width="5"/>`:`<path d="M14 -46 l20 -6" stroke="#facc15" stroke-width="5" stroke-linecap="round"/>`}</g>`).join('')}
+  ${[...Array(10)].map((_,i)=>clover(60+i*75,60+(i%3)*30,1.1,'#22c55e')).join('')}`,
+  `${T(400,486,'Chicago has dyed its river green since 1962',26)}`)}</svg>`,
+ p11:`<svg viewBox="0 0 800 500" role="img" aria-label="After the rain, two kids point at a bright rainbow over the fields">${page(800,500,`${lg('s11s','#94a3b8','#e0f2fe')}${lg('s11g','#4ade80','#15803d')}`,
+  `<rect width="800" height="500" fill="url(#s11s)"/><path d="M0 0 H360 Q300 60 200 50 Q120 70 0 40Z" fill="#64748b" opacity=".6"/>${[...Array(14)].map((_,i)=>`<path d="M${20+i*24} ${40+(i%3)*10} l-6 18" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>`).join('')}<circle cx="700" cy="80" r="44" fill="#fde047" ${OL}/>
+  ${rainbow(420,360,330,16)}<path d="M0 340 Q200 300 420 330 T800 320 V500 H0Z" fill="url(#s11g)" ${OL}/>${wall(0,380,800,360)}
+  ${kid(230,380,1.05,{pose:'wave',shirt:'#16a34a',skin:'#8d5524',sk2:'#6b3e1c',hair:'#111',hairStyle:'curly',pants:'#1e3a8a'})}${kid(360,384,1.0,{pose:'hold',shirt:'#facc15',skin:'#f1c27d',sk2:'#d9a066',hair:'#1b1b1b',hairStyle:'long',pants:'#7c3aed'})}
+  ${pot(720,420,1)}${[...Array(6)].map((_,i)=>`<ellipse cx="${160+i*90}" cy="${470-(i%2)*8}" rx="30" ry="6" fill="#7dd3fc" opacity=".6"/>`).join('')}`,
+  `${T(400,486,'Sunlight + raindrops = a rainbow',28)}`)}</svg>`
+};
+})();
+const SP_BOOK={id:'b-sp',grade:'4',basket:'stpatricks',title:'Luck of the Irish: The Story of St. Patrick\u2019s Day',color:'#15803d',
+ coverSpec:{bg:'#dcfce7',raw:SPPIC.cover},
+ pages:[
+  {h:'The Emerald Isle',t:'Ireland is an island in the Atlantic Ocean, west of Great Britain. It rains there often, so the hills stay bright green almost all year. That is why Ireland is nicknamed the Emerald Isle. Every year on March 17, people in Ireland and all around the world celebrate St. Patrick\u2019s Day.',pic:{raw:SPPIC.p1}},
+  {t:'In the Irish language, the holiday is called L\u00e1 Fh\u00e9ile P\u00e1draig, which means the feast day of Patrick. Ireland has its own symbols too. The harp is the national symbol, and it appears on Irish coins. Green has become the color most people connect with Ireland, which is why so many people wear green on March 17.'},
+  {h:'Who Was Patrick?',t:'Patrick lived about 1,600 years ago. He grew up in Britain, but when he was 16, raiders kidnapped him and took him to Ireland. For six years he worked as a shepherd, watching sheep on lonely, misty hillsides. Then he escaped and found his way home.',pic:{raw:SPPIC.p3}},
+  {t:'Years later, Patrick chose to return to Ireland as a teacher and missionary. He spent the rest of his life there. Many people believe he died on March 17, which is why the holiday is held on that day. Over time, he became one of the most famous people in Irish history.'},
+  {h:'Shamrocks and Lucky Clovers',t:'A shamrock is a young clover with three leaves. A famous old story says Patrick used the three leaves of a shamrock to teach people about his beliefs. Today the shamrock is a symbol of Ireland. Finding a clover with four leaves is rare. Only about one clover in 10,000 has four leaves, so people say it brings good luck!',pic:{raw:SPPIC.p5}},
+  {t:'Each leaf of a four-leaf clover is sometimes said to stand for something: faith, hope, love, and luck. Scientists think four-leaf clovers come from a rare change in the plant\u2019s genes. If you find one, you might find more nearby, because the plants growing around it may share the same genes.'},
+  {h:'Leprechaun Legends',t:'Leprechauns are tiny, tricky fairies from Irish folk tales. In the oldest stories, they work as shoemakers, tapping away with tiny hammers. Legend says each leprechaun hides a pot of gold. If you catch one, he might have to tell you where his gold is hidden, but leprechauns are very clever at escaping!',pic:{raw:SPPIC.p7}},
+  {t:'In older Irish stories, leprechauns often wore red coats. The green coats and tall buckled hats we picture today became popular much later, partly because of cartoons and greeting cards. One thing has stayed the same in every story: leprechauns love to play tricks, and they almost always get away.'},
+  {h:'Parades and Green Rivers',t:'St. Patrick\u2019s Day is celebrated with parades, music, and lots of green. One of the first St. Patrick\u2019s Day parades in North America was held in 1601 in St. Augustine, Florida. Today, New York City holds a giant parade, and since 1962, Chicago has dyed its river bright green for the holiday.',pic:{raw:SPPIC.p9}},
+  {t:'In the 1840s, a disease destroyed Ireland\u2019s potato crops, and many families did not have enough food. More than a million Irish people moved to other countries, many of them to the United States. They brought their music, dances, and traditions with them. Today, millions of Americans have Irish ancestors.'},
+  {h:'Chasing Rainbows',t:'Irish legends say a leprechaun\u2019s pot of gold is hidden at the end of a rainbow. Ireland has lots of rainbows because it has lots of rain and sunshine. A rainbow appears when sunlight shines through raindrops. Each drop bends the light and splits it into red, orange, yellow, green, blue, indigo, and violet.',pic:{raw:SPPIC.p11}},
+  {t:'Here is a secret: you can never reach the end of a rainbow, because a rainbow moves as you move! Now it is your turn to try to outsmart a leprechaun. In this basket, you can build a trap, choose some tasty bait, set it for the night, and see what the leprechaun leaves behind in the morning.'}
+ ]};
+
+const ALL=BOOKS.concat([BABE_BOOK,ELEC_BOOK,SM_BOOK,GV_BOOK,TG_BOOK,CH_BOOK,NY_BOOK,VD_BOOK,TK_BOOK,SP_BOOK]),BYID=Object.fromEntries(ALL.map(b=>[b.id,b]));
 let toastT=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -1978,7 +2076,7 @@ const LIST=[
  {id:'thanksgiving',name:'Thanksgiving',emoji:'🦃',date:thanksgiving,open:true},
  {id:'christmas',name:'Christmas',emoji:'🎄',date:y=>new Date(y,11,25),open:false},
  {id:'valentines',name:"Valentine's Day",emoji:'💝',date:y=>new Date(y,1,14),open:true},
- {id:'stpatricks',name:"St. Patrick's Day",emoji:'🍀',date:y=>new Date(y,2,17),open:false},
+ {id:'stpatricks',name:"St. Patrick's Day",emoji:'🍀',date:y=>new Date(y,2,17),open:true},
  {id:'easter',name:'Easter',emoji:'🐣',date:easter,open:false},
  {id:'july4',name:'Fourth of July',emoji:'🎆',date:y=>new Date(y,6,4),open:false},
  {id:'newyear',name:"New Year's",emoji:'🎉',date:y=>new Date(y,0,1),start:y=>new Date(y-1,11,26),open:true,open_fn:'openNewYear'}];
@@ -2020,11 +2118,12 @@ drawClock();setInterval(drawClock,15000);
 /* ---------- views + routing ---------- */
 const VIEWS=['room','reader','basket'];let backTo='',lastFocus=null;
 function show(v){VIEWS.forEach(x=>$(x).hidden=x!==v);window.scrollTo(0,0)}
-function route(){const h=decodeURIComponent(location.hash.slice(1));READ.stop();if(!/^basket\/2/.test(h))LAB.closeLab();if(!/^basket\/3/.test(h))STUDIO.closeStudio();if(!/^basket\/4/.test(h))MRUN.closeRun();if(!/^basket\/6/.test(h))TANG.closeTang();if(!/^basket\/5/.test(h))CHAIN.closeChain();if(!/^basket\/newyear/.test(h))NYBALL.closeBall();if(!/^basket\/valentines/.test(h))VBAKE.closeBake();if(!/^basket\/thanksgiving/.test(h))TDIS.closeDisguise();
+function route(){const h=decodeURIComponent(location.hash.slice(1));READ.stop();if(!/^basket\/2/.test(h))LAB.closeLab();if(!/^basket\/3/.test(h))STUDIO.closeStudio();if(!/^basket\/4/.test(h))MRUN.closeRun();if(!/^basket\/6/.test(h))TANG.closeTang();if(!/^basket\/5/.test(h))CHAIN.closeChain();if(!/^basket\/newyear/.test(h))NYBALL.closeBall();if(!/^basket\/valentines/.test(h))VBAKE.closeBake();if(!/^basket\/thanksgiving/.test(h))TDIS.closeDisguise();if(!/^basket\/stpatricks/.test(h))LTRAP.closeTrap();
   let m;if((m=h.match(/^book\/([\w-]+)(?:\/from\/(\w+))?/))&&BYID[m[1]]){openBook(BYID[m[1]],m[2]);return}
   if(h==='basket/newyear'){openNewYear();return}
   if(h==='basket/valentines'){openValentine();return}
   if(h==='basket/thanksgiving'){openThanksgiving();return}
+  if(h==='basket/stpatricks'){openStPatricks();return}
   if((m=h.match(/^basket\/(\d)/))){openBasket(+m[1]);return}
   show('room');if(lastFocus){const el=document.querySelector(lastFocus);if(el){el.focus({preventScroll:true});el.scrollIntoView({block:'center'})}}}
 addEventListener('hashchange',route);
@@ -3382,10 +3481,154 @@ function openThanksgiving(){curBasket='thanksgiving';show('basket');$('bTitle').
   $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div><div class="game" id="tdGame"></div></div>`;
   const read=()=>{location.hash='book/b-tk/from/basket'};$('bOpen').onclick=read;$('bOpen2').onclick=read;
   TDIS.openDisguise($('tdGame'))}
-addEventListener('pagehide',()=>{STUDIO.closeStudio();MRUN.closeRun();TANG.closeTang();CHAIN.closeChain();NYBALL.closeBall();VBAKE.closeBake();TDIS.closeDisguise()});
+/* ---------- St. Patrick's Day basket activity: Leprechaun Trap Builder (free play, no score, the leprechaun always gets away safely) ---------- */
+const LTRAP=(()=>{
+const{page,OL,INK}=CHPIC.kit;
+const KEY='swLepTrap',W=800,H=540,BX=400,GY=440;
+const BOXES=[{id:'shoebox',n:'Shoebox'},{id:'crate',n:'Wooden crate'},{id:'basket',n:'Basket'},{id:'pot',n:'Black pot'}];
+const BAITS=[{id:'coins',n:'Gold coins'},{id:'jewel',n:'Shiny jewel'},{id:'candy',n:'Rainbow candy'},{id:'shoes',n:'Tiny shoes'}];
+const TRIGS=[{id:'stick',n:'Propped on a stick'},{id:'string',n:'Stick and string'},{id:'door',n:'Trap door'}];
+const STK=[{id:'shamrock',n:'Shamrock'},{id:'rainbow',n:'Rainbow'},{id:'sign',n:'Welcome sign'},{id:'ladder',n:'Ladder ramp'}];
+const DEF={shamrock:[[250,470],[560,480],[180,410],[640,420],[330,490],[480,500]],rainbow:[[400,250]],sign:[[680,424]],ladder:[[222,446]]};
+const NAME=id=>([...BOXES,...BAITS,...TRIGS,...STK].find(x=>x.id===id)||{n:id}).n;
+let root=null,D=null,tab='box',mode='build',drag=null,last='',outcome=null,timers=[];
+const fresh=()=>({box:null,bait:null,trig:null,paint:false,glitter:false,st:[]});
+const $q=s=>root&&root.querySelector(s);
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY));D=Object.assign(fresh(),o||{});D.st=(D.st||[]).filter(s=>STK.some(k=>k.id===s.t)).slice(0,14)}catch(e){D=fresh()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function say(t){try{if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t));u.rate=1;u.pitch=1.15;speechSynthesis.speak(u)}}catch(e){}}
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const hl=(d,w=5,o=.4)=>`<path d="${d}" stroke="#fff" stroke-width="${w}" fill="none" opacity="${o}" stroke-linecap="round"/>`;
+const sh=(d,o=.14)=>`<path d="${d}" fill="#000" opacity="${o}"/>`;
+/* ---------- parts (upright, 0,0 = bottom center) ---------- */
+function container(id,green){const G=green?'#16a34a':null;switch(id){
+ case'crate':{const c=G||'#c8955a';return `<rect x="-112" y="-140" width="224" height="140" fill="${c}" ${OL}/>${[0,1,2,3].map(i=>`<rect x="-112" y="${-136+i*35}" width="224" height="26" fill="${G?'#22c55e':'#d9a86c'}" stroke="${INK}" stroke-width="2"/>`).join('')}${[-96,96].map(x=>`<rect x="${x-10}" y="-140" width="20" height="140" fill="${G?'#15803d':'#a8743e'}" ${OL}/>`).join('')}${[0,1,2,3].map(i=>`<path d="M-80 ${-124+i*35} h60 M10 ${-118+i*35} h70" stroke="#000" stroke-opacity=".15" stroke-width="2"/>`).join('')}${sh('M60 -140 H112 V0 H60Z',.1)}`}
+ case'basket':{const c=G||'#d4a056';return `<path d="M-124 -140 L-96 0 L96 0 L124 -140Z" fill="${c}" ${OL}/>${[0,1,2,3,4].map(i=>`<path d="M${-120+i*1.2} ${-118+i*26} Q0 ${-108+i*26} ${120-i*1.2} ${-118+i*26}" stroke="${G?'#15803d':'#a16207'}" stroke-width="5" fill="none"/>`).join('')}${[-90,-60,-30,0,30,60,90].map(x=>`<path d="M${x*1.2} -140 L${x*.85} 0" stroke="${G?'#166534':'#92400e'}" stroke-width="3"/>`).join('')}<rect x="-130" y="-152" width="260" height="18" rx="9" fill="${G?'#22c55e':'#b7792f'}" ${OL}/>${hl('M-100 -120 L-84 -20',6,.3)}`}
+ case'pot':{const c=G||'#1f2937';return `<path d="M-60 0 l-14 18 M60 0 l14 18 M0 4 v18" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M-110 -120 Q-140 -20 -60 4 L60 4 Q140 -20 110 -120Z" fill="${c}" ${OL}/><rect x="-124" y="-142" width="248" height="26" rx="13" fill="${G?'#15803d':'#374151'}" ${OL}/>${hl('M-92 -100 Q-108 -40 -70 -12',8,.3)}${sh('M60 -118 Q118 -60 70 0 L56 2 Q100 -50 40 -118Z',.2)}`}
+ default:{const c=G||'#c98a4b';return `<rect x="-112" y="-128" width="224" height="128" fill="${c}" ${OL}/><rect x="-120" y="-150" width="240" height="28" rx="3" fill="${G?'#15803d':'#b0733a'}" ${OL}/>${sh('M70 -128 H112 V0 H70Z',.12)}${hl('M-96 -110 V-20',6,.3)}<path d="M-120 -136 H120" stroke="#000" stroke-opacity=".15" stroke-width="3"/><circle cx="-60" cy="-70" r="14" fill="none" stroke="#fff" stroke-width="3" opacity=".35"/>`}}}
+function bait(id,x,y,s=1){const g=`transform="translate(${x} ${y}) scale(${s})"`;switch(id){
+ case'jewel':return `<g ${g}><path d="M-24 -24 L24 -24 L34 -10 L0 22 L-34 -10Z" fill="#10b981" ${OL}/><path d="M-24 -24 L-10 -10 L10 -10 L24 -24 M-34 -10 H34 M-10 -10 L0 22 L10 -10" stroke="${INK}" stroke-width="2" fill="none"/><path d="M-18 -18 L-8 -12" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M38 -34 l4 8 8 4 -8 4 -4 8 -4 -8 -8 -4 8 -4Z" fill="#fef08a"/></g>`;
+ case'candy':return `<g ${g}>${['#ef4444','#f97316','#facc15','#22c55e','#3b82f6','#a855f7'].map((c,i)=>`<circle cx="${-30+i*12}" cy="${(i%2)*-10}" r="11" fill="${c}" ${OL}/>`).join('')}<path d="M-30 -4 q-2 -5 2 -8 M6 -14 q-2 -5 2 -8" stroke="#fff" stroke-width="2.4" fill="none" opacity=".7"/></g>`;
+ case'shoes':return `<g ${g}>${[-18,18].map(x=>`<g transform="translate(${x} 0)"><path d="M-16 10 Q-18 -6 -4 -8 L12 -6 Q22 -2 20 10Z" fill="#111827" ${OL}/><rect x="-6" y="-8" width="10" height="9" fill="none" stroke="#facc15" stroke-width="2.6"/><path d="M-12 -2 q4 -3 8 -2" stroke="#fff" stroke-width="2" opacity=".5" fill="none"/></g>`).join('')}</g>`;
+ default:return `<g ${g}>${[[-22,4],[0,6],[22,4],[-11,-6],[11,-6],[0,-16]].map(([a,b])=>`<ellipse cx="${a}" cy="${b}" rx="15" ry="9" fill="#facc15" stroke="#a16207" stroke-width="2.4"/><ellipse cx="${a}" cy="${b-1}" rx="8" ry="4" fill="none" stroke="#fde68a" stroke-width="2"/>`).join('')}</g>`}}
+function sticker(t,x,y){switch(t){
+ case'rainbow':return `<g transform="translate(${x} ${y})">${['#ef4444','#f97316','#facc15','#22c55e','#3b82f6','#a855f7'].map((c,i)=>`<path d="M${-150+i*13} 40 A${150-i*13} ${150-i*13} 0 0 1 ${150-i*13} 40" stroke="${c}" stroke-width="13" fill="none"/>`).join('')}${[[-150,40],[150,40]].map(([a,b])=>`<g transform="translate(${a} ${b})">${[[-16,0],[0,-8],[16,0],[0,6]].map(([p,q])=>`<circle cx="${p}" cy="${q}" r="14" fill="#fff" ${OL}/>`).join('')}</g>`).join('')}</g>`;
+ case'sign':return `<g transform="translate(${x} ${y})"><path d="M0 0 V-90" stroke="#78350f" stroke-width="9"/><rect x="-62" y="-140" width="124" height="56" rx="8" fill="#fef3c7" ${OL}/><text x="0" y="-104" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" font-size="24" fill="#15803d">Welcome!</text><path d="M-50 -92 h100" stroke="#a16207" stroke-width="2" opacity=".4"/></g>`;
+ case'ladder':return `<g transform="translate(${x} ${y}) rotate(38)"><path d="M-14 0 V-150 M14 0 V-150" stroke="#92400e" stroke-width="8" stroke-linecap="round"/>${[...Array(6)].map((_,i)=>`<path d="M-14 ${-14-i*24} H14" stroke="#b45309" stroke-width="6"/>`).join('')}</g>`;
+ default:return `<g transform="translate(${x} ${y}) scale(1.4)"><path d="M0 0 Q4 16 10 26" stroke="#15803d" stroke-width="3" fill="none" stroke-linecap="round"/>${[0,120,240].map(a=>`<path transform="rotate(${a})" d="M0 0 C-10 -6 -14 -20 -6 -24 C-2 -26 0 -22 0 -20 C0 -22 2 -26 6 -24 C14 -20 10 -6 0 0Z" fill="#15803d" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>`).join('')}<path d="M-5 -14 q2 -5 5 -5 M10 4 q4 -2 6 1 M-14 6 q2 3 6 3" stroke="#bbf7d0" stroke-width="1.8" fill="none"/></g>`}}
+function lep(x,y,s,tip){return `<g transform="translate(${x} ${y}) scale(${s})" class="lt-lep"><path d="M-16 30 l-4 26 M16 30 l4 26" stroke="#14532d" stroke-width="10" stroke-linecap="round"/><path d="M-26 56 h14 M20 56 h14" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M-30 32 Q-34 -20 0 -24 Q34 -20 30 32Z" fill="#15803d" ${OL}/><rect x="-30" y="10" width="60" height="9" fill="${INK}"/><rect x="-7" y="8" width="14" height="13" fill="none" stroke="#facc15" stroke-width="3"/><circle cy="-46" r="22" fill="#fcd5b5" ${OL}/><path d="M-22 -40 Q-26 -10 0 -6 Q26 -10 22 -40 Q12 -26 0 -28 Q-12 -26 -22 -40Z" fill="#ea580c" ${OL}/><path d="M-11 -52 q3 -4 6 0" stroke="${INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="8" cy="-50" r="3" fill="${INK}"/><path d="M-6 -38 q6 6 12 0" stroke="${INK}" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="-15" cy="-42" r="4" fill="#f87171" opacity=".5"/><circle cx="15" cy="-42" r="4" fill="#f87171" opacity=".5"/>${tip?`<path d="M24 -8 Q44 -40 34 -74" stroke="#15803d" stroke-width="10" fill="none" stroke-linecap="round"/><g transform="translate(30 -96) rotate(22)"><rect x="-16" y="-30" width="32" height="30" fill="#166534" ${OL}/><rect x="-26" y="-2" width="52" height="7" rx="3" fill="#166534" ${OL}/><rect x="-16" y="-10" width="32" height="6" fill="${INK}"/></g><path d="M-22 -60 Q-20 -72 0 -72 Q20 -72 22 -60" fill="#ea580c" ${OL}/>`:`<rect x="-16" y="-98" width="32" height="32" fill="#166534" ${OL}/><rect x="-26" y="-70" width="52" height="7" rx="3" fill="#166534" ${OL}/>`}</g>`}
+const prints=(x0,y0,x1,y1)=>{let s='';const n=9;for(let i=0;i<n;i++){const x=x0+(x1-x0)*i/(n-1),y=y0+(y1-y0)*i/(n-1)+(i%2?8:-8);s+=`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${Math.atan2(y1-y0,x1-x0)*180/Math.PI+90})"><ellipse rx="6" ry="10" fill="#422006" opacity=".85"/><ellipse cy="-14" rx="4" ry="4" fill="#422006" opacity=".85"/></g>`}return s};
+/* ---------- the scene ---------- */
+function backdrop(t){const night=t==='night',morn=t==='morning';
+ return `<rect width="${W}" height="${H}" fill="${night?'#1e293b':morn?'#fde7c4':'#bfe3ff'}"/>${morn?`<circle cx="700" cy="110" r="56" fill="#fde047" ${OL}/><path d="M0 230 Q200 190 400 220" stroke="#fff" stroke-width="20" opacity=".4" fill="none"/>`:night?`<circle cx="650" cy="90" r="40" fill="#fef9c3" ${OL}/><circle cx="636" cy="80" r="40" fill="#1e293b"/>${[...Array(30)].map((_,i)=>`<circle cx="${(i*97)%800}" cy="${(i*53)%260}" r="${1.5+(i%3)}" fill="#fff" class="lt-star" style="animation-delay:${(i%7)*.3}s"/>`).join('')}`:`<circle cx="680" cy="90" r="40" fill="#fde047" ${OL}/>`}
+  <path d="M0 300 Q200 250 420 290 T800 270 V${H} H0Z" fill="${night?'#14532d':'#4ade80'}" ${OL}/><path d="M0 360 Q300 330 800 370 V${H} H0Z" fill="${night?'#166534':'#22c55e'}"/>
+  ${[...Array(10)].map((_,i)=>`<path d="M${i*90} 300 V250 M${i*90-6} 256 h12" stroke="${night?'#44403c':'#a16207'}" stroke-width="7"/>`).join('')}<path d="M0 262 H800 M0 284 H800" stroke="${night?'#44403c':'#a16207'}" stroke-width="6"/>
+  <g transform="translate(90 330)"><rect x="-12" y="-130" width="24" height="130" fill="#78350f" ${OL}/><circle cx="0" cy="-150" r="70" fill="${night?'#14532d':'#16a34a'}" ${OL}/><circle cx="-40" cy="-120" r="44" fill="${night?'#166534':'#22c55e'}" ${OL}/></g>
+  <g transform="translate(760 470)"><circle r="46" fill="${night?'#14532d':'#15803d'}" ${OL}/><circle cx="-30" cy="10" r="34" fill="${night?'#166534':'#16a34a'}" ${OL}/></g>
+  ${[...Array(16)].map((_,i)=>`<circle cx="${30+(i*113)%760}" cy="${400+(i*37)%120}" r="4" fill="${['#fde047','#fff','#f472b6'][i%3]}" opacity="${night?.3:.9}"/>`).join('')}`}
+function trapArt(){const b=D.box,t=D.trig;if(!b)return `<path d="M${BX-112} ${GY} h224 v-140 h-224Z" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="12 10" opacity=".8"/><text x="${BX}" y="${GY-60}" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" font-size="22" fill="#fff" stroke="${INK}" stroke-width="5" paint-order="stroke">Pick a box!</text>`;
+ const gone=mode==='morning'&&outcome==='swap',box=container(b,D.paint),bt=D.bait&&!gone?bait(D.bait,BX,GY-14,1.1):'';
+ const glit=D.glitter?[...Array(14)].map((_,i)=>{const a=i/14*Math.PI*2;return `<path transform="translate(${(BX+Math.cos(a)*150).toFixed(0)} ${(GY-90+Math.sin(a)*90).toFixed(0)}) scale(${.7+(i%3)*.3})" d="M0 -10 L3 -3 10 0 3 3 0 10 -3 3 -10 0 -3 -3Z" fill="${['#fde047','#fff','#a7f3d0'][i%3]}" class="lt-star" style="animation-delay:${(i%5)*.25}s"/>`}).join(''):'';
+ if(t==='door')return `<ellipse cx="${BX}" cy="${GY+6}" rx="130" ry="12" fill="#000" opacity=".18"/><g transform="translate(${BX} ${GY})">${box}<path d="M-96 -150 H96" stroke="${INK}" stroke-width="2"/><rect x="-60" y="-160" width="120" height="16" rx="3" fill="#78350f" ${OL}/><circle cx="-56" cy="-152" r="5" fill="#facc15" ${OL}/></g>${D.bait&&!gone?bait(D.bait,BX,GY-172,.9):''}${glit}`;
+ const prop=`<g transform="translate(${BX-110} ${GY}) rotate(-20) translate(110 -142) scale(1 -1)">${box}</g>`;
+ const stick=`<path d="M${BX+108} ${GY} L${BX+92} ${GY-82}" stroke="#78350f" stroke-width="9" stroke-linecap="round"/>`;
+ const str=t==='string'?`<path d="M${BX+96} ${GY-40} Q${BX+220} ${GY+10} ${740} ${GY+10}" stroke="#f8fafc" stroke-width="3.5" fill="none"/><path d="M${BX+96} ${GY-40} Q${BX+220} ${GY+10} ${740} ${GY+10}" stroke="${INK}" stroke-width="1" fill="none" stroke-dasharray="4 6"/>`:'';
+ return `<ellipse cx="${BX}" cy="${GY+6}" rx="140" ry="12" fill="#000" opacity=".18"/>${bt}${t?stick:''}${str}${t?prop:`<g transform="translate(${BX} ${GY}) translate(0 -142) scale(1 -1)">${box}</g>`}${glit}`}
+function scene(t,res){let s=backdrop(t);
+ const rb=D.st.filter(x=>x.t==='rainbow'),oth=D.st.map((x,i)=>({...x,i})).filter(x=>x.t!=='rainbow');
+ s+=rb.map(x=>`<g class="lt-st" data-i="${D.st.indexOf(x)}">${sticker('rainbow',x.x,x.y)}</g>`).join('');
+ s+=trapArt();
+ s+=oth.map(x=>`<g class="lt-st" data-i="${x.i}">${sticker(x.t,x.x,x.y)}</g>`).join('');
+ if(t==='morning'&&res){
+  if(res==='coins')s+=[[520,490],[560,476],[600,496],[650,482],[700,500]].map(([a,b])=>`<ellipse cx="${a}" cy="${b}" rx="13" ry="8" fill="#facc15" stroke="#a16207" stroke-width="2.4"/>`).join('')+prints(BX+60,GY+40,780,GY+30);
+  if(res==='note'||res==='swap')s+=`<g transform="translate(${BX+160} ${GY+40}) rotate(-8)"><rect x="-38" y="-26" width="76" height="52" rx="4" fill="#fffdf5" ${OL}/><path d="M-26 -10 h44 M-26 2 h52 M-26 14 h30" stroke="#15803d" stroke-width="3" stroke-linecap="round"/></g>`+(res==='swap'?`${bait('coins',BX,GY-10,.8)}`:'');
+  if(res==='prints')s+=prints(BX+40,GY+46,790,GY-10)+sticker('shamrock',BX+150,GY+60);
+  if(res==='glimpse')s+=`<g class="lt-peek">${lep(BX+150,GY-24,1.1,true)}</g>`}
+ if(t==='night')s+=`<rect width="${W}" height="${H}" fill="#0f172a" opacity=".45"/>`;
+ return s}
+function draw(){const sv=$q('.lt-svg');if(!sv)return;sv.innerHTML=page(W,H,'',scene(mode==='night'?'night':mode==='morning'?'morning':'day',outcome));
+ if(mode==='build')sv.querySelectorAll('.lt-st').forEach(g=>g.addEventListener('pointerdown',e=>startPlacedDrag(e,g)));
+ root.querySelectorAll('[data-pick]').forEach(b=>{const[k,v]=b.dataset.pick.split(':');const on=k==='paint'||k==='glitter'?!!D[k]:D[k]===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ const steps=[D.box,D.bait,D.st.length||D.paint||D.glitter,D.trig];root.querySelectorAll('.lt-tab').forEach((b,i)=>b.classList.toggle('done',!!steps[i]));
+ const c=$q('.lt-status');if(c&&mode==='build')c.textContent=D.box?`Your trap: ${NAME(D.box).toLowerCase()}${D.bait?', baited with '+NAME(D.bait).toLowerCase():', no bait yet'}${D.trig?', '+NAME(D.trig).toLowerCase():''}. Drag decorations to move them, tap one to take it off.`:'Start by picking a box for your trap.'}
+function msg(t){const m=$q('.lt-msg');if(m)m.textContent=t}
+function pick(k,v){if(mode!=='build')return;if(k==='paint'||k==='glitter'){D[k]=!D[k];msg(D[k]?(k==='paint'?'Green paint! Now it blends right into the grass.':'Sparkly! Leprechauns love shiny things.'):(k==='paint'?'Paint washed off.':'Glitter swept away.'))}
+ else{D[k]=v;msg(k==='box'?`A ${NAME(v).toLowerCase()}. Good choice!`:k==='bait'?`${NAME(v)} for bait. Very tempting!`:`${NAME(v)}. The trap is ready to snap!`)}save();draw()}
+function addSticker(t,x,y){if(mode!=='build')return;if(D.st.length>=14){msg('That is a lot of decorations! Take one off to add another.');return}
+ if(x===undefined){const used=D.st.filter(s=>s.t===t).length,d=DEF[t];[x,y]=d[used%d.length];if(t!=='shamrock'&&used){x+=used*24;y+=used*10}}
+ D.st.push({t,x:Math.round(x),y:Math.round(y)});save();msg(`${NAME(t)} added. Drag it wherever you like.`);draw()}
+/* ---------- drag ---------- */
+function svgPt(cx,cy){const sv=$q('.lt-svg');const m=sv.getScreenCTM();const p=sv.createSVGPoint();p.x=cx;p.y=cy;const r=p.matrixTransform(m.inverse());return{x:r.x,y:r.y}}
+function inScene(cx,cy){const r=$q('.lt-svg').getBoundingClientRect();return cx>r.left&&cx<r.right&&cy>r.top&&cy<r.bottom}
+function startTrayDrag(e,b){if(mode!=='build'||e.button>0)return;drag={kind:'tray',t:b.dataset.stk,x0:e.clientX,y0:e.clientY,moved:false,g:null}}
+function startPlacedDrag(e,g){e.stopPropagation();const i=+g.dataset.i;const p=svgPt(e.clientX,e.clientY);drag={kind:'placed',i,x0:e.clientX,y0:e.clientY,dx:D.st[i].x-p.x,dy:D.st[i].y-p.y,moved:false};try{$q('.lt-svg').setPointerCapture(e.pointerId)}catch(_){}}
+function move(e){if(!drag)return;if(!drag.moved&&Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>8){drag.moved=true;if(drag.kind==='tray'){const g=document.createElement('div');g.className='lt-ghost';g.innerHTML=`<svg viewBox="-80 -160 160 180">${sticker(drag.t,0,0)}</svg>`;document.body.appendChild(g);drag.g=g}}
+ if(!drag.moved)return;if(drag.g){drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px'}
+ if(drag.kind==='placed'){const p=svgPt(e.clientX,e.clientY);const s=D.st[drag.i];s.x=Math.round(Math.max(-40,Math.min(W+40,p.x+drag.dx)));s.y=Math.round(Math.max(60,Math.min(H+20,p.y+drag.dy)));const g=$q(`.lt-st[data-i="${drag.i}"]`);if(g){g.innerHTML=sticker(s.t,s.x,s.y);g.classList.toggle('off',!inScene(e.clientX,e.clientY))}}}
+function up(e){if(!drag)return;const d=drag;drag=null;if(d.g)d.g.remove();
+ if(d.kind==='tray'){if(!d.moved)addSticker(d.t);else if(inScene(e.clientX,e.clientY)){const p=svgPt(e.clientX,e.clientY);addSticker(d.t,p.x,p.y)}}
+ else{if(!d.moved||!inScene(e.clientX,e.clientY)){const t=D.st[d.i].t;D.st.splice(d.i,1);msg(`${NAME(t)} taken off.`)}save();draw()}}
+/* ---------- night and morning ---------- */
+function note(swap){const n=[];if(swap&&D.bait)return `A fair trade: your ${NAME(D.bait).toLowerCase()} for a bit of my gold. Pleasure doing business! —L.`;
+ if(!D.bait)n.push('No snack? Next time, leave a treat for a hungry fellow! —L.');
+ if(D.bait==='shoes')n.push('Thank ye kindly for the shoes. A perfect fit! I am a shoemaker, you know. —L.');
+ if(D.bait==='candy')n.push('Rainbow candy! My favorite. I ate every color. —L.');
+ if(D.bait==='jewel'&&!swap)n.push('What a shiny jewel! I borrowed it for a minute and put it back. —L.');
+ if(D.st.some(s=>s.t==='ladder'))n.push('Thank ye for the ladder. My legs are very short! —L.');
+ if(D.st.some(s=>s.t==='sign'))n.push('I saw your welcome sign. So polite! Still not getting caught, though. —L.');
+ if(D.paint)n.push('Nice green paint. I almost did not see your trap. Almost! —L.');
+ if(D.glitter)n.push('All that glitter got on my boots. Now I sparkle! —L.');
+ n.push(`Top o\u2019 the morning! Lovely ${NAME(D.box).toLowerCase()}. Not quite lovely enough to catch me! —L.`,'Ha! You will have to be quicker than that! —L.');return rnd(n)}
+function result(o){const box=NAME(D.box).toLowerCase();switch(o){
+ case'coins':return{h:'Empty… but look!',t:`The leprechaun squeezed out of the ${box} at the last second, but he dropped five gold coins on his way out. Follow those tiny footprints!`};
+ case'note':return{h:'He left a note!',t:`The trap is empty, but there is a tiny note beside it. It says: \u201c${note()}\u201d`};
+ case'swap':return{h:'A trade!',t:`The ${D.bait?NAME(D.bait).toLowerCase()+(/coins|shoes/.test(D.bait)?' are':' is'):'trap is'} gone, and a few gold coins are sitting in its place, with a note: \u201c${note(true)}\u201d`};
+ case'prints':return{h:'Tiny footprints!',t:'Nobody is inside the trap, but a trail of tiny footprints runs off toward the bushes, and he left a shamrock behind.'};
+ default:return{h:'You saw him!',t:'There he is, peeking out from behind your trap! The leprechaun tips his hat, gives you a wink, and… poof! He disappears in a puff of green sparkles.'}}}
+function setTrap(){if(mode!=='build')return;if(!D.box){msg('Pick a box first! A leprechaun needs something to get caught in.');tab='box';drawTray();return}if(!D.trig){msg('Pick a trigger so the trap can snap shut!');tab='trig';drawTray();return}
+ mode='night';outcome=null;draw();const W0=$q('.lt-sceneWrap');W0.classList.add('dark');const cap=$q('.lt-clock');const fast=matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;const step=fast?500:1300;
+ root.querySelectorAll('.lt-ctl button').forEach(b=>b.disabled=true);
+ const lines=['8:00 PM. The trap is set… 🌙','Midnight. Shhh… 🍀','4:00 AM. Did you hear something?','6:00 AM. Time to check the trap! ☀️'];
+ lines.forEach((l,i)=>timers.push(setTimeout(()=>{if(cap){cap.hidden=false;cap.textContent=l}},i*step)));
+ timers.push(setTimeout(morning,lines.length*step))}
+function morning(force){if(!root)return;const opts=[['coins',25],['note',25],['prints',25],['swap',13],['glimpse',12]].filter(([o])=>o!==last&&!(o==='swap'&&!D.bait));let tot=opts.reduce((a,b)=>a+b[1],0),r=Math.random()*tot,o=opts[0][0];for(const[k,w]of opts){if((r-=w)<0){o=k;break}}
+ if(force)o=force;last=o;outcome=o;mode='morning';$q('.lt-sceneWrap').classList.remove('dark');$q('.lt-clock').hidden=true;draw();
+ const R=result(o),box=$q('.lt-result');box.hidden=false;box.innerHTML=`<h4>☀️ ${R.h}</h4><p>${R.t}</p><div class="lt-acts"><button class="lt-go" id="ltAgain">🌙 Set it again</button><button class="btn" id="ltEdit">🔧 Change the trap</button></div>`;
+ say(`${R.h} ${R.t}`);$q('#ltAgain').onclick=()=>{box.hidden=true;mode='build';setTrap()};$q('#ltEdit').onclick=()=>{box.hidden=true;mode='build';outcome=null;root.querySelectorAll('.lt-ctl button').forEach(b=>b.disabled=false);draw()};
+ if(o==='glimpse')timers.push(setTimeout(()=>{const p=$q('.lt-peek');if(p)p.classList.add('poof')},2600))}
+/* ---------- tray ---------- */
+function opt(k,v,label,art,vb){return `<button class="lt-opt" data-pick="${k}:${v}" aria-pressed="false"><svg viewBox="${vb}">${art}</svg><span>${label}</span></button>`}
+function drawTray(){const t=$q('.lt-items');if(!t)return;root.querySelectorAll('.lt-tab').forEach(b=>{b.classList.toggle('on',b.dataset.tab===tab);b.setAttribute('aria-selected',b.dataset.tab===tab)});
+ if(tab==='box')t.innerHTML=BOXES.map(b=>opt('box',b.id,b.n,`<g transform="translate(0 10)">${container(b.id,false)}</g>`,'-140 -170 280 200')).join('');
+ if(tab==='bait')t.innerHTML=BAITS.map(b=>opt('bait',b.id,b.n,bait(b.id,0,0,1.4),'-60 -50 120 90')).join('');
+ if(tab==='deco')t.innerHTML=STK.map(s=>`<button class="lt-opt" data-stk="${s.id}"><svg viewBox="${s.id==='rainbow'?'-170 -120 340 180':s.id==='sign'?'-80 -160 160 170':s.id==='ladder'?'-20 -140 140 150':'-40 -40 80 80'}">${sticker(s.id,0,0)}</svg><span>${s.n}</span></button>`).join('')+opt('paint','1','Green paint',`<rect x="-30" y="-20" width="60" height="50" rx="6" fill="#16a34a" ${OL}/><ellipse cx="0" cy="-20" rx="30" ry="8" fill="#22c55e" ${OL}/><path d="M24 -24 Q50 -60 30 -70" stroke="#78350f" stroke-width="6" fill="none"/>`,'-50 -80 100 120')+opt('glitter','1','Glitter',[...Array(7)].map((_,i)=>`<path transform="translate(${-28+(i*19)%56} ${-20+(i*23)%44}) scale(${.8+(i%3)*.4})" d="M0 -10 L3 -3 10 0 3 3 0 10 -3 3 -10 0 -3 -3Z" fill="${['#facc15','#a7f3d0','#f9a8d4'][i%3]}" stroke="${INK}" stroke-width="1"/>`).join(''),'-45 -40 90 80');
+ if(tab==='trig')t.innerHTML=TRIGS.map(g=>opt('trig',g.id,g.n,g.id==='door'?`<rect x="-50" y="-20" width="100" height="50" fill="#c98a4b" ${OL}/><rect x="-30" y="-30" width="60" height="12" fill="#78350f" ${OL}/><path d="M-30 -24 L-44 -44" stroke="${INK}" stroke-width="3"/>`:`<path d="M-50 30 L50 30" stroke="#3f6212" stroke-width="4"/><g transform="translate(-50 30) rotate(-22)"><rect x="0" y="-50" width="90" height="46" fill="#c98a4b" ${OL}/></g><path d="M44 30 L36 -8" stroke="#78350f" stroke-width="6" stroke-linecap="round"/>${g.id==='string'?`<path d="M38 0 Q60 30 70 30" stroke="${INK}" stroke-width="2" fill="none" stroke-dasharray="4 4"/>`:''}`,'-70 -60 150 100')).join('');
+ t.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const[k,v]=b.dataset.pick.split(':');pick(k,v)});
+ t.querySelectorAll('[data-stk]').forEach(b=>{b.addEventListener('pointerdown',e=>startTrayDrag(e,b));b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();addSticker(b.dataset.stk)}})});draw()}
+function openTrap(el){closeTrap();root=el;load();tab='box';mode='build';outcome=null;
+ el.innerHTML=`<span class="step">Step 2: Build a leprechaun trap</span><h3>Leprechaun Trap Builder</h3><p class="lt-intro">Pick a box, some bait, decorations and a trigger. Then set your trap for the night and see what that tricky leprechaun leaves behind!</p>
+ <div class="lt-area"><div><div class="lt-sceneWrap"><svg class="lt-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Your leprechaun trap in the backyard"></svg><div class="lt-clock" hidden></div></div>
+ <p class="lt-status"></p><p class="lt-msg" role="status" aria-live="polite"></p><div class="lt-result" hidden></div>
+ <div class="lt-bar lt-ctl"><button class="lt-go" id="ltSet">🌙 Set the Trap</button><button class="btn" id="ltClear">↺ Start over</button></div><div class="lt-confirm" id="ltConfirm" hidden><p>Take apart your whole trap?</p><button class="btn lt-red" id="ltYes">Yes, start over</button><button class="btn" id="ltNo">No, keep it</button></div></div>
+ <div class="lt-tray lt-ctl"><div class="lt-tabs" role="tablist"><button class="lt-tab" role="tab" data-tab="box">1. Box</button><button class="lt-tab" role="tab" data-tab="bait">2. Bait</button><button class="lt-tab" role="tab" data-tab="deco">3. Decorate</button><button class="lt-tab" role="tab" data-tab="trig">4. Trigger</button></div><div class="lt-items"></div></div></div>`;
+ el.querySelectorAll('.lt-tab').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;drawTray()});
+ el.querySelector('#ltSet').onclick=setTrap;
+ el.querySelector('#ltClear').onclick=()=>{if(mode!=='build')return;el.querySelector('#ltConfirm').hidden=false;el.querySelector('#ltYes').focus()};
+ el.querySelector('#ltNo').onclick=()=>{el.querySelector('#ltConfirm').hidden=true};
+ el.querySelector('#ltYes').onclick=()=>{D=fresh();save();el.querySelector('#ltConfirm').hidden=true;tab='box';msg('All cleared. Time to build a brand-new trap!');drawTray()};
+ addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up);drawTray()}
+function closeTrap(){timers.forEach(clearTimeout);timers=[];removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(drag&&drag.g)drag.g.remove();drag=null;try{speechSynthesis.cancel()}catch(e){}root=null}
+return{openTrap,closeTrap,pick,addSticker,setTrap,get D(){return JSON.parse(JSON.stringify(D))},get mode(){return mode},get outcome(){return outcome},_morning(o){timers.forEach(clearTimeout);timers=[];mode='night';morning(o)}};
+})();
+
+function openStPatricks(){curBasket='stpatricks';show('basket');$('bTitle').textContent="Holiday Basket: St. Patrick's Day";const b=SP_BOOK;
+  $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div><div class="game" id="ltGame"></div></div>`;
+  const read=()=>{location.hash='book/b-sp/from/basket'};$('bOpen').onclick=read;$('bOpen2').onclick=read;
+  LTRAP.openTrap($('ltGame'))}
+addEventListener('pagehide',()=>{STUDIO.closeStudio();MRUN.closeRun();TANG.closeTang();CHAIN.closeChain();NYBALL.closeBall();VBAKE.closeBake();TDIS.closeDisguise();LTRAP.closeTrap()});
 $('bBack').onclick=()=>{location.hash=''};
 
-window.__sw={TDIS,VBAKE,NYBALL,HOLIDAY,standOrder,BOOKS:ALL,GAME,READ,LAB,STUDIO,MRUN,TANG,CHAIN,newPuzzle,minSteps,go:n=>go(n),get pi(){return pi},get pages(){return pages}};
+window.__sw={LTRAP,TDIS,VBAKE,NYBALL,HOLIDAY,standOrder,BOOKS:ALL,GAME,READ,LAB,STUDIO,MRUN,TANG,CHAIN,newPuzzle,minSteps,go:n=>go(n),get pi(){return pi},get pages(){return pages}};
 route();
 })();
 
