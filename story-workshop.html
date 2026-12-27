@@ -3728,9 +3728,20 @@ const ART={
  umbrella:`<g transform="translate(118 30)"><path d="M0 40 V-150" stroke="#475569" stroke-width="6"/><path d="M0 40 q0 18 -16 16" stroke="#475569" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-110 -130 Q-100 -210 0 -216 Q100 -210 110 -130 Q92 -146 74 -130 Q56 -146 37 -130 Q18 -146 0 -130 Q-18 -146 -37 -130 Q-56 -146 -74 -130 Q-92 -146 -110 -130Z" fill="#7c3aed" ${OL}/>${[-74,-37,0,37,74].map(x=>`<path d="M0 -216 Q${x*.7} -180 ${x} -132" stroke="#5b21b6" stroke-width="2.4" fill="none"/>`).join('')}${hl('M-80 -150 Q-70 -190 -30 -204',5,.4)}<circle cy="-218" r="6" fill="#475569"/></g>`,
  bag:`<g transform="translate(124 46)"><path d="M-36 0 L-30 80 L30 80 L36 0Z" fill="#ec4899" ${OL}/><path d="M-18 0 Q-18 -30 0 -30 Q18 -30 18 0" stroke="${INK}" stroke-width="5" fill="none"/><path d="M-36 0 H36" stroke="${INK}" stroke-width="2.6"/>${sh('M14 0 L36 0 L30 80 L18 80Z')}<path d="M-10 30 l10 -10 10 10 -10 10Z" fill="#fde68a" ${OL}/><rect x="-28" y="-12" width="22" height="16" fill="#fef9c3" ${OL} transform="rotate(-10)"/></g>`
 };
+/* Elle's art (art/games/turkey/). All pieces share the turkey's 1024 canvas, so they line up when stacked. */
+const GT='art/games/turkey/',TK=.57,TX=-512*TK,TY=190-993*TK;
+const IMG={cowboy:['cowboy-hat',369,144,650,288],santa:['santa-hat',404,138,724,346],cap:['baseball-cap',393,123,630,281],crown:['crown',355,90,669,272],pirate:['pirate-hat',310,81,742,297],shades:['sunglasses',356,287,667,385],stache:['mustache',432,357,590,407],wig:['curly-wig',333,142,685,449],cape:['superhero-cape',148,482,875,934],dress:['princess-dress',149,492,849,950],jersey:['football-jersey',218,490,783,872],doctor:['doctor-coat',215,482,820,897],overalls:['farmer-overalls',269,473,728,953],guitar:['guitar',392,281,931,893],ball:['basketball',669,383,855,569],umbrella:['umbrella',503,36,988,577],bag:['shopping-bag',660,538,877,827]};
+const TMOOD={joy:'proud',nervous:'worried'};
+function thumb(id){const m=IMG[id],pad=24,x=m[1]-pad,y=m[2]-pad,w=m[3]-m[1]+pad*2,h=m[4]-m[2]+pad*2,sz=Math.max(w,h);return `<svg viewBox="${x-(sz-w)/2} ${y-(sz-h)/2} ${sz} ${sz}" data-fb="${id}"><image href="${GT}${m[0]}.png" width="1024" height="1024" onerror="TDIS_FB(this)"/></svg>`}
+window.TDIS_FB=img=>{const sv=img.ownerSVGElement,id=sv&&sv.dataset.fb;if(!id)return;sv.setAttribute('viewBox',THUMB[BYID[id].s]);sv.innerHTML=ART[id]};
 const THUMB={hat:'-110 -280 220 130',hair:'-90 -235 180 170',eyes:'-60 -185 120 50',face:'-60 -150 120 45',body:'-150 -100 300 270',back:'-160 -110 320 270',prop:'-20 -200 260 300'};
 /* ---------- the turkey ---------- */
 function turkey(mood){const w=D.worn,has=s=>!!w[s];
+ const pc=s=>{if(!has(s))return '';const m=IMG[w[s]];return `<image class="td-wimg" data-slot="${s}" href="${GT}${m[0]}.png" x="${TX}" y="${TY}" width="${1024*TK}" height="${1024*TK}" style="pointer-events:none"/>`};
+ const hits=Object.keys(w).map(s=>{const m=IMG[w[s]],q=6;return{s,m,a:(m[3]-m[1])*(m[4]-m[2]),r:`<rect class="td-worn" data-slot="${s}" data-id="${w[s]}" x="${TX+(m[1]-q)*TK}" y="${TY+(m[2]-q)*TK}" width="${(m[3]-m[1]+2*q)*TK}" height="${(m[4]-m[2]+2*q)*TK}" fill="transparent"/>`}}).sort((x,y)=>y.a-x.a).map(h=>h.r).join('');
+ const art=`<g class="td-art" transform="translate(0 190) scale(.85) translate(0 -190)"><ellipse cx="0" cy="188" rx="150" ry="16" fill="#000" opacity=".16"/>${pc('back')}<image href="${GT}turkey-${TMOOD[mood]||'happy'}.png" x="${TX}" y="${TY}" width="${1024*TK}" height="${1024*TK}" style="pointer-events:none" onerror="const a=this.parentNode;a.previousElementSibling.style.display='';a.remove()"/>${pc('body')}${pc('prop')}${pc('hair')}${pc('face')}${pc('eyes')}${pc('hat')}${hits}</g>`;
+ return `<g transform="translate(${OX} ${OY}) scale(${SC})"><g class="td-turkey${mood==='joy'?' hop':''}"><g style="display:none">${turkey0(mood)}</g>${art}</g></g>`}
+function turkey0(mood){const w=D.worn,has=s=>!!w[s];
  const feathers=[...Array(11)].map((_,i)=>{const a=(-168+i*15.6)*Math.PI/180,L=210,x=Math.cos(a)*L,y=-30+Math.sin(a)*L,r=(-168+i*15.6)+90;
   return `<g transform="translate(0 -30) rotate(${r})"><path d="M0 0 Q-36 -110 0 -${L} Q36 -110 0 0Z" fill="${['#7c2d12','#9a3412','#b45309','#7c2d12','#9a3412'][i%5]}" ${OL}/><path d="M0 -${L-6} Q-22 -${L-40} -16 -${L-64} Q0 -${L-54} 16 -${L-64} Q22 -${L-40} 0 -${L-6}Z" fill="#fde68a"/><path d="M-12 -${L-70} Q0 -${L-58} 12 -${L-70}" stroke="#ea580c" stroke-width="7" fill="none"/><path d="M0 -10 V-${L-20}" stroke="#451a03" stroke-width="2" opacity=".5"/></g>`}).join('');
  const legs=[-34,34].map(x=>`<path d="M${x} 104 L${x*1.1} 176" stroke="#f59e0b" stroke-width="12" stroke-linecap="round"/><path d="M${x*1.1} 176 l-22 10 M${x*1.1} 176 l4 14 M${x*1.1} 176 l22 8" stroke="#f59e0b" stroke-width="9" stroke-linecap="round"/>`).join('');
@@ -3743,9 +3754,9 @@ function turkey(mood){const w=D.worn,has=s=>!!w[s];
   <path d="M-12 -146 L12 -146 L0 ${talk?-128:-130}Z" fill="#f59e0b" ${OL}/>${talk?`<path d="M-9 -138 L9 -138 L0 -122Z" fill="#d97706" ${OL}/>`:''}
   <path d="M4 -150 Q14 -136 10 -118 Q4 -108 -2 -116 Q2 -130 -4 -146Z" fill="#dc2626" ${OL}/><path d="M-6 -132 Q-16 -112 -4 -102 Q10 -104 8 -124Z" fill="#ef4444" ${OL}/>
   <circle cx="-32" cy="-146" r="7" fill="#f87171" opacity=".45"/><circle cx="32" cy="-146" r="7" fill="#f87171" opacity=".45"/>${mood==='nervous'?`<path d="M44 -184 q6 10 0 16 q-6 -6 0 -16Z" fill="#7dd3fc" ${OL}/>`:''}`;
- const pc=s=>has(s)?`<g class="td-worn" data-slot="${s}" data-id="${w[s]}">${ART[w[s]]}</g>`:'';
+ const pc=s=>has(s)?`<g class="td-worn0" data-slot="${s}" data-id="${w[s]}">${ART[w[s]]}</g>`:'';
  const propFront=has('prop')&&w.prop!=='umbrella';
- return `<g transform="translate(${OX} ${OY}) scale(${SC})"><g class="td-turkey${mood==='joy'?' hop':''}"><ellipse cx="0" cy="188" rx="130" ry="16" fill="#000" opacity=".16"/>${feathers}${pc('back')}${legs}${body}${pc('body')}${has('prop')&&!propFront?pc('prop'):''}${wing(-1)}${propFront?pc('prop'):''}${wing(1)}${pc('hair')}${head}${pc('face')}${pc('eyes')}${pc('hat')}</g></g>`}
+ return `<g><ellipse cx="0" cy="188" rx="130" ry="16" fill="#000" opacity=".16"/>${feathers}${pc('back')}${legs}${body}${pc('body')}${has('prop')&&!propFront?pc('prop'):''}${wing(-1)}${propFront?pc('prop'):''}${wing(1)}${pc('hair')}${head}${pc('face')}${pc('eyes')}${pc('hat')}</g>`}
 /* ---------- places ---------- */
 function bgArt(id){const k=BG.some(b=>b.id===id)?id:'farm';return bgArt0(id)+`<image href="art/b-tk/game/${k}.jpg" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice" onerror="this.remove()"/>`}
 function bgArt0(id){const g=(y,c1,c2)=>`<rect y="${y}" width="${W}" height="${H-y}" fill="${c1}"/>`+[...Array(8)].map((_,i)=>`<path d="M${(i*137)%W} ${y+30+(i*53)%(H-y-40)} q6 -14 12 0 m10 0 q6 -12 12 0" stroke="${c2}" stroke-width="3" fill="none"/>`).join('');
@@ -3757,7 +3768,7 @@ function bgArt0(id){const g=(y,c1,c2)=>`<rect y="${y}" width="${W}" height="${H-
  default:return `<rect width="${W}" height="${H}" fill="#bfdbfe"/><circle cx="110" cy="90" r="44" fill="#fde047" ${OL}/><path d="M0 330 Q200 290 400 320 T800 310 V600 H0Z" fill="#86c46b" ${OL}/>${g(420,'#65a30d','#3f6212')}<g transform="translate(640 330)"><rect x="-90" y="-110" width="180" height="120" fill="#b91c1c" ${OL}/><path d="M-104 -110 L0 -190 L104 -110Z" fill="#7f1d1d" ${OL}/><rect x="-34" y="-60" width="68" height="70" fill="#fef3c7" ${OL}/><path d="M-34 -60 L34 10 M34 -60 L-34 10" stroke="#b91c1c" stroke-width="6"/><circle cy="-140" r="14" fill="#fef3c7" ${OL}/></g><path d="M0 440 H560" stroke="#a16207" stroke-width="8"/><path d="M0 470 H560" stroke="#a16207" stroke-width="8"/>${[...Array(9)].map((_,i)=>`<path d="M${20+i*66} 420 V490" stroke="#a16207" stroke-width="10"/>`).join('')}${[[150,360],[260,380]].map(([x,y])=>`<path transform="translate(${x} ${y})" d="M0 0 v-40 M0 -20 q-16 -14 -24 -30 M0 -26 q16 -12 22 -28" stroke="#ca8a04" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('')}`}}
 /* ---------- render ---------- */
 function draw(mood){const sv=$q('.td-svg');if(!sv)return;sv.innerHTML=page(W,H,'',bgArt(D.bg)+turkey(mood||'happy'));
- sv.querySelectorAll('.td-worn').forEach(g=>g.addEventListener('pointerdown',e=>startWornDrag(e,g)));
+ sv.querySelectorAll('.td-worn,.td-worn0').forEach(g=>g.addEventListener('pointerdown',e=>startWornDrag(e,g)));
  root.querySelectorAll('[data-piece]').forEach(b=>{const on=D.worn[BYID[b.dataset.piece].s]===b.dataset.piece;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
  root.querySelectorAll('[data-bg]').forEach(b=>{const on=D.bg===b.dataset.bg;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
  const n=Object.keys(D.worn).length;const c=$q('.td-count');if(c)c.textContent=n?`Wearing ${n} piece${n===1?'':'s'}. Tap a piece on the turkey to take it off.`:'Pick a piece to put it on, or drag it onto the turkey.'}
@@ -3781,7 +3792,7 @@ function judge(){const ids=Object.values(D.worn),n=ids.length,place=BG.find(b=>b
 /* ---------- drag and drop ---------- */
 function svgPt(x,y){const sv=$q('.td-svg');const m=sv.getScreenCTM();if(!m)return{x:0,y:0};const p=sv.createSVGPoint();p.x=x;p.y=y;const r=p.matrixTransform(m.inverse());return{x:r.x,y:r.y}}
 function onTurkey(x,y){const p=svgPt(x,y);return p.x>OX-190&&p.x<OX+210&&p.y>OY-280&&p.y<OY+220}
-function ghost(id,x,y){const g=document.createElement('div');g.className='td-ghost';const s=BYID[id].s;g.innerHTML=`<svg viewBox="${THUMB[s]}">${ART[id]}</svg>`;document.body.appendChild(g);g.style.left=x+'px';g.style.top=y+'px';return g}
+function ghost(id,x,y){const g=document.createElement('div');g.className='td-ghost';const s=BYID[id].s;g.innerHTML=thumb(id);document.body.appendChild(g);g.style.left=x+'px';g.style.top=y+'px';return g}
 function startTrayDrag(e,b){if(e.button>0)return;const id=b.dataset.piece;drag={kind:'tray',id,x0:e.clientX,y0:e.clientY,moved:false,g:null};b.setPointerCapture&&b.setPointerCapture(e.pointerId)}
 function startWornDrag(e,g){e.stopPropagation();drag={kind:'worn',slot:g.dataset.slot,id:g.dataset.id,x0:e.clientX,y0:e.clientY,moved:false,g:null};try{$q('.td-svg').setPointerCapture(e.pointerId)}catch(_){}}
 function move(e){if(!drag)return;const dx=e.clientX-drag.x0,dy=e.clientY-drag.y0;if(!drag.moved&&Math.hypot(dx,dy)>10){drag.moved=true;drag.g=ghost(drag.id,e.clientX,e.clientY);if(drag.kind==='worn')$q('.td-sceneWrap').classList.add('peel')}
@@ -3794,7 +3805,7 @@ function drawTray(){const t=$q('.td-tray');if(!t)return;
  t.querySelectorAll('.td-tab').forEach(b=>{b.classList.toggle('on',b.dataset.tab===tab);b.setAttribute('aria-selected',b.dataset.tab===tab)});
  const body=t.querySelector('.td-items');
  if(tab==='bg')body.innerHTML=BG.map(b=>`<button class="td-opt td-bgopt" data-bg="${b.id}" aria-pressed="false"><svg viewBox="0 0 800 600">${bgArt(b.id)}</svg><span>${b.n}</span></button>`).join('');
- else body.innerHTML=P.filter(p=>TABOF[p.s]===tab).map(p=>`<button class="td-opt" data-piece="${p.id}" aria-pressed="false"><svg viewBox="${THUMB[p.s]}">${ART[p.id]}</svg><span>${p.n}</span></button>`).join('');
+ else body.innerHTML=P.filter(p=>TABOF[p.s]===tab).map(p=>`<button class="td-opt" data-piece="${p.id}" aria-pressed="false">${thumb(p.id)}<span>${p.n}</span></button>`).join('');
  body.querySelectorAll('[data-piece]').forEach(b=>{b.addEventListener('pointerdown',e=>startTrayDrag(e,b));b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(b.dataset.piece)}})});
  body.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>setBg(b.dataset.bg));draw()}
 function openDisguise(el){closeDisguise();root=el;load();tab='hat';
