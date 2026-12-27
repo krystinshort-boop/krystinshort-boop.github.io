@@ -3968,6 +3968,14 @@ const CANDY=[{id:'lolli',n:'Lollipop',v:[2,3]},{id:'wrap',n:'Taffy',v:[2,3]},{id
 const KING={id:'king',n:'GIANT chocolate bar',v:[8,8]};
 const FRUIT=[{id:'apple',n:'Apple',v:[-2,-3]},{id:'banana',n:'Banana',v:[-2,-3]},{id:'raisin',n:'Box of raisins',v:[-3,-4]}];
 const CHANCE=[.3,.5,.72,.9];
+/* Elle's art (art/games/trick-or-treat/). Each picture keeps the code drawing hidden underneath and shows it only if the picture fails to load. */
+const GA='art/games/trick-or-treat/',HK=340/1024,HTOP=48,KH=150,KW=KH*.75,KFY=432;
+const DOOR=[[430,635,565,900],[440,520,585,832],[450,547,570,858],[444,561,582,841],[447,576,580,891],[437,561,587,868]];
+const IMG={lolli:'lollipop',wrap:'taffy',corn:'candy-corn',choc:'chocolate-bar',king:'giant-chocolate-bar',apple:'apple',banana:'banana',raisin:'raisins'};
+const KIDIMG={witch:'kid-witch',cat:'kid-cat',astro:'kid-astronaut',hero:'kid-hero'};
+const pic=(src,x,y,w,h,fb='')=>`${fb?`<g class="tr-fb" style="display:none">${fb}</g>`:''}<image href="${GA}${src}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet" onerror="${fb?"this.previousElementSibling.style.display='';":''}this.remove()"/>`;
+const itemPic=(id,cx,cy,sz)=>pic(IMG[id]+'.png',cx-sz/2,cy-sz/2,sz,sz,P.item(id,cx,cy,sz/50));
+const doorBox=h=>{const d=DOOR[h.img-1],x0=HX(h.i)-170;return{x1:x0+d[0]*HK,y1:HTOP+d[1]*HK,x2:x0+d[2]*HK,y2:HTOP+d[3]*HK}};
 const LOOKS=[['#a78bfa','#4c1d95','#7c2d12'],['#fdba74','#7c2d12','#1e3a8a'],['#86efac','#14532d','#7c2d12'],['#93c5fd','#1e3a8a','#b91c1c'],['#fde68a','#9a3412','#166534'],['#f9a8d4','#831843','#1f2937'],['#cbd5e1','#334155','#7c3aed'],['#fca5a5','#7f1d1d','#14532d']];
 const FOLKS=[{skin:'#8d5524',hair:'#111',top:'#db2777',style:'short',glasses:true},{skin:'#ffdbac',hair:'#9ca3af',top:'#166534',style:'bun'},{skin:'#e0ac69',hair:'#3f2a1d',top:'#0ea5e9',style:'long',hat:true},{skin:'#c68642',hair:'#111',top:'#f59e0b',style:'bald'},{skin:'#f1c27d',hair:'#a0522d',top:'#7c3aed',style:'long'},{skin:'#6b3e1c',hair:'#1b1b1b',top:'#dc2626',style:'bun',glasses:true}];
 let root=null,S=null,st='pick',cost='witch',best=0,timers=[],rig=null,lastSig='',busy=false;
@@ -3982,27 +3990,31 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify({best,cost}))}catch(
 function say(t){try{if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t));u.rate=1;u.pitch=1.1;speechSynthesis.speak(u)}}catch(e){}}
 const an=n=>(/^[AEIOU]/i.test(n)?'an ':'a ')+n.toLowerCase().replace('giant','GIANT');
 /* a brand-new street every round: candy/fruit, prizes, point values, looks and clues are all re-rolled */
-function genStreet(){if(rig){const r=rig;rig=null;return r.map((o,i)=>Object.assign(baseHouse(i),o))}
+function genStreet(){if(rig){const r=rig;rig=null;const hs=r.map((o,i)=>Object.assign(baseHouse(i),o));deal(hs);return hs}
  for(let tries=0;tries<200;tries++){const hs=[...Array(N)].map((_,i)=>{const h=baseHouse(i);h.candy=Math.random()<CHANCE[h.pumpkins];const it=h.candy?rnd(CANDY):rnd(FRUIT);h.item=it.id;h.name=it.n;const lo=Math.abs(it.v[0]),hi=Math.abs(it.v[1]);h.val=(h.candy?1:-1)*ri(Math.min(lo,hi),Math.max(lo,hi));return h});
   const f=hs.filter(h=>!h.candy).length;if(f<2||f>5)continue;const sig=hs.map(h=>h.candy?1:0).join('');if(sig===lastSig)continue;
   if(Math.random()<.35){const k=hs.filter(h=>h.candy&&h.pumpkins>=2);if(k.length){const h=rnd(k);h.item='king';h.name=KING.n;h.val=8}}
-  lastSig=sig;return hs}
+  lastSig=sig;deal(hs);return hs}
  return [...Array(N)].map((_,i)=>Object.assign(baseHouse(i),{candy:true,item:'lolli',name:'Lollipop',val:2}))}
+function deal(hs){let a=[],b=[];hs.forEach((h,i)=>{if(!a.length)a=[1,2,3,4,5,6].sort(()=>Math.random()-.5);if(!b.length)b=[1,2,3,4,5,6].sort(()=>Math.random()-.5);let k=a.findIndex(v=>!i||v!==hs[i-1].img);if(k<0)k=0;h.img=a.splice(k,1)[0];h.nb=b.pop()})}
 function baseHouse(i){const L=rnd(LOOKS);return{i,pumpkins:ri(0,3),wall:L[0],roof:L[1],door:L[2],folk:rnd(FOLKS),deco:{lights:Math.random()<.4,bats:Math.random()<.35,ghost:Math.random()<.3,wreath:Math.random()<.5,web:Math.random()<.3},seed:ri(0,2),state:'new'}}
 /* ---------- scene ---------- */
 function lamp(x){return `<g transform="translate(${x} 412)"><path d="M-3 0 V-118" stroke="#1f2937" stroke-width="6"/><path d="M-3 -118 q0 -14 16 -14" stroke="#1f2937" stroke-width="5" fill="none"/><path d="M4 -136 h20 l-4 12 h-12Z" fill="#334155" ${OL}/><circle cx="14" cy="-118" r="26" fill="#fef08a" opacity=".25"/><ellipse cx="14" cy="-122" rx="6" ry="4" fill="#fef9c3"/></g>`}
 function bush(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="-14" r="16" fill="#166534" ${OL}/><circle cx="12" cy="-4" r="18" fill="#15803d" ${OL}/><circle cx="0" cy="-14" r="14" fill="#16a34a" ${OL}/></g>`}
 function mailbox(x,n){return `<g transform="translate(${x} 410)"><path d="M0 0 V-34" stroke="#78350f" stroke-width="6"/><path d="M-14 -34 V-50 Q-14 -60 0 -60 Q14 -60 14 -50 V-34Z" fill="#1f2937" ${OL}/><text x="0" y="-41" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" font-size="13" fill="#fff">${n}</text></g>`}
-function houseG(h){return `<g class="tr-house${h.state==='knocked'?' open':''}" data-h="${h.i}">${P.house(HX(h.i),GY,HS,{wall:h.wall,roof:h.roof,door:h.door,pumpkins:h.pumpkins,deco:h.deco,seed:h.seed})}<g class="tr-porch"></g></g>`}
-function kidG(){return `<g class="tr-kid" style="transform:translateX(${kidX()}px)"><g class="tr-bob">${P.trickKid(0,KY,KS,cost,{full:S&&S.bag.some(b=>b.val>0)})}</g></g>`}
+function houseG(h){const d=doorBox(h),pk=[[d.x1-20,d.y2+3,.62],[d.x2+20,d.y2+3,.62],[d.x1-44,d.y2+26,.7]].slice(0,h.pumpkins).map(([x,y,k],j)=>P.jack(x,y,k,j+h.seed)).join('');
+ return `<g class="tr-house${h.state==='knocked'?' open':''}" data-h="${h.i}">${pic('house-'+h.img+'.png',HX(h.i)-170,HTOP,340,340,P.house(HX(h.i),GY,HS,{wall:h.wall,roof:h.roof,door:h.door,pumpkins:0,deco:h.deco,seed:h.seed}))}<rect class="tr-doorhit" x="${d.x1}" y="${d.y1}" width="${d.x2-d.x1}" height="${d.y2-d.y1}" fill="transparent"/>${pk}<g class="tr-porch"></g></g>`}
+function kidArt(c){return pic(KIDIMG[c]+'.png',-KW/2,KFY-KH,KW,KH,P.trickKid(0,KY,KS,c))}
+function kidG(){return `<g class="tr-kid" style="transform:translateX(${kidX()}px)"><g class="tr-bob">${kidArt(cost)}</g></g>`}
 const kidX=()=>S?(S.i<0?HX(0)-460:S.i>=N?HX(N-1)+260:HX(S.i)-150):HX(0)-150;
 const camX=()=>S?(S.i<0?HX(0)-450-120:S.i>=N?HX(N-1)+410-450:HX(S.i)-450):HX(0)-450;
 function world(){const end=HX(N-1)+410;let s='';
  s+=`<rect x="${HX(0)-900}" y="${GY-6}" width="${end-HX(0)+1700}" height="30" fill="#3f6212"/>`;
  s+='<g>';for(let x=HX(0)-860,k=0;x<end+700;x+=170,k++)s+=P.tree(x+(k%2)*40,GY-2,.75+(k%3)*.12,['#ea580c','#b45309','#9a3412'][k%3]);s+=`</g><rect x="${HX(0)-900}" y="200" width="${end-HX(0)+1700}" height="${GY-198}" fill="#1e1b4b" opacity=".42"/>`;
- S.houses.forEach(h=>{s+=houseG(h)});
  S.houses.forEach(h=>{const x=HX(h.i);s+=`<path d="M${x-30} ${GY+21} H${x+30} L${x+36} 412 H${x-36}Z" fill="#d6d3d1" ${OL}/>${mailbox(x-118,h.i+1)}${bush(x+150,GY+18,.9)}${h.i<N-1?lamp(x+GAP/2):''}`});
  s+=`<path d="M${HX(0)-900} 410 H${end+800} V440 H${HX(0)-900}Z" fill="#a8a29e" ${OL}/>${[...Array(Math.ceil((end-HX(0)+1700)/60))].map((_,k)=>`<path d="M${HX(0)-900+k*60} 410 v30" stroke="#78716c" stroke-width="2"/>`).join('')}<path d="M${HX(0)-900} 440 H${end+800} V${H} H${HX(0)-900}Z" fill="#475569"/>${[...Array(Math.ceil((end-HX(0)+1700)/150))].map((_,k)=>`<path d="M${HX(0)-880+k*150} 472 h70" stroke="#fde047" stroke-width="5"/>`).join('')}`;
+ for(let x=HX(0)-900;x<end+800;x+=800)s+=`<image href="${GA}street.jpg" x="${x}" y="0" width="801" height="${H}" preserveAspectRatio="none" onerror="this.remove()"/>`;
+ S.houses.forEach(h=>{s+=houseG(h)});
  s+=`<g transform="translate(${end} 410)"><path d="M0 0 V-120" stroke="#78350f" stroke-width="8"/><rect x="-86" y="-160" width="172" height="58" rx="10" fill="#f97316" ${OL}/><text x="0" y="-136" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" font-size="18" fill="#fff" stroke="${INK}" stroke-width="4" paint-order="stroke">END OF</text><text x="0" y="-114" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" font-size="18" fill="#fff" stroke="${INK}" stroke-width="4" paint-order="stroke">THE STREET</text>${P.jack(-60,0,.9,1)}${P.jack(60,0,.8,0)}</g>`;
  return s}
 function drawScene(){const sv=$q('.tr-svg');if(!sv)return;
@@ -4018,31 +4030,32 @@ function moveTo(k){S.i=k;st='walk';busy=true;ctl();const w=$q('.tr-world'),kd=$q
 function knock(){if(st!=='decide'||busy)return;const h=S.houses[S.i];h.state='knocked';st='reveal';busy=true;ctl();
  const g=root.querySelector(`.tr-house[data-h="${h.i}"]`);if(g)g.classList.add('open');
  const x=HX(h.i),porch=g&&g.querySelector('.tr-porch');
- const dish=h.candy?`<g transform="translate(${x} ${GY-30*HS})"><path d="M-26 0 Q-24 18 0 20 Q24 18 26 0Z" fill="#0ea5e9" ${OL}/>${P.item('wrap',-12,-4,.4)}${P.item('lolli',8,-10,.4)}</g>`:`<g transform="translate(${x} ${GY-30*HS})"><path d="M-26 0 Q-24 18 0 20 Q24 18 26 0Z" fill="#a16207" ${OL}/><path d="M-26 0 Q0 -16 26 0" stroke="#78350f" stroke-width="3" fill="none"/>${P.item('apple',-10,-6,.4)}${P.item('banana',10,-4,.38)}</g>`;
- if(porch)porch.innerHTML=P.adult(x,GY,HS,h.folk)+dish;
+ const d=doorBox(h),dw=d.x2-d.x1,dh=d.y2-d.y1,cx=(d.x1+d.x2)/2,ow=dw*1.32,oh=dh*1.1,nw=dw*1.06,nh=nw*1.5,ny=d.y2-nh;
+ const two=h.candy?[h.item==='king'?'choc':h.item,h.item==='lolli'?'wrap':'lolli']:[h.item,h.item==='apple'?'banana':'apple'];
+ if(porch)porch.innerHTML=pic('doorway.png',cx-ow/2,d.y2-oh,ow,oh)+pic('neighbor-'+h.nb+'.png',cx-nw/2,ny,nw,nh,P.adult(x,GY,HS,h.folk))+itemPic(two[0],cx-7,ny+nh*.79,15)+itemPic(two[1],cx+7,ny+nh*.78,15);
  S.score+=h.val;S.bag.push({id:h.item,n:h.name,val:h.val});
  const good=h.val>0,king=h.item==='king';
  const line=king?`WOW! A GIANT chocolate bar! Plus 8 points!`:good?`${rnd(['Happy Halloween!','Great costume!','Treat time!','Here you go!'])} You got ${an(h.name)}. Plus ${h.val} points!`:`Oops, ${an(h.name)}. Healthy, but it\u2019s not candy! Minus ${-h.val} points.`;
- const fx=$q('.tr-fx');const pop=`<g class="tr-pop"><g transform="translate(${x} ${GY-150})"><circle r="46" fill="${good?'#fef9c3':'#fee2e2'}" stroke="${good?'#ca8a04':'#b91c1c'}" stroke-width="5"/>${P.item(h.item,0,0,king?.95:1.15)}</g><text x="${x+52}" y="${GY-170}" font-family="Nunito,Verdana,serif" font-weight="900" font-size="34" fill="${good?'#facc15':'#fca5a5'}" stroke="${INK}" stroke-width="6" paint-order="stroke">${good?'+':'\u2212'}${Math.abs(h.val)}</text></g>`;
+ const fx=$q('.tr-fx');const pop=`<g class="tr-pop"><g transform="translate(${x} ${GY-150})"><circle r="46" fill="${good?'#fef9c3':'#fee2e2'}" stroke="${good?'#ca8a04':'#b91c1c'}" stroke-width="5"/>${itemPic(h.item,0,0,78)}</g><text x="${x+52}" y="${GY-170}" font-family="Nunito,Verdana,serif" font-weight="900" font-size="34" fill="${good?'#facc15':'#fca5a5'}" stroke="${INK}" stroke-width="6" paint-order="stroke">${good?'+':'\u2212'}${Math.abs(h.val)}</text></g>`;
  if(fx)fx.insertAdjacentHTML('beforeend',pop);
  msg(line);say(line);hud();
- const fly=()=>{const pg=fx&&fx.lastElementChild;if(!pg)return;const dx=(kidX()+40*KS)-x,dy=(KY+60*KS)-(GY-150);
+ const fly=()=>{const pg=fx&&fx.lastElementChild;if(!pg)return;const dx=(kidX()+8)-x,dy=(KFY-50)-(GY-150);
   if(!RM()&&pg.animate){pg.animate([{transform:'translate(0px,0px)',opacity:1},{transform:`translate(${dx}px,${dy}px)`,opacity:0}],{duration:600,easing:'ease-in',fill:'forwards'})}else pg.style.opacity=0;
-  later(()=>{pg.remove();const b=$q('.tr-bob');if(b&&good)b.innerHTML=P.trickKid(0,KY,KS,cost,{full:true})},620)};
+  later(()=>{pg.remove()},620)};
  later(fly,RM()?500:1100);later(()=>{busy=false;ctl()},RM()?300:700)}
 function skip(){if(st!=='decide'||busy)return;S.houses[S.i].state='skipped';msg(`You skipped house ${S.i+1}. On to the next one!`);moveTo(S.i+1)}
 function next(){if(st!=='reveal'||busy)return;moveTo(S.i+1)}
 /* ---------- screens ---------- */
 function msg(t){const m=$q('.tr-msg');if(m)m.textContent=t}
 function hud(){const h=$q('.tr-hud');if(!h||!S)return;const n=Math.min(S.i+1,N);
- h.innerHTML=`<span class="tr-chip">\ud83c\udfe0 House <b>${S.i<0?0:n}</b> of ${N}</span><span class="tr-chip tr-score">\ud83c\udf83 Treat bag: <b>${S.score}</b> point${Math.abs(S.score)===1?'':'s'}</span><span class="tr-bag" aria-label="In your bag: ${S.bag.map(b=>b.n).join(', ')||'nothing yet'}">${S.bag.map(b=>`<svg viewBox="-45 -45 90 90" class="${b.val>0?'':'tr-meh'}">${P.item(b.id,0,0,b.id==='king'?.8:1)}</svg>`).join('')}</span>`}
+ h.innerHTML=`<span class="tr-chip">\ud83c\udfe0 House <b>${S.i<0?0:n}</b> of ${N}</span><span class="tr-chip tr-score">\ud83c\udf83 Treat bag: <b>${S.score}</b> point${Math.abs(S.score)===1?'':'s'}</span><span class="tr-bag" aria-label="In your bag: ${S.bag.map(b=>b.n).join(', ')||'nothing yet'}">${S.bag.map(b=>`<svg viewBox="-45 -45 90 90" class="${b.val>0?'':'tr-meh'}">${itemPic(b.id,0,0,78)}</svg>`).join('')}</span>`}
 function ctl(){const c=$q('.tr-ctl');if(!c)return;
  if(st==='decide')c.innerHTML=`<button class="tr-btn tr-knock" id="trKnock">\ud83d\udeaa Knock</button><button class="tr-btn tr-skip" id="trSkip">Skip \u27a1</button>`;
  else if(st==='reveal')c.innerHTML=`<button class="tr-btn tr-next" id="trNext" ${busy?'disabled':''}>${S.i===N-1?'Finish the street \ud83c\udfc1':'Keep walking \u27a1'}</button>`;
  else c.innerHTML=`<button class="tr-btn" disabled>\ud83d\udeb6 Walking\u2026</button>`;
  const k=$q('#trKnock'),s=$q('#trSkip'),n=$q('#trNext');if(k)k.onclick=knock;if(s)s.onclick=skip;if(n)n.onclick=next;hud()}
 function picker(){st='pick';S=null;const el=$q('.tr-play');
- el.innerHTML=`<div class="tr-pick"><h4>Pick your trick-or-treater</h4><div class="tr-costs">${Object.entries(P.COST).map(([k,c])=>`<button class="tr-cost${k===cost?' on':''}" data-c="${k}" aria-pressed="${k===cost}"><svg viewBox="-70 -160 140 300">${P.trickKid(0,0,1,k)}</svg><span>${c.name}</span></button>`).join('')}</div>
+ el.innerHTML=`<div class="tr-pick"><h4>Pick your trick-or-treater</h4><div class="tr-costs">${Object.entries(P.COST).map(([k,c])=>`<button class="tr-cost${k===cost?' on':''}" data-c="${k}" aria-pressed="${k===cost}"><svg viewBox="${-KW*.62} ${KFY-KH-4} ${KW*1.24} ${KH+8}">${kidArt(k)}</svg><span>${c.name}</span></button>`).join('')}</div>
  <p class="tr-rule">\ud83c\udf6c Candy adds points. \ud83c\udf4e Fruit takes points away. <b>Clue:</b> houses with more jack-o\u2019-lanterns usually give candy\u2026 usually!</p>${best?`<p class="tr-best">\u2b50 Your best score: ${best}</p>`:''}<button class="tr-btn tr-start" id="trStart">\ud83c\udf83 Start trick-or-treating</button></div>`;
  el.querySelectorAll('.tr-cost').forEach(b=>b.onclick=()=>{cost=b.dataset.c;save();el.querySelectorAll('.tr-cost').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)})});
  el.querySelector('#trStart').onclick=()=>start()}
@@ -4056,7 +4069,7 @@ function finish(){st='done';ctl();const c=$q('.tr-ctl');if(c)c.innerHTML='';
  const f=max?S.score/max:0;const head=f>=.9?'Candy champion!':f>=.6?'Sweet route!':S.score>0?'Nice trick-or-treating!':'What a wild night!';
  const r=$q('.tr-result');r.hidden=false;
  r.innerHTML=`<h4>\ud83c\udf83 ${head}</h4><p class="tr-big">Your treat bag: <b>${S.score}</b> point${Math.abs(S.score)===1?'':'s'}</p>
- <ul class="tr-list">${Object.values(grp).map(g=>`<li><svg viewBox="-45 -45 90 90">${P.item(g.id,0,0,g.id==='king'?.8:1)}</svg><span>${g.n}${g.c>1?` \u00d7 ${g.c}`:''}</span><b class="${g.p>0?'tr-plus':'tr-minus'}">${g.p>0?'+':'\u2212'}${Math.abs(g.p)}</b></li>`).join('')||'<li><span>Your bag is empty! Try knocking on a few doors next time.</span></li>'}</ul>
+ <ul class="tr-list">${Object.values(grp).map(g=>`<li><svg viewBox="-45 -45 90 90">${itemPic(g.id,0,0,80)}</svg><span>${g.n}${g.c>1?` \u00d7 ${g.c}`:''}</span><b class="${g.p>0?'tr-plus':'tr-minus'}">${g.p>0?'+':'\u2212'}${Math.abs(g.p)}</b></li>`).join('')||'<li><span>Your bag is empty! Try knocking on a few doors next time.</span></li>'}</ul>
  ${sk.length?`<p>You skipped ${sk.length} house${sk.length>1?'s':''}: ${skF.length?`${skF.length} had fruit${skF.length?' (nice dodge!)':''}`:''}${skF.length&&skC.length?' and ':''}${skC.length?`${skC.length} had candy`:''}.</p>`:'<p>You knocked on every door on the street!</p>'}
  <p>Best possible score on this street: <b>${max}</b>.${pb?' \u2b50 New personal best!':` Your best ever: ${best}.`}</p>
  <div class="tr-acts"><button class="tr-btn tr-start" id="trAgain">\ud83d\udd04 Play again (new street)</button><button class="btn" id="trCost">\ud83c\udfad Change costume</button></div>`;
