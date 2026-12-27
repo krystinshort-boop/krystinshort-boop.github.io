@@ -3533,14 +3533,15 @@ const FROST={pink:{name:'Pink',c:'#f472b6'},red:{name:'Cherry red',c:'#e11d48'},
 const TOPS={sprinkles:'Sprinkles',hearts:'Candy hearts',drizzle:'Chocolate drizzle',topper:'Heart topper',cherry:'Cherry'};
 const TOPORDER=['drizzle','sprinkles','hearts','topper','cherry'];
 const PEOPLE=[
- {n:'Maya',skin:'#8d5524',hair:'#1b1b1b',st:'puffs',shirt:'#f97316'},{n:'Jamal',skin:'#6b3e1c',hair:'#111',st:'short',shirt:'#2563eb'},
- {n:'Sofia',skin:'#e0ac69',hair:'#2a1a10',st:'long',shirt:'#a855f7'},{n:'Ben',skin:'#ffdbac',hair:'#d9a441',st:'short',shirt:'#16a34a'},
- {n:'Priya',skin:'#c68642',hair:'#111',st:'pony',shirt:'#e11d48'},{n:'Carlos',skin:'#e0ac69',hair:'#1b1b1b',st:'curly',shirt:'#0891b2'},
- {n:'Grace',skin:'#ffdbac',hair:'#a0522d',st:'long',shirt:'#facc15'},{n:'Malik',skin:'#8d5524',hair:'#111',st:'curly',shirt:'#7c3aed'},
- {n:'Hana',skin:'#f1c27d',hair:'#111',st:'bun',shirt:'#f472b6'},{n:'Mr. Patel',skin:'#c68642',hair:'#555',st:'short',shirt:'#334155',adult:1},
- {n:'Mrs. Lopez',skin:'#e0ac69',hair:'#3b2414',st:'bun',shirt:'#be123c',adult:1},{n:'Grandpa Joe',skin:'#ffdbac',hair:'#ddd',st:'short',shirt:'#65a30d',adult:1},
- {n:'Ms. Kim',skin:'#f1c27d',hair:'#1b1b1b',st:'long',shirt:'#0d9488',adult:1},{n:'Zoe',skin:'#ffdbac',hair:'#3b2414',st:'pony',shirt:'#ec4899'},
- {n:'Mr. Brooks',skin:'#6b3e1c',hair:'#1b1b1b',st:'short',shirt:'#ca8a04',adult:1},{n:'Lily',skin:'#c68642',hair:'#2a1a10',st:'puffs',shirt:'#22c55e'}];
+ {n:'Maya',img:1,skin:'#8d5524',hair:'#1b1b1b',st:'puffs',shirt:'#f9a8d4'},{n:'Carlos',img:2,skin:'#c68642',hair:'#3b2414',st:'curly',shirt:'#1e40af'},
+ {n:'Hana',img:3,skin:'#f1c27d',hair:'#111',st:'long',shirt:'#facc15'},{n:'Mrs. Miller',img:4,skin:'#ffdbac',hair:'#8b5a2b',st:'curly',shirt:'#a78bfa',adult:1},
+ {n:'Mr. Brooks',img:5,skin:'#6b3e1c',hair:'#1b1b1b',st:'short',shirt:'#4d7c0f',adult:1},{n:'Mrs. Patel',img:6,skin:'#c68642',hair:'#9ca3af',st:'bun',shirt:'#0f766e',adult:1}];
+/* Elle's art (art/games/bakery/). Every layer hides its code drawing underneath and shows it only if the picture fails to load. */
+const GB='art/games/bakery/',BK=.3;
+const bfb=(src,x,y,w,h,alt)=>`<g style="display:none">${alt}</g><image href="${GB}${src}" x="${x}" y="${y}" width="${w}" height="${h}" onerror="this.previousElementSibling.style.display='';this.remove()"/>`;
+const layer=(src,alt)=>bfb(src,-256*BK,-486*BK,512*BK,512*BK,alt);
+const CAKEF={vanilla:'cake-vanilla',chocolate:'cake-chocolate',strawberry:'cake-strawberry',redvelvet:'cake-red-velvet'},TOPF={drizzle:'top-drizzle',sprinkles:'top-sprinkles',hearts:'top-hearts',topper:'top-heart-topper',cherry:'top-cherry'};
+const MOODF={joy:'happy',happy:'happy',think:'thinking',worried:'worried'};
 const SEATX=[150,400,650],ROUND=10,W=800,H=380,CT=268;
 let root=null,timer=0,last=0,running=false,paused=false,seats=[null,null,null],sel=-1,spawned=0,served=0,left=0,coins=0,streak=0,bestStreak=0,nextArrive=0,cur=null,used=[],ended=false,msgT=0;
 const $q=s=>root&&root.querySelector(s);
@@ -3553,22 +3554,21 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 const hp=(x,y,s,c)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 8 C-4 2 -14 -2 -14 -10 C-14 -17 -8 -20 -4 -20 C-1 -20 0 -18 0 -16 C0 -18 1 -20 4 -20 C8 -20 14 -17 14 -10 C14 -2 4 2 0 8Z" fill="${c}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;
 function cupcake(o,x=0,y=0,s=1){
  const ck=CAKE[o.cake],fr=FROST[o.frost],t=o.tops||[];let g='';
- if(ck){g+=`<ellipse cx="0" cy="4" rx="44" ry="7" fill="#3b2a18" opacity=".18"/><path d="M-38 0 L-46 -50 L46 -50 L38 0Z" fill="${ck.wrap}" ${OL}/>`+[-30,-18,-6,6,18,30].map(v=>`<path d="M${v} -2 L${(v*1.2).toFixed(1)} -48" stroke="#000" stroke-opacity=".16" stroke-width="2.4"/>`).join('')+`<path d="M-46 -50 L38 0 L30 0Z" fill="#000" opacity=".06"/><path d="M-44 -46 L-36 -4" stroke="#fff" stroke-width="4" opacity=".35" stroke-linecap="round"/><path d="M-48 -50 Q-50 -66 0 -68 Q50 -66 48 -50Z" fill="${ck.cake}" ${OL}/>`}
+ if(ck){g+=layer(CAKEF[o.cake]+'.png',`<ellipse cx="0" cy="4" rx="44" ry="7" fill="#3b2a18" opacity=".18"/><path d="M-38 0 L-46 -50 L46 -50 L38 0Z" fill="${ck.wrap}" ${OL}/>`+[-30,-18,-6,6,18,30].map(v=>`<path d="M${v} -2 L${(v*1.2).toFixed(1)} -48" stroke="#000" stroke-opacity=".16" stroke-width="2.4"/>`).join('')+`<path d="M-46 -50 L38 0 L30 0Z" fill="#000" opacity=".06"/><path d="M-44 -46 L-36 -4" stroke="#fff" stroke-width="4" opacity=".35" stroke-linecap="round"/><path d="M-48 -50 Q-50 -66 0 -68 Q50 -66 48 -50Z" fill="${ck.cake}" ${OL}/>`)}
  else g+=`<path d="M-38 0 L-46 -50 L46 -50 L38 0Z" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="7 6"/>`;
- if(fr){const c=fr.c;
-  g+=`<path d="M-54 -52 Q-62 -70 -44 -76 Q-50 -96 -26 -98 Q-24 -118 0 -118 Q24 -118 26 -98 Q50 -96 44 -76 Q62 -70 54 -52 Q30 -44 0 -46 Q-30 -44 -54 -52Z" fill="${c}" ${OL}/>`
+ if(fr){const c=fr.c;let f=`<path d="M-54 -52 Q-62 -70 -44 -76 Q-50 -96 -26 -98 Q-24 -118 0 -118 Q24 -118 26 -98 Q50 -96 44 -76 Q62 -70 54 -52 Q30 -44 0 -46 Q-30 -44 -54 -52Z" fill="${c}" ${OL}/>`
    +`<path d="M-44 -76 Q0 -64 44 -76 M-26 -98 Q0 -88 26 -98" stroke="#000" stroke-opacity=".14" stroke-width="3" fill="none"/>`
    +`<path d="M0 -118 Q6 -130 -2 -138 Q10 -132 8 -118Z" fill="${c}" ${OL}/>`
    +`<path d="M-40 -64 Q-30 -72 -18 -70 M-22 -88 Q-14 -96 -4 -96 M-10 -110 Q-4 -116 4 -114" stroke="#fff" stroke-width="4" fill="none" opacity=".55" stroke-linecap="round"/>`;
-  if(fr.fleck)g+=[[-30,-62],[-10,-58],[16,-64],[34,-60],[-18,-84],[8,-80],[24,-90],[-6,-104]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="2.4" fill="${fr.fleck}"/>`).join('')}
+  if(fr.fleck)f+=[[-30,-62],[-10,-58],[16,-64],[34,-60],[-18,-84],[8,-80],[24,-90],[-6,-104]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="2.4" fill="${fr.fleck}"/>`).join('');g+=layer('frost-'+o.frost+'.png',f)}
  if(fr){
-  if(t.includes('drizzle'))g+=`<path d="M-50 -58 Q-36 -50 -26 -66 Q-14 -80 0 -62 Q14 -48 24 -70 Q36 -86 50 -60" stroke="#4a2511" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-26 -66 v12 M24 -70 v14 M0 -62 v8" stroke="#4a2511" stroke-width="5" stroke-linecap="round"/>`;
-  if(t.includes('sprinkles'))g+=[[-36,-60,20],[-20,-70,80],[-4,-58,140],[14,-68,30],[30,-60,110],[40,-72,60],[-28,-86,150],[-10,-92,40],[10,-88,100],[24,-94,10],[-4,-106,70],[8,-110,130]].map(([a,b,r],i)=>`<rect x="${a-5}" y="${b-1.8}" width="10" height="3.6" rx="1.8" fill="${['#ef4444','#facc15','#3b82f6','#22c55e','#fff','#a855f7'][i%6]}" transform="rotate(${r} ${a} ${b})"/>`).join('');
-  if(t.includes('hearts'))g+=hp(-28,-62,.62,'#fde68a')+hp(26,-66,.62,'#bbf7d0')+hp(-2,-90,.62,'#ddd6fe');
-  if(t.includes('topper'))g+=`<path d="M-14 -104 L-26 -152" stroke="#e2e8f0" stroke-width="4"/><path d="M-14 -104 L-26 -152" stroke="${INK}" stroke-width="1.4" fill="none"/>`+hp(-27,-152,1.25,'#e11d48')+`<path d="M-35 -164 q3 -5 8 -5" stroke="#fff" stroke-width="2.4" fill="none" opacity=".8"/>`;
-  if(t.includes('cherry'))g+=`<path d="M4 -132 Q8 -148 20 -154" stroke="#15803d" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="4" cy="-126" r="11" fill="#dc2626" ${OL}/><circle cx="0" cy="-130" r="3.2" fill="#fff" opacity=".8"/>`}
+  if(t.includes('drizzle'))g+=layer(TOPF.drizzle+'.png',`<path d="M-50 -58 Q-36 -50 -26 -66 Q-14 -80 0 -62 Q14 -48 24 -70 Q36 -86 50 -60" stroke="#4a2511" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-26 -66 v12 M24 -70 v14 M0 -62 v8" stroke="#4a2511" stroke-width="5" stroke-linecap="round"/>`);
+  if(t.includes('sprinkles'))g+=layer(TOPF.sprinkles+'.png',[[-36,-60,20],[-20,-70,80],[-4,-58,140],[14,-68,30],[30,-60,110],[40,-72,60],[-28,-86,150],[-10,-92,40],[10,-88,100],[24,-94,10],[-4,-106,70],[8,-110,130]].map(([a,b,r],i)=>`<rect x="${a-5}" y="${b-1.8}" width="10" height="3.6" rx="1.8" fill="${['#ef4444','#facc15','#3b82f6','#22c55e','#fff','#a855f7'][i%6]}" transform="rotate(${r} ${a} ${b})"/>`).join(''));
+  if(t.includes('hearts'))g+=layer(TOPF.hearts+'.png',hp(-28,-62,.62,'#fde68a')+hp(26,-66,.62,'#bbf7d0')+hp(-2,-90,.62,'#ddd6fe'));
+  if(t.includes('topper'))g+=layer(TOPF.topper+'.png',`<path d="M-14 -104 L-26 -152" stroke="#e2e8f0" stroke-width="4"/><path d="M-14 -104 L-26 -152" stroke="${INK}" stroke-width="1.4" fill="none"/>`+hp(-27,-152,1.25,'#e11d48')+`<path d="M-35 -164 q3 -5 8 -5" stroke="#fff" stroke-width="2.4" fill="none" opacity=".8"/>`);
+  if(t.includes('cherry'))g+=layer(TOPF.cherry+'.png',`<path d="M4 -132 Q8 -148 20 -154" stroke="#15803d" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="4" cy="-126" r="11" fill="#dc2626" ${OL}/><circle cx="0" cy="-130" r="3.2" fill="#fff" opacity=".8"/>`)}
  return `<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`}
-function cupSVG(o,label,size=1){return `<svg viewBox="-70 -186 140 196" class="vb-cup" role="img" aria-label="${label||describe(o)}">${cupcake(o,0,0,size)}</svg>`}
+function cupSVG(o,label,size=1){return `<svg viewBox="-80 -156 160 164" class="vb-cup" role="img" aria-label="${label||describe(o)}">${cupcake(o,0,0,size)}</svg>`}
 function describe(o){const p=[];if(o.cake)p.push(CAKE[o.cake].name+' cake');if(o.frost)p.push(FROST[o.frost].name.toLowerCase()+' frosting');const t=TOPORDER.filter(k=>(o.tops||[]).includes(k)).map(k=>TOPS[k].toLowerCase());if(t.length)p.push(t.length>1?t.slice(0,-1).join(', ')+' and '+t[t.length-1]:t[0]);return p.join(', ')||'an empty cupcake liner'}
 /* ---------- customers ---------- */
 function hair(p){const h=p.hair;switch(p.st){
@@ -3583,7 +3583,8 @@ function face(mood){
  const brows=mood==='worried'?`<path d="M-18 -110 l10 -3 M18 -110 l-10 -3" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>`:`<path d="M-18 -111 q6 -4 12 -1 M6 -112 q6 -3 12 1" stroke="${INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
  const mouth=mood==='joy'?`<path d="M-11 -82 Q0 -70 11 -82Z" fill="#9f1239" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/><path d="M-6 -76 q6 3 12 0" stroke="#fda4af" stroke-width="2.4" fill="none"/>`:mood==='worried'?`<path d="M-8 -78 q8 -5 16 0" stroke="${INK}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`:mood==='think'?`<path d="M-7 -79 h12" stroke="${INK}" stroke-width="2.8" stroke-linecap="round"/>`:`<path d="M-9 -81 q9 7 18 0" stroke="${INK}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`;
  return eyes+brows+`<path d="M-1 -94 q4 6 -1 9" stroke="#000" stroke-opacity=".35" stroke-width="2.2" fill="none" stroke-linecap="round"/>`+mouth+`<circle cx="-20" cy="-86" r="5" fill="#fb7185" opacity=".35"/><circle cx="20" cy="-86" r="5" fill="#fb7185" opacity=".35"/>`}
-function person(p,mood){const s=p.skin,hr=hair(p),sc=p.adult?1.12:.96;
+function person(p,mood){return `<g class="vb-pp">${bfb(`customer-${p.img}-${MOODF[mood]||'happy'}.png`,-72,-186,144,192,person0(p,mood))}</g>`}
+function person0(p,mood){const s=p.skin,hr=hair(p),sc=p.adult?1.12:.96;
  return `<g transform="scale(${sc})" class="vb-pp">${hr.back}<path d="M-56 2 Q-60 -44 -24 -54 Q0 -60 24 -54 Q60 -44 56 2Z" fill="${p.shirt}" ${OL}/><path d="M28 -52 Q56 -42 56 2 L36 2 Q40 -30 28 -52Z" fill="#000" opacity=".14"/><path d="M-14 -56 Q0 -44 14 -56" fill="none" stroke="${INK}" stroke-width="2.4"/>${p.adult?`<path d="M-14 -55 L0 -36 L14 -55" fill="#fff" opacity=".9" ${OL}/>`:''}<path d="M-9 -70 h18 v16 q-9 6 -18 0Z" fill="${s}" ${OL}/><path d="M-9 -64 q9 6 18 0" stroke="#000" stroke-opacity=".15" stroke-width="5"/><ellipse cx="-31" cy="-96" rx="6" ry="8" fill="${s}" ${OL}/><ellipse cx="31" cy="-96" rx="6" ry="8" fill="${s}" ${OL}/><path d="M-30 -96 Q-32 -132 0 -132 Q32 -132 30 -96 Q28 -66 0 -64 Q-28 -66 -30 -96Z" fill="${s}" ${OL}/><path d="M14 -128 Q30 -116 28 -92 Q26 -74 10 -68 Q24 -88 14 -128Z" fill="#000" opacity=".08"/>${hr.front}${p.n.startsWith('Grandpa')?`<path d="M-16 -96 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 M2 -96 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 M-2 -97 h4" stroke="${INK}" stroke-width="2.2" fill="none"/>`:''}${face(mood)}<ellipse cx="-34" cy="0" rx="13" ry="8" fill="${s}" ${OL}/><ellipse cx="34" cy="0" rx="13" ry="8" fill="${s}" ${OL}/></g>`}
 /* ---------- scene ---------- */
 function bgArt(){return bgArt0()+`<image href="art/b-val/game/bakery-bg.jpg" width="${W}" height="${H}" preserveAspectRatio="xMidYMin slice" onerror="this.remove()"/><rect x="290" y="34" width="220" height="40" rx="10" fill="#be123c" ${OL}/><text x="400" y="62" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" font-size="22" fill="#fff">Sweetheart Bakery</text>`}
@@ -3596,7 +3597,7 @@ function bgArt0(){
  return s}
 function counterArt(){return `<rect x="0" y="${CT}" width="${W}" height="${H-CT}" fill="#be185d" ${OL}/><rect x="-4" y="${CT-12}" width="${W+8}" height="18" rx="5" fill="#fdf2f8" ${OL}/>`+[...Array(9)].map((_,i)=>hp(50+i*88,CT+70,1.1,'#fda4af')).join('')+`<path d="M0 ${CT+30} H${W}" stroke="#9d174d" stroke-width="3" opacity=".6"/>`}
 function ticket(c,i){const L=i===2,x=L?SEATX[i]-146:SEATX[i]+44,y=78,o=c.order;
- return `<g class="vb-tk${sel===i?' on':''}" data-seat="${i}" transform="translate(${x} ${y})"><path d="${L?'M96 96 L120 120 L84 98Z':'M-4 96 L-22 120 L14 98Z'}" fill="#fff" ${OL}/><rect x="-6" y="0" width="104" height="104" rx="12" fill="#fff" ${OL} ${sel===i?'stroke-width="5" stroke="#7c3aed"':''}/>${cupcake(o,46,98,.47)}<g transform="translate(-4 112)">${[0,1,2,3,4].map(k=>`<g class="vb-ph" data-k="${k}">${hp(10+k*20,6,.55,'#e11d48')}</g>`).join('')}</g></g>`}
+ return `<g class="vb-tk${sel===i?' on':''}" data-seat="${i}" transform="translate(${x} ${y})"><path d="${L?'M96 96 L120 120 L84 98Z':'M-4 96 L-22 120 L14 98Z'}" fill="#fff" ${OL}/><rect x="-6" y="0" width="104" height="104" rx="12" fill="#fff" ${OL} ${sel===i?'stroke-width="5" stroke="#7c3aed"':''}/>${cupcake(o,46,98,.6)}<g transform="translate(-4 112)">${[0,1,2,3,4].map(k=>`<g class="vb-ph" data-k="${k}">${hp(10+k*20,6,.55,'#e11d48')}</g>`).join('')}</g></g>`}
 function seatArt(c,i){if(!c)return '';const x=SEATX[i];const mood=c.mood||(c.pat<.3?'worried':'happy');
  return `<g class="vb-seat${c.state==='in'?' arrive':''}${c.state==='out'?' leave':''}" data-seat="${i}" style="cursor:pointer"><g transform="translate(${x} ${CT-6})">${sel===i?`<ellipse cx="0" cy="-60" rx="72" ry="92" fill="#fff" opacity=".55"/>`:''}${person(c.p,mood)}</g>${c.state!=='out'?ticket(c,i):''}${c.float?`<text x="${x}" y="120" text-anchor="middle" class="vb-float" font-family="Nunito,Verdana,serif" font-weight="900" font-size="34" fill="#be123c" stroke="#fff" stroke-width="6" paint-order="stroke">+${c.float}</text>`:''}</g>`}
 function drawScene(){const sv=$q('.vb-svg');if(!sv)return;
