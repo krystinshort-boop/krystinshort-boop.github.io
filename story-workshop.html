@@ -156,6 +156,30 @@ button.bsk:hover svg,.bsk:focus-visible svg{transform:translateY(-4px)}
 .chip i{font-style:normal;color:#8a83a8;font-size:11px}
 .chip.on{background:#ffd21f;transform:scale(1.12)}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.fl-intro{margin:4px 0 10px;color:var(--soft);font-weight:700}
+.fl-area{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:14px;align-items:start}
+.fl-wrap{position:relative;border:5px solid #1d3a8a;border-radius:16px;overflow:hidden;background:#bfe3ff}
+.fl-svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.fl-p{cursor:grab}.fl-p.off{opacity:.35}.fl-sign{cursor:pointer}
+.fl-spin{animation:flSpin 2.4s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes flSpin{to{transform:rotate(360deg)}}
+.fl-wrap.parade .fl-wheel{animation:flSpin .9s linear infinite;transform-box:fill-box;transform-origin:center}.fl-wrap.parade .fl-spin{animation-duration:.6s}
+.fl-cheer{animation:flCheer .7s ease-in-out infinite alternate}@keyframes flCheer{to{transform:translateY(-6px)}}
+.fl-confetti rect{animation:flFall 4s linear infinite;transform-box:fill-box}@keyframes flFall{from{transform:translateY(0) rotate(0)}to{transform:translateY(640px) rotate(540deg)}}
+.fl-wrap.still .fl-cheer,.fl-wrap.still .fl-confetti rect,.fl-wrap.still .fl-wheel,.fl-wrap.still .fl-spin{animation:none}.fl-wrap.still .fl-confetti rect{transform:translateY(260px)}
+.fl-status{margin:8px 0 2px;color:var(--soft);font-weight:700}.fl-msg{min-height:1.5em;margin:2px 0 8px;font:800 19px Nunito,Verdana,serif;color:#1d3a8a}
+.fl-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fffbeb;color:#24203d;border:3px solid #f59e0b;border-radius:14px;padding:8px 10px;margin-bottom:10px}.fl-tools b{font:900 17px Nunito,Verdana,serif}.fl-tools .btn{min-height:50px}
+.fl-bar,.fl-after{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}.fl-bar .btn,.fl-after .btn{min-height:56px}
+.fl-go{font:900 22px Nunito,Verdana,serif;min-height:64px;padding:6px 26px;border-radius:999px;border:4px solid #1e293b;background:linear-gradient(#ef4444,#b91c1c);color:#fff;box-shadow:0 5px 0 #7f1d1d;cursor:pointer}.fl-go:active{transform:translateY(3px);box-shadow:0 2px 0 #7f1d1d}.fl-go[disabled]{opacity:.5}
+.fl-confirm{margin-top:8px;background:#fff4f4;color:#24203d;border:3px solid #b91c1c;border-radius:12px;padding:10px 12px}.fl-confirm p{margin:0 0 8px;font:800 17px Nunito,Verdana,serif}.fl-confirm .btn{margin:0 6px 6px 0;min-height:52px}.btn.fl-red{background:#dc2626;color:#fff}
+.fl-tray{border:4px solid #1d3a8a;border-radius:16px;background:var(--card);padding:10px}
+.fl-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+.fl-tab{min-height:50px;border-radius:12px;border:3px solid var(--ink);background:var(--card);color:var(--ink);font:900 15px Nunito,Verdana,serif;cursor:pointer}.fl-tab.on{background:#1d3a8a;color:#fff}.fl-tab[disabled],.fl-opt[disabled],.fl-sopt[disabled]{opacity:.5}
+.fl-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.fl-items.fl-signs{grid-template-columns:1fr}
+.fl-opt{border:3px solid #cbd5e1;border-radius:14px;background:#fff;color:#24203d;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;font:800 14px/1.1 Nunito,Verdana,serif;cursor:pointer;min-height:110px;touch-action:none}.fl-opt svg{width:84px;height:70px}.fl-opt:active{border-color:#1d3a8a}
+.fl-sopt{min-height:52px;border-radius:12px;border:3px solid #cbd5e1;background:#fff;color:#24203d;font:900 18px Nunito,Verdana,serif;cursor:pointer}.fl-sopt.on{border-color:#b91c1c;background:#fef2f2;box-shadow:0 0 0 3px #fecaca}
+.fl-ghost{position:fixed;width:100px;height:100px;margin:-60px 0 0 -50px;pointer-events:none;z-index:99;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}.fl-ghost svg{width:100%;height:100%}
+@media (max-width:860px){.fl-area{grid-template-columns:1fr}.fl-go{width:100%}.fl-tabs{grid-template-columns:repeat(5,1fr)}.fl-tab{font-size:12px}.fl-items{grid-template-columns:repeat(3,1fr)}.fl-opt{min-height:96px;font-size:13px}.fl-opt svg{width:66px;height:56px}}
+@media (prefers-reduced-motion:reduce){.fl-cheer,.fl-confetti rect,.fl-spin{animation:none}}
 .tr-intro{margin:4px 0 10px;color:var(--soft);font-weight:700}
 .tr-pick{border:4px solid #2b2140;border-radius:16px;background:linear-gradient(#2e1065,#6d28d9);color:#fff;padding:14px;text-align:center}.tr-pick h4{margin:0 0 10px;font:900 24px Nunito,Verdana,serif}
 .tr-costs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
@@ -2185,7 +2209,126 @@ const HW_BOOK={id:'b-hw',grade:'4',basket:'halloween',title:'Trick or Treat: The
   {t:'Now it is your turn to go trick-or-treating! In this basket, you will walk down a Halloween street and choose which houses to visit. Most houses hand out candy, but a few give out fruit. Fruit is healthy, but tonight you are hunting for candy! Look for clues, choose wisely, and fill your bag.'}
  ]};
 
-const ALL=BOOKS.concat([BABE_BOOK,ELEC_BOOK,SM_BOOK,GV_BOOK,TG_BOOK,CH_BOOK,NY_BOOK,VD_BOOK,TK_BOOK,SP_BOOK,HW_BOOK]),BYID=Object.fromEntries(ALL.map(b=>[b.id,b]));
+/* ---------- Fourth of July holiday basket: book (hand-drawn cartoon-realistic, shares the kit from basket 5) ---------- */
+const JPIC=(()=>{
+const{page,kid,lg,rg,T,OL,INK}=CHPIC.kit;
+const hl=(d,w=4,o=.45)=>`<path d="${d}" stroke="#fff" stroke-width="${w}" fill="none" opacity="${o}" stroke-linecap="round"/>`;
+const RED='#c8102e',BLUE='#1d3a8a',CREAM='#fffdf5';
+const SG=(id,c)=>`<radialGradient id="${id}"><stop offset="0" stop-color="${c}" stop-opacity=".8"/><stop offset=".5" stop-color="${c}" stop-opacity=".25"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`;
+/* a waving U.S. flag, top-left corner at x,y, width w (13 stripes, star field) */
+const flag=(x,y,w,wave=1)=>{const h=w*.53,sh=h/13,cw=w*.4,ch=sh*7,amp=w*.05*wave;
+ const row=(y0,y1)=>`M0 ${y0} C${w*.33} ${y0-amp} ${w*.66} ${y0+amp} ${w} ${y0} L${w} ${y1} C${w*.66} ${y1+amp} ${w*.33} ${y1-amp} 0 ${y1}Z`;
+ let s='';for(let i=0;i<13;i++)s+=`<path d="${row(i*sh,(i+1)*sh+.4)}" fill="${i%2?CREAM:RED}"/>`;
+ s+=`<path d="M0 0 C${cw*.5} ${-amp*.6} ${cw*.8} ${-amp*.2} ${cw} ${amp*.1} L${cw} ${ch+amp*.1} C${cw*.8} ${ch-amp*.2} ${cw*.5} ${ch-amp*.6} 0 ${ch}Z" fill="${BLUE}"/>`;
+ const r=Math.max(.7,w*.012);for(let a=0;a<5;a++)for(let b=0;b<6;b++)s+=`<circle cx="${(b+.5)*cw/6}" cy="${(a+.5)*ch/5+amp*.1}" r="${r}" fill="#fff"/>`;for(let a=0;a<4;a++)for(let b=0;b<5;b++)s+=`<circle cx="${(b+1)*cw/6}" cy="${(a+1)*ch/5}" r="${r}" fill="#fff"/>`;
+ s+=`<path d="M${w*.3} 0 C${w*.36} ${h*.3} ${w*.3} ${h*.7} ${w*.34} ${h}" stroke="#000" stroke-opacity=".12" stroke-width="${w*.06}" fill="none"/><path d="M${w*.7} 0 C${w*.74} ${h*.3} ${w*.68} ${h*.7} ${w*.72} ${h}" stroke="#fff" stroke-opacity=".18" stroke-width="${w*.05}" fill="none"/>`;
+ return `<g transform="translate(${x} ${y})">${s}<path d="${row(0,h)}" fill="none" stroke="${INK}" stroke-width="${Math.max(1.2,w*.02)}" stroke-linejoin="round"/></g>`};
+/* flag on a pole; 0,0 = foot of the pole */
+const poleFlag=(x,y,hgt,w)=>`<g transform="translate(${x} ${y})"><path d="M0 0 V${-hgt}" stroke="#8a6a3b" stroke-width="${Math.max(3,hgt*.035)}" stroke-linecap="round"/><path d="M-1.5 0 V${-hgt}" stroke="#fff" stroke-opacity=".3" stroke-width="1.5"/><circle cy="${-hgt-5}" r="${Math.max(4,hgt*.04)}" fill="#facc15" ${OL}/>${flag(1,-hgt+2,w)}</g>`;
+const burst=(x,y,r,c1,c2,rays=16)=>`<g transform="translate(${x} ${y})"><circle r="${r*1.25}" fill="${c1}" opacity=".12"/>${[...Array(rays)].map((_,i)=>{const a=i/rays*Math.PI*2,x1=Math.cos(a)*r*.2,y1=Math.sin(a)*r*.2,x2=Math.cos(a)*r,y2=Math.sin(a)*r;return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${i%2?c1:c2}" stroke-width="${r*.06}" stroke-linecap="round"/><circle cx="${(x2*1.08).toFixed(1)}" cy="${(y2*1.08+r*.05).toFixed(1)}" r="${r*.045}" fill="${i%2?c2:c1}"/>`}).join('')}<circle r="${r*.12}" fill="#fff"/></g>`;
+const stars=(n,w,h,seed=1)=>[...Array(n)].map((_,i)=>`<circle cx="${(i*137*seed+31)%w}" cy="${(i*71*seed+17)%h}" r="${1+(i%3)*.6}" fill="#fff" opacity="${.5+(i%2)*.4}"/>`).join('');
+/* bunting half-fan; 0,0 = top center */
+const fan=(x,y,w)=>{const r=w/2;return `<g transform="translate(${x} ${y})"><path d="M${-r} 0 A${r} ${r} 0 0 0 ${r} 0Z" fill="${BLUE}" ${OL}/><path d="M${-r*.78} 0 A${r*.78} ${r*.78} 0 0 0 ${r*.78} 0Z" fill="${CREAM}"/><path d="M${-r*.56} 0 A${r*.56} ${r*.56} 0 0 0 ${r*.56} 0Z" fill="${RED}"/><path d="M${-r*.34} 0 A${r*.34} ${r*.34} 0 0 0 ${r*.34} 0Z" fill="${CREAM}"/>${[...Array(9)].map((_,i)=>{const a=Math.PI*(i+1)/10;return `<path d="M0 0 L${(-Math.cos(a)*r).toFixed(1)} ${(Math.sin(a)*r).toFixed(1)}" stroke="#000" stroke-opacity=".14" stroke-width="2"/>`}).join('')}<path d="M${-r} 0 A${r} ${r} 0 0 0 ${r} 0" fill="none" ${OL}/><rect x="${-r-4}" y="-5" width="${w+8}" height="8" rx="3" fill="${BLUE}" ${OL}/>${[-1,1].map(k=>`<circle cx="${k*r*.5}" cy="${r*.12}" r="${r*.07}" fill="#facc15" ${OL}/>`).join('')}</g>`};
+/* swag of striped fabric between two points */
+const swag=(x1,y1,x2,dip)=>{const m=(x1+x2)/2;return [RED,CREAM,BLUE].map((c,i)=>`<path d="M${x1} ${y1+i*7} Q${m} ${y1+dip+i*9} ${x2} ${y1+i*7}" stroke="${c}" stroke-width="9" fill="none"/>`).join('')+`<path d="M${x1} ${y1-4} Q${m} ${y1+dip-4} ${x2} ${y1-4} M${x1} ${y1+18} Q${m} ${y1+dip+24} ${x2} ${y1+18}" stroke="${INK}" stroke-width="1.8" fill="none"/>`};
+const pennants=(x1,y1,x2,y2,n,s=1)=>{let o=`<path d="M${x1} ${y1} Q${(x1+x2)/2} ${(y1+y2)/2+30*s} ${x2} ${y2}" stroke="${INK}" stroke-width="1.6" fill="none"/>`;for(let i=0;i<n;i++){const t=(i+.5)/n,x=(1-t)*(1-t)*x1+2*(1-t)*t*(x1+x2)/2+t*t*x2,y=(1-t)*(1-t)*y1+2*(1-t)*t*((y1+y2)/2+30*s)+t*t*y2;o+=`<path d="M${(x-9*s).toFixed(1)} ${y.toFixed(1)} L${(x+9*s).toFixed(1)} ${y.toFixed(1)} L${x.toFixed(1)} ${(y+20*s).toFixed(1)}Z" fill="${[RED,CREAM,BLUE][i%3]}" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/>`}return o};
+/* kid holding a little flag in the raised hand; 0,0 = kid waist (kit coordinates) */
+const flagKid=(x,y,s,o={},fl=true)=>`<g transform="translate(${x} ${y}) scale(${o.flip?-s:s} ${s})">${kid(0,0,1,Object.assign({pose:'wave'},o,{flip:false}))}${fl?`<path d="M45 -46 V-118" stroke="#8a6a3b" stroke-width="3" stroke-linecap="round"/>${flag(46,-118,44)}`:''}</g>`;
+/* an adult in 1776 clothes; 0,0 = waist. pose: down | write | point. o={coat,vest,skin,hair,wig} */
+const colonial=(x,y,s,o={})=>{const coat=o.coat||'#7c2d12',vest=o.vest||'#fde68a',sk=o.skin||'#f1c27d',hr=o.hair||'#e5e7eb';
+ const arm=(sx,a1,a2,front)=>`<g transform="translate(${sx} -64) rotate(${a1})"><path d="M-9 -2 Q-11 30 -8 52 L8 52 Q11 28 9 -2Z" fill="${coat}" ${OL}/><g transform="translate(0 50) rotate(${a2})"><path d="M-7 0 Q-8 22 -6 40 L6 40 Q8 22 7 0Z" fill="${coat}" ${OL}/><path d="M-9 34 L9 34 L8 44 L-8 44Z" fill="#fff" ${OL}/><ellipse cy="50" rx="7" ry="8" fill="${sk}" ${OL}/></g></g>`;
+ const P={down:[[8,4],[-8,-4]],write:[[8,4],[-34,-16]],point:[[8,4],[-100,-10]]}[o.pose||'down'];
+ return `<g transform="translate(${x} ${y}) scale(${o.flip?-s:s} ${s})"><ellipse cy="${o.noLegs?40:150}" rx="44" ry="8" fill="#3b2a18" opacity=".18"/>
+ ${o.noLegs?'':`<path d="M-20 20 L-22 70 L-6 70 L-2 22Z M20 20 L22 70 L6 70 L2 22Z" fill="${o.breeches||'#e7e5e4'}" ${OL}/><path d="M-21 70 L-19 138 L-8 138 L-7 70Z M21 70 L19 138 L8 138 L7 70Z" fill="#fff" ${OL}/><path d="M-24 136 Q-28 150 -4 150 L-4 136Z M24 136 Q28 150 4 150 L4 136Z" fill="#111" ${OL}/><rect x="-18" y="138" width="8" height="5" fill="#d4d4d8"/><rect x="10" y="138" width="8" height="5" fill="#d4d4d8"/>`}
+ <path d="M-30 -66 Q-34 0 -36 60 L-14 56 L0 -20 L14 56 L36 60 Q34 0 30 -66 Q0 -78 -30 -66Z" fill="${coat}" ${OL}/><path d="M-12 -62 L0 -20 L12 -62 L12 30 L0 36 L-12 30Z" fill="${vest}" ${OL}/>${[0,1,2,3].map(i=>`<circle cx="4" cy="${-40+i*16}" r="2" fill="#a16207"/>`).join('')}<path d="M14 -60 Q30 -60 30 -10 L32 50 L22 52 Z" fill="#000" opacity=".12"/>
+ ${arm(-28,...P[0],0)}${arm(28,...P[1],1)}
+ <path d="M-10 -72 Q0 -60 10 -72 L8 -56 Q0 -52 -8 -56Z" fill="#fff" ${OL}/><path d="M-6 -82 L-6 -70 L6 -70 L6 -82Z" fill="${sk}" ${OL}/>
+ <ellipse cy="-104" rx="22" ry="26" fill="${sk}" ${OL}/><path d="M10 -126 Q24 -118 22 -100 Q22 -88 14 -80 Q18 -100 10 -126Z" fill="#000" opacity=".08"/>
+ <path d="M-23 -100 Q-26 -132 0 -132 Q26 -132 23 -100 Q22 -112 14 -116 Q0 -122 -14 -116 Q-22 -112 -23 -100Z" fill="${hr}" ${OL}/><path d="M-24 -104 q-6 4 -4 12 q4 4 6 -2Z M24 -104 q6 4 4 12 q-4 4 -6 -2Z" fill="${hr}" ${OL}/><path d="M20 -110 Q34 -100 30 -80" stroke="${hr}" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M26 -96 l6 -2 l-1 6Z" fill="#111"/>
+ <circle cx="-8" cy="-104" r="2.6" fill="${INK}"/><circle cx="8" cy="-104" r="2.6" fill="${INK}"/><path d="M-12 -112 q4 -3 8 0 M4 -112 q4 -3 8 0" stroke="${INK}" stroke-width="1.8" fill="none"/><path d="M0 -102 q3 6 -1 8" stroke="${INK}" stroke-width="1.6" fill="none"/><path d="M-6 -90 q6 4 12 0" stroke="${INK}" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="-14" cy="-94" r="4" fill="#f87171" opacity=".35"/><circle cx="14" cy="-94" r="4" fill="#f87171" opacity=".35"/></g>`};
+const tree=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-9 0 L-7 -80 L7 -80 L9 0Z" fill="#78350f" ${OL}/>${[[-34,-110,42],[16,-140,48],[36,-100,38],[-10,-86,36]].map(([a,b,r],i)=>`<circle cx="${a}" cy="${b}" r="${r}" fill="${['#16a34a','#22c55e','#15803d','#4ade80'][i]}" ${OL}/>`).join('')}${hl('M-50 -120 q8 -20 26 -24',4,.35)}</g>`;
+const GLOW=`${rg('jGlow','#fff7c2','#fbbf24')}`;
+return{RED,BLUE,CREAM,SG,flag,poleFlag,burst,fan,swag,pennants,flagKid,colonial,tree,stars,GLOW,
+ cover:page(300,400,`${lg('jCs','#0b1d4d','#3b5bab')}${lg('jCg','#4ade80','#166534')}`,
+  `<rect width="300" height="400" fill="url(#jCs)"/>${stars(30,300,200,2)}${burst(60,150,34,'#f87171','#fff')}${burst(236,140,40,'#93c5fd','#fde047')}${burst(150,200,26,'#fde047','#fff',14)}
+  <path d="M0 300 Q150 278 300 300 V400 H0Z" fill="url(#jCg)" ${OL}/>${pennants(-10,250,310,250,12,1)}
+  ${poleFlag(150,330,120,90)}
+  ${flagKid(72,262,.5,{shirt:RED,pants:BLUE,skin:'#8d5524',sk2:'#6b3e1c',hair:'#111',hairStyle:'curly'})}${flagKid(232,266,.48,{shirt:'#f8fafc',pants:'#1e3a8a',skin:'#ffdbac',sk2:'#e8b98b',hair:'#ca8a04',hairStyle:'long',flip:true})}`),
+ p1:`<svg viewBox="0 0 800 500" role="img" aria-label="Families at a Fourth of July picnic in a town park, with flags and a gazebo draped in red, white and blue">${page(800,500,`${lg('j1s','#7dd3fc','#e0f2fe')}${lg('j1g','#86efac','#16a34a')}`,
+  `<rect width="800" height="500" fill="url(#j1s)"/><circle cx="90" cy="70" r="36" fill="#fde047" ${OL}/>${tree(60,330,1)}${tree(740,320,1.1)}
+  <path d="M0 300 Q400 270 800 300 V500 H0Z" fill="url(#j1g)" ${OL}/>
+  <g transform="translate(520 300)"><path d="M-110 0 H110 V-14 H-110Z" fill="#e7e5e4" ${OL}/>${[-96,-32,32,96].map(x=>`<rect x="${x-6}" y="-120" width="12" height="106" fill="#fff" ${OL}/>`).join('')}<path d="M-130 -116 L0 -176 L130 -116Z" fill="${RED}" ${OL}/><path d="M-130 -116 H130 V-104 H-130Z" fill="#fff" ${OL}/>${[-1,0,1].map(k=>fan(k*64,-104,58)).join('')}<path d="M0 -176 V-196" stroke="#8a6a3b" stroke-width="4"/>${flag(1,-200,40)}</g>
+  <g transform="translate(250 400)"><path d="M-150 -30 L150 -30 L180 40 L-180 40Z" fill="#fff" ${OL}/>${[...Array(6)].map((_,i)=>`<path d="M${-150+i*60} -30 L${-180+i*72} 40" stroke="${RED}" stroke-width="10" opacity=".85"/>`).join('')}${[...Array(4)].map((_,i)=>`<path d="M${-158+i*4} ${-14+i*16} L${158+i*7} ${-14+i*16}" stroke="${RED}" stroke-width="7" opacity=".55"/>`).join('')}
+   <g transform="translate(-70 -10)"><path d="M-36 0 A36 36 0 0 0 36 0Z" fill="#16a34a" ${OL}/><path d="M-30 0 A30 30 0 0 0 30 0Z" fill="#f87171"/>${[-14,0,14].map(x=>`<ellipse cx="${x}" cy="8" rx="2" ry="3" fill="${INK}"/>`).join('')}</g>
+   <g transform="translate(40 0)"><ellipse rx="44" ry="10" fill="#fff" ${OL}/><path d="M-34 -2 Q0 -14 34 -2 Q0 8 -34 -2Z" fill="#d97706" ${OL}/><path d="M-30 -4 Q0 -12 30 -4" stroke="#b91c1c" stroke-width="5" fill="none"/></g></g>
+  ${flagKid(110,330,.62,{shirt:RED,pants:BLUE,skin:'#c68642',sk2:'#8d5524',hair:'#1b1b1b',hairStyle:'short'})}${flagKid(400,320,.6,{shirt:'#2563eb',pants:'#f1f5f9',skin:'#ffdbac',sk2:'#e8b98b',hair:'#a0522d',hairStyle:'long',flip:true})}${flagKid(680,328,.62,{shirt:'#f8fafc',pants:RED,skin:'#8d5524',sk2:'#6b3e1c',hair:'#111',hairStyle:'curly',flip:true})}`,
+  `${T(400,488,'July 4: America\u2019s birthday',28)}`)}</svg>`,
+ p3:`<svg viewBox="0 0 800 500" role="img" aria-label="Thomas Jefferson writes the Declaration of Independence with a quill pen by candlelight">${page(800,500,`${lg('j3w','#78350f','#3b1a05')}${SG('j3c','#fde68a')}`,
+  `<rect width="800" height="500" fill="url(#j3w)"/>${[...Array(9)].map((_,i)=>`<path d="M${i*100} 0 V500" stroke="#2a1203" stroke-width="3" opacity=".35"/>`).join('')}
+  <rect x="560" y="60" width="170" height="210" fill="#1e3a8a" ${OL}/>${stars(10,160,200,5).replace(/cx="(\d+)" cy="(\d+)"/g,(m,a,b)=>`cx="${565+ +a}" cy="${65+ +b}"`)}<path d="M645 60 V270 M560 165 H730" stroke="#fef3c7" stroke-width="8"/><path d="M548 52 H742 V64 H548Z M548 268 H742 V280 H548Z" fill="#d6d3d1" ${OL}/>
+  <circle cx="300" cy="250" r="260" fill="url(#j3c)"/>
+  ${colonial(380,330,1.15,{pose:'write',coat:'#334155',vest:'#d6d3d1',hair:'#c2410c',skin:'#f5c9a6',noLegs:true})}
+  <path d="M120 340 H700 L740 500 H80Z" fill="#92400e" ${OL}/><path d="M120 340 H700 V356 H120Z" fill="#b45309" ${OL}/>${[0,1,2].map(i=>`<path d="M100 ${390+i*36} H720" stroke="#78350f" stroke-width="3" opacity=".5"/>`).join('')}
+  <g transform="translate(460 352) rotate(-6)"><path d="M-80 -6 L80 -6 L84 30 L-84 30Z" fill="#fef3c7" ${OL}/>${[...Array(5)].map((_,i)=>`<path d="M-64 ${2+i*6} H${50-i%2*20}" stroke="#a16207" stroke-width="1.6"/>`).join('')}</g>
+  <path d="M470 280 Q520 300 530 352" stroke="#f8fafc" stroke-width="5" fill="none"/><path d="M470 280 Q480 262 510 258 Q492 276 494 300Z" fill="#f8fafc" ${OL}/>
+  <g transform="translate(220 340)"><rect x="-14" y="-12" width="28" height="14" fill="#fef3c7" ${OL}/><rect x="-8" y="-70" width="16" height="58" fill="#fffbeb" ${OL}/><path d="M0 -70 v-6" stroke="${INK}" stroke-width="2"/><path d="M0 -76 Q-8 -88 0 -100 Q8 -88 0 -76Z" fill="#fbbf24" ${OL}/><path d="M0 -80 Q-3 -86 0 -92 Q3 -86 0 -80Z" fill="#fff"/></g>
+  <g transform="translate(620 342)"><rect x="-16" y="-24" width="32" height="24" rx="3" fill="#1f2937" ${OL}/><path d="M6 -24 L22 -64" stroke="#f8fafc" stroke-width="3"/></g>`,
+  `${T(400,488,'Thomas Jefferson wrote the first draft',28)}`)}</svg>`,
+ p5:`<svg viewBox="0 0 800 500" role="img" aria-label="Delegates in 1776 clothing gather around a table in Independence Hall as one man signs the Declaration with a quill">${page(800,500,`${lg('j5w','#e7e5e4','#d6d3d1')}${SG('j5l','#fff7c2')}`,
+  `<rect width="800" height="500" fill="url(#j5w)"/>${[110,330,550].map(x=>`<g><rect x="${x}" y="40" width="130" height="220" rx="60" fill="#bfdbfe" ${OL}/><path d="M${x+65} 40 V260 M${x} 150 H${x+130}" stroke="#fff" stroke-width="7"/><path d="M${x-10} 258 H${x+140} V272 H${x-10}Z" fill="#fff" ${OL}/></g>`).join('')}<circle cx="400" cy="160" r="300" fill="url(#j5l)" opacity=".6"/>
+  <path d="M0 300 H800 V500 H0Z" fill="#a16207" ${OL}/>${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${i*110} 300 L${i*110-60} 500" stroke="#854d0e" stroke-width="3" opacity=".5"/>`).join('')}
+  ${colonial(150,250,.95,{pose:'down',coat:'#1e3a8a',vest:'#fef3c7',hair:'#e5e7eb',skin:'#f1c27d'})}${colonial(290,240,.9,{pose:'point',coat:'#7c2d12',vest:'#fde68a',hair:'#9ca3af',skin:'#e0ac69'})}
+  ${colonial(560,240,.9,{pose:'down',coat:'#166534',vest:'#e7e5e4',hair:'#e5e7eb',skin:'#ffdbac',flip:true})}${colonial(690,252,.95,{pose:'down',coat:'#57534e',vest:'#fef3c7',hair:'#7c4a1e',skin:'#f5c9a6',flip:true})}
+  ${colonial(420,268,1,{pose:'write',coat:'#991b1b',vest:'#fef3c7',hair:'#e5e7eb',skin:'#f1c27d',noLegs:true})}
+  <path d="M250 330 H590 L610 420 H230Z" fill="#166534" ${OL}/><path d="M230 420 H610 V440 H230Z" fill="#14532d" ${OL}/><path d="M250 440 V496 M590 440 V496" stroke="#78350f" stroke-width="14"/>
+  <g transform="translate(450 352) rotate(-4)"><path d="M-70 -8 L70 -8 L74 34 L-74 34Z" fill="#fef3c7" ${OL}/><path d="M-50 4 H50 M-50 12 H40 M-50 20 H46" stroke="#a16207" stroke-width="1.6"/><path d="M-10 28 q10 -10 20 0 q10 -10 26 -2" stroke="${INK}" stroke-width="2.6" fill="none"/></g>
+  <path d="M500 300 Q530 320 520 362" stroke="#f8fafc" stroke-width="5" fill="none"/>`,
+  `${T(400,488,'56 men signed the Declaration',28)}`)}</svg>`,
+ p7:`<svg viewBox="0 0 800 500" role="img" aria-label="A big American flag waves on a tall pole in front of a brick school as students look up">${page(800,500,`${lg('j7s','#60a5fa','#dbeafe')}`,
+  `<rect width="800" height="500" fill="url(#j7s)"/><path d="M60 110 q30 -20 60 0 q30 -20 60 0" stroke="#fff" stroke-width="18" fill="none" stroke-linecap="round" opacity=".85"/>
+  <g transform="translate(560 330)"><rect x="-200" y="-150" width="400" height="150" fill="#b45309" ${OL}/>${[...Array(7)].map((_,r)=>`<path d="M-200 ${-140+r*20} H200" stroke="#92400e" stroke-width="2" opacity=".6"/>`).join('')}<path d="M-220 -150 H220 L200 -176 H-200Z" fill="#78716c" ${OL}/>${[-150,-80,80,150].map(x=>`<rect x="${x-24}" y="-130" width="48" height="54" fill="#bfdbfe" ${OL}/><path d="M${x} -130 v54 M${x-24} -103 h48" stroke="#fff" stroke-width="4"/>`).join('')}<rect x="-34" y="-96" width="68" height="96" fill="#7c2d12" ${OL}/><path d="M0 -96 V0" stroke="${INK}" stroke-width="2"/></g>
+  <path d="M0 330 H800 V500 H0Z" fill="#4ade80" ${OL}/><path d="M240 330 L300 330 L330 500 L200 500Z" fill="#d6d3d1" ${OL}/>
+  <rect x="230" y="318" width="90" height="16" fill="#a8a29e" ${OL}/>${poleFlag(275,320,280,220)}
+  ${[[110,380,'#2563eb','#8d5524','#111','curly'],[430,392,RED,'#ffdbac','#ca8a04','long'],[560,400,'#16a34a','#e0ac69','#3f2a1d','short'],[680,384,'#7c3aed','#c68642','#1b1b1b','long']].map(([x,y,c,sk,h,st],i)=>kid(x,y,.62,{pose:i===1?'up':'down',shirt:c,skin:sk,sk2:'#00000022',hair:h,hairStyle:st,pants:'#334155',flip:i>1})).join('')}`,
+  `${T(400,488,'13 stripes and 50 stars',30)}`)}</svg>`,
+ p9:`<svg viewBox="0 0 800 500" role="img" aria-label="Families on picnic blankets watch fireworks burst over a small town lake at night">${page(800,500,`${lg('j9s','#020617','#1e3a8a')}`,
+  `<rect width="800" height="500" fill="url(#j9s)"/>${stars(30,800,200,3)}${burst(180,130,70,'#f87171','#fff')}${burst(420,90,90,'#93c5fd','#fde047',20)}${burst(640,150,64,'#fde047','#f87171')}${burst(300,210,40,'#c4b5fd','#fff',12)}
+  ${[[0,60],[90,90],[170,70],[560,80],[640,110],[720,70]].map(([x,h],i)=>`<rect x="${x}" y="${300-h}" width="70" height="${h}" fill="#1e293b" ${OL}/>${[...Array(Math.floor(h/26))].map((_,r)=>`<rect x="${x+12}" y="${312-h+r*26}" width="12" height="12" fill="#fde68a"/><rect x="${x+44}" y="${312-h+r*26}" width="12" height="12" fill="${r%2?'#fde68a':'#334155'}"/>`).join('')}`).join('')}
+  <path d="M0 300 H800 V360 H0Z" fill="#1e3a8a"/>${[...Array(8)].map((_,i)=>`<path d="M${40+i*100} ${320+(i%3)*12} h40" stroke="${['#f87171','#93c5fd','#fde047'][i%3]}" stroke-width="4" opacity=".6"/>`).join('')}
+  <path d="M0 360 Q400 340 800 360 V500 H0Z" fill="#14532d" ${OL}/>
+  <path d="M110 470 L330 470 L350 430 L130 430Z" fill="${RED}" ${OL}/><path d="M470 470 L720 470 L700 428 L490 428Z" fill="#2563eb" ${OL}/>${[...Array(5)].map((_,i)=>`<path d="M${135+i*44} 430 L${116+i*44} 470" stroke="#fff" stroke-width="6" opacity=".8"/>`).join('')}
+  ${[[180,350,'#f8fafc','#8d5524','#111','curly'],[260,354,'#fde047','#ffdbac','#a0522d','long'],[540,350,RED,'#e0ac69','#1b1b1b','short'],[630,346,'#f8fafc','#c68642','#3f2a1d','long']].map(([x,y,c,sk,h,st],i)=>kid(x,y,.56,{pose:i%2?'up':'wave',shirt:c,skin:sk,sk2:'#00000022',hair:h,hairStyle:st,pants:'#1e3a8a',flip:i>1})).join('')}`,
+  `${T(400,488,'The first anniversary had fireworks in 1777',26)}`)}</svg>`,
+ p11:`<svg viewBox="0 0 800 500" role="img" aria-label="A hometown Fourth of July parade: a float covered in flags rolls down Main Street past cheering families">${page(800,500,`${lg('j11s','#7dd3fc','#e0f2fe')}`,
+  `<rect width="800" height="500" fill="url(#j11s)"/>
+  ${[[0,'#b91c1c',170],[160,'#1d4ed8',150],[300,'#a16207',180],[470,'#f8fafc',160],[620,'#b45309',176]].map(([x,c,h],i)=>`<rect x="${x}" y="${300-h}" width="${i===4?180:150}" height="${h}" fill="${c}" ${OL}/><rect x="${x+20}" y="${320-h}" width="40" height="44" fill="#bfdbfe" ${OL}/><rect x="${x+86}" y="${320-h}" width="40" height="44" fill="#bfdbfe" ${OL}/><path d="M${x+10} ${300-56} H${x+140} L${x+132} ${300-30} H${x+18}Z" fill="${[RED,'#fff',BLUE][i%3]}" ${OL}/>${[...Array(7)].map((_,k)=>`<path d="M${x+20+k*18} ${300-56} V${300-30}" stroke="${i%3===1?RED:'#fff'}" stroke-width="7" opacity=".8"/>`).join('')}`).join('')}
+  ${pennants(0,120,400,110,10,1)}${pennants(400,110,800,130,10,1)}
+  <path d="M0 300 H800 V320 H0Z" fill="#a8a29e" ${OL}/><path d="M0 320 H800 V420 H0Z" fill="#57534e"/><path d="M0 420 H800 V500 H0Z" fill="#a8a29e" ${OL}/>
+  <g transform="translate(400 400)"><rect x="-200" y="-30" width="360" height="22" fill="#d6d3d1" ${OL}/><path d="M-204 -8 H164 V22 H-204Z" fill="#fff" ${OL}/>${[-1,0,1,2].map(k=>fan(-110+k*80,-8,62)).join('')}${[-150,110].map(x=>`<circle cx="${x}" cy="26" r="16" fill="#1f2937" ${OL}/><circle cx="${x}" cy="26" r="6" fill="#d4d4d8"/>`).join('')}${poleFlag(-160,-30,110,80)}${poleFlag(120,-30,90,64)}
+   ${flagKid(-60,-110,.5,{shirt:RED,pants:BLUE,skin:'#8d5524',sk2:'#6b3e1c',hair:'#111',hairStyle:'curly'})}${flagKid(30,-106,.48,{shirt:'#f8fafc',pants:BLUE,skin:'#ffdbac',sk2:'#e8b98b',hair:'#ca8a04',hairStyle:'long',flip:true})}
+   <path d="M160 -10 H260 V24 H160Z" fill="#1d4ed8" ${OL}/><path d="M190 -10 V-46 H252 L262 -10Z" fill="#1d4ed8" ${OL}/><path d="M200 -40 H248 L254 -14 H200Z" fill="#bfdbfe" ${OL}/>${[186,236].map(x=>`<circle cx="${x}" cy="28" r="14" fill="#1f2937" ${OL}/><circle cx="${x}" cy="28" r="5" fill="#d4d4d8"/>`).join('')}</g>
+  ${[60,160,640,740].map((x,i)=>flagKid(x,384,.55,{shirt:[RED,'#2563eb','#f8fafc',RED][i],pants:'#334155',skin:['#ffdbac','#8d5524','#e0ac69','#c68642'][i],sk2:'#00000022',hair:['#a0522d','#111','#3f2a1d','#1b1b1b'][i],hairStyle:['long','curly','short','long'][i],flip:i>1})).join('')}`,
+  `${T(400,488,'Hometown parades with floats and bands',28)}`)}</svg>`
+};
+})();
+const J4_BOOK={id:'b-jul4',grade:'4',basket:'july4',title:'Happy Birthday, America! The Story of the Fourth of July',color:'#1d3a8a',
+ coverSpec:{bg:'#dbeafe',raw:JPIC.cover},
+ pages:[
+  {h:'America\u2019s Birthday',t:'Every year on July 4, people all across the United States throw a giant birthday party for their country. Towns hold parades, families have picnics and cookouts, and when the sun goes down, fireworks light up the sky. The United States was born on July 4, 1776. Here is the story of how it happened.',pic:{raw:JPIC.p1}},
+  {t:'In the 1700s, there was no United States yet. Instead, there were thirteen colonies along the Atlantic coast, ruled by Great Britain and its king, King George III. Many colonists were angry about taxes that were passed without any colonists getting a vote. \u201cNo taxation without representation!\u201d they said.'},
+  {h:'The Continental Congress',t:'In 1776, leaders from all thirteen colonies met in Philadelphia, Pennsylvania, in a building now called Independence Hall. This group was called the Continental Congress. They chose a small team to write a letter explaining why the colonies wanted to be free. A young lawyer from Virginia named Thomas Jefferson wrote the first draft.',pic:{raw:JPIC.p3}},
+  {t:'That letter became the Declaration of Independence. It says that all people are created equal and have rights, including \u201clife, liberty, and the pursuit of happiness.\u201d At the time, those words did not include everyone. Enslaved people and women did not have equal rights. Americans have worked for a long time to make that promise true for all.'},
+  {h:'Signing the Declaration',t:'On July 2, 1776, Congress voted to break away from Great Britain. Two days later, on July 4, they approved the Declaration of Independence. In all, 56 men signed it. John Hancock signed first, and he wrote his name big and bold. Today, people sometimes call a signature a \u201cJohn Hancock.\u201d',pic:{raw:JPIC.p5}},
+  {t:'Declaring independence did not end the fight. The Revolutionary War went on for years. General George Washington led the American army through hard winters and tough battles. Finally, in 1783, Great Britain agreed that the United States was its own country. Later, George Washington became the first President.'},
+  {h:'The Stars and Stripes',t:'The American flag has 13 red and white stripes, one for each of the 13 original colonies. It has 50 white stars on a blue field, one for each state. On June 14, 1777, Congress decided the flag would have 13 stripes and 13 stars. That is why June 14 is called Flag Day.',pic:{raw:JPIC.p7}},
+  {t:'As new states joined the country, more stars were added to the flag. The flag has changed many times! The newest version, with 50 stars, has been flown since July 4, 1960, after Hawaii became a state. People also call the flag Old Glory and the Stars and Stripes.'},
+  {h:'Bells, Bonfires, and Fireworks',t:'John Adams, one of the leaders in Congress, wrote that independence should be celebrated with parades, games, bells, bonfires, and \u201cilluminations,\u201d which means lights. People took his advice! On July 4, 1777, the city of Philadelphia celebrated the first anniversary with bells ringing and fireworks in the sky.',pic:{raw:JPIC.p9}},
+  {t:'In 1870, Congress made the Fourth of July a national holiday. Here is an amazing fact: John Adams and Thomas Jefferson both died on the very same day, July 4, 1826. That was exactly fifty years after the Declaration of Independence was approved.'},
+  {h:'How We Celebrate',t:'Today, the Fourth of July is full of red, white, and blue. Many towns have hometown parades with marching bands, fire trucks, and floats covered in flags and decorations. Families gather for cookouts with hot dogs, corn, and watermelon. At night, everyone looks up to watch the fireworks.',pic:{raw:JPIC.p11}},
+  {t:'Now it is your turn to join the parade! In this basket, you can build your very own Fourth of July parade float. Cover it with flags, bunting, balloons, stars, and more. Add a big sign and some kids to wave at the crowd. When it is ready, start the parade and watch your float roll down Main Street!'}
+ ]};
+
+const ALL=BOOKS.concat([BABE_BOOK,ELEC_BOOK,SM_BOOK,GV_BOOK,TG_BOOK,CH_BOOK,NY_BOOK,VD_BOOK,TK_BOOK,SP_BOOK,HW_BOOK,J4_BOOK]),BYID=Object.fromEntries(ALL.map(b=>[b.id,b]));
 let toastT=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -2239,7 +2382,7 @@ const LIST=[
  {id:'valentines',name:"Valentine's Day",emoji:'💝',date:y=>new Date(y,1,14),open:true},
  {id:'stpatricks',name:"St. Patrick's Day",emoji:'🍀',date:y=>new Date(y,2,17),open:true},
  {id:'easter',name:'Easter',emoji:'🐣',date:easter,open:false},
- {id:'july4',name:'Fourth of July',emoji:'🎆',date:y=>new Date(y,6,4),open:false},
+ {id:'july4',name:'Fourth of July',emoji:'🎆',date:y=>new Date(y,6,4),open:true},
  {id:'newyear',name:"New Year's",emoji:'🎉',date:y=>new Date(y,0,1),start:y=>new Date(y-1,11,26),open:true,open_fn:'openNewYear'}];
 function windows(y){return LIST.map(h=>{const d=h.date(y);return{h,day:d,start:h.start?h.start(y):new Date(d.getFullYear(),d.getMonth(),d.getDate()-21),end:d}})}
 function today(){try{const q=new URLSearchParams(location.search).get('date');if(q&&/^\d{4}-\d{2}-\d{2}$/.test(q)){const[a,b,c]=q.split('-').map(Number);return new Date(a,b-1,c)}}catch(e){}return mid(new Date())}
@@ -2279,13 +2422,14 @@ drawClock();setInterval(drawClock,15000);
 /* ---------- views + routing ---------- */
 const VIEWS=['room','reader','basket'];let backTo='',lastFocus=null;
 function show(v){VIEWS.forEach(x=>$(x).hidden=x!==v);window.scrollTo(0,0)}
-function route(){const h=decodeURIComponent(location.hash.slice(1));READ.stop();if(!/^basket\/2/.test(h))LAB.closeLab();if(!/^basket\/3/.test(h))STUDIO.closeStudio();if(!/^basket\/4/.test(h))MRUN.closeRun();if(!/^basket\/6/.test(h))TANG.closeTang();if(!/^basket\/5/.test(h))CHAIN.closeChain();if(!/^basket\/newyear/.test(h))NYBALL.closeBall();if(!/^basket\/valentines/.test(h))VBAKE.closeBake();if(!/^basket\/thanksgiving/.test(h))TDIS.closeDisguise();if(!/^basket\/stpatricks/.test(h))LTRAP.closeTrap();if(!/^basket\/halloween/.test(h))TRT.closeRoute();
+function route(){const h=decodeURIComponent(location.hash.slice(1));READ.stop();if(!/^basket\/2/.test(h))LAB.closeLab();if(!/^basket\/3/.test(h))STUDIO.closeStudio();if(!/^basket\/4/.test(h))MRUN.closeRun();if(!/^basket\/6/.test(h))TANG.closeTang();if(!/^basket\/5/.test(h))CHAIN.closeChain();if(!/^basket\/newyear/.test(h))NYBALL.closeBall();if(!/^basket\/valentines/.test(h))VBAKE.closeBake();if(!/^basket\/thanksgiving/.test(h))TDIS.closeDisguise();if(!/^basket\/stpatricks/.test(h))LTRAP.closeTrap();if(!/^basket\/halloween/.test(h))TRT.closeRoute();if(!/^basket\/july4/.test(h))FLOAT.closeFloat();
   let m;if((m=h.match(/^book\/([\w-]+)(?:\/from\/(\w+))?/))&&BYID[m[1]]){openBook(BYID[m[1]],m[2]);return}
   if(h==='basket/newyear'){openNewYear();return}
   if(h==='basket/valentines'){openValentine();return}
   if(h==='basket/thanksgiving'){openThanksgiving();return}
   if(h==='basket/stpatricks'){openStPatricks();return}
   if(h==='basket/halloween'){openHalloween();return}
+  if(h==='basket/july4'){openJuly4();return}
   if((m=h.match(/^basket\/(\d)/))){openBasket(+m[1]);return}
   show('room');if(lastFocus){const el=document.querySelector(lastFocus);if(el){el.focus({preventScroll:true});el.scrollIntoView({block:'center'})}}}
 addEventListener('hashchange',route);
@@ -3903,10 +4047,154 @@ function openHalloween(){curBasket='halloween';show('basket');$('bTitle').textCo
   $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div><div class="game" id="trGame"></div></div>`;
   const read=()=>{location.hash='book/b-hw/from/basket'};$('bOpen').onclick=read;$('bOpen2').onclick=read;
   TRT.openRoute($('trGame'))}
-addEventListener('pagehide',()=>{STUDIO.closeStudio();MRUN.closeRun();TANG.closeTang();CHAIN.closeChain();NYBALL.closeBall();VBAKE.closeBake();TDIS.closeDisguise();LTRAP.closeTrap();TRT.closeRoute()});
+/* ---------- Fourth of July basket activity: Parade Float Builder (free play: decorate, then start the parade) ---------- */
+const FLOAT=(()=>{
+const{page,kid,lg,OL,INK}=CHPIC.kit;const J=JPIC,{RED,BLUE,CREAM}=J;
+const KEY='swFloat',W=900,H=560,DECK=372,X1=120,X2=650,MAX=60;
+const ITEMS=[
+ {id:'flagS',n:'Small flag',tab:'flags'},{id:'flagM',n:'Medium flag',tab:'flags'},{id:'flagL',n:'Big flag',tab:'flags'},{id:'flagH',n:'Hanging flag',tab:'flags'},
+ {id:'fan',n:'Bunting fan',tab:'bunting'},{id:'swag',n:'Striped swag',tab:'bunting'},{id:'pennant',n:'Pennant string',tab:'bunting'},{id:'banner',n:'USA banner',tab:'bunting'},
+ {id:'star',n:'Big star',tab:'fun'},{id:'pinwheel',n:'Pinwheel',tab:'fun'},{id:'balloons',n:'Balloons',tab:'fun'},{id:'streamers',n:'Streamers',tab:'fun'},
+ {id:'flowers',n:'Flowers',tab:'more'},{id:'eagle',n:'Eagle',tab:'more'},{id:'boom',n:'Firework',tab:'more'},{id:'kidA',n:'Kid waving',tab:'more'},{id:'kidB',n:'Kid waving',tab:'more'},{id:'kidC',n:'Kid waving',tab:'more'}];
+const SIGNS=['Happy 4th of July!','USA!','Happy Birthday, America!','Land of the Free','Our Town Parade','Red, White & Blue!'];
+const TABS=[['flags','🇺🇸 Flags'],['bunting','🎀 Bunting'],['fun','⭐ Fun'],['more','🦅 More'],['sign','🪧 Sign']];
+const NAME=id=>(ITEMS.find(x=>x.id===id)||{n:id}).n;
+let root=null,D=null,tab='flags',mode='build',drag=null,sel=-1,timers=[],anim=null;
+const fresh=()=>({p:[],sign:0});
+const $q=s=>root&&root.querySelector(s);
+const RM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY));D=Object.assign(fresh(),o||{});D.p=(D.p||[]).filter(x=>ITEMS.some(i=>i.id===x.t)).slice(0,MAX);if(!(D.sign>=-1&&D.sign<SIGNS.length))D.sign=0}catch(e){D=fresh()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function say(t){try{if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t));u.rate=1;u.pitch=1.1;speechSynthesis.speak(u)}}catch(e){}}
+const hl=(d,w=4,o=.45)=>`<path d="${d}" stroke="#fff" stroke-width="${w}" fill="none" opacity="${o}" stroke-linecap="round"/>`;
+/* ---------- decorations (0,0 = where it stands or hangs) ---------- */
+function art(t){switch(t){
+ case'flagS':return J.poleFlag(0,0,90,58);case'flagM':return J.poleFlag(0,0,130,86);case'flagL':return J.poleFlag(0,0,180,124);
+ case'flagH':return `<path d="M-60 -2 H60" stroke="#8a6a3b" stroke-width="5" stroke-linecap="round"/><circle cx="-62" cy="-2" r="5" fill="#facc15" ${OL}/><circle cx="62" cy="-2" r="5" fill="#facc15" ${OL}/><g transform="translate(-50 0) rotate(90) translate(0 -100)">${J.flag(0,0,140,.5)}</g>`;
+ case'fan':return J.fan(0,0,96);
+ case'swag':return J.swag(-80,0,80,40);
+ case'pennant':return J.pennants(-90,0,90,0,9,1);
+ case'banner':return `<path d="M-74 -46 H74 L62 -20 L74 6 H-74 L-62 -20Z" fill="${BLUE}" ${OL}/><path d="M-66 -40 H66 M-66 0 H66" stroke="#fff" stroke-width="2" stroke-dasharray="6 5"/><text x="0" y="-10" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" font-size="30" fill="#fff" stroke="${RED}" stroke-width="2" paint-order="stroke">USA</text><path d="M-80 -60 V40 M80 -60 V40" stroke="#8a6a3b" stroke-width="5" stroke-linecap="round"/>`;
+ case'star':return `<g transform="translate(0 -50)"><path d="M0 -46 L13 -14 L46 -12 L20 9 L29 42 L0 23 L-29 42 L-20 9 L-46 -12 L-13 -14Z" fill="#fde047" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M0 -46 L13 -14 L46 -12 L20 9 L0 0Z" fill="#fff" opacity=".35"/><path d="M0 0 L20 9 L29 42 L0 23Z" fill="#ca8a04" opacity=".35"/><path d="M0 -30 L8 -10 L28 -9 L12 4 L18 24 L0 13 L-18 24 L-12 4 L-28 -9 L-8 -10Z" fill="${RED}" opacity=".85"/></g><path d="M0 0 V-10" stroke="#8a6a3b" stroke-width="5"/>`;
+ case'pinwheel':return `<path d="M0 0 V-110" stroke="#8a6a3b" stroke-width="5" stroke-linecap="round"/><g transform="translate(0 -110)"><g class="fl-spin">${[RED,'#fff',BLUE,'#fff'].map((c,i)=>`<path transform="rotate(${i*90})" d="M0 0 L0 -38 Q22 -34 24 -10Z" fill="${c}" ${OL}/>`).join('')}</g><circle r="5" fill="#facc15" ${OL}/></g>`;
+ case'balloons':return [[-22,-150,RED],[20,-160,BLUE],[0,-188,'#f8fafc']].map(([x,y,c])=>`<path d="M0 0 Q${x*.4} ${y*.5} ${x} ${y+30}" stroke="${INK}" stroke-width="1.6" fill="none"/><g transform="translate(${x} ${y})"><path d="M0 -30 Q-24 -30 -24 -2 Q-24 24 0 30 Q24 24 24 -2 Q24 -30 0 -30Z" fill="${c}" ${OL}/><path d="M-4 30 L0 36 L4 30Z" fill="${c}" ${OL}/>${hl('M-12 -16 Q-16 -4 -12 6',4,.6)}</g>`).join('')+`<circle r="4" fill="${INK}"/>`;
+ case'streamers':return `<path d="M0 0 V-120" stroke="#8a6a3b" stroke-width="5" stroke-linecap="round"/>${[RED,'#fff',BLUE,'#fde047',RED,BLUE].map((c,i)=>{const a=-60+i*24;return `<path d="M0 -120 q${a*.5} 20 ${a*.4} 44 t${a*.3} 40" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M0 -120 q${a*.5} 20 ${a*.4} 44 t${a*.3} 40" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/>`}).join('')}<circle cy="-122" r="6" fill="#facc15" ${OL}/>`;
+ case'flowers':return `<path d="M-46 -30 H46 L38 0 H-38Z" fill="#92400e" ${OL}/><path d="M-46 -30 H46 V-22 H-46Z" fill="#b45309" ${OL}/>${[[-30,-56,RED],[-10,-70,'#fff'],[12,-60,BLUE],[30,-52,RED],[-20,-44,'#fff'],[22,-40,'#fff']].map(([x,y,c])=>`<path d="M${x} ${y} Q${x*.8} ${(y-30)/2} ${x*.6} -30" stroke="#15803d" stroke-width="3" fill="none"/>${[0,72,144,216,288].map(a=>`<ellipse transform="translate(${x} ${y}) rotate(${a})" cy="-8" rx="5" ry="8" fill="${c}" stroke="${INK}" stroke-width="1.4"/>`).join('')}<circle cx="${x}" cy="${y}" r="4" fill="#facc15" ${OL}/>`).join('')}${[-36,36].map(x=>`<path d="M${x} -30 q${x>0?10:-10} -14 0 -22 q${x>0?-6:6} 10 0 22Z" fill="#22c55e" ${OL}/>`).join('')}`;
+ case'eagle':return `<path d="M-30 0 H30 L24 -16 H-24Z" fill="#a8a29e" ${OL}/><g transform="translate(0 -16)"><path d="M-10 -30 Q-70 -60 -96 -110 Q-60 -96 -40 -100 Q-50 -80 -20 -70Z" fill="#5b3a1e" ${OL}/><path d="M10 -30 Q70 -60 96 -110 Q60 -96 40 -100 Q50 -80 20 -70Z" fill="#5b3a1e" ${OL}/>${[-1,1].map(k=>[0,1,2].map(i=>`<path d="M${k*(60+i*10)} ${-78-i*8} l${k*14} ${-6}" stroke="#3b2513" stroke-width="2"/>`).join('')).join('')}<path d="M-22 -4 Q-30 -50 0 -62 Q30 -50 22 -4Z" fill="#6b4423" ${OL}/><path d="M-14 -10 Q0 -2 14 -10 L10 0 L-10 0Z" fill="#f8fafc" ${OL}/><path d="M-12 0 l-4 6 M-6 0 l-2 7 M6 0 l2 7 M12 0 l4 6" stroke="#ca8a04" stroke-width="3" stroke-linecap="round"/><path d="M-18 -58 Q-20 -86 0 -88 Q22 -86 20 -60 Q10 -52 0 -54 Q-10 -52 -18 -58Z" fill="#f8fafc" ${OL}/><path d="M12 -76 Q30 -74 30 -66 Q22 -62 14 -66Z" fill="#fbbf24" ${OL}/><circle cx="8" cy="-74" r="3" fill="${INK}"/><path d="M2 -79 l10 -2" stroke="${INK}" stroke-width="2"/></g>`;
+ case'boom':return `<path d="M0 0 V-70" stroke="#8a6a3b" stroke-width="5" stroke-linecap="round"/><g transform="translate(0 -120)">${[...Array(12)].map((_,i)=>`<path transform="rotate(${i*30})" d="M-7 -12 L0 -52 L7 -12Z" fill="${[RED,'#fde047',BLUE][i%3]}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`).join('')}<circle r="16" fill="#fff" ${OL}/><path d="M0 -9 L3 -3 9 -2 4 2 5 8 0 5 -5 8 -4 2 -9 -2 -3 -3Z" fill="${RED}"/></g>`;
+ case'kidA':return J.flagKid(0,-74,.6,{shirt:RED,pants:BLUE,skin:'#8d5524',sk2:'#6b3e1c',hair:'#111',hairStyle:'curly'});
+ case'kidB':return J.flagKid(0,-74,.6,{shirt:'#f8fafc',pants:BLUE,skin:'#ffdbac',sk2:'#e8b98b',hair:'#ca8a04',hairStyle:'long',flip:true});
+ case'kidC':return J.flagKid(0,-74,.6,{shirt:'#2563eb',pants:'#f1f5f9',skin:'#e0ac69',sk2:'#c68642',hair:'#3f2a1d',hairStyle:'short'},false);
+ default:return ''}}
+const piece=(p)=>`<g transform="translate(${p.x} ${p.y}) scale(${p.s||1})">${art(p.t)}</g>`;
+const TRAYVB={flagS:'-20 -110 120 120',flagM:'-20 -150 140 160',flagL:'-20 -200 180 210',flagH:'-80 -20 160 120',fan:'-56 -14 112 70',swag:'-90 -20 180 100',pennant:'-100 -16 200 70',banner:'-90 -70 180 120',star:'-55 -105 110 115',pinwheel:'-50 -160 100 170',balloons:'-55 -230 110 240',streamers:'-60 -140 120 160',flowers:'-55 -90 110 100',eagle:'-105 -130 210 140',boom:'-60 -180 120 190',kidA:'-50 -200 120 210',kidB:'-70 -200 120 210',kidC:'-45 -150 90 160'};
+/* ---------- the float itself (deck at y=DECK, truck pulling on the right) ---------- */
+function signText(){return D.sign>=0?SIGNS[D.sign]:''}
+function floatSign(){const t=signText(),fs=t.length>18?30:t.length>10?36:42;return t?SIGN(t,fs):''}
+function floatBase(){const t='';
+ return `<g class="fl-base"><ellipse cx="${(X1+860)/2}" cy="470" rx="400" ry="16" fill="#000" opacity=".18"/>
+ <path d="M${X2} 428 H704" stroke="#374151" stroke-width="10"/><circle cx="704" cy="428" r="7" fill="#9ca3af" ${OL}/>
+ <g class="fl-truck"><path d="M700 450 V372 Q700 360 712 360 H770 L790 316 Q794 306 806 306 H840 Q856 306 860 322 L872 372 Q880 376 880 392 V450Z" fill="${RED}" ${OL}/><path d="M780 368 L798 322 H838 Q848 322 850 332 L858 368Z" fill="#bfdbfe" ${OL}/>${hl('M792 360 L806 330',5,.6)}<path d="M700 404 H880" stroke="#7f1d1d" stroke-width="3"/><path d="M712 372 H770 V440 H712Z" fill="#000" opacity=".08"/><rect x="868" y="380" width="14" height="12" rx="3" fill="#fde68a" ${OL}/><rect x="694" y="440" width="190" height="12" rx="5" fill="#d1d5db" ${OL}/>
+  <circle cx="818" cy="344" r="12" fill="#e0ac69" ${OL}/><path d="M806 340 Q806 326 818 326 Q830 326 830 340 Q824 334 818 334 Q812 334 806 340Z" fill="#3f2a1d"/>
+  ${[748,840].map(x=>`<g transform="translate(${x} 452)"><circle r="26" fill="#1f2937" ${OL}/><g class="fl-wheel"><circle r="12" fill="#d1d5db" ${OL}/>${[0,60,120].map(a=>`<path transform="rotate(${a})" d="M-11 0 H11" stroke="#6b7280" stroke-width="3"/>`).join('')}</g></g>`).join('')}</g>
+ ${[X1+70,X2-70].map(x=>`<g transform="translate(${x} 452)"><circle r="24" fill="#1f2937" ${OL}/><g class="fl-wheel"><circle r="11" fill="#d1d5db" ${OL}/>${[0,60,120].map(a=>`<path transform="rotate(${a})" d="M-10 0 H10" stroke="#6b7280" stroke-width="3"/>`).join('')}</g></g>`).join('')}
+ <path d="M${X1-6} ${DECK} H${X2+6} V${DECK+16} H${X1-6}Z" fill="#a16207" ${OL}/>${[...Array(9)].map((_,i)=>`<path d="M${X1+i*60} ${DECK} v16" stroke="#78350f" stroke-width="2"/>`).join('')}
+ <path d="M${X1} ${DECK+16} H${X2} L${X2-4} 440 H${X1+4}Z" fill="${CREAM}" ${OL}/>${[...Array(18)].map((_,i)=>`<path d="M${X1+14+i*29} ${DECK+18} Q${X1+18+i*29} 410 ${X1+14+i*29} 438" stroke="#000" stroke-opacity=".08" stroke-width="6" fill="none"/>`).join('')}
+ <path d="M${X1} ${DECK+16} H${X2} V${DECK+28} H${X1}Z" fill="${BLUE}" ${OL}/>${[...Array(16)].map((_,i)=>`<path d="M${X1+18+i*33} ${DECK+22} l2 -3 l2 3 l-3 -2 h4Z" fill="#fff"/>`).join('')}
+</g>`}
+const SIGN=(t,fs)=>`<g class="fl-sign"><rect x="${(X1+X2)/2-190}" y="${DECK+34}" width="380" height="56" rx="10" fill="${RED}" ${OL}/><rect x="${(X1+X2)/2-182}" y="${DECK+40}" width="364" height="44" rx="7" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 6"/><text x="${(X1+X2)/2}" y="${DECK+62}" dominant-baseline="central" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" font-size="${fs}" fill="#fff" stroke="${INK}" stroke-width="4" paint-order="stroke">${t.replace(/&/g,'&amp;')}</text></g>`;
+function floatAll(withSel){let s=floatBase();s+=D.p.map((p,i)=>`<g class="fl-p${i===sel&&withSel?' sel':''}" data-i="${i}">${piece(p)}</g>`).join('');return s+floatSign()}
+/* ---------- build view ---------- */
+function buildScene(){return `<rect width="${W}" height="${H}" fill="url(#flSky)"/><circle cx="90" cy="80" r="40" fill="#fde047" ${OL}/>${[[220,90],[640,70]].map(([x,y])=>`<path d="M${x} ${y} q30 -22 60 0 q30 -22 60 0" stroke="#fff" stroke-width="20" fill="none" stroke-linecap="round" opacity=".85"/>`).join('')}
+ ${J.tree(40,420,1)}<path d="M0 420 Q450 400 ${W} 420 V${H} H0Z" fill="#4ade80" ${OL}/><path d="M0 470 H${W} V${H} H0Z" fill="#a8a29e"/>
+ ${floatAll(true)}${D.p.length?'':`<text x="${(X1+X2)/2}" y="${DECK-90}" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" font-size="30" fill="#fff" stroke="${INK}" stroke-width="6" paint-order="stroke">Decorate your float!</text>`}`}
+function draw(){const sv=$q('.fl-svg');if(!sv)return;if(mode!=='build')return;sv.setAttribute('viewBox','70 120 830 380');
+ sv.innerHTML=page(W,H,`${lg('flSky','#60a5fa','#e0f2fe')}`,buildScene());
+ sv.querySelectorAll('.fl-p').forEach(g=>g.addEventListener('pointerdown',e=>startPlacedDrag(e,g)));
+ const sg=sv.querySelector('.fl-sign');if(sg)sg.addEventListener('click',()=>{tab='sign';drawTray()});
+ const b=sv.querySelector('.fl-p.sel');if(b){try{const r=b.getBBox();b.insertAdjacentHTML('afterbegin',`<rect x="${r.x-8}" y="${r.y-8}" width="${r.width+16}" height="${r.height+16}" rx="10" fill="#fef9c3" fill-opacity=".35" stroke="#f59e0b" stroke-width="4" stroke-dasharray="10 6"/>`)}catch(e){}}
+ const st=$q('.fl-status');if(st)st.textContent=D.p.length?`${D.p.length} decoration${D.p.length>1?'s':''} on your float. Drag to move. Tap one to change it.`:'Tap or drag decorations from the tray onto your float.';
+ tools()}
+function msg(t){const m=$q('.fl-msg');if(m)m.textContent=t}
+function tools(){const t=$q('.fl-tools');if(!t)return;if(sel<0||!D.p[sel]||mode!=='build'){t.hidden=true;t.innerHTML='';return}
+ t.hidden=false;t.innerHTML=`<b>${NAME(D.p[sel].t)}:</b><button class="btn" data-a="front">⬆ To front</button><button class="btn" data-a="back">⬇ To back</button><button class="btn" data-a="big">➕ Bigger</button><button class="btn" data-a="small">➖ Smaller</button><button class="btn fl-red" data-a="del">🗑 Remove</button><button class="btn" data-a="done">✓ Done</button>`;
+ t.querySelectorAll('button').forEach(b=>b.onclick=()=>act(b.dataset.a))}
+function act(a){if(sel<0||!D.p[sel])return;const p=D.p[sel];
+ if(a==='front'){D.p.splice(sel,1);D.p.push(p);sel=D.p.length-1;msg(`${NAME(p.t)} moved to the front.`)}
+ else if(a==='back'){D.p.splice(sel,1);D.p.unshift(p);sel=0;msg(`${NAME(p.t)} moved to the back.`)}
+ else if(a==='big'){p.s=Math.min(1.6,+((p.s||1)+.2).toFixed(1));msg('Bigger!')}
+ else if(a==='small'){p.s=Math.max(.6,+((p.s||1)-.2).toFixed(1));msg('Smaller!')}
+ else if(a==='del'){D.p.splice(sel,1);sel=-1;msg(`${NAME(p.t)} taken off.`)}
+ else sel=-1;save();draw()}
+const DEFX=[X1+60,X1+190,X1+320,X1+450,X2-40,X1+125,X1+255,X1+385];
+function defPos(t){const n=D.p.length;const x=DEFX[n%DEFX.length]+((n/8|0)%3)*14;
+ if(t==='fan'||t==='swag'||t==='pennant'){const k=D.p.filter(x=>x.t===t).length;return t==='pennant'?[(X1+X2)/2,DECK-150-(k%3)*20]:[k%2?X2-60:X1+60,DECK+18]}
+ if(t==='flagH')return[x,DECK-170];return[x,DECK]}
+function add(t,x,y){if(mode!=='build')return;if(D.p.length>=MAX){msg('Wow, that float is packed! Take something off to add more.');return}
+ if(x===undefined)[x,y]=defPos(t);D.p.push({t,x:Math.round(x),y:Math.round(y),s:1});sel=-1;save();msg(`${NAME(t)} added! Drag it anywhere you like.`);draw()}
+function setSign(i){if(mode!=='build')return;D.sign=i;save();msg(i>=0?`Your sign says “${SIGNS[i]}”`:'Sign taken off.');draw();drawTray()}
+/* ---------- drag ---------- */
+function svgPt(cx,cy){const sv=$q('.fl-svg');const m=sv.getScreenCTM();const p=sv.createSVGPoint();p.x=cx;p.y=cy;const r=p.matrixTransform(m.inverse());return{x:r.x,y:r.y}}
+function inScene(cx,cy){const r=$q('.fl-svg').getBoundingClientRect();return cx>r.left&&cx<r.right&&cy>r.top&&cy<r.bottom}
+function startTrayDrag(e,b){if(mode!=='build'||e.button>0)return;drag={kind:'tray',t:b.dataset.item,x0:e.clientX,y0:e.clientY,moved:false,g:null}}
+function startPlacedDrag(e,g){if(mode!=='build')return;e.stopPropagation();const i=+g.dataset.i;const p=svgPt(e.clientX,e.clientY);drag={kind:'placed',i,x0:e.clientX,y0:e.clientY,dx:D.p[i].x-p.x,dy:D.p[i].y-p.y,moved:false};try{$q('.fl-svg').setPointerCapture(e.pointerId)}catch(_){}}
+function move(e){if(!drag)return;if(!drag.moved&&Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>8){drag.moved=true;if(drag.kind==='tray'){const g=document.createElement('div');g.className='fl-ghost';g.innerHTML=`<svg viewBox="${TRAYVB[drag.t]}">${art(drag.t)}</svg>`;document.body.appendChild(g);drag.g=g}}
+ if(!drag.moved)return;e.preventDefault&&e.preventDefault();if(drag.g){drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px'}
+ if(drag.kind==='placed'){const p=svgPt(e.clientX,e.clientY);const s=D.p[drag.i];s.x=Math.round(Math.max(-40,Math.min(W+40,p.x+drag.dx)));s.y=Math.round(Math.max(40,Math.min(H+20,p.y+drag.dy)));const g=$q(`.fl-p[data-i="${drag.i}"]`);if(g){g.innerHTML=piece(s);g.classList.toggle('off',!inScene(e.clientX,e.clientY))}}}
+function up(e){if(!drag)return;const d=drag;drag=null;if(d.g)d.g.remove();
+ if(d.kind==='tray'){if(!d.moved)add(d.t);else if(inScene(e.clientX,e.clientY)){const p=svgPt(e.clientX,e.clientY);add(d.t,p.x,p.y+40)}}
+ else{if(!d.moved){sel=sel===d.i?-1:d.i;if(sel>=0)msg(`${NAME(D.p[sel].t)} picked. Use the buttons below to change it.`)}else if(!inScene(e.clientX,e.clientY)){const t=D.p[d.i].t;D.p.splice(d.i,1);sel=-1;msg(`${NAME(t)} taken off.`)}else sel=-1;save();draw()}}
+/* ---------- tray ---------- */
+function drawTray(){const t=$q('.fl-items');if(!t)return;root.querySelectorAll('.fl-tab').forEach(b=>{b.classList.toggle('on',b.dataset.tab===tab);b.setAttribute('aria-selected',b.dataset.tab===tab)});
+ if(tab==='sign'){t.className='fl-items fl-signs';t.innerHTML=SIGNS.map((s,i)=>`<button class="fl-sopt${D.sign===i?' on':''}" data-sign="${i}" aria-pressed="${D.sign===i}">${s.replace(/&/g,'&amp;')}</button>`).join('')+`<button class="fl-sopt${D.sign===-1?' on':''}" data-sign="-1" aria-pressed="${D.sign===-1}">No sign</button>`;t.querySelectorAll('[data-sign]').forEach(b=>b.onclick=()=>setSign(+b.dataset.sign));return}
+ t.className='fl-items';t.innerHTML=ITEMS.filter(i=>i.tab===tab).map(i=>`<button class="fl-opt" data-item="${i.id}" aria-label="Add ${i.n}"><svg viewBox="${TRAYVB[i.id]}">${art(i.id)}</svg><span>${i.n}</span></button>`).join('');
+ t.querySelectorAll('[data-item]').forEach(b=>{b.addEventListener('pointerdown',e=>startTrayDrag(e,b));b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();add(b.dataset.item)}})})}
+/* ---------- parade ---------- */
+function crowdKid(x,y,s,i){const L=[[RED,'#ffdbac','#a0522d','long'],['#2563eb','#8d5524','#111','curly'],['#f8fafc','#e0ac69','#3f2a1d','short'],[RED,'#c68642','#1b1b1b','long'],['#facc15','#f1c27d','#5b3a1e','short'],['#16a34a','#6b3e1c','#111','curly'],['#7c3aed','#ffdbac','#ca8a04','long']][i%7];return `<g class="fl-cheer" style="animation-delay:${(i%5)*.13}s">${J.flagKid(x,y,s,{shirt:L[0],skin:L[1],sk2:'#00000022',hair:L[2],hairStyle:L[3],pants:'#334155',flip:i%2},i%3!==2)}</g>`}
+function paradeScene(){let s=`<rect width="${W}" height="${H}" fill="url(#flSky)"/><circle cx="800" cy="70" r="36" fill="#fde047" ${OL}/>`;
+ const shops=[['#b91c1c','BAKERY'],['#1d4ed8','HARDWARE'],['#a16207','DINER'],['#f8fafc','BOOKS'],['#b45309','BARBER'],['#15803d','TOYS']];
+ shops.forEach(([c,n],i)=>{const x=i*150,h=170+(i%3)*24;s+=`<rect x="${x}" y="${290-h}" width="150" height="${h}" fill="${c}" ${OL}/>${[...Array(Math.floor(h/24))].map((_,r)=>`<path d="M${x} ${300-h+r*24} H${x+150}" stroke="#000" stroke-opacity=".08" stroke-width="2"/>`).join('')}<rect x="${x+20}" y="${310-h}" width="40" height="44" fill="#bfdbfe" ${OL}/><rect x="${x+90}" y="${310-h}" width="40" height="44" fill="#bfdbfe" ${OL}/><rect x="${x+16}" y="${290-104}" width="118" height="26" rx="4" fill="#fffdf5" ${OL}/><text x="${x+75}" y="${290-86}" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" font-size="15" fill="${INK}">${n}</text><path d="M${x+8} ${290-74} H${x+142} L${x+134} ${290-50} H${x+16}Z" fill="${[RED,'#fff',BLUE][i%3]}" ${OL}/>${[...Array(7)].map((_,k)=>`<path d="M${x+18+k*18} ${290-74} V${290-50}" stroke="${i%3===1?RED:'#fff'}" stroke-width="7" opacity=".8"/>`).join('')}${J.fan(x+75,290-140+(i%3)*0,70)}`});
+ s+=J.pennants(0,92,450,86,12,1)+J.pennants(450,86,W,96,12,1);
+ s+=`<path d="M0 290 H${W} V320 H0Z" fill="#d6d3d1" ${OL}/>`;for(let i=0;i<12;i++)s+=crowdKid(30+i*76,262-(i%2)*6,.42,i);
+ s+=`<path d="M0 320 H${W} V330 H0Z" fill="#9ca3af" ${OL}/><path d="M0 330 H${W} V500 H0Z" fill="#57534e"/>${[...Array(8)].map((_,i)=>`<path d="M${20+i*120} 418 h60" stroke="#fde047" stroke-width="6"/>`).join('')}`;
+ s+=`<g class="fl-ride" style="transform:translate(-760px,106px) scale(.75)">${floatAll(false)}</g>`;
+ s+=`<path d="M0 496 H${W} V${H} H0Z" fill="#d6d3d1" ${OL}/>`;for(let i=0;i<9;i++)s+=crowdKid(50+i*104,524+(i%2)*6,.5,i+3);
+ s+=`<g class="fl-confetti">${[...Array(46)].map((_,i)=>`<rect x="${(i*97)%W}" y="${-20-(i*53)%200}" width="${8+(i%3)*3}" height="${12+(i%2)*4}" rx="2" fill="${[RED,'#fff',BLUE,'#fde047'][i%4]}" stroke="${INK}" stroke-width=".8" transform="rotate(${(i*37)%90} ${(i*97)%W} 0)" style="animation-duration:${3+(i%5)*.6}s;animation-delay:${(i%7)*.35}s"/>`).join('')}</g>`;
+ return s}
+function startParade(){if(mode!=='build')return;mode='parade';sel=-1;root.querySelectorAll('.fl-ctl button').forEach(b=>b.disabled=true);$q('.fl-tools').hidden=true;$q('.fl-after').hidden=true;
+ const sv=$q('.fl-svg');sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.innerHTML=page(W,H,`${lg('flSky','#60a5fa','#e0f2fe')}`,paradeScene());$q('.fl-wrap').classList.add('parade');$q('.fl-wrap').classList.toggle('still',RM());
+ const line=signText()?`Here comes your float! “${signText()}”`:'Here comes your float!';msg(line);say(line);
+ const ride=sv.querySelector('.fl-ride'),dur=RM()?1800:10000;
+ const fin=()=>{if(!root||mode!=='parade')return;mode='done';const a=$q('.fl-after');a.hidden=false;msg('What a parade! The crowd loved your float.');say('What a parade! The crowd loved your float.');const b=$q('#flReplay');if(b)b.focus({preventScroll:true})};
+ if(ride&&ride.animate){anim=ride.animate([{transform:'translate(-760px,106px) scale(.75)'},{transform:`translate(${W+40}px,106px) scale(.75)`}],{duration:dur,easing:'linear',fill:'forwards'});anim.onfinish=fin}
+ else{ride.style.transform='translate(100px,106px) scale(.75)';timers.push(setTimeout(fin,dur))}}
+function backToBuild(){if(anim){try{anim.cancel()}catch(e){}anim=null}timers.forEach(clearTimeout);timers=[];mode='build';$q('.fl-wrap').classList.remove('parade','still');$q('.fl-after').hidden=true;root.querySelectorAll('.fl-ctl button').forEach(b=>b.disabled=false);msg('Back to decorating. Change anything you like!');draw();drawTray()}
+/* ---------- open / close ---------- */
+function openFloat(el){closeFloat();root=el;load();tab='flags';mode='build';sel=-1;
+ el.innerHTML=`<span class="step">Step 2: Build a parade float</span><h3>Parade Float Builder</h3><p class="fl-intro">Decorate your float with flags, bunting, balloons and more. Pick a sign for the side. Then start the parade and watch it roll down Main Street!</p>
+ <div class="fl-area"><div><div class="fl-wrap"><svg class="fl-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Your Fourth of July parade float"></svg></div>
+ <p class="fl-status"></p><p class="fl-msg" role="status" aria-live="polite"></p><div class="fl-tools" hidden></div>
+ <div class="fl-after" hidden><button class="fl-go" id="flReplay">🔁 Watch the parade again</button><button class="btn" id="flBack">🎨 Back to decorating</button></div>
+ <div class="fl-bar fl-ctl"><button class="fl-go" id="flGo">🎉 Start the Parade</button><button class="btn" id="flClear">↺ Start over</button></div><div class="fl-confirm" id="flConfirm" hidden><p>Take every decoration off your float?</p><button class="btn fl-red" id="flYes">Yes, start over</button><button class="btn" id="flNo">No, keep it</button></div></div>
+ <div class="fl-tray fl-ctl"><div class="fl-tabs" role="tablist">${TABS.map(([k,n])=>`<button class="fl-tab" role="tab" data-tab="${k}">${n}</button>`).join('')}</div><div class="fl-items"></div></div></div>`;
+ el.querySelectorAll('.fl-tab').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;drawTray()});
+ el.querySelector('#flGo').onclick=startParade;el.querySelector('#flReplay').onclick=()=>{backToBuild();startParade()};el.querySelector('#flBack').onclick=backToBuild;
+ el.querySelector('#flClear').onclick=()=>{if(mode!=='build')return;el.querySelector('#flConfirm').hidden=false;el.querySelector('#flYes').focus()};
+ el.querySelector('#flNo').onclick=()=>{el.querySelector('#flConfirm').hidden=true};
+ el.querySelector('#flYes').onclick=()=>{D=fresh();sel=-1;save();el.querySelector('#flConfirm').hidden=true;msg('All clear! Time to decorate a brand-new float.');draw();drawTray()};
+ addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up);draw();drawTray()}
+function closeFloat(){if(anim){try{anim.cancel()}catch(e){}anim=null}timers.forEach(clearTimeout);timers=[];removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(drag&&drag.g)drag.g.remove();drag=null;try{speechSynthesis.cancel()}catch(e){}root=null}
+return{openFloat,closeFloat,add,act,setSign,startParade,backToBuild,select(i){sel=i;draw()},get D(){return JSON.parse(JSON.stringify(D))},get mode(){return mode},get sel(){return sel}};
+})();
+
+function openJuly4(){curBasket='july4';show('basket');$('bTitle').textContent='Holiday Basket: Fourth of July';const b=J4_BOOK;
+  $('bBody').innerHTML=`<div class="bWrap"><div class="bBook"><button class="cv" id="bOpen" aria-label="Read ${esc(b.title)}">${coverSVG(b)}</button><div><span class="step">Step 1: Read</span><h3>${esc(b.title)}</h3><button class="btn blue sm" id="bOpen2">📖 Read the book</button></div></div><div class="game" id="flGame"></div></div>`;
+  const read=()=>{location.hash='book/b-jul4/from/basket'};$('bOpen').onclick=read;$('bOpen2').onclick=read;
+  FLOAT.openFloat($('flGame'))}
+addEventListener('pagehide',()=>{STUDIO.closeStudio();MRUN.closeRun();TANG.closeTang();CHAIN.closeChain();NYBALL.closeBall();VBAKE.closeBake();TDIS.closeDisguise();LTRAP.closeTrap();TRT.closeRoute();FLOAT.closeFloat()});
 $('bBack').onclick=()=>{location.hash=''};
 
-window.__sw={TRT,LTRAP,TDIS,VBAKE,NYBALL,HOLIDAY,standOrder,BOOKS:ALL,GAME,READ,LAB,STUDIO,MRUN,TANG,CHAIN,newPuzzle,minSteps,go:n=>go(n),get pi(){return pi},get pages(){return pages}};
+window.__sw={FLOAT,TRT,LTRAP,TDIS,VBAKE,NYBALL,HOLIDAY,standOrder,BOOKS:ALL,GAME,READ,LAB,STUDIO,MRUN,TANG,CHAIN,newPuzzle,minSteps,go:n=>go(n),get pi(){return pi},get pages(){return pages}};
 route();
 })();
 
