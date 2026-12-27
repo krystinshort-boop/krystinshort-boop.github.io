@@ -4240,7 +4240,7 @@ function startParade(){if(mode!=='build')return;mode='parade';sel=-1;found=false
  const fin=()=>{if(!root||mode!=='parade')return;mode='done';const a=$q('.fl-after');a.hidden=false;const k=cars.findIndex(c=>c.me)+1;
   const t=found?'What a parade! You spotted your float, and the crowd loved it.':`What a parade! Your float was number ${k} in line. Watch again and see if you can spot it!`;msg(t);say(t);const b=$q('#flReplay');if(b)b.focus({preventScroll:true})};
  if(RM()){cars.forEach((_,i)=>timers.push(setTimeout(()=>{if(mode==='parade')ride.style.transform=`translate(${60+i*STEP}px,75px) scale(.75)`},i*2600)));timers.push(setTimeout(fin,cars.length*2600))}
- else if(ride&&ride.animate){anim=ride.animate([{transform:'translate(-950px,75px) scale(.75)'},{transform:`translate(${end}px,75px) scale(.75)`}],{duration:(1890+last*STEP)/210*1000,easing:'linear',fill:'forwards'});anim.onfinish=fin}
+ else if(ride&&ride.animate){anim=ride.animate([{transform:'translate(-950px,75px) scale(.75)'},{transform:`translate(${end}px,75px) scale(.75)`}],{duration:(1890+last*STEP)/140*1000,easing:'linear',fill:'forwards'});anim.onfinish=fin}
  else{ride.style.transform=`translate(${60+cars.findIndex(c=>c.me)*STEP}px,75px) scale(.75)`;timers.push(setTimeout(fin,4000))}}
 function tapCar(g){if(mode!=='parade'||found)return;const c=cars[+g.dataset.car];if(!c)return;
  if(c.me){found=true;g.classList.add('found');g.insertAdjacentHTML('beforeend',`<text class="fl-mine" x="${(X1+X2)/2}" y="${DECK-250}" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" font-size="64" fill="#fde047" stroke="${INK}" stroke-width="8" paint-order="stroke">⭐ That’s mine! ⭐</text>`);const t='You found it! That is your float!';msg(t);say(t)}
