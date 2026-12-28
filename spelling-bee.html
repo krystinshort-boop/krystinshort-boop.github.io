@@ -176,6 +176,54 @@ body .play{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 .hsg{min-height:44px;padding:0 16px;border-radius:999px;border:3px solid var(--black);background:#fff;color:var(--black);font:800 16px "Nunito",Verdana,serif;cursor:pointer}
 .hsg[aria-pressed="true"]{background:var(--black);color:var(--honey)}
 .hsg:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+/* ---------- auditorium ---------- */
+.pin{max-width:1000px}
+.tgl{min-height:44px;padding:0 14px;border-radius:999px;border:3px solid var(--line);background:var(--card);color:var(--ink);font:800 14px "Nunito",Verdana,serif}
+.tgl[aria-pressed="true"]{background:var(--black);color:var(--honey);border-color:var(--black)}
+.tgl:focus-visible,.skipani:focus-visible,.whob:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.stagewrap{position:relative;margin-top:12px;border-radius:20px;overflow:hidden;border:4px solid #5a0f1e;box-shadow:0 7px 0 #7d0f22;background:#d49a5c;cursor:default}
+.aud{display:block;width:100%;height:auto}
+.aud .sp{transition:transform .9s cubic-bezier(.45,.05,.4,1)}
+.aud .walk .bob{animation:sbBob .3s ease-in-out infinite}
+.aud .walk .lg.l{animation:sbLeg .3s ease-in-out infinite}
+.aud .walk .lg.r{animation:sbLeg .3s ease-in-out infinite reverse}
+@keyframes sbBob{50%{transform:translateY(-4px)}}
+@keyframes sbLeg{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.aud .eyes{transform-box:fill-box;transform-origin:center;animation:sbBlink 5s infinite}
+.aud .sp:nth-of-type(2) .eyes{animation-delay:1.3s}.aud .sp:nth-of-type(3) .eyes{animation-delay:2.6s}.aud .sp:nth-of-type(4) .eyes{animation-delay:3.7s}
+@keyframes sbBlink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.aud .mo{transform-box:fill-box;transform-origin:center;animation:sbTalk .22s ease-in-out infinite alternate}
+@keyframes sbTalk{to{transform:scaleY(.35)}}
+#sbQuote{transition:opacity .25s}
+.skipani{position:absolute;right:10px;bottom:10px;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid #2a1e05;background:#fffdf4;color:#2a1e05;font:800 14px "Nunito",Verdana,serif}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* the flip-up desk tablet the answer is written on */
+.tablet{margin-top:14px;background:linear-gradient(180deg,#f3d9a6,#e9c78a);border:4px solid #8a5a2e;border-radius:26px 26px 26px 70px;padding:16px clamp(16px,3vw,28px) 22px;box-shadow:0 7px 0 #6b4220, inset 0 2px 0 rgba(255,255,255,.5);color:#2a1e05;position:relative}
+.tablet .lbl,.tablet .sent{color:#5b4320}
+.tabtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+.wn{font:900 17px "Nunito",Verdana,serif}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dots i{width:14px;height:14px;border-radius:50%;background:#fffaf0;border:2px solid #8a5a2e;display:block}
+.dots i.ok{background:var(--green);border-color:#17713c}.dots i.bad{background:#f08a3c;border-color:#a8551a}.dots i.cur{background:#ffc53d;transform:scale(1.25)}
+.tablet .card{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px;background:#fffdf4;border-radius:16px;padding:10px 14px;border:2px solid #d8b47a}
+.tablet .card .pic{font-size:64px;line-height:1;margin:0}
+.tablet .card .sent{margin:0}
+.tablet .ans{background:#fffdf4;border-color:#c9a26a;color:#2a1e05}
+.tablet .ans:focus{border-color:#2a5aa8}
+.say[disabled],.btn[disabled]{opacity:.5;cursor:default;transform:none}
+.fb.wait{background:#fffdf4;border:3px dashed #c9a26a}
+.fb.try{background:#fff3d6;border:3px solid #f0a53c}
+.fb.no{background:#fff1e6;border-color:#f08a3c}
+.saved{margin:8px 0 0;font-weight:700;color:#5b4320}
+.tablet .btn{background:#2a1e05;color:#ffc53d}
+.tablet .link{color:#5b4320}
+.chooser p{margin:0 0 10px;font-weight:700}
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.whob{border:3px solid #8a5a2e;border-radius:18px;background:#fffdf4;padding:8px 4px 10px;display:grid;justify-items:center;gap:4px;font:900 17px "Nunito",Verdana,serif;color:#2a1e05}
+.whob svg{width:min(90px,100%);height:auto}
+.whob:hover{transform:translateY(-3px)}
+@media (max-width:720px){.who{grid-template-columns:repeat(2,minmax(0,1fr))}.tgl{padding:0 12px;font-size:18px}.tgl .l{display:none}.ptop h2{flex-basis:100%}.tablet{border-radius:22px 22px 22px 40px}}
+@media (prefers-reduced-motion:reduce){.aud .sp{transition:none}}
 </style>
 </head>
 <body>
@@ -230,7 +278,7 @@ function renderHome(){
   }
   $('app').innerHTML=`<section class="g"><div class="w hero"><div>
    <h1>Spelling Bee <span class="buzz">Buzz</span></h1>
-   <p>Step up to the mic, listen to the word, and spell it. Every grade's words follow the Arkansas spelling standards. Miss one? It buzzes back next round.</p>
+   <p>Take the stage, walk up to the mic, listen to the pronouncer, and spell it. Every grade's words follow the Arkansas spelling standards. Miss one? It buzzes back next round.</p>
    <div class="pick"><h2 id="gl">Which grade are you in?</h2><div class="grades" role="group" aria-labelledby="gl">${gb}</div></div></div>
    <div class="beeart">${BEE}</div></div></section>
    ${hives||'<section class="g"><div class="w"><p class="empty">Pick a grade to open your hive.</p></div></section>'}
@@ -250,7 +298,7 @@ function pickWords(h){
   if(fresh.length<PER-missed.length){S.seen[h.id]=[];fresh=fresh.concat(shuffle(all.filter(x=>!ch.has(x.i)&&!fresh.includes(x))))}
   return shuffle(missed.map(i=>({...all[i],review:true})).concat(fresh.slice(0,PER-missed.length)));
 }
-function startHive(g,hi,fresh){const h=g.hives[hi];$('play').hidden=false;document.body.style.overflow='hidden';
+function startHive(g,hi,fresh){const h=g.hives[hi];if(AU){AU.timers.forEach(clearTimeout)}AU=null;$('play').hidden=false;document.body.style.overflow='hidden';
   if(!fresh&&S.last[h.id]){run={g,hi,h,order:[],res:[],done:false,missed:[]};finish();return}
   const pg=S.prog[h.id];
   if(!fresh&&pg&&Array.isArray(pg.order)&&Array.isArray(pg.res)&&pg.res.length&&pg.res.length<pg.order.length&&pg.order.every(o=>h.w[o.i])){
@@ -260,79 +308,286 @@ function startHive(g,hi,fresh){const h=g.hives[hi];$('play').hidden=false;docume
 function saveProg(){S.prog[run.h.id]={order:run.order.map(x=>({i:x.i,review:!!x.review})),res:run.res.slice(),missed:run.missed.map(x=>x.i)};save()}
 function commitResult(){const h=run.h;const right=run.res.filter(Boolean).length;const prev=S.best[h.id];const better=prev===undefined||right>prev;
   if(better)S.best[h.id]=right;delete S.prog[h.id];S.last[h.id]={right,total:run.order.length,better,hadPrev:prev!==undefined,missed:run.missed.map(m=>m.w)};save()}
-function closePlay(){stopSpeech();$('play').hidden=true;document.body.style.overflow='';run=null;renderHome()}
+function closePlay(){stopSpeech();if(AU){AU.timers.forEach(clearTimeout)}AU=null;$('play').hidden=true;document.body.style.overflow='';run=null;renderHome()}
 const PICSVG={dodge:'<svg viewBox="0 0 160 100" aria-hidden="true"><rect x="4" y="86" width="152" height="6" rx="3" fill="#e8c27a"/><line x1="80" y1="10" x2="80" y2="86" stroke="#e8c27a" stroke-width="2" stroke-dasharray="5 5"/><g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M44 60 L34 74 L40 84" stroke="#3a4a8c" stroke-width="7"/><path d="M48 60 L58 72 L54 84" stroke="#3a4a8c" stroke-width="7"/><path d="M50 34 L46 60" stroke="#2f7cf6" stroke-width="13"/><path d="M50 38 L34 26 L30 14" stroke="#2f7cf6" stroke-width="6"/><path d="M50 38 L64 30 L70 18" stroke="#2f7cf6" stroke-width="6"/></g><circle cx="52" cy="24" r="9" fill="#f1c27d"/><path d="M44 21 q8 -10 16 0" fill="#5a3a1a"/><circle cx="55" cy="24" r="1.4" fill="#2b2f4a"/><path d="M53 29 q3 2 5 0" stroke="#2b2f4a" stroke-width="1.4" fill="none" stroke-linecap="round"/><g stroke="#9aa3c7" stroke-width="3" stroke-linecap="round"><line x1="128" y1="62" x2="152" y2="62"/><line x1="124" y1="70" x2="146" y2="70"/><line x1="128" y1="78" x2="150" y2="78"/></g><circle cx="112" cy="70" r="13" fill="#e63b2e"/><path d="M101 66 q11 6 22 0" stroke="#b02218" stroke-width="2" fill="none"/><circle cx="107" cy="64" r="3.5" fill="#ff8c80"/><g stroke="#f0b400" stroke-width="2.5" stroke-linecap="round"><line x1="72" y1="70" x2="80" y2="66"/><line x1="72" y1="78" x2="82" y2="78"/></g></svg>'};
 const picHTML=p=>p.startsWith('@')?(PICSVG[p.slice(1)]||''):p;
 const jarLbl=()=>{const d=run.res.length,ok=run.res.filter(Boolean).length;return `One hexagon per word · ${d} of ${run.order.length} words done${d?` · ${ok} right`:''}`};
 const jarHTML=()=>run.order.map((_,i)=>`<i class="${i<run.res.length?(run.res[i]?'ok':'bad'):i===run.q?'cur':''}"></i>`).join('');
 function blankSentence(s,w){const pat=w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/['\u2019]/g,"(?:&#39;|\u2019|')");const re=new RegExp('(^|[^A-Za-z\\u2019\'])('+pat+'[A-Za-z]*)','gi');return esc(s).replace(re,(m,a)=>a+'<b>____</b>')}
 function useTiles(){const g=run.g.id;return S.tiles[g]!==undefined?S.tiles[g]:TILE_GRADES.includes(g)}
-function renderQ(first){
-  const it=run.order[run.q],g=run.g,pics=PIC_GRADES.includes(g.id);run.done=false;
-  const tiles=useTiles();
-  const keys=['a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z',"'",'-'];
-  $('pin').innerHTML=`<div class="ptop"><h2 id="pTitle">${esc(run.h.name)}</h2><button class="x" id="xBtn">Back to the hive</button></div>
-  <div class="jar" aria-hidden="true">${jarHTML()}</div><p class="jarlbl" id="jarlbl">${jarLbl()}</p>
-  <div class="stage"><div class="qhead"><span>Word ${run.q+1} of ${run.order.length}${it.review?'<span class="tag">Buzzed back</span>':''}</span></div>
-  ${run.back&&run.q===run.res.length&&first!==false?`<p class="welcome">Welcome back! You were on word ${run.q+1}. <button class="link" id="overBtn">Start this honeycomb over</button></p>`:''}
-  ${pics&&it.p?`<div class="pic" aria-hidden="true">${picHTML(it.p)}</div>`:`<div class="mic">${MIC}</div>`}
-  <div class="sounds"><button class="say" id="sWord">${SPK}<span class="lg">Say the word</span><span class="sm">Word</span></button><button class="say alt" id="sSent">${SPK}<span class="lg">Use it in a sentence</span><span class="sm">Sentence</span></button><button class="say slow" id="sSlow">${SPK}<span class="lg">Say it slowly</span><span class="sm">Slowly</span></button></div>
-  ${pics?`<p class="sent">${blankSentence(it.s,it.w)}</p>`:''}
-  <input class="ans" id="ans" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type the spelling" placeholder="spell it here" ${tiles?'inputmode="none"':''}>
-  <div id="fb"></div>
-  <div class="row"><button class="link" id="tilesTog">${tiles?'Use my own keyboard':'Use letter buttons'}</button><button class="btn" id="go">Check my spelling</button></div>
-  ${tiles?`<div class="keys" id="keys">${keys.map(k=>`<button class="key" data-k="${k}">${k}</button>`).join('')}<button class="key wide" data-k="back">⌫ Back</button></div>`:''}</div>`;
-  $('xBtn').onclick=closePlay;if($('overBtn'))$('overBtn').onclick=()=>{delete S.prog[run.h.id];save();startHive(run.g,run.hi,true)};
-  $('sWord').onclick=()=>speak(it.w,.95);
-  $('sSent').onclick=()=>speak(it.s,1);
-  $('sSlow').onclick=()=>speak(it.w,.7);
-  const ans=$('ans');
-  ans.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('go').click()}});
-  const k=$('keys');if(k)k.onclick=e=>{const b=e.target.closest('.key');if(!b||run.done)return;if(b.dataset.k==='back')ans.value=ans.value.slice(0,-1);else ans.value+=b.dataset.k};
-  $('tilesTog').onclick=()=>{if(run.done)return;S.tiles[g.id]=!tiles;save();const v=ans.value;renderQ();$('ans').value=v};
-  $('go').onclick=()=>{if(run.done)next();else check()};
-  if(!tiles)ans.focus({preventScroll:true});
-  $('play').scrollTop=0;
-  if(first!==false)setTimeout(()=>speak(it.w,.95),250);
+/* =====================================================================
+   AUDITORIUM: the spelling bee stage (replaces the old quiz card)
+   ===================================================================== */
+const SPELLERS=[
+ {id:'maya',name:'Maya',skin:'#8d5a3b',hair:'#2a1a12',style:'puffs',shirt:'#f4b632',shirt2:'#e09a14',pants:'#3b5b8c',shoe:'#7a3b2a'},
+ {id:'owen',name:'Owen',skin:'#f2c7a5',hair:'#c2552a',style:'short',shirt:'#3f9a5b',shirt2:'#2f7a46',pants:'#4a4a5a',shoe:'#3a2a20',vest:true},
+ {id:'lucia',name:'Lucía',skin:'#d9a374',hair:'#1d1512',style:'long',shirt:'#4a86d9',shirt2:'#3567b0',pants:'#4a86d9',shoe:'#c0392b',dress:true},
+ {id:'darius',name:'Darius',skin:'#5a3726',hair:'#17100c',style:'fade',shirt:'#8b5cc7',shirt2:'#6d43a6',pants:'#2f3b4c',shoe:'#1f1f1f',glasses:true}];
+const SEATX=[335,415,585,665],SEATY=360,MICX=500,MICY=456,SS=.95,MS=1.1;
+const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const quick=()=>!!S.quick||RM();
+if(S.sfx===undefined)S.sfx=true;
+
+/* ---------- drawing a speller (feet at 0,0) ---------- */
+function speller(c,pose,face){
+  const sit=pose==='sit',hipY=sit?-40:-74,sy=hipY-52,hy=sy-27,sk=c.skin;
+  const O='stroke="#3a2418" stroke-width="1.6" stroke-linejoin="round"';
+  let back='',front='';
+  // hair behind the head
+  if(c.style==='long')back+=`<path d="M-24 ${hy-4} Q-26 ${hy-28} 0 ${hy-28} Q26 ${hy-28} 24 ${hy-4} L26 ${sy+16} Q14 ${sy+22} 0 ${sy+20} Q-14 ${sy+22} -26 ${sy+16} Z" fill="${c.hair}" ${O}/>`;
+  if(c.style==='puffs')back+=`<circle cx="-22" cy="${hy-14}" r="12" fill="${c.hair}" ${O}/><circle cx="22" cy="${hy-14}" r="12" fill="${c.hair}" ${O}/>`;
+  // legs
+  let legs='';
+  if(sit){legs=`<path d="M-11 ${hipY+4} L-12 -4" stroke="${c.dress?sk:c.pants}" stroke-width="12" stroke-linecap="round"/><path d="M11 ${hipY+4} L12 -4" stroke="${c.dress?sk:c.pants}" stroke-width="12" stroke-linecap="round"/><rect x="-25" y="${hipY-6}" width="50" height="16" rx="8" fill="${c.pants}" ${O}/>`}
+  else{legs=`<path class="lg l" d="M-9 ${hipY} L-10 -5" stroke="${c.dress?sk:c.pants}" stroke-width="13" stroke-linecap="round"/><path class="lg r" d="M9 ${hipY} L10 -5" stroke="${c.dress?sk:c.pants}" stroke-width="13" stroke-linecap="round"/>`}
+  const shoes=`<ellipse cx="${sit?-13:-11}" cy="-3" rx="10" ry="5.5" fill="${c.shoe}" ${O}/><ellipse cx="${sit?13:11}" cy="-3" rx="10" ry="5.5" fill="${c.shoe}" ${O}/>`;
+  // torso
+  let torso=`<path d="M-23 ${sy+8} Q-24 ${sy-2} -12 ${sy-3} L12 ${sy-3} Q24 ${sy-2} 23 ${sy+8} L20 ${hipY+2} L-20 ${hipY+2} Z" fill="${c.shirt}" ${O}/>`;
+  if(c.vest)torso+=`<path d="M-17 ${sy+2} L-6 ${sy+22} L0 ${sy+10} L6 ${sy+22} L17 ${sy+2} L17 ${hipY+2} L-17 ${hipY+2} Z" fill="#e9dcc0" ${O}/><path d="M-6 ${sy+22} L0 ${sy+10} L6 ${sy+22}" fill="none" stroke="${c.shirt2}" stroke-width="2"/>`;
+  if(c.dress)torso+=sit?`<path d="M-22 ${hipY-2} L-30 ${hipY+14} Q0 ${hipY+20} 30 ${hipY+14} L22 ${hipY-2} Z" fill="${c.shirt}" ${O}/>`:`<path d="M-20 ${hipY-2} L-30 ${hipY+34} Q0 ${hipY+40} 30 ${hipY+34} L20 ${hipY-2} Z" fill="${c.shirt}" ${O}/>`;
+  torso+=`<path d="M-8 ${sy-3} Q0 ${sy+6} 8 ${sy-3}" fill="${c.vest?'#fff':c.shirt2}" ${O}/>`;
+  // arms
+  let L,R;
+  if(face==='clap'){L=`M-21 ${sy+6} Q-24 ${sy+24} -4 ${sy+26}`;R=`M21 ${sy+6} Q24 ${sy+24} 4 ${sy+26}`}
+  else if(sit){L=`M-21 ${sy+6} Q-27 ${sy+30} -12 ${hipY-2}`;R=`M21 ${sy+6} Q27 ${sy+30} 12 ${hipY-2}`}
+  else{L=`M-21 ${sy+6} Q-29 ${sy+28} -26 ${hipY+6}`;R=`M21 ${sy+6} Q29 ${sy+28} 26 ${hipY+6}`}
+  const hand=d=>{const m=d.match(/(-?[\d.]+) (-?[\d.]+)$/);return `<circle class="hd" cx="${m[1]}" cy="${m[2]}" r="6" fill="${sk}" ${O}/>`};
+  const arms=`<path class="arm" d="${L}" stroke="${c.shirt2}" stroke-width="11" fill="none" stroke-linecap="round"/><path class="arm" d="${R}" stroke="${c.shirt2}" stroke-width="11" fill="none" stroke-linecap="round"/>${hand(L)}${hand(R)}`;
+  // head
+  const ex=face==='nervous'?2:0;
+  let head=`<rect x="-5" y="${sy-10}" width="10" height="10" fill="${sk}"/><circle cx="-20" cy="${hy+2}" r="5" fill="${sk}" ${O}/><circle cx="20" cy="${hy+2}" r="5" fill="${sk}" ${O}/><circle cx="0" cy="${hy}" r="20" fill="${sk}" ${O}/>`;
+  head+=`<g class="eyes"><ellipse cx="${-7+ex}" cy="${hy-1}" rx="2.7" ry="3.5" fill="#2b1d12"/><ellipse cx="${7+ex}" cy="${hy-1}" rx="2.7" ry="3.5" fill="#2b1d12"/><circle cx="${-6+ex}" cy="${hy-2.4}" r="1" fill="#fff"/><circle cx="${8+ex}" cy="${hy-2.4}" r="1" fill="#fff"/></g>`;
+  const brow=face==='oh'||face==='nervous'?-10:-8;
+  head+=`<path d="M-11 ${hy+brow} q4 -3 8 0M3 ${hy+brow} q4 -3 8 0" stroke="${c.hair}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  head+=`<ellipse cx="-12" cy="${hy+6}" rx="4" ry="2.4" fill="#ff8a7a" opacity=".35"/><ellipse cx="12" cy="${hy+6}" rx="4" ry="2.4" fill="#ff8a7a" opacity=".35"/>`;
+  const mouth={smile:`<path d="M-7 ${hy+7} Q0 ${hy+15} 7 ${hy+7} Z" fill="#7a2a22"/><path d="M-5 ${hy+8} L5 ${hy+8}" stroke="#fff" stroke-width="2"/>`,clap:`<path d="M-7 ${hy+7} Q0 ${hy+15} 7 ${hy+7} Z" fill="#7a2a22"/>`,oh:`<ellipse cx="0" cy="${hy+10}" rx="3" ry="3.8" fill="#7a2a22"/>`,nervous:`<path d="M-6 ${hy+10} q3 -2 6 0 t6 0" stroke="#7a2a22" stroke-width="2" fill="none" stroke-linecap="round"/>`,talk:`<ellipse class="mo" cx="0" cy="${hy+9}" rx="4.5" ry="3" fill="#7a2a22"/>`}[face]||`<path d="M-6 ${hy+8} Q0 ${hy+12} 6 ${hy+8}" stroke="#7a2a22" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  head+=`<path d="M0 ${hy+1} q2 3 0 4" stroke="#3a2418" stroke-width="1.4" fill="none" opacity=".5"/>${mouth}`;
+  // hair in front
+  if(c.style==='puffs')front=`<path d="M-20 ${hy-2} Q-21 ${hy-24} 0 ${hy-23} Q21 ${hy-24} 20 ${hy-2} Q14 ${hy-14} 0 ${hy-15} Q-14 ${hy-14} -20 ${hy-2} Z" fill="${c.hair}" ${O}/>`;
+  if(c.style==='short')front=`<path d="M-21 ${hy} Q-23 ${hy-25} 2 ${hy-24} Q23 ${hy-23} 21 ${hy} Q18 ${hy-12} 8 ${hy-14} Q-2 ${hy-9} -12 ${hy-12} Q-18 ${hy-8} -21 ${hy} Z" fill="${c.hair}" ${O}/>`;
+  if(c.style==='long')front=`<path d="M-21 ${hy+2} Q-22 ${hy-25} 0 ${hy-24} Q22 ${hy-25} 21 ${hy+2} Q18 ${hy-10} 6 ${hy-14} Q-4 ${hy-8} -16 ${hy-10} Z" fill="${c.hair}" ${O}/>`;
+  if(c.style==='fade')front=`<path d="M-20 ${hy-3} Q-20 ${hy-23} 0 ${hy-22} Q20 ${hy-23} 20 ${hy-3} Q16 ${hy-15} 0 ${hy-16} Q-16 ${hy-15} -20 ${hy-3} Z" fill="${c.hair}" ${O}/>`;
+  if(c.glasses)front+=`<g fill="none" stroke="#2b1d12" stroke-width="1.8"><circle cx="-7" cy="${hy-1}" r="6"/><circle cx="7" cy="${hy-1}" r="6"/><path d="M-1 ${hy-1}h2M-13 ${hy-2}l-6 -1M13 ${hy-2}l6 -1"/></g>`;
+  return `${back}${legs}${shoes}${torso}${arms}${head}${front}`;
 }
+/* an auditorium seat seen from the front; up = seat folded up (empty) */
+function seatFront(up){
+  return `<g class="seat"><path d="M-30 -2 L-30 -30M30 -2 L30 -30" stroke="#5b5b66" stroke-width="5"/>
+   <rect x="-27" y="-104" width="54" height="64" rx="12" fill="#a3203a" stroke="#5a0f1e" stroke-width="2"/><path d="M-19 -96 V-48M-6 -98 V-46M7 -98 V-46M20 -96 V-48" stroke="#8a1830" stroke-width="2" opacity=".6"/>
+   ${up?`<rect x="-24" y="-46" width="48" height="26" rx="7" fill="#b8263f" stroke="#5a0f1e" stroke-width="2"/><rect x="-24" y="-24" width="48" height="6" rx="3" fill="#7d5a3c"/>`:`<rect x="-26" y="-46" width="52" height="12" rx="6" fill="#b8263f" stroke="#5a0f1e" stroke-width="2"/>`}
+   <rect x="-36" y="-52" width="12" height="7" rx="3" fill="#c7884f" stroke="#7a4a26" stroke-width="1.5"/><rect x="24" y="-52" width="12" height="7" rx="3" fill="#c7884f" stroke="#7a4a26" stroke-width="1.5"/>
+   <rect x="34" y="-60" width="7" height="34" rx="3" fill="#d9a066" stroke="#7a4a26" stroke-width="1.5"/></g>`;
+}
+function scene(){
+  const planks=[];for(let i=-10;i<=10;i++){const xb=500+i*62,xt=500+i*40;planks.push(`<path d="M${xt} 300 L${xb} 470" stroke="#b27a43" stroke-width="1.4" opacity=".55"/>`)}
+  for(const y of [322,348,378,412,448])planks.push(`<path d="M0 ${y} H1000" stroke="#b27a43" stroke-width="1" opacity=".35"/>`);
+  let panels='';for(let x=150;x<850;x+=70)panels+=`<rect x="${x+5}" y="70" width="60" height="226" rx="3" fill="url(#sbPanel)" stroke="#a36a37" stroke-width="2"/>`;
+  const drape=(x0,dir)=>{let f='';for(let i=0;i<5;i++){const x=x0+dir*i*28;f+=`<path d="M${x} 0 Q${x+dir*10} 240 ${x+dir*(i<3?4:22)} 476" stroke="#7d0f22" stroke-width="3" fill="none" opacity=".5"/>`}return f};
+  let aud='';for(let i=0;i<12;i++){const x=-20+i*92+(i%2?6:0),y=500+(i%3)*4;aud+=`<g transform="translate(${x} ${y})"><rect x="0" y="0" width="80" height="34" rx="16" fill="#b0283f" stroke="#5a0f1e" stroke-width="2"/><rect x="4" y="22" width="72" height="50" rx="6" fill="#b97a44" stroke="#7a4a26" stroke-width="2"/><circle cx="40" cy="40" r="5" fill="#e9c46a" stroke="#9a7a2a" stroke-width="1.2"/>${i%4===1?`<path d="M80 30 l26 -6 l0 10 l-26 6 Z" fill="#e2b77c" stroke="#7a4a26" stroke-width="1.5"/>`:''}</g>`}
+  const seats=SPELLERS.map((c,i)=>`<g transform="translate(${SEATX[i]} ${SEATY}) scale(${SS})"><g id="seat${i}">${seatFront(false)}</g></g>`).join('');
+  const people=SPELLERS.map((c,i)=>`<g class="sp" id="sp${i}" style="transform:translate(${SEATX[i]}px,${SEATY}px) scale(${SS})"><g class="bob">${speller(c,'sit','idle')}</g></g>`).join('');
+  return `<svg class="aud" viewBox="0 0 1000 560" aria-hidden="true" focusable="false">
+  <defs>
+   <linearGradient id="sbWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8b47a"/><stop offset="1" stop-color="#d49a5c"/></linearGradient>
+   <linearGradient id="sbPanel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e4ad70"/><stop offset=".5" stop-color="#efc08a"/><stop offset="1" stop-color="#dca263"/></linearGradient>
+   <linearGradient id="sbFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a466"/><stop offset="1" stop-color="#eebd7f"/></linearGradient>
+   <linearGradient id="sbCurt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b3142f"/><stop offset=".3" stop-color="#d4243f"/><stop offset=".6" stop-color="#a8122b"/><stop offset="1" stop-color="#cc2240"/></linearGradient>
+   <radialGradient id="sbSpot" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d8" stop-opacity=".95"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+   <linearGradient id="sbChrome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b9099"/><stop offset=".45" stop-color="#f4f6f8"/><stop offset="1" stop-color="#7d828b"/></linearGradient>
+  </defs>
+  <rect width="1000" height="560" fill="url(#sbWall)"/>${panels}
+  <rect x="140" y="60" width="720" height="10" fill="#b77d45"/><rect x="140" y="292" width="720" height="10" fill="#a8703c"/>
+  <g transform="translate(500 112)"><path d="M-190 -26 Q0 -12 190 -26 L184 26 Q0 40 -184 26 Z" fill="#fffdf4" stroke="#c9b48a" stroke-width="2"/><text y="12" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" font-size="38" fill="#2a5aa8" letter-spacing="2">Spelling Bee</text><circle cx="-178" cy="-20" r="4" fill="#d33"/><circle cx="178" cy="-20" r="4" fill="#d33"/></g>
+  <g transform="translate(790 160)"><circle r="22" fill="#fff" stroke="#6b4a2a" stroke-width="4"/><path d="M0 0 V-14M0 0 L10 4" stroke="#2b2b2b" stroke-width="2.5" stroke-linecap="round"/></g>
+  <path d="M0 300 H1000 V470 H0 Z" fill="url(#sbFloor)"/>${planks.join('')}
+  <ellipse cx="${MICX}" cy="${MICY+2}" rx="150" ry="34" fill="url(#sbSpot)"/>
+  <path d="M0 470 H1000 V500 H0 Z" fill="#9a6232"/><path d="M0 470 H1000" stroke="#f2c98f" stroke-width="3"/>
+  ${seats}
+  <g id="pron" transform="translate(222 470)"><g transform="translate(14 -56)">${speller({skin:'#eac0a0',hair:'#9a9a9a',style:'short',shirt:'#c0567a',shirt2:'#a8436a',pants:'#555',shoe:'#333',glasses:true},'sit','idle')}</g>
+   <rect x="-70" y="-74" width="150" height="10" rx="3" fill="#a86a36" stroke="#6a4020" stroke-width="2"/><rect x="-64" y="-64" width="138" height="64" fill="#b8793f" stroke="#6a4020" stroke-width="2"/>
+   <rect x="-40" y="-56" width="84" height="22" rx="3" fill="#fffdf4" stroke="#c9b48a" stroke-width="1.5"/><text x="2" y="-40" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" font-size="13" fill="#5a3a1a">Pronouncer</text>
+   <path d="M-56 -74 l-4 -30 l16 -6" stroke="#2f5d3a" stroke-width="4" fill="none"/><path d="M-50 -112 l22 -4 l-6 14 Z" fill="#3c7a4a"/><rect x="40" y="-82" width="26" height="8" rx="2" fill="#fff" stroke="#999"/></g>
+  ${people}
+  <g id="mic" transform="translate(${MICX} ${MICY})"><ellipse cx="0" cy="0" rx="34" ry="7" fill="#3b3f46"/><ellipse cx="0" cy="-2" rx="30" ry="5" fill="url(#sbChrome)"/><rect x="-3" y="-92" width="6" height="90" fill="url(#sbChrome)"/>
+   <path d="M-10 -92 h20 l-4 10 h-12 Z" fill="#6b7079"/><g transform="translate(0 -112)"><rect x="-13" y="-22" width="26" height="44" rx="13" fill="url(#sbChrome)" stroke="#4a4e56" stroke-width="2"/><path d="M-9 -14h18M-10 -7h20M-10 0h20M-10 7h20M-9 14h18" stroke="#5a5f68" stroke-width="2"/><rect x="-15" y="-3" width="30" height="6" rx="3" fill="#c9a227"/></g></g>
+  <g fill="url(#sbCurt)"><path d="M0 0 H160 Q120 220 150 476 H0 Z"/><path d="M1000 0 H840 Q880 220 850 476 H1000 Z"/></g>${drape(18,1)}${drape(982,-1)}
+  <path d="M120 250 q18 10 36 -4" stroke="#e9b949" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M880 250 q-18 10 -36 -4" stroke="#e9b949" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M0 0 H1000 V46 Q950 70 900 46 Q850 70 800 46 Q750 70 700 46 Q650 70 600 46 Q550 70 500 46 Q450 70 400 46 Q350 70 300 46 Q250 70 200 46 Q150 70 100 46 Q50 70 0 46 Z" fill="#c21d38" stroke="#7d0f22" stroke-width="2"/>
+  <path d="M0 46 Q50 70 100 46 Q150 70 200 46 Q250 70 300 46 Q350 70 400 46 Q450 70 500 46 Q550 70 600 46 Q650 70 700 46 Q750 70 800 46 Q850 70 900 46 Q950 70 1000 46" stroke="#e9b949" stroke-width="5" fill="none"/>
+  ${aud}
+  <g id="sbQuote" opacity="0"><rect x="170" y="196" width="230" height="52" rx="16" fill="#fff" stroke="#3a2418" stroke-width="2"/><path d="M226 247 l2 20 l18 -20" fill="#fff" stroke="#3a2418" stroke-width="2"/><path d="M227 246 h18" stroke="#fff" stroke-width="3"/><text id="sbQuoteT" x="285" y="229" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" font-size="22" fill="#2a1e05"></text></g>
+  </svg>`;
+}
+
+/* ---------- sounds (made in code, all optional) ---------- */
+const SFX=(()=>{let ctx=null,noise=null;
+  const on=()=>S.sfx&&!!(window.AudioContext||window.webkitAudioContext);
+  function c(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();const b=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;noise=b}if(ctx.state==='suspended')ctx.resume();return ctx}
+  function burst(t,dur,f,q,vol,type='bandpass'){const x=c(),s=x.createBufferSource();s.buffer=noise;const fl=x.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=x.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.004);g.gain.exponentialRampToValueAtTime(.0005,t+dur);s.connect(fl);fl.connect(g);g.connect(x.destination);s.start(t,Math.random()*.8);s.stop(t+dur+.02)}
+  function tone(t,f0,f1,dur,vol){const x=c(),o=x.createOscillator(),g=x.createGain();o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0005,t+dur);o.connect(g);g.connect(x.destination);o.start(t);o.stop(t+dur+.02)}
+  return {
+   step(n=4,gap=.22){if(!on())return;const t=c().currentTime;for(let i=0;i<n;i++){tone(t+i*gap,120,55,.09,.18);burst(t+i*gap,.06,700,1.2,.08,'lowpass')}},
+   seat(){if(!on())return;const t=c().currentTime;burst(t,.03,3000,2,.12,'highpass');tone(t+.03,160,60,.14,.22);burst(t+.03,.08,400,1,.1,'lowpass')},
+   crackle(){if(!on())return;const t=c().currentTime;for(let i=0;i<7;i++)burst(t+Math.random()*.28,.012,2600+Math.random()*1500,3,.05);tone(t+.02,880,860,.12,.015)},
+   clap(dur=1.6,big=1){if(!on())return;const t=c().currentTime,n=Math.round(46*big*dur);for(let i=0;i<n;i++){const u=Math.random()*dur,sw=Math.sin(Math.PI*Math.min(1,u/dur));burst(t+u,.035,1200+Math.random()*1800,1.4,.05+.07*sw)}},
+   chime(){if(!on())return;const t=c().currentTime;tone(t,660,660,.25,.06);tone(t+.12,880,880,.35,.06)}
+ }})();
+
+/* ---------- the stage director ---------- */
+let AU=null;            // stage state for the current run
+const T=(f,ms)=>{const id=setTimeout(f,quick()?0:ms);AU&&AU.timers.push(id);return id};
+const meIdx=()=>Math.max(0,SPELLERS.findIndex(s=>s.id===S.me));
+function poseOf(i,pose,face){const el=$('sp'+i);if(!el)return;el.querySelector('.bob').innerHTML=speller(SPELLERS[i],pose,face)}
+function placeAt(i,where,ms){const el=$('sp'+i);if(!el)return;el.style.transition=ms&&!quick()?`transform ${ms}ms cubic-bezier(.45,.05,.4,1)`:'none';
+  el.style.transform=where==='mic'?`translate(${MICX}px,${MICY}px) scale(${MS})`:`translate(${SEATX[i]}px,${SEATY}px) scale(${SS})`;
+  if(where==='mic'&&$('mic'))el.parentNode.insertBefore(el,$('mic'))}
+function seatUp(i,up){const s=$('seat'+i);if(s)s.innerHTML=seatFront(up)}
+function others(face,ms=1500){SPELLERS.forEach((_,i)=>{if(i===meIdx())return;poseOf(i,'sit',typeof face==='function'?face(i):face)});if(ms)T(()=>SPELLERS.forEach((_,i)=>{if(i!==meIdx())poseOf(i,'sit','idle')}),ms)}
+function quote(t,ms=1600){const g=$('sbQuote');if(!g)return;$('sbQuoteT').textContent=t;g.setAttribute('opacity','1');clearTimeout(AU.qt);AU.qt=setTimeout(()=>g.setAttribute('opacity','0'),ms)}
+function pronTalk(ms=1400){const p=$('pron');if(!p)return;const g=p.querySelector('g');g.innerHTML=speller({skin:'#eac0a0',hair:'#9a9a9a',style:'short',shirt:'#c0567a',shirt2:'#a8436a',pants:'#555',shoe:'#333',glasses:true},'sit','talk');clearTimeout(AU.pt);AU.pt=setTimeout(()=>{g.innerHTML=speller({skin:'#eac0a0',hair:'#9a9a9a',style:'short',shirt:'#c0567a',shirt2:'#a8436a',pants:'#555',shoe:'#333',glasses:true},'sit','idle')},ms)}
+function status(t){const s=$('sbStatus');if(s)s.textContent=t}
+function sayWord(it,how){if(!AU)return;stopSpeech();pronTalk(how==='sent'?2400:1300);
+  if(how==='sent'){speak(it.s,1);status('The pronouncer reads the sentence.')}
+  else if(how==='slow'){speak(it.w,.7);status('The pronouncer says it slowly.')}
+  else if(how==='first'){SFX.crackle();setTimeout(()=>speak('Your word is: '+it.w+'.',.95),quick()?0:250);status('The pronouncer reads your word.')}
+  else{speak(it.w,.95);status('The pronouncer repeats the word.')}}
+
+function walkUp(done){const i=meIdx(),c=SPELLERS[i];AU.atMic=false;
+  if(quick()){seatUp(i,true);poseOf(i,'stand','idle');placeAt(i,'mic',0);AU.atMic=true;done();return}
+  SFX.seat();poseOf(i,'stand','idle');seatUp(i,true);status(`${c.name} stands up and walks to the microphone.`);
+  T(()=>{$('sp'+i).classList.add('walk');SFX.step(4,.22);placeAt(i,'mic',900)},250);
+  T(()=>{$('sp'+i).classList.remove('walk');AU.atMic=true;done()},1200)}
+function walkBack(done){const i=meIdx(),c=SPELLERS[i];AU.atMic=false;
+  if(quick()){placeAt(i,'seat',0);poseOf(i,'sit','idle');seatUp(i,false);done();return}
+  status(`${c.name} walks back to the seat.`);$('sp'+i).classList.add('walk');SFX.step(4,.22);placeAt(i,'seat',900);
+  T(()=>{$('sp'+i).classList.remove('walk');poseOf(i,'sit','idle');seatUp(i,false);SFX.seat()},950);T(done,1150)}
+
+/* ---------- play screen shell ---------- */
+function renderQ(first){
+  if(!S.me){chooseSpeller(()=>renderQ(first));return}
+  const fresh=!AU||!$('sbStage');
+  if(fresh){
+    AU={timers:[],atMic:false};
+    $('pin').innerHTML=`<div class="ptop"><h2 id="pTitle">${esc(run.h.name)}</h2>
+     <button class="tgl" id="sfxBtn" aria-pressed="${!!S.sfx}" aria-label="Sound effects">${S.sfx?'🔊':'🔇'}<span class="l"> Sound effects</span></button>
+     <button class="tgl" id="qkBtn" aria-pressed="${!!S.quick}" aria-label="Skip walking">⏩<span class="l"> Skip walking</span></button>
+     <button class="tgl" id="whoBtn" aria-label="Change speller">🧑<span class="l"> Change speller</span></button>
+     <button class="x" id="xBtn">Back to the hive</button></div>
+     <div class="stagewrap" id="sbStage">${scene()}<button class="skipani" id="skipAni" hidden>Skip ⏩</button></div>
+     <p class="sr" id="sbStatus" aria-live="polite"></p>
+     <div class="tablet" id="tab"></div>`;
+    $('xBtn').onclick=closePlay;
+    $('sfxBtn').onclick=e=>{S.sfx=!S.sfx;save();e.currentTarget.setAttribute('aria-pressed',S.sfx);e.currentTarget.innerHTML=(S.sfx?'🔊':'🔇')+'<span class="l"> Sound effects</span>';if(S.sfx)SFX.chime()};
+    $('qkBtn').onclick=e=>{S.quick=!S.quick;save();e.currentTarget.setAttribute('aria-pressed',S.quick)};
+    $('skipAni').onclick=()=>skipAnim();
+    $('whoBtn').onclick=()=>{if(AU.busy||AU.judging)return;stopSpeech();AU.timers.forEach(clearTimeout);AU=null;S.me='';chooseSpeller(()=>renderQ(false))};
+    $('sbStage').onclick=e=>{if(e.target.id!=='skipAni'&&AU.busy)skipAnim()};
+    const mi=meIdx();$('sp'+mi).classList.add('me');
+    $('sp'+mi).insertAdjacentHTML('beforeend',`<g class="youtag"><rect x="-22" y="6" width="44" height="20" rx="10" fill="#ffc53d" stroke="#2a1e05" stroke-width="2"/><text y="21" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" font-size="14" fill="#2a1e05">You</text></g>`);
+  }
+  startWord(first);
+}
+function skipAnim(){if(!AU)return;const s=S.quick;S.quick=true;AU.timers.forEach(id=>{clearTimeout(id)});AU.timers=[];if(AU.pending){const f=AU.pending;AU.pending=null;f()}S.quick=s}
+function busy(on,then){AU.busy=on;$('skipAni').hidden=!on||quick();if(on)AU.pending=then||null}
+
+function startWord(first){
+  const it=run.order[run.q];run.done=false;run.tries=0;
+  const g=run.g,pics=PIC_GRADES.includes(g.id),tiles=useTiles();
+  const keys=['a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z',"'",'-'];
+  $('tab').innerHTML=`<div class="tabtop"><span class="wn">Round ${run.q+1} of ${run.order.length}${it.review?'<span class="tag">Practice word</span>':''}</span><span class="dots" aria-hidden="true">${run.order.map((_,i)=>`<i class="${i<run.res.length?(run.res[i]?'ok':'bad'):i===run.q?'cur':''}"></i>`).join('')}</span><span class="sr">${run.res.filter(Boolean).length} right so far</span></div>
+   ${run.back&&run.q===run.res.length&&first!==false?`<p class="welcome">Welcome back! You were on word ${run.q+1}. <button class="link" id="overBtn">Start this honeycomb over</button></p>`:''}
+   <div class="sounds"><button class="say" id="sWord" disabled>${SPK}<span class="lg">Repeat the word</span><span class="sm">Repeat</span></button><button class="say alt" id="sSent" disabled>${SPK}<span class="lg">Use it in a sentence</span><span class="sm">Sentence</span></button><button class="say slow" id="sSlow" disabled>${SPK}<span class="lg">Say it slowly</span><span class="sm">Slowly</span></button></div>
+   ${pics&&it.p?`<div class="card"><span class="pic" aria-hidden="true">${picHTML(it.p)}</span><p class="sent">${blankSentence(it.s,it.w)}</p></div>`:pics?`<p class="sent">${blankSentence(it.s,it.w)}</p>`:''}
+   <input class="ans" id="ans" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type the spelling" placeholder="spell it here" ${tiles?'inputmode="none"':''}>
+   <div id="fb" aria-live="polite"></div>
+   <div class="row"><button class="link" id="tilesTog">${tiles?'Use my own keyboard':'Use letter buttons'}</button><button class="btn" id="go" disabled>Lock in my spelling</button></div>
+   ${tiles?`<div class="keys" id="keys">${keys.map(k=>`<button class="key" data-k="${k}">${k}</button>`).join('')}<button class="key wide" data-k="back">⌫ Back</button></div>`:''}`;
+  if($('overBtn'))$('overBtn').onclick=()=>{delete S.prog[run.h.id];save();startHive(run.g,run.hi,true)};
+  $('sWord').onclick=()=>sayWord(it,'word');$('sSent').onclick=()=>sayWord(it,'sent');$('sSlow').onclick=()=>sayWord(it,'slow');
+  const ans=$('ans');ans.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('go').click()}});
+  const k=$('keys');if(k)k.onclick=e=>{const b=e.target.closest('.key');if(!b||run.done||!AU.atMic)return;if(b.dataset.k==='back')ans.value=ans.value.slice(0,-1);else ans.value+=b.dataset.k};
+  $('tilesTog').onclick=()=>{if(run.done)return;S.tiles[g.id]=!tiles;save();const v=ans.value,at=AU.atMic;startWord(false);$('ans').value=v;if(at)ready(it,false)};
+  $('go').onclick=()=>{if(run.done)next();else check()};
+  if(AU.atMic){ready(it,first!==false);return}
+  busy(true,()=>{const i=meIdx();$('sp'+i).classList.remove('walk');seatUp(i,true);poseOf(i,'stand','idle');placeAt(i,'mic',0);AU.atMic=true;busy(false);ready(it,true)});
+  walkUp(()=>{AU.pending=null;busy(false);ready(it,true)});
+}
+function ready(it,speakIt){['sWord','sSent','sSlow','go'].forEach(id=>{const b=$(id);if(b)b.disabled=false});const ans=$('ans');
+  ans.focus({preventScroll:true});if(speakIt)sayWord(it,'first');}
+/* typing works any time the speller is at the mic, even after clicking a button or the letter tiles */
+document.addEventListener('keydown',e=>{if(!run||!AU||$('play').hidden||!AU.atMic||run.done||AU.judging)return;const a=$('ans');if(!a||a.readOnly||document.activeElement===a||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(/^[a-zA-Z'\-]$/.test(e.key)){e.preventDefault();a.value+=e.key.toLowerCase();a.focus({preventScroll:true})}else if(e.key==='Backspace'){e.preventDefault();a.value=a.value.slice(0,-1);a.focus({preventScroll:true})}});
+
 const norm=s=>s.trim().toLowerCase().replace(/[‘’ʼ]/g,"'").replace(/\s+/g,' ');
 function check(){
-  const it=run.order[run.q];const typed=$('ans').value;
-  if(run.done||run.res.length>run.q)return;
-  if(!typed.trim()){$('ans').focus();speak(it.w,.95);return}
-  const ok=norm(typed)===norm(it.w);run.done=true;run.res.push(ok);
-  $('ans').readOnly=true;
-  const h=run.h;S.seen[h.id]=[...new Set([...(S.seen[h.id]||[]),it.i])];
+  const it=run.order[run.q],typed=$('ans').value;
+  if(run.done||run.res.length>run.q||AU.judging||!AU.atMic)return;
+  if(!typed.trim()){$('ans').focus();sayWord(it,'word');return}
+  const ok=norm(typed)===norm(it.w);AU.judging=true;$('go').disabled=true;$('ans').readOnly=true;
+  const i=meIdx();others(j=>j%2?'nervous':'idle',0);status('A short pause while the judges check…');
+  $('fb').innerHTML=`<div class="fb wait" role="status"><span class="h">The judges are checking…</span></div>`;
+  const verdict=()=>{AU.judging=false;AU.pending=null;busy(false);judge(it,typed,ok)};
+  busy(true,verdict);T(verdict,quick()?0:900);
+}
+function judge(it,typed,ok){
+  const i=meIdx(),h=run.h,letters=w=>[...w].map(c=>`<span>${esc(c)}</span>`).join('');
+  run.tries++;
+  if(!ok&&run.tries<2){                       // first miss: exactly one retry
+    poseOf(i,'stand','nervous');others(j=>j%2?'oh':'nervous',1600);SFX.crackle();
+    $('fb').innerHTML=`<div class="fb try" role="status"><span class="h">Not quite. You get one more try.</span><span class="lbl">Listen again and fix it up. Your first try is still in the box.</span></div>`;
+    $('ans').readOnly=false;$('go').disabled=false;const a=$('ans');a.focus({preventScroll:true});if(!useTiles())a.select()
+    status('Not quite. One more try.');T(()=>{poseOf(i,'stand','idle');sayWord(it,'word')},900);return}
+  run.done=true;run.res.push(ok);
+  S.seen[h.id]=[...new Set([...(S.seen[h.id]||[]),it.i])];
   const miss=new Set(S.miss[h.id]||[]);
-  if(ok){S.streak++;S.score+=10+Math.min(S.streak-1,5)*2;miss.delete(it.i)}else{S.streak=0;miss.add(it.i);run.missed.push(it)}
+  if(ok){if(run.tries===1){S.streak++;S.score+=10+Math.min(S.streak-1,5)*2}else{S.score+=5}miss.delete(it.i)}
+  else{S.streak=0;miss.add(it.i);run.missed.push(it)}
   S.miss[h.id]=[...miss];if(run.res.length<run.order.length)saveProg();else commitResult();hud(ok?'sScore':'sStreak');run.back=false;$('tilesTog').hidden=true;
-  const letters=w=>[...w].map(c=>`<span>${esc(c)}</span>`).join('');
   if(ok){
-    $('fb').innerHTML=`<div class="fb ok" role="status"><span class="h">${pick(['Bee-utiful!','Buzz-worthy!','You nailed it!','Sweet as honey!','Perfect spelling!'])}</span><div class="spell">${letters(it.w)}</div></div>`;
-    bees($('ans'));speak(pick(['Correct!','Yes!','Nice work!']),1);
+    poseOf(i,'stand','smile');others('clap',1800);SFX.clap(run.tries===1?1.7:1.3);quote(pick(run.tries===1?['Correct!','Nailed it!','Perfect!']:['Got it!','Yes, on try two!']));
+    $('fb').innerHTML=`<div class="fb ok" role="status"><span class="h">${run.tries===1?pick(['That is correct!','Perfect spelling!','You nailed it!']):'Correct on your second try!'}</span><div class="spell">${letters(it.w)}</div></div>`;
+    speak(run.tries===1?pick(['That is correct.','Correct!','Well done.']):'That is correct.',1);status('Correct! The audience claps.');
   }else{
     const c=norm(it.w),y=norm(typed);
-    const mine=[...y].map((ch,i)=>`<span class="${c[i]===ch?'':'miss'}">${esc(ch)}</span>`).join('');
-    $('fb').innerHTML=`<div class="fb no" role="status"><span class="h">Not quite. Here's how to spell it:</span><div class="spell">${letters(it.w)}</div><span class="lbl">You wrote:</span><div class="spell yours">${mine}</div></div>`;
-    speak(it.w.toUpperCase().split('').join(', ').replace(/'/g,'apostrophe').replace(/-/g,'dash'),.9);
+    const mine=[...y].map((ch,k)=>`<span class="${c[k]===ch?'':'miss'}">${esc(ch)}</span>`).join('');
+    poseOf(i,'stand','idle');others('idle',0);SFX.clap(.9,.45);
+    $('fb').innerHTML=`<div class="fb no" role="status"><span class="h">That one's tricky. Here's how it's spelled:</span><div class="spell">${letters(it.w)}</div><span class="lbl">You wrote:</span><div class="spell yours">${mine}</div><p class="saved">📌 Saved to your practice list. It will come back in a later round.</p></div>`;
+    speak(it.w.toUpperCase().split('').join(', ').replace(/'/g,'apostrophe').replace(/-/g,'dash'),.9);status('Saved to your practice list. Nice try.');
   }
-  document.querySelector('.jar').innerHTML=jarHTML();$('jarlbl').textContent=jarLbl();
-  const kk=$('keys');if(kk)kk.hidden=true;$('fb').scrollIntoView({behavior:'smooth',block:'center'});
-  $('go').textContent=run.q+1<run.order.length?'Next word':'See my score';$('go').focus({preventScroll:true});
+  const kk=$('keys');if(kk)kk.hidden=true;
+  $('go').disabled=false;$('go').textContent=run.q+1<run.order.length?'Back to my seat ▸ next word':'Take a bow ▸ see my score';$('go').focus({preventScroll:true});
+  const d=document.querySelectorAll('.dots i')[run.q];if(d)d.className=ok?'ok':'bad';
 }
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-function bees(el){if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=el.getBoundingClientRect();for(let i=0;i<8;i++){const s=document.createElement('span');s.className='pop';s.textContent=i%2?'🐝':'🍯';s.style.cssText=`left:${r.left+r.width*Math.random()}px;top:${r.top}px;--dx:${(Math.random()-.5)*160}px;--dy:${-60-Math.random()*120}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),1100)}}
-function next(){stopSpeech();run.q++;if(run.q<run.order.length)renderQ();else finish()}
+function next(){stopSpeech();if(AU.busy)return;const last=run.q+1>=run.order.length;
+  busy(true);$('go').disabled=true;
+  const go=()=>{busy(false);run.q++;if(!last){status('Back in the seat. The next word is coming up.');$('fb').innerHTML=`<div class="fb wait" role="status"><span class="h">Take a breath… next word coming up.</span></div>`;
+   const start=()=>{AU.pending=null;busy(false);startWord()};busy(true,start);T(start,2200)}else finish()};
+  AU.pending=()=>{const i=meIdx();$('sp'+i).classList.remove('walk');placeAt(i,'seat',0);poseOf(i,'sit','idle');seatUp(i,false);AU.atMic=false;go()};
+  walkBack(()=>{AU.pending=null;go()});
+}
 function finish(){
   const h=run.h;if(!S.last[h.id])commitResult();const L=S.last[h.id];delete S.last[h.id];save();hud('sStars');run.done=false;
-  const right=L.right,better=L.better,prev=L.hadPrev?0:undefined;
-  const s=starsFor(right);
-  const msg=s===3?'Queen Bee spelling. The whole hive is impressed.':s===2?'Sweet round. One more and that third star is yours.':s===1?'Good buzz. The words you missed will fly back next round.':'Every bee starts small. Go again and those words will look familiar.';
-  $('pin').innerHTML=`<div class="ptop"><h2 id="pTitle">${esc(h.name)}</h2><button class="x" id="xBtn">Back to the hive</button></div>
-  <div class="stage end"><div class="big">${right}/${L.total}</div><div class="stars" aria-label="${s} of 3 stars">${starRow(s)}</div><p>${msg}${better&&prev!==undefined?' New best!':''}</p>
-  <div class="row"><button class="btn" id="again">Go again</button><button class="btn ghost" id="back">Back to the hive</button></div>
-  ${L.missed.length?`<div class="miss"><h3>Practice these</h3><ul>${L.missed.map(m=>`<li><b>${esc(m)}</b></li>`).join('')}</ul></div>`:''}</div>`;
-  $('xBtn').onclick=closePlay;$('back').onclick=closePlay;$('again').onclick=()=>startHive(run.g,run.hi,true);
+  const right=L.right,better=L.better,prev=L.hadPrev?0:undefined,s=starsFor(right);
+  const msg=s===3?'Standing ovation. That was championship spelling.':s===2?'Strong round. One more and that third star is yours.':s===1?'Good round. Your practice words will come back so you can nail them.':'Every speller starts somewhere. Go again and those words will look familiar.';
+  if(!$('sbStage')){AU=null;renderShellOnly()}
+  SPELLERS.forEach((_,i)=>{placeAt(i,'seat',0);poseOf(i,'sit','clap');seatUp(i,false)});AU.atMic=false;SFX.clap(2.2,1.2);quote('Bravo!',2200);
+  $('tab').innerHTML=`<div class="end"><div class="big">${right}/${L.total}</div><div class="stars" aria-label="${s} of 3 stars">${starRow(s)}</div><p>${msg}${better&&prev!==undefined?' New best!':''}</p>
+   <div class="row"><button class="btn" id="again">Go again</button><button class="btn ghost" id="back">Back to the hive</button></div>
+   ${L.missed.length?`<div class="miss"><h3>📌 Your practice list</h3><p class="lbl">These come back in your next rounds.</p><ul>${L.missed.map(m=>`<li><b>${esc(m)}</b></li>`).join('')}</ul></div>`:''}</div>`;
+  status(`Round over: ${right} of ${L.total} right.`);
+  $('back').onclick=closePlay;$('again').onclick=()=>{AU=null;startHive(run.g,run.hi,true)};$('again').focus({preventScroll:true});
+  T(()=>SPELLERS.forEach((_,i)=>poseOf(i,'sit',i===meIdx()?'smile':'idle')),2200);
+}
+function renderShellOnly(){const q=run.q;run.q=Math.min(run.q||0,Math.max(0,run.order.length-1));
+  $('pin').innerHTML=`<div class="ptop"><h2 id="pTitle">${esc(run.h.name)}</h2><button class="x" id="xBtn">Back to the hive</button></div><div class="stagewrap" id="sbStage">${scene()}<button class="skipani" id="skipAni" hidden></button></div><p class="sr" id="sbStatus" aria-live="polite"></p><div class="tablet" id="tab"></div>`;
+  $('xBtn').onclick=closePlay;AU={timers:[],atMic:false};run.q=q}
+function chooseSpeller(then){
+  $('pin').innerHTML=`<div class="ptop"><h2 id="pTitle">Pick your speller</h2><button class="x" id="xBtn">Back to the hive</button></div>
+   <div class="tablet chooser"><p>Who's walking up to the microphone? You can switch any time.</p><div class="who">${SPELLERS.map((c,i)=>`<button class="whob" data-i="${i}"><svg viewBox="-40 -190 80 196" aria-hidden="true">${speller(c,'stand','smile')}</svg><b>${esc(c.name)}</b></button>`).join('')}</div></div>`;
+  $('xBtn').onclick=closePlay;
+  document.querySelectorAll('.whob').forEach(b=>b.onclick=()=>{S.me=SPELLERS[+b.dataset.i].id;save();AU=null;then()});
+  document.querySelector('.whob').focus({preventScroll:true});
 }
 
 /* ---------- speech ---------- */
