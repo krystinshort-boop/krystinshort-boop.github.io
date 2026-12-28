@@ -1409,7 +1409,7 @@ const Boat=(()=>{
   function drawFan(ts,late){
     const x=56,y=WY-78,on=BFANS[bFan].f>0&&!(done&&b.out!=='dock'&&false);
     const fb=bimg('fan-base'),fbl=bimg('fan-blades');
-    if(fb&&fbl&&art0){if(!late)return;const k=.42,fx=54,fy=H-4-265*k;ctx.drawImage(fb,fx-150*k,fy-135*k,300*k,400*k);ctx.save();ctx.translate(fx,fy);ctx.rotate(on?ts*.004*(bFan===2?3.2:1.6):0);ctx.drawImage(fbl,-150*k,-135*k,300*k,400*k);ctx.restore();
+    if(fb&&fbl&&art0){if(!late)return;const k=.42,fx=54,fy=H-4-252*k;ctx.drawImage(fb,fx-149*k,fy-148*k,300*k,400*k);ctx.save();ctx.translate(fx,fy);ctx.rotate(on?ts*.004*(bFan===2?3.2:1.6):0);ctx.drawImage(fbl,-149*k,-148*k,300*k,400*k);ctx.restore();
       if(on){const n=bFan===2?9:5,sp=bFan===2?.42:.22;ctx.lineCap='round';for(let i=0;i<n;i++){const ph=((ts*sp*.001*400/600)+i/n)%1,sx=fx+50+ph*700,sy=fy-30+((i*23)%56)-ph*90;const a=(1-ph)*(bFan===2?.7:.5);ctx.strokeStyle=`rgba(255,255,255,${a})`;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(sx,sy);ctx.quadraticCurveTo(sx+20,sy-4,sx+44,sy);ctx.stroke()}}
       return}
     ctx.fillStyle='#6b4a2a';ctx.fillRect(0,WY-14,112,14);ctx.fillStyle='#4f8a3c';ctx.fillRect(0,WY-20,112,8);
