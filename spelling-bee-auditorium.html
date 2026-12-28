@@ -514,7 +514,10 @@ function startWord(first){
   walkUp(()=>{AU.pending=null;busy(false);ready(it,true)});
 }
 function ready(it,speakIt){['sWord','sSent','sSlow','go'].forEach(id=>{const b=$(id);if(b)b.disabled=false});const ans=$('ans');
-  if(!useTiles())ans.focus({preventScroll:true});if(speakIt)sayWord(it,'first');}
+  ans.focus({preventScroll:true});if(speakIt)sayWord(it,'first');}
+/* typing works any time the speller is at the mic, even after clicking a button or the letter tiles */
+document.addEventListener('keydown',e=>{if(!run||!AU||$('play').hidden||!AU.atMic||run.done||AU.judging)return;const a=$('ans');if(!a||a.readOnly||document.activeElement===a||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(/^[a-zA-Z'\-]$/.test(e.key)){e.preventDefault();a.value+=e.key.toLowerCase();a.focus({preventScroll:true})}else if(e.key==='Backspace'){e.preventDefault();a.value=a.value.slice(0,-1);a.focus({preventScroll:true})}});
 
 const norm=s=>s.trim().toLowerCase().replace(/[‘’ʼ]/g,"'").replace(/\s+/g,' ');
 function check(){
@@ -533,7 +536,7 @@ function judge(it,typed,ok){
   if(!ok&&run.tries<2){                       // first miss: exactly one retry
     poseOf(i,'stand','nervous');others(j=>j%2?'oh':'nervous',1600);SFX.crackle();
     $('fb').innerHTML=`<div class="fb try" role="status"><span class="h">Not quite. You get one more try.</span><span class="lbl">Listen again and fix it up. Your first try is still in the box.</span></div>`;
-    $('ans').readOnly=false;$('go').disabled=false;const a=$('ans');if(!useTiles()){a.focus({preventScroll:true});a.select()}
+    $('ans').readOnly=false;$('go').disabled=false;const a=$('ans');a.focus({preventScroll:true});if(!useTiles())a.select()
     status('Not quite. One more try.');T(()=>{poseOf(i,'stand','idle');sayWord(it,'word')},900);return}
   run.done=true;run.res.push(ok);
   S.seen[h.id]=[...new Set([...(S.seen[h.id]||[]),it.i])];
@@ -559,7 +562,8 @@ function judge(it,typed,ok){
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 function next(){stopSpeech();if(AU.busy)return;const last=run.q+1>=run.order.length;
   busy(true);$('go').disabled=true;
-  const go=()=>{busy(false);run.q++;if(!last){busy(true);AU.pending=null;T(()=>{busy(false);startWord()},quick()?0:250)}else finish()};
+  const go=()=>{busy(false);run.q++;if(!last){status('Back in the seat. The next word is coming up.');$('fb').innerHTML=`<div class="fb wait" role="status"><span class="h">Take a breath… next word coming up.</span></div>`;
+   const start=()=>{AU.pending=null;busy(false);startWord()};busy(true,start);T(start,2200)}else finish()};
   AU.pending=()=>{const i=meIdx();$('sp'+i).classList.remove('walk');placeAt(i,'seat',0);poseOf(i,'sit','idle');seatUp(i,false);AU.atMic=false;go()};
   walkBack(()=>{AU.pending=null;go()});
 }
