@@ -275,6 +275,13 @@ nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding-top:8px}
 @media (prefers-reduced-motion:no-preference){.crate{animation:lrHint 7s ease-in-out infinite}.crate.fw{animation-delay:1.2s}.crate.bf{animation-delay:2.4s}.crate.mz{animation-delay:3.6s}.crate.bt{animation-delay:4.8s}.crate:hover,.crate:focus-visible,.crate.pulled{animation:none}}
 @media (max-width:860px){.ctag small{display:none}}
 .lr-list{display:none}
+.crate .clabel{position:absolute;display:block;overflow:visible;pointer-events:none}
+.clabel .lt{font-family:"Atkinson Hyperlegible Next",Verdana,serif;font-weight:800;fill:#1b2140}
+.crate .clabel{filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
+.clabel .lled{fill:#c8cfd9;stroke:rgba(0,0,0,.25);stroke-width:1}
+.crate.on .clabel .lled{fill:#2bd67b;stroke:#1a9a55}
+.crate:focus-visible .clabel{outline:4px solid #2f6fe0;outline-offset:2px;border-radius:6px}
+
 @media (max-width:600px){.ctag{display:none}.labroom{border-width:4px;border-radius:18px;margin-bottom:10px}
  .lr-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 22px}
  .lr-list button{min-height:48px;border:3px solid #3b2a18;border-radius:12px;background:#fffdf3;color:#1b2140;font:800 16px "Atkinson Hyperlegible Next",Verdana,serif;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
@@ -314,24 +321,24 @@ nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding-top:8px}
     <div class="labroom" id="labRoom">
       <img class="lr-bg" src="art/science/lab/lab-room.jpg" alt="An elementary school science lab with a long counter, plants, a fish tank and posters" onerror="document.getElementById('labRoom').hidden=true;document.getElementById('labOld').hidden=false">
       <button class="crate mix" data-pull="mix" data-st="mix" aria-label="Mixing Station: beakers, powders and potions" style="left:7.0%;top:48.0%;width:22.0%;height:27.2%">
-        <img src="art/science/lab/mixing.png" alt="" draggable="false">
-        <span class="ctag"><b><span class="led"></span>Mixing Station</b><small>Beakers, powders &amp; potions</small></span>
+        <img src="art/science/lab/mixing.png" alt="" draggable="false"><svg class="clabel" viewBox="0 0 220 76" style="left:25.00%;top:66.47%;width:50.00%;height:22.35%" aria-hidden="true"><rect x="2" y="2" width="216" height="72" rx="7" fill="#fffdf3" stroke="#3b2a18" stroke-width="3"/><circle class="lled" cx="11" cy="11" r="5"/><text class="lt" x="113.0" y="21.1" dominant-baseline="central" text-anchor="middle" font-size="31.9" data-max="184.8">Mixing</text><text class="lt" x="113.0" y="54.9" dominant-baseline="central" text-anchor="middle" font-size="31.9" data-max="184.8">Station</text></svg>
+        
       </button>
       <button class="crate fw" data-pull="fw" data-st="fw" aria-label="Fireworks Station: metal salts and rockets" style="left:32.0%;top:50.4%;width:20.0%;height:24.8%">
-        <img src="art/science/lab/fireworks.png" alt="" draggable="false">
-        <span class="ctag"><b><span class="led"></span>Fireworks Station</b><small>Metal salts &amp; rockets</small></span>
+        <img src="art/science/lab/fireworks.png" alt="" draggable="false"><svg class="clabel" viewBox="0 0 164 70" style="left:34.50%;top:62.58%;width:41.00%;height:22.58%" aria-hidden="true"><rect x="2" y="2" width="160" height="66" rx="7" fill="#fffdf3" stroke="#3b2a18" stroke-width="3"/><circle class="lled" cx="11" cy="11" r="5"/><text class="lt" x="85.0" y="21.2" dominant-baseline="central" text-anchor="middle" font-size="26.1" data-max="137.8">Fireworks</text><text class="lt" x="85.0" y="48.8" dominant-baseline="central" text-anchor="middle" font-size="26.1" data-max="137.8">Station</text></svg>
+        
       </button>
       <button class="crate bf" data-pull="bf" data-st="bf" aria-label="Butterfly Traits: butterfly families" style="left:56.0%;top:40.0%;width:17.0%;height:35.2%">
-        <img src="art/science/lab/butterflies.png" alt="" draggable="false">
-        <span class="ctag"><b><span class="led"></span>Butterfly Traits</b><small>Moms, dads &amp; babies</small></span>
+        <img src="art/science/lab/butterflies.png" alt="" draggable="false"><svg class="clabel" viewBox="0 0 204 70" style="left:11.18%;top:71.82%;width:60.00%;height:15.91%" aria-hidden="true"><rect x="2" y="2" width="200" height="66" rx="7" fill="#fffdf3" stroke="#3b2a18" stroke-width="3"/><circle class="lled" cx="11" cy="11" r="5"/><text class="lt" x="105.0" y="19.4" dominant-baseline="central" text-anchor="middle" font-size="29.4" data-max="171.4">Butterfly</text><text class="lt" x="105.0" y="50.6" dominant-baseline="central" text-anchor="middle" font-size="29.4" data-max="171.4">Traits</text></svg>
+        
       </button>
       <button class="crate mz" data-pull="mz" data-st="mz" aria-label="Magnet Maze: magnets and steel balls" style="left:76.0%;top:50.4%;width:19.0%;height:24.8%">
-        <img src="art/science/lab/magnets.png" alt="" draggable="false">
-        <span class="ctag"><b><span class="led"></span>Magnet Maze</b><small>Magnets &amp; steel balls</small></span>
+        <img src="art/science/lab/magnets.png" alt="" draggable="false"><svg class="clabel" viewBox="0 0 184 72" style="left:25.79%;top:65.81%;width:48.42%;height:23.23%" aria-hidden="true"><rect x="2" y="2" width="180" height="68" rx="7" fill="#fffdf3" stroke="#3b2a18" stroke-width="3"/><circle class="lled" cx="11" cy="11" r="5"/><text class="lt" x="95.0" y="20.0" dominant-baseline="central" text-anchor="middle" font-size="30.2" data-max="154.6">Magnet</text><text class="lt" x="95.0" y="52.0" dominant-baseline="central" text-anchor="middle" font-size="30.2" data-max="154.6">Maze</text></svg>
+        
       </button>
       <button class="crate bt" data-pull="bt" data-st="bt" aria-label="Boat Dock: boat materials, a fan and a river" style="left:37.5%;top:75.2%;width:27.0%;height:23.2%">
-        <img src="art/science/lab/boats.png" alt="" draggable="false">
-        <span class="ctag"><b><span class="led"></span>Boat Dock</b><small>Paper, foil, wood &amp; a fan</small></span>
+        <img src="art/science/lab/boats.png" alt="" draggable="false"><svg class="clabel" viewBox="0 0 208 60" style="left:30.74%;top:63.45%;width:38.52%;height:20.69%" aria-hidden="true"><rect x="2" y="2" width="204" height="56" rx="7" fill="#fffdf3" stroke="#3b2a18" stroke-width="3"/><circle class="lled" cx="11" cy="11" r="5"/><text class="lt" x="107.0" y="30.0" dominant-baseline="central" text-anchor="middle" font-size="33.1" data-max="174.7">Boat Dock</text></svg>
+        
       </button>
     </div>
     <div class="lr-list" aria-label="Stations"><button data-go="mix" data-st="mix"><span class="led" aria-hidden="true"></span>Mixing Station</button><button data-go="fw" data-st="fw"><span class="led" aria-hidden="true"></span>Fireworks Station</button><button data-go="bf" data-st="bf"><span class="led" aria-hidden="true"></span>Butterfly Traits</button><button data-go="mz" data-st="mz"><span class="led" aria-hidden="true"></span>Magnet Maze</button><button data-go="bt" data-st="bt"><span class="led" aria-hidden="true"></span>Boat Dock</button></div>
@@ -1490,5 +1497,7 @@ paintShelf();paintBeakerList();paintFound();paintSalts();paintParents();paintBoa
 show(location.hash.slice(1)||'hub');
 window.__sr={Beaker,Sky,Maze,Boat,matchRule,RULES,P};
 </script>
+
+<script>(function(){function fit(){document.querySelectorAll('.clabel .lt').forEach(t=>{try{const m=+t.dataset.max;t.removeAttribute('textLength');if(t.getComputedTextLength()>m){t.setAttribute('textLength',m);t.setAttribute('lengthAdjust','spacingAndGlyphs')}}catch(e){}})}fit();if(document.fonts)document.fonts.ready.then(fit);addEventListener('load',fit)})();</script>
 </body>
 </html>
