@@ -224,6 +224,11 @@ body .play{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 .whob:hover{transform:translateY(-3px)}
 @media (max-width:720px){.who{grid-template-columns:repeat(2,minmax(0,1fr))}.tgl{padding:0 12px;font-size:18px}.tgl .l{display:none}.ptop h2{flex-basis:100%}.tablet{border-radius:22px 22px 22px 40px}}
 @media (prefers-reduced-motion:reduce){.aud .sp{transition:none}}
+.aud.hasArt .codeOnly{display:none}.aud:not(.hasArt) .artOnly{display:none}
+.aud .wk{display:none}.aud .walk .wk{display:inline}.aud .walk .st{opacity:0}
+.aud .walk .wk1{animation:sbStep .44s steps(1) infinite}.aud .walk .wk2{animation:sbStep .44s steps(1) infinite reverse;animation-delay:-.22s}
+@keyframes sbStep{0%{opacity:1}50%{opacity:0}}
+.whob svg{width:min(96px,100%)}
 </style>
 </head>
 <body>
@@ -323,13 +328,23 @@ const SPELLERS=[
  {id:'owen',name:'Owen',skin:'#f2c7a5',hair:'#c2552a',style:'short',shirt:'#3f9a5b',shirt2:'#2f7a46',pants:'#4a4a5a',shoe:'#3a2a20',vest:true},
  {id:'lucia',name:'Lucía',skin:'#d9a374',hair:'#1d1512',style:'long',shirt:'#4a86d9',shirt2:'#3567b0',pants:'#4a86d9',shoe:'#c0392b',dress:true},
  {id:'darius',name:'Darius',skin:'#5a3726',hair:'#17100c',style:'fade',shirt:'#8b5cc7',shirt2:'#6d43a6',pants:'#2f3b4c',shoe:'#1f1f1f',glasses:true}];
-const SEATX=[335,415,585,665],SEATY=360,MICX=500,MICY=456,SS=.95,MS=1.1;
+const SEATX=[335,415,585,665],SEATY=360,MICX=500,MICY=448,SS=.95,MS=1.1;
+/* Elle's art: every picture keeps the drawn version hidden underneath, shown only if the picture fails to load */
+const GS='art/games/spelling-bee/';
+const sfb=(src,x,y,w,h,alt,cls='')=>`<g style="display:none">${alt}</g><g class="${cls}"><image href="${GS}${src}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none" style="pointer-events:none" onerror="const g=this.parentNode;g.previousElementSibling.style.display='';g.remove()"/></g>`;
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const quick=()=>!!S.quick||RM();
 if(S.sfx===undefined)S.sfx=true;
 
-/* ---------- drawing a speller (feet at 0,0) ---------- */
-function speller(c,pose,face){
+/* ---------- a speller: Elle's picture (feet at 0,0), drawn version as backup ---------- */
+const FACE={sit:{idle:'sit-idle',smile:'sit-smile',oh:'sit-surprised',nervous:'sit-nervous',clap:'sit-clap',talk:'sit-idle'},stand:{idle:'stand-idle',smile:'stand-happy',clap:'stand-happy',oh:'stand-nervous',nervous:'stand-nervous',talk:'stand-idle'}};
+function speller(c,pose,face){const d=speller0(c,pose,face);if(!c.id)return d;const f=FACE[pose==='sit'?'sit':'stand'][face]||(pose==='sit'?'sit-idle':'stand-idle');
+ let s=sfb(`${c.id}-${f}.png`,-50,-200,100,200,d,'st');
+ if(pose!=='sit')s+=`<image class="wk wk1" href="${GS}${c.id}-walk-1.png" x="-50" y="-200" width="100" height="200" style="pointer-events:none"/><image class="wk wk2" href="${GS}${c.id}-walk-2.png" x="-50" y="-200" width="100" height="200" style="pointer-events:none"/>`;
+ return s}
+function pronArt(face){const d=speller0(PRON,'sit',face);return sfb(`pronouncer-${face==='talk'?'talk':'idle'}.png`,-50,-200,100,200,d)}
+const PRON={skin:'#eac0a0',hair:'#9a9a9a',style:'short',shirt:'#c0567a',shirt2:'#a8436a',pants:'#555',shoe:'#333',glasses:true};
+function speller0(c,pose,face){
   const sit=pose==='sit',hipY=sit?-40:-74,sy=hipY-52,hy=sy-27,sk=c.skin;
   const O='stroke="#3a2418" stroke-width="1.6" stroke-linejoin="round"';
   let back='',front='';
@@ -371,7 +386,8 @@ function speller(c,pose,face){
   return `${back}${legs}${shoes}${torso}${arms}${head}${front}`;
 }
 /* an auditorium seat seen from the front; up = seat folded up (empty) */
-function seatFront(up){
+function seatFront(up){return sfb(up?'seat-up.png':'seat-down.png',-42,-110,84,110,seatFront0(up))}
+function seatFront0(up){
   return `<g class="seat"><path d="M-30 -2 L-30 -30M30 -2 L30 -30" stroke="#5b5b66" stroke-width="5"/>
    <rect x="-27" y="-104" width="54" height="64" rx="12" fill="#a3203a" stroke="#5a0f1e" stroke-width="2"/><path d="M-19 -96 V-48M-6 -98 V-46M7 -98 V-46M20 -96 V-48" stroke="#8a1830" stroke-width="2" opacity=".6"/>
    ${up?`<rect x="-24" y="-46" width="48" height="26" rx="7" fill="#b8263f" stroke="#5a0f1e" stroke-width="2"/><rect x="-24" y="-24" width="48" height="6" rx="3" fill="#7d5a3c"/>`:`<rect x="-26" y="-46" width="52" height="12" rx="6" fill="#b8263f" stroke="#5a0f1e" stroke-width="2"/>`}
@@ -386,7 +402,7 @@ function scene(){
   let aud='';for(let i=0;i<12;i++){const x=-20+i*92+(i%2?6:0),y=500+(i%3)*4;aud+=`<g transform="translate(${x} ${y})"><rect x="0" y="0" width="80" height="34" rx="16" fill="#b0283f" stroke="#5a0f1e" stroke-width="2"/><rect x="4" y="22" width="72" height="50" rx="6" fill="#b97a44" stroke="#7a4a26" stroke-width="2"/><circle cx="40" cy="40" r="5" fill="#e9c46a" stroke="#9a7a2a" stroke-width="1.2"/>${i%4===1?`<path d="M80 30 l26 -6 l0 10 l-26 6 Z" fill="#e2b77c" stroke="#7a4a26" stroke-width="1.5"/>`:''}</g>`}
   const seats=SPELLERS.map((c,i)=>`<g transform="translate(${SEATX[i]} ${SEATY}) scale(${SS})"><g id="seat${i}">${seatFront(false)}</g></g>`).join('');
   const people=SPELLERS.map((c,i)=>`<g class="sp" id="sp${i}" style="transform:translate(${SEATX[i]}px,${SEATY}px) scale(${SS})"><g class="bob">${speller(c,'sit','idle')}</g></g>`).join('');
-  return `<svg class="aud" viewBox="0 0 1000 560" aria-hidden="true" focusable="false">
+  return `<svg class="aud hasArt" viewBox="0 0 1000 560" aria-hidden="true" focusable="false">
   <defs>
    <linearGradient id="sbWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8b47a"/><stop offset="1" stop-color="#d49a5c"/></linearGradient>
    <linearGradient id="sbPanel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e4ad70"/><stop offset=".5" stop-color="#efc08a"/><stop offset="1" stop-color="#dca263"/></linearGradient>
@@ -402,19 +418,20 @@ function scene(){
   <path d="M0 300 H1000 V470 H0 Z" fill="url(#sbFloor)"/>${planks.join('')}
   <ellipse cx="${MICX}" cy="${MICY+2}" rx="150" ry="34" fill="url(#sbSpot)"/>
   <path d="M0 470 H1000 V500 H0 Z" fill="#9a6232"/><path d="M0 470 H1000" stroke="#f2c98f" stroke-width="3"/>
+  <image href="${GS}auditorium.jpg" width="1000" height="560" preserveAspectRatio="none" style="pointer-events:none" onerror="this.ownerSVGElement.classList.remove('hasArt');this.remove()"/>
+  <text class="artOnly" x="502" y="124" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" font-size="40" fill="#2a5aa8" letter-spacing="2">Spelling Bee</text>
   ${seats}
-  <g id="pron" transform="translate(222 470)"><g transform="translate(14 -56)">${speller({skin:'#eac0a0',hair:'#9a9a9a',style:'short',shirt:'#c0567a',shirt2:'#a8436a',pants:'#555',shoe:'#333',glasses:true},'sit','idle')}</g>
-   <rect x="-70" y="-74" width="150" height="10" rx="3" fill="#a86a36" stroke="#6a4020" stroke-width="2"/><rect x="-64" y="-64" width="138" height="64" fill="#b8793f" stroke="#6a4020" stroke-width="2"/>
+  <g id="pron" transform="translate(222 470)"><g transform="translate(14 -56)">${pronArt('idle')}</g>${sfb('pronouncer-table.png',-70,-115,150,115,`<rect x="-70" y="-74" width="150" height="10" rx="3" fill="#a86a36" stroke="#6a4020" stroke-width="2"/><rect x="-64" y="-64" width="138" height="64" fill="#b8793f" stroke="#6a4020" stroke-width="2"/>
    <rect x="-40" y="-56" width="84" height="22" rx="3" fill="#fffdf4" stroke="#c9b48a" stroke-width="1.5"/><text x="2" y="-40" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" font-size="13" fill="#5a3a1a">Pronouncer</text>
-   <path d="M-56 -74 l-4 -30 l16 -6" stroke="#2f5d3a" stroke-width="4" fill="none"/><path d="M-50 -112 l22 -4 l-6 14 Z" fill="#3c7a4a"/><rect x="40" y="-82" width="26" height="8" rx="2" fill="#fff" stroke="#999"/></g>
+   <path d="M-56 -74 l-4 -30 l16 -6" stroke="#2f5d3a" stroke-width="4" fill="none"/><path d="M-50 -112 l22 -4 l-6 14 Z" fill="#3c7a4a"/><rect x="40" y="-82" width="26" height="8" rx="2" fill="#fff" stroke="#999"/>`)}<g class="artOnly" transform="translate(5 -76)"><rect x="-38" y="-12" width="76" height="20" rx="3" fill="#fffdf4" stroke="#8a6a3a" stroke-width="1.5"/><text y="3" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" font-size="12" fill="#5a3a1a">Pronouncer</text></g></g>
   ${people}
-  <g id="mic" transform="translate(${MICX} ${MICY})"><ellipse cx="0" cy="0" rx="34" ry="7" fill="#3b3f46"/><ellipse cx="0" cy="-2" rx="30" ry="5" fill="url(#sbChrome)"/><rect x="-3" y="-92" width="6" height="90" fill="url(#sbChrome)"/>
-   <path d="M-10 -92 h20 l-4 10 h-12 Z" fill="#6b7079"/><g transform="translate(0 -112)"><rect x="-13" y="-22" width="26" height="44" rx="13" fill="url(#sbChrome)" stroke="#4a4e56" stroke-width="2"/><path d="M-9 -14h18M-10 -7h20M-10 0h20M-10 7h20M-9 14h18" stroke="#5a5f68" stroke-width="2"/><rect x="-15" y="-3" width="30" height="6" rx="3" fill="#c9a227"/></g></g>
-  <g fill="url(#sbCurt)"><path d="M0 0 H160 Q120 220 150 476 H0 Z"/><path d="M1000 0 H840 Q880 220 850 476 H1000 Z"/></g>${drape(18,1)}${drape(982,-1)}
+  <g id="mic" transform="translate(${MICX} ${MICY})">${sfb('microphone.png',-35,-140,70,140,`<ellipse cx="0" cy="0" rx="34" ry="7" fill="#3b3f46"/><ellipse cx="0" cy="-2" rx="30" ry="5" fill="url(#sbChrome)"/><rect x="-3" y="-92" width="6" height="90" fill="url(#sbChrome)"/>
+   <path d="M-10 -92 h20 l-4 10 h-12 Z" fill="#6b7079"/><g transform="translate(0 -112)"><rect x="-13" y="-22" width="26" height="44" rx="13" fill="url(#sbChrome)" stroke="#4a4e56" stroke-width="2"/><path d="M-9 -14h18M-10 -7h20M-10 0h20M-10 7h20M-9 14h18" stroke="#5a5f68" stroke-width="2"/><rect x="-15" y="-3" width="30" height="6" rx="3" fill="#c9a227"/></g>`)}</g>
+  <g class="codeOnly"><g fill="url(#sbCurt)"><path d="M0 0 H160 Q120 220 150 476 H0 Z"/><path d="M1000 0 H840 Q880 220 850 476 H1000 Z"/></g>${drape(18,1)}${drape(982,-1)}
   <path d="M120 250 q18 10 36 -4" stroke="#e9b949" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M880 250 q-18 10 -36 -4" stroke="#e9b949" stroke-width="7" fill="none" stroke-linecap="round"/>
   <path d="M0 0 H1000 V46 Q950 70 900 46 Q850 70 800 46 Q750 70 700 46 Q650 70 600 46 Q550 70 500 46 Q450 70 400 46 Q350 70 300 46 Q250 70 200 46 Q150 70 100 46 Q50 70 0 46 Z" fill="#c21d38" stroke="#7d0f22" stroke-width="2"/>
   <path d="M0 46 Q50 70 100 46 Q150 70 200 46 Q250 70 300 46 Q350 70 400 46 Q450 70 500 46 Q550 70 600 46 Q650 70 700 46 Q750 70 800 46 Q850 70 900 46 Q950 70 1000 46" stroke="#e9b949" stroke-width="5" fill="none"/>
-  ${aud}
+  ${aud}</g>
   <g id="sbQuote" opacity="0"><rect x="170" y="196" width="230" height="52" rx="16" fill="#fff" stroke="#3a2418" stroke-width="2"/><path d="M226 247 l2 20 l18 -20" fill="#fff" stroke="#3a2418" stroke-width="2"/><path d="M227 246 h18" stroke="#fff" stroke-width="3"/><text id="sbQuoteT" x="285" y="229" text-anchor="middle" font-family="Nunito,Verdana,serif" font-weight="900" font-size="22" fill="#2a1e05"></text></g>
   </svg>`;
 }
@@ -444,7 +461,7 @@ function placeAt(i,where,ms){const el=$('sp'+i);if(!el)return;el.style.transitio
 function seatUp(i,up){const s=$('seat'+i);if(s)s.innerHTML=seatFront(up)}
 function others(face,ms=1500){SPELLERS.forEach((_,i)=>{if(i===meIdx())return;poseOf(i,'sit',typeof face==='function'?face(i):face)});if(ms)T(()=>SPELLERS.forEach((_,i)=>{if(i!==meIdx())poseOf(i,'sit','idle')}),ms)}
 function quote(t,ms=1600){const g=$('sbQuote');if(!g)return;$('sbQuoteT').textContent=t;g.setAttribute('opacity','1');clearTimeout(AU.qt);AU.qt=setTimeout(()=>g.setAttribute('opacity','0'),ms)}
-function pronTalk(ms=1400){const p=$('pron');if(!p)return;const g=p.querySelector('g');g.innerHTML=speller({skin:'#eac0a0',hair:'#9a9a9a',style:'short',shirt:'#c0567a',shirt2:'#a8436a',pants:'#555',shoe:'#333',glasses:true},'sit','talk');clearTimeout(AU.pt);AU.pt=setTimeout(()=>{g.innerHTML=speller({skin:'#eac0a0',hair:'#9a9a9a',style:'short',shirt:'#c0567a',shirt2:'#a8436a',pants:'#555',shoe:'#333',glasses:true},'sit','idle')},ms)}
+function pronTalk(ms=1400){const p=$('pron');if(!p)return;const g=p.querySelector('g');g.innerHTML=pronArt('talk');clearTimeout(AU.pt);AU.pt=setTimeout(()=>{g.innerHTML=pronArt('idle')},ms)}
 function status(t){const s=$('sbStatus');if(s)s.textContent=t}
 function sayWord(it,how){if(!AU)return;stopSpeech();pronTalk(how==='sent'?2400:1300);
   if(how==='sent'){speak(it.s,1);status('The pronouncer reads the sentence.')}
@@ -584,7 +601,7 @@ function renderShellOnly(){const q=run.q;run.q=Math.min(run.q||0,Math.max(0,run.
   $('xBtn').onclick=closePlay;AU={timers:[],atMic:false};run.q=q}
 function chooseSpeller(then){
   $('pin').innerHTML=`<div class="ptop"><h2 id="pTitle">Pick your speller</h2><button class="x" id="xBtn">Back to the hive</button></div>
-   <div class="tablet chooser"><p>Who's walking up to the microphone? You can switch any time.</p><div class="who">${SPELLERS.map((c,i)=>`<button class="whob" data-i="${i}"><svg viewBox="-40 -190 80 196" aria-hidden="true">${speller(c,'stand','smile')}</svg><b>${esc(c.name)}</b></button>`).join('')}</div></div>`;
+   <div class="tablet chooser"><p>Who's walking up to the microphone? You can switch any time.</p><div class="who">${SPELLERS.map((c,i)=>`<button class="whob" data-i="${i}"><svg viewBox="-50 -202 100 206" aria-hidden="true">${speller(c,'stand','smile')}</svg><b>${esc(c.name)}</b></button>`).join('')}</div></div>`;
   $('xBtn').onclick=closePlay;
   document.querySelectorAll('.whob').forEach(b=>b.onclick=()=>{S.me=SPELLERS[+b.dataset.i].id;save();AU=null;then()});
   document.querySelector('.whob').focus({preventScroll:true});
