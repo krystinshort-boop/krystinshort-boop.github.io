@@ -254,6 +254,34 @@ nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding-top:8px}
 .lshelf.solo .basket{width:50%;margin:0 auto}
 .basket.bt .tag{transform:translateX(-50%) rotate(1deg)}
 @media (max-width:640px){.lshelf.solo .basket{width:100%}}
+/* ---------- the walk-in lab (Elle's art) ---------- */
+.labroom{position:relative;margin:22px 0 26px;border-radius:26px;overflow:hidden;border:6px solid #0a2f25;box-shadow:0 10px 0 rgba(0,0,0,.35);aspect-ratio:1000/625;background:#efe3cf}
+.labroom[hidden],.lab[hidden]{display:none}
+.lr-bg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none}
+.crate{position:absolute;border:0;background:none;padding:0;cursor:pointer;transform-origin:50% 100%;transition:transform .18s ease,filter .18s ease;filter:drop-shadow(0 6px 4px rgba(60,35,10,.35))}
+.crate img{width:100%;height:100%;display:block;object-fit:contain;object-position:50% 100%;pointer-events:none;user-select:none}
+.crate:hover,.crate:focus-visible{transform:translateY(-6%) scale(1.06);filter:drop-shadow(0 0 10px #ffe36a) drop-shadow(0 0 22px rgba(255,214,74,.85)) drop-shadow(0 10px 6px rgba(60,35,10,.35));outline:none}
+.crate:focus-visible .ctag{outline:4px solid #2f6fe0;outline-offset:2px}
+.crate.on{filter:drop-shadow(0 0 8px rgba(43,214,123,.9)) drop-shadow(0 6px 4px rgba(60,35,10,.35))}
+.crate.pulled{transition:transform .42s cubic-bezier(.3,-.4,.5,1),opacity .42s;transform:translateY(-30%) scale(1.25) rotate(-4deg);opacity:.15}
+.ctag{position:absolute;left:50%;bottom:3%;width:max-content;max-width:150%;transform:translateX(-50%) rotate(-1.5deg);white-space:nowrap;background:#fffdf3;border:3px solid #3b2a18;border-radius:10px;padding:3px 9px 4px;box-shadow:0 4px 0 rgba(0,0,0,.25);display:grid;justify-items:center;line-height:1.1;pointer-events:none}
+.crate.fw .ctag,.crate.mz .ctag{transform:translateX(-50%) rotate(1.5deg)}
+.crate.bt .ctag{bottom:4%;transform:translateX(-50%) rotate(1deg)}.crate.bf .ctag{bottom:6%}
+.ctag b{font:800 clamp(11px,1.65vw,19px) "Atkinson Hyperlegible Next",Verdana,serif;color:#1b2140;display:flex;align-items:center;gap:6px}
+.ctag small{font:400 clamp(10px,1.25vw,14px) "Mooli",Verdana,serif;color:#4f587c}
+.ctag .led{width:12px;height:12px;border-radius:50%;background:#c8cfd9;box-shadow:inset 0 0 0 2px rgba(0,0,0,.2);flex:none}
+.crate.on .ctag .led{background:#2bd67b;box-shadow:0 0 10px #2bd67b}
+@keyframes lrHint{0%,86%,100%{transform:none}90%{transform:translateY(-5%)}95%{transform:translateY(0)}}
+@media (prefers-reduced-motion:no-preference){.crate{animation:lrHint 7s ease-in-out infinite}.crate.fw{animation-delay:1.2s}.crate.bf{animation-delay:2.4s}.crate.mz{animation-delay:3.6s}.crate.bt{animation-delay:4.8s}.crate:hover,.crate:focus-visible,.crate.pulled{animation:none}}
+@media (max-width:860px){.ctag small{display:none}}
+.lr-list{display:none}
+@media (max-width:600px){.ctag{display:none}.labroom{border-width:4px;border-radius:18px;margin-bottom:10px}
+ .lr-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 22px}
+ .lr-list button{min-height:48px;border:3px solid #3b2a18;border-radius:12px;background:#fffdf3;color:#1b2140;font:800 16px "Atkinson Hyperlegible Next",Verdana,serif;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+ .lr-list button:last-child{grid-column:1/-1}
+ .lr-list .led{width:12px;height:12px;border-radius:50%;background:#c8cfd9;box-shadow:inset 0 0 0 2px rgba(0,0,0,.2)}
+ .lr-list .on .led{background:#2bd67b;box-shadow:0 0 10px #2bd67b}}
+
 </style>
 </head>
 <body>
@@ -280,10 +308,34 @@ nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding-top:8px}
   <div class="w">
     <div class="hero">
       <h1><span>Science</span> <span>Room</span></h1>
-      <p>Pick a basket off the shelf and get to work. Mix real stuff, launch fireworks in their true colors, raise some butterflies, drag a steel ball through a maze with a magnet, or build a boat and see if it floats. Every discovery lights up a basket.</p>
+      <p>Walk in and pick a container off the counter to start an adventure. Mix real stuff, launch fireworks in their true colors, raise some butterflies, drag a steel ball through a maze with a magnet, or build a boat and see if it floats. Every discovery lights up its container.</p>
     </div>
 
-    <div class="lab">
+    <div class="labroom" id="labRoom">
+      <img class="lr-bg" src="art/science/lab/lab-room.jpg" alt="An elementary school science lab with a long counter, plants, a fish tank and posters" onerror="document.getElementById('labRoom').hidden=true;document.getElementById('labOld').hidden=false">
+      <button class="crate mix" data-pull="mix" data-st="mix" aria-label="Mixing Station: beakers, powders and potions" style="left:7.0%;top:48.0%;width:22.0%;height:27.2%">
+        <img src="art/science/lab/mixing.png" alt="" draggable="false">
+        <span class="ctag"><b><span class="led"></span>Mixing Station</b><small>Beakers, powders &amp; potions</small></span>
+      </button>
+      <button class="crate fw" data-pull="fw" data-st="fw" aria-label="Fireworks Station: metal salts and rockets" style="left:32.0%;top:50.4%;width:20.0%;height:24.8%">
+        <img src="art/science/lab/fireworks.png" alt="" draggable="false">
+        <span class="ctag"><b><span class="led"></span>Fireworks Station</b><small>Metal salts &amp; rockets</small></span>
+      </button>
+      <button class="crate bf" data-pull="bf" data-st="bf" aria-label="Butterfly Traits: butterfly families" style="left:56.0%;top:40.0%;width:17.0%;height:35.2%">
+        <img src="art/science/lab/butterflies.png" alt="" draggable="false">
+        <span class="ctag"><b><span class="led"></span>Butterfly Traits</b><small>Moms, dads &amp; babies</small></span>
+      </button>
+      <button class="crate mz" data-pull="mz" data-st="mz" aria-label="Magnet Maze: magnets and steel balls" style="left:76.0%;top:50.4%;width:19.0%;height:24.8%">
+        <img src="art/science/lab/magnets.png" alt="" draggable="false">
+        <span class="ctag"><b><span class="led"></span>Magnet Maze</b><small>Magnets &amp; steel balls</small></span>
+      </button>
+      <button class="crate bt" data-pull="bt" data-st="bt" aria-label="Boat Dock: boat materials, a fan and a river" style="left:37.5%;top:75.2%;width:27.0%;height:23.2%">
+        <img src="art/science/lab/boats.png" alt="" draggable="false">
+        <span class="ctag"><b><span class="led"></span>Boat Dock</b><small>Paper, foil, wood &amp; a fan</small></span>
+      </button>
+    </div>
+    <div class="lr-list" aria-label="Stations"><button data-go="mix" data-st="mix"><span class="led" aria-hidden="true"></span>Mixing Station</button><button data-go="fw" data-st="fw"><span class="led" aria-hidden="true"></span>Fireworks Station</button><button data-go="bf" data-st="bf"><span class="led" aria-hidden="true"></span>Butterfly Traits</button><button data-go="mz" data-st="mz"><span class="led" aria-hidden="true"></span>Magnet Maze</button><button data-go="bt" data-st="bt"><span class="led" aria-hidden="true"></span>Boat Dock</button></div>
+    <div class="lab" id="labOld" hidden>
       <div class="wall" aria-hidden="true">
         <svg class="poster1" viewBox="0 0 230 150"><rect x="2" y="2" width="226" height="146" rx="8" fill="#fff" stroke="#1b2140" stroke-width="4"/><text x="115" y="26" text-anchor="middle" font-family="Atkinson Hyperlegible Next,Verdana" font-weight="800" font-size="17" fill="#1b2140">Periodic Table</text>
           <g font-family="Verdana" font-weight="700" font-size="9" text-anchor="middle">
