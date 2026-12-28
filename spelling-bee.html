@@ -229,6 +229,9 @@ body .play{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 .aud .walk .wk1{animation:sbStep .44s steps(1) infinite}.aud .walk .wk2{animation:sbStep .44s steps(1) infinite reverse;animation-delay:-.22s}
 @keyframes sbStep{0%{opacity:1}50%{opacity:0}}
 .whob svg{width:min(96px,100%)}
+.whob{position:relative}.whob.cur{border-color:#2a5aa8;box-shadow:0 0 0 3px #ffc53d}
+.whob .last{position:absolute;top:6px;left:50%;transform:translateX(-50%);background:#ffc53d;color:#2a1e05;border:2px solid #2a1e05;border-radius:999px;padding:0 8px;font:900 12px/18px "Nunito",Verdana,serif;white-space:nowrap}
+@media (max-width:720px){#whoBtn .l{display:inline;font-size:14px}}
 </style>
 </head>
 <body>
@@ -481,7 +484,7 @@ function walkBack(done){const i=meIdx(),c=SPELLERS[i];AU.atMic=false;
 
 /* ---------- play screen shell ---------- */
 function renderQ(first){
-  if(!S.me){chooseSpeller(()=>renderQ(first));return}
+  if(!S.me||(first===true&&!run.picked&&run.q===0&&!run.back)){chooseSpeller(()=>{run.picked=true;renderQ(first)});return}
   const fresh=!AU||!$('sbStage');
   if(fresh){
     AU={timers:[],atMic:false};
@@ -601,10 +604,10 @@ function renderShellOnly(){const q=run.q;run.q=Math.min(run.q||0,Math.max(0,run.
   $('xBtn').onclick=closePlay;AU={timers:[],atMic:false};run.q=q}
 function chooseSpeller(then){
   $('pin').innerHTML=`<div class="ptop"><h2 id="pTitle">Pick your speller</h2><button class="x" id="xBtn">Back to the hive</button></div>
-   <div class="tablet chooser"><p>Who's walking up to the microphone? You can switch any time.</p><div class="who">${SPELLERS.map((c,i)=>`<button class="whob" data-i="${i}"><svg viewBox="-50 -202 100 206" aria-hidden="true">${speller(c,'stand','smile')}</svg><b>${esc(c.name)}</b></button>`).join('')}</div></div>`;
+   <div class="tablet chooser"><p>Who's walking up to the microphone? You can switch any time.</p><div class="who">${SPELLERS.map((c,i)=>`<button class="whob${c.id===S.me?' cur':''}" data-i="${i}" aria-label="${esc(c.name)}${c.id===S.me?' (your speller last time)':''}">${c.id===S.me?'<span class="last">Last time</span>':''}<svg viewBox="-50 -202 100 206" aria-hidden="true">${speller(c,'stand','smile')}</svg><b>${esc(c.name)}</b></button>`).join('')}</div></div>`;
   $('xBtn').onclick=closePlay;
   document.querySelectorAll('.whob').forEach(b=>b.onclick=()=>{S.me=SPELLERS[+b.dataset.i].id;save();AU=null;then()});
-  document.querySelector('.whob').focus({preventScroll:true});
+  (document.querySelector('.whob.cur')||document.querySelector('.whob')).focus({preventScroll:true});
 }
 
 /* ---------- speech ---------- */
