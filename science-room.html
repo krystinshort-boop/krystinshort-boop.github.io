@@ -275,6 +275,10 @@ nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding-top:8px}
 @media (prefers-reduced-motion:no-preference){.crate{animation:lrHint 7s ease-in-out infinite}.crate.fw{animation-delay:1.2s}.crate.bf{animation-delay:2.4s}.crate.mz{animation-delay:3.6s}.crate.bt{animation-delay:4.8s}.crate:hover,.crate:focus-visible,.crate.pulled{animation:none}}
 @media (max-width:860px){.ctag small{display:none}}
 .lr-list{display:none}
+/* Mixing Station: Elle's pictures */
+.ing .sw[hidden]{display:none}.ing .ingpic{width:46px;height:46px;object-fit:contain;flex:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
+#beaker{background:url(art/science/mixing/bench.jpg) center/cover;border-radius:18px}
+
 .crate .clabel{position:absolute;display:block;overflow:visible;pointer-events:none}
 .clabel .lt{font-family:"Atkinson Hyperlegible Next",Verdana,serif;font-weight:800;fill:#1b2140}
 .crate .clabel{filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
@@ -791,7 +795,14 @@ function blendColor(items){
 const Beaker=(()=>{
   const cv=$('beaker'),ctx=cv.getContext('2d');
   const W=360,H=400,dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;ctx.scale(dpr,dpr);
-  const L=70,R=290,TOP=60,BOT=370; // inner glass bounds
+  let L=70,R=290,TOP=60,BOT=370; // inner glass bounds (moved to fit Elle's beaker once it loads)
+  /* Elle's art: used once loaded; the drawn beaker stays as the backup */
+  const MA='art/science/mixing/',MI={},mimg=n=>{let i=MI[n];if(!i){i=MI[n]=new Image();i.src=MA+n+'.png'}return i.complete&&i.naturalWidth?i:null};
+  const RES={volcano:'foam-volcano',rainbowfizz:'fizz-color-change',fizz:'fizz',curds:'curds',swirl:'milk-colors',acidpink:'acid-pink',basegreen:'base-green',emulsion:'soap-peace',layers:'oil-floats',oobleck:'oobleck',brown:'brown',purple:'purple',green:'green',orange:'orange',saltwater:'salt-gone',sugarwater:'sugar-gone',sodawater:'quiet-soda',twoacids:'two-acids',oilsoap:'slippery',powders:'powders'};
+  Object.values(RES).forEach(n=>mimg('mix-'+n));mimg('beaker-back');mimg('beaker-front');
+  const BK=.62,BX=180-295*BK,BY=-5;   // beaker picture placement on the 360 x 400 canvas
+  let artG=false,curRule=null;
+  const drawB=im=>ctx.drawImage(im,BX,BY,600*BK,700*BK);
   let items=[],level=0,levelT=0,col=hex2rgb('#d6efff'),colT=col.slice(),fx='none',fxT=0,parts=[],pour=null,raf=0,last=0,shiftFrom=null,shiftTo=null,swirlCols=[];
   function surfaceY(){return BOT-(BOT-TOP-20)*level}
   function add(id){
@@ -801,9 +812,9 @@ const Beaker=(()=>{
     levelT=Math.min(.82,liqN*.19+powN*.05+(items.length?0.04:0));
     colT=hex2rgb(blendColor(items));fx='none';parts=parts.filter(p=>p.k==='bub'&&false);
   }
-  function empty(){items=[];levelT=0;fx='none';parts=[];pour=null}
+  function empty(){items=[];levelT=0;fx='none';parts=[];pour=null;curRule=null}
   function react(rule){
-    fx=rule?rule.fx:'calm';fxT=0;parts=[];
+    fx=rule?rule.fx:'calm';fxT=0;parts=[];curRule=rule||null;
     const blend=hex2rgb(blendColor(items));
     if(rule&&rule.col!=='blend')colT=hex2rgb(rule.col);else colT=blend;
     if(fx==='shift'){shiftFrom=hex2rgb(rule.from);shiftTo=hex2rgb(rule.col);col=shiftFrom.slice();colT=shiftFrom.slice()}
@@ -819,12 +830,16 @@ const Beaker=(()=>{
     if(fx==='shift'){const k=Math.min(1,Math.max(0,(fxT-.8)/5));colT=lerpC(shiftFrom,shiftTo,k)}
     col=lerpC(col,colT,Math.min(1,dt*2.5));
     ctx.clearRect(0,0,W,H);
+    const bb=mimg('beaker-back'),bf=mimg('beaker-front');
+    if(bb&&bf&&!artG){artG=true;L=94;R=266;TOP=140;BOT=362}
+    if(artG)drawB(bb);
+    const resDone=artG&&curRule&&RES[curRule.id]&&mimg('mix-'+RES[curRule.id])&&fxT>3;
     // bench glow
     ctx.fillStyle='rgba(93,255,176,.18)';ctx.beginPath();ctx.ellipse(W/2,BOT+22,150,14,0,0,Math.PI*2);ctx.fill();
     // liquid clip
     ctx.save();ctx.beginPath();ctx.moveTo(L+3,TOP-10);ctx.lineTo(L+3,BOT-12);ctx.quadraticCurveTo(L+3,BOT+9,L+24,BOT+9);ctx.lineTo(R-24,BOT+9);ctx.quadraticCurveTo(R-3,BOT+9,R-3,BOT-12);ctx.lineTo(R-3,TOP-10);ctx.closePath();ctx.clip();
     const sy=surfaceY();
-    if(level>.005){
+    if(level>.005&&!resDone){
       const jig=(fx==='fizz'||fx==='foam'||fx==='shift')&&fxT<9?3:fx==='oobleck'?1.5:.8;
       const powOnly=items.length&&items.every(i=>INGBY[i].pow);
       ctx.beginPath();ctx.moveTo(L,BOT+20);
@@ -878,6 +893,11 @@ const Beaker=(()=>{
       if(pour.pow){ctx.fillStyle=rgb([240,240,240],a);for(let i=0;i<14;i++){ctx.beginPath();ctx.arc(W/2+rnd(-10,10),rnd(0,sy),rnd(1.5,3),0,7);ctx.fill()}}
       else{ctx.strokeStyle=rgb(pour.c,.9*a);ctx.lineWidth=10;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(W/2+30,0);ctx.quadraticCurveTo(W/2+10,sy*.4,W/2,sy);ctx.stroke()}
       if(pour.t>.8)pour=null}
+    if(artG){drawB(bf);
+      const rp=curRule&&RES[curRule.id]&&mimg('mix-'+RES[curRule.id]);
+      if(rp){const a=Math.max(0,Math.min(1,(fxT-1.4)/1.6));if(a>0){ctx.globalAlpha=a;drawB(rp);ctx.globalAlpha=1;
+        if(a>=1&&(fx==='fizz'||fx==='shift'||fx==='foam')){ctx.save();ctx.beginPath();ctx.rect(L,TOP-30,R-L,BOT-TOP+30);ctx.clip();for(const p of parts)if(p.k==='bub'){ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(p.x,p.y,p.r*.8,0,7);ctx.stroke()}ctx.restore()}}}
+      raf=requestAnimationFrame(frame);return}
     // glass
     glassPath();ctx.lineWidth=7;ctx.strokeStyle='rgba(22,196,214,.95)';ctx.lineJoin='round';ctx.stroke();
     ctx.lineWidth=3;ctx.strokeStyle='rgba(255,255,255,.7)';ctx.beginPath();ctx.moveTo(L+14,TOP+20);ctx.lineTo(L+14,BOT-40);ctx.stroke();
@@ -889,7 +909,8 @@ const Beaker=(()=>{
 })();
 
 function paintShelf(){
-  $('shelf').innerHTML=ING.map(i=>`<button class="ing" data-ing="${i.id}"><span class="sw${i.pow?' pow':''}" style="--c:${i.c}"></span><span>${i.name}<small>${i.sub}</small></span></button>`).join('');
+  const F={soda:'baking-soda',lemon:'lemon-juice',cabbage:'cabbage-juice',red:'red-water',yellow:'yellow-water',blue:'blue-water',soap:'dish-soap',oil:'cooking-oil',starch:'cornstarch'};
+  $('shelf').innerHTML=ING.map(i=>`<button class="ing" data-ing="${i.id}"><span class="sw${i.pow?' pow':''}" style="--c:${i.c}" hidden></span><img class="ingpic" src="art/science/mixing/${F[i.id]||i.id}.png" alt="" onerror="this.previousElementSibling.hidden=false;this.remove()"><span>${i.name}<small>${i.sub}</small></span></button>`).join('');
 }
 let mixed=false,guess=null,guessFor='';
 const COLORNAME={'#ff8a1c':'Orange','#2fbf4a':'Green','#8a3ffc':'Purple','#7a4a24':'Brown'};
