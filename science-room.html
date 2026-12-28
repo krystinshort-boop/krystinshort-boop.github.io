@@ -1313,6 +1313,12 @@ function paintBoatLog(){
 const Boat=(()=>{
   const cv=$('river'),ctx=cv.getContext('2d'),W=900,H=380,WY=210,BED=356,START=205,FINISH=770;
   let raf=0,last=0,T=0,b=null,running=false,done=false,bubbles=[],drops=[],conf=[];
+  /* Elle's art: each picture is used once it has loaded; the drawn version stays as the backup */
+  const BI={},BA='art/science/boats/',MATF={card:'cardboard'};
+  const bimg=n=>{let i=BI[n];if(!i){i=BI[n]=new Image();i.src=BA+n+(n==='river'?'.jpg':'.png')}return i.complete&&i.naturalWidth?i:null};
+  ['river','dock','fan-base','fan-blades','sail-small','sail-big'].forEach(bimg);
+  let art0=false;const RS=1.135,RX=(W-1600/1600*900*RS)/2;   // river picture: scaled so its water starts at the waterline
+  function riverImg(){const r=bimg('river');if(!r)return false;ctx.drawImage(r,RX,0,900*RS,900*RS*700/1600);return true}
   function cfg(){const m=BMATS.find(x=>x.id===bMat),s=BSHAPES.find(x=>x.id===bShape),sl=BSAILS.find(x=>x.id===bSail);return{m,s,sl,cap:m.cap*s.cap}}
   function fresh(){b={x:START,v:0,water:0,d:0,heel:0,roll:0,state:'float',t:0,sinkV:0,out:null};T=0;bubbles=[];drops=[];conf=[];updDraft(1)}
   function fill(){const c=cfg();return(bP+b.water)/c.cap}
@@ -1369,6 +1375,12 @@ const Boat=(()=>{
     const bob=(b.state==='float'||b.state==='heavy')?Math.sin(ts*.003)*1.5:0;
     const yBot=WY+b.d*h+bob;
     ctx.save();ctx.translate(b.x,yBot-h*.5);ctx.rotate((b.heel+(b.roll||0))*Math.PI/180);ctx.translate(0,h*.5);
+    const hi=bimg(`boat-${s.id}-${MATF[m.id]||m.id}`);
+    if(hi){const k=(s.w+16)/380,iTop=-(150)*k*(s.id==='tub'?1:.62);
+      if(c.sl.h){const si=bimg(c.sl.h>50?'sail-big':'sail-small');if(si){const sk=(c.sl.h+12)/(c.sl.h>50?294:190);ctx.drawImage(si,-100*sk-4,top-300*sk+6,200*sk,300*sk)}}
+      if(bP){ctx.fillStyle='#c4723a';ctx.strokeStyle='#7a3d14';ctx.lineWidth=1.5;const per=Math.ceil(bP/Math.max(1,Math.floor(s.w/22)));for(let i=0;i<bP;i++){const col2=Math.floor(i/per),row=i%per;const px=-s.w/2+18+col2*18,py=top+4-row*4;if(px>s.w/2-14)continue;ctx.beginPath();ctx.ellipse(px,py,8,3,0,0,7);ctx.fill();ctx.stroke()}}
+      if(wetT>0)ctx.filter=`brightness(${(1-.38*wetT).toFixed(2)}) saturate(${(1-.25*wetT).toFixed(2)})`;
+      ctx.drawImage(hi,-200*k,-190*k,400*k,220*k);ctx.filter='none';ctx.restore();return}
     // sail
     if(c.sl.h){const sh=c.sl.h,bend=(BFANS[bFan].f>0&&b.state==='float'?BFANS[bFan].f/50:0)*10;
       ctx.strokeStyle='#5b3716';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(0,top);ctx.lineTo(0,top-sh-6);ctx.stroke();
@@ -1394,8 +1406,12 @@ const Boat=(()=>{
     if(wetT>.25&&m.soak>0){ctx.strokeStyle=m.edge;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-s.w/2,top);ctx.quadraticCurveTo(-s.w/2-4,top+wetT*10,-s.w/2+6,top+wetT*14);ctx.stroke()}
     ctx.restore();
   }
-  function drawFan(ts){
+  function drawFan(ts,late){
     const x=56,y=WY-78,on=BFANS[bFan].f>0&&!(done&&b.out!=='dock'&&false);
+    const fb=bimg('fan-base'),fbl=bimg('fan-blades');
+    if(fb&&fbl&&art0){if(!late)return;const k=.42,fx=54,fy=H-4-265*k;ctx.drawImage(fb,fx-150*k,fy-135*k,300*k,400*k);ctx.save();ctx.translate(fx,fy);ctx.rotate(on?ts*.004*(bFan===2?3.2:1.6):0);ctx.drawImage(fbl,-150*k,-135*k,300*k,400*k);ctx.restore();
+      if(on){const n=bFan===2?9:5,sp=bFan===2?.42:.22;ctx.lineCap='round';for(let i=0;i<n;i++){const ph=((ts*sp*.001*400/600)+i/n)%1,sx=fx+50+ph*700,sy=fy-30+((i*23)%56)-ph*90;const a=(1-ph)*(bFan===2?.7:.5);ctx.strokeStyle=`rgba(255,255,255,${a})`;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(sx,sy);ctx.quadraticCurveTo(sx+20,sy-4,sx+44,sy);ctx.stroke()}}
+      return}
     ctx.fillStyle='#6b4a2a';ctx.fillRect(0,WY-14,112,14);ctx.fillStyle='#4f8a3c';ctx.fillRect(0,WY-20,112,8);
     ctx.fillStyle='#2b2f4a';ctx.fillRect(x-6,y+20,12,WY-20-(y+20));ctx.fillRect(x-24,WY-24,48,8);
     ctx.save();ctx.translate(x,y);ctx.fillStyle='#e8ecf5';ctx.strokeStyle='#2b2f4a';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,0,30,0,7);ctx.fill();ctx.stroke();
@@ -1409,7 +1425,10 @@ const Boat=(()=>{
         ctx.strokeStyle=`rgba(255,255,255,${a})`;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(sx,sy);ctx.quadraticCurveTo(sx+20,sy-4,sx+44,sy);ctx.stroke()}}
   }
   function drawDock(ts){
-    const x=FINISH+30;ctx.fillStyle='#8a5a2b';for(const px of [x+6,x+50,x+94])ctx.fillRect(px,WY-30,10,BED-(WY-30));
+    const x=FINISH+30,di=bimg('dock');
+    if(di){const k=.47;ctx.drawImage(di,x-10,WY-36-250*k,300*k,400*k);
+      ctx.fillStyle='#1b2140';ctx.font='800 18px "Atkinson Hyperlegible Next",Verdana';ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='rgba(255,255,255,.85)';ctx.strokeText('DOCK',x+66,WY-52);ctx.fillText('DOCK',x+66,WY-52);ctx.textAlign='left';
+      ctx.strokeStyle='rgba(255,255,255,.7)';ctx.setLineDash([10,10]);ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(FINISH+bHalf(),WY-26);ctx.lineTo(FINISH+bHalf(),BED);ctx.stroke();ctx.setLineDash([]);return}ctx.fillStyle='#8a5a2b';for(const px of [x+6,x+50,x+94])ctx.fillRect(px,WY-30,10,BED-(WY-30));
     ctx.fillStyle='#b98247';ctx.fillRect(x-6,WY-36,140,12);ctx.strokeStyle='#5b3716';ctx.lineWidth=2;for(let i=0;i<7;i++){ctx.beginPath();ctx.moveTo(x-6+i*20,WY-36);ctx.lineTo(x-6+i*20,WY-24);ctx.stroke()}
     ctx.strokeStyle='#5b3716';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x+20,WY-36);ctx.lineTo(x+20,WY-110);ctx.stroke();
     ctx.fillStyle='#ff4f9a';ctx.beginPath();ctx.moveTo(x+22,WY-110);ctx.lineTo(x+62,WY-98+Math.sin(ts*.006)*3);ctx.lineTo(x+22,WY-86);ctx.fill();
@@ -1420,14 +1439,20 @@ const Boat=(()=>{
   function frame(ts){
     const dt=Math.min(.033,(ts-(last||ts))/1000);last=ts;
     for(let i=0;i<3;i++)step(dt/3);
+    const art=riverImg();art0=art;
+    if(!art){
     // sky + hills
     const sky=ctx.createLinearGradient(0,0,0,WY);sky.addColorStop(0,'#8fd3ff');sky.addColorStop(1,'#d9f2ff');ctx.fillStyle=sky;ctx.fillRect(0,0,W,WY);
     ctx.fillStyle='#ffe27a';ctx.beginPath();ctx.arc(820,52,26,0,7);ctx.fill();
     ctx.fillStyle='#9ed37a';ctx.beginPath();ctx.moveTo(0,WY-20);ctx.quadraticCurveTo(220,WY-110,420,WY-30);ctx.quadraticCurveTo(620,WY-120,900,WY-34);ctx.lineTo(900,WY);ctx.lineTo(0,WY);ctx.fill();
     ctx.fillStyle='#3f9e4d';for(const [tx,tsz] of [[300,1],[360,.8],[560,1.1],[640,.9]]){ctx.beginPath();ctx.arc(tx,WY-44*tsz,18*tsz,0,7);ctx.fill();ctx.fillStyle='#6b4a2a';ctx.fillRect(tx-3,WY-30*tsz,6,24*tsz);ctx.fillStyle='#3f9e4d'}
+    }
     drawFan(ts);drawDock(ts);
     // boat behind water
     drawBoat(ts);
+    if(art){ // the river's own water over the part of the boat that is under the waterline
+      ctx.save();ctx.beginPath();ctx.moveTo(0,WY);for(let x=0;x<=W;x+=20)ctx.lineTo(x,WY+Math.sin(x*.05+ts*.003)*2);ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.clip();ctx.globalAlpha=.6;riverImg();ctx.restore();drawFan(ts,true);
+    } else {
     // water body
     const wg=ctx.createLinearGradient(0,WY,0,BED);wg.addColorStop(0,'rgba(64,160,230,.72)');wg.addColorStop(1,'rgba(20,80,160,.92)');
     ctx.fillStyle=wg;ctx.beginPath();ctx.moveTo(112,WY);for(let x=112;x<=W;x+=20)ctx.lineTo(x,WY+Math.sin(x*.05+ts*.003)*2);ctx.lineTo(W,BED);ctx.lineTo(112,BED);ctx.fill();
@@ -1436,6 +1461,7 @@ const Boat=(()=>{
     ctx.fillStyle='#6b4a2a';ctx.beginPath();ctx.moveTo(0,WY-12);ctx.lineTo(112,WY-12);ctx.lineTo(132,BED);ctx.lineTo(0,BED);ctx.fill();
     // riverbed
     ctx.fillStyle='#8a6a40';ctx.fillRect(0,BED,W,H-BED);ctx.fillStyle='#a8865a';for(let x=8;x<W;x+=34){ctx.beginPath();ctx.ellipse(x+((x*7)%13),BED+8,7,4,0,0,7);ctx.fill()}
+    }
     // current arrows
     ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=2;for(let i=0;i<6;i++){const x=150+((ts*.02+i*130)%700),y=WY+60+(i%3)*34;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+26,y);ctx.lineTo(x+20,y-5);ctx.moveTo(x+26,y);ctx.lineTo(x+20,y+5);ctx.stroke()}
     // waterline ripples at the boat
