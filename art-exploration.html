@@ -1021,7 +1021,8 @@ $('cpColors').onclick=e=>{const b=e.target.closest('[data-col]');if(!b)return;co
 /* ---------- page drawing ---------- */
 /* Elle's line art (art/art-exploration/coloring/<id>.png); the code drawing stays as the backup */
 const CPI={};let CPOFF=false;
-function cpImg(pg){let i=CPI[pg.id];if(!i){i=CPI[pg.id]=new Image();i.onload=()=>{if(pg===page){lctx.save();lctx.setTransform(1,0,0,1,0,0);lctx.clearRect(0,0,DW,DH);lctx.restore();drawLines(lctx,pg);try{lineData=lctx.getImageData(0,0,DW,DH).data}catch(e){CPOFF=true;openPage(pg)}}
+function cpImg(pg){if(pg.lv!=='easy')return null; // Krystin likes Leo's own super-detailed pages for older kids
+  let i=CPI[pg.id];if(!i){i=CPI[pg.id]=new Image();i.onload=()=>{if(pg===page){lctx.save();lctx.setTransform(1,0,0,1,0,0);lctx.clearRect(0,0,DW,DH);lctx.restore();drawLines(lctx,pg);try{lineData=lctx.getImageData(0,0,DW,DH).data}catch(e){CPOFF=true;openPage(pg)}}
   const th=document.querySelector(`[data-th="${pg.id}"]`);if(th){const x=th.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,160,120);if(store[pg.id])x.drawImage(store[pg.id],0,0,160,120);drawLines(x,pg,160/W)}};
   i.src='art/art-exploration/coloring/'+pg.id+'.png'}return !CPOFF&&i.complete&&i.naturalWidth?i:null}
 function drawLines(ctx,pg,scale=1){ctx.save();ctx.scale(scale,scale);ctx.lineWidth=3.5;ctx.lineJoin='round';ctx.lineCap='round';ctx.strokeStyle='#1d1a26';
