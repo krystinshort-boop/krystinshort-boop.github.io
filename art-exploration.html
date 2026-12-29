@@ -1016,8 +1016,13 @@ function paintColors(){$('cpColors').innerHTML=COLORS.map(c=>`<button class="sw"
 $('cpColors').onclick=e=>{const b=e.target.closest('[data-col]');if(!b)return;color=b.dataset.col;paintColors()};
 
 /* ---------- page drawing ---------- */
+/* Elle's line art (art/art-exploration/coloring/<id>.png); the code drawing stays as the backup */
+const CPI={};let CPOFF=false;
+function cpImg(pg){let i=CPI[pg.id];if(!i){i=CPI[pg.id]=new Image();i.onload=()=>{if(pg===page){lctx.save();lctx.setTransform(1,0,0,1,0,0);lctx.clearRect(0,0,DW,DH);lctx.restore();drawLines(lctx,pg);try{lineData=lctx.getImageData(0,0,DW,DH).data}catch(e){CPOFF=true;openPage(pg)}}
+  const th=document.querySelector(`[data-th="${pg.id}"]`);if(th){const x=th.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,160,120);if(store[pg.id])x.drawImage(store[pg.id],0,0,160,120);drawLines(x,pg,160/W)}};
+  i.src='art/art-exploration/coloring/'+pg.id+'.png'}return !CPOFF&&i.complete&&i.naturalWidth?i:null}
 function drawLines(ctx,pg,scale=1){ctx.save();ctx.scale(scale,scale);ctx.lineWidth=3.5;ctx.lineJoin='round';ctx.lineCap='round';ctx.strokeStyle='#1d1a26';
-  ctx.strokeRect(6,6,W-12,H-12);pg.draw(H_(ctx));ctx.restore()}
+  ctx.strokeRect(6,6,W-12,H-12);const im=cpImg(pg);if(im)ctx.drawImage(im,0,0,W,H);else pg.draw(H_(ctx));ctx.restore()}
 function thumbs(){const list=PAGES.filter(p=>level==='all'||p.lv===level);
   $('cpPages').innerHTML=list.map(p=>`<button class="b" data-pg="${p.id}" aria-pressed="${p===page}" style="flex:none;flex-direction:column;padding:6px;min-width:150px"><canvas width="160" height="120" data-th="${p.id}" style="width:136px;height:102px;background:#fff;border-radius:8px"></canvas><span style="font-size:15px">${esc(p.name)}</span><small style="font-weight:600;color:var(--soft)">${p.lv==='easy'?'Easy':'Super detailed'}</small></button>`).join('');
   list.forEach(p=>{const cv=document.querySelector(`[data-th="${p.id}"]`);const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,160,120);
@@ -1026,7 +1031,7 @@ function savePage(){const c=document.createElement('canvas');c.width=DW;c.height
 function openPage(p){if(page)savePage();page=p;undo.length=0;
   fctx.save();fctx.setTransform(1,0,0,1,0,0);fctx.fillStyle='#fff';fctx.fillRect(0,0,DW,DH);if(store[p.id])fctx.drawImage(store[p.id],0,0);fctx.restore();
   lctx.save();lctx.setTransform(1,0,0,1,0,0);lctx.clearRect(0,0,DW,DH);lctx.restore();drawLines(lctx,p);
-  lineData=lctx.getImageData(0,0,DW,DH).data;thumbs()}
+  try{lineData=lctx.getImageData(0,0,DW,DH).data}catch(e){CPOFF=true;lctx.save();lctx.setTransform(1,0,0,1,0,0);lctx.clearRect(0,0,DW,DH);lctx.restore();drawLines(lctx,p);lineData=lctx.getImageData(0,0,DW,DH).data}thumbs()}
 $('cpPages').onclick=e=>{const b=e.target.closest('[data-pg]');if(b)openPage(PAGES.find(p=>p.id===b.dataset.pg))};
 $('cpFilter').onclick=e=>{const b=e.target.closest('[data-lv]');if(!b)return;level=b.dataset.lv;pressOnly($('cpFilter'),b,'data-lv');thumbs()};
 
