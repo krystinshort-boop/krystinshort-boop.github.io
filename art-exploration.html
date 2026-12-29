@@ -253,15 +253,18 @@ nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
 
 <!-- ============ 5. CLAY ============ -->
 <section id="clay" class="station g" hidden style="--c:var(--clay)"><div class="w">
-  <div class="sth"><div><h1>Clay table</h1><p>Pick a tool, then work on the table. Press pieces together and they stick. Squish everything when you want a fresh start.</p></div><button class="say" data-say="clay">🔊 Read it to me</button></div>
+  <div class="sth"><div><h1>Clay table</h1><p>Pick a tool, then work on the table. Press pieces together and they stick. Poke in toothpicks, pipe cleaners and googly eyes. Squish everything when you want a fresh start.</p></div><button class="say" data-say="clay">🔊 Read it to me</button></div>
   <div class="layout">
     <div class="panel">
       <h3>Clay color</h3>
       <div class="sws" id="clColors"></div>
       <h3>Tool</h3>
       <div class="btns" id="clTools">
-        <button class="b" data-ct="ball" aria-pressed="true">⚪ Roll a ball</button><button class="b" data-ct="snake">🐍 Roll a snake</button><button class="b" data-ct="move">✋ Move &amp; stick</button><button class="b" data-ct="flat">🫓 Flatten</button><button class="b" data-ct="poke">👆 Poke</button><button class="b" data-ct="pinch">🤏 Pinch</button><button class="b" data-ct="carve">🪛 Carve lines</button>
+        <button class="b" data-ct="ball" aria-pressed="true">⚪ Roll a ball</button><button class="b" data-ct="snake">🐍 Roll a snake</button><button class="b" data-ct="move">✋ Move &amp; stick</button><button class="b" data-ct="flat">🫓 Flatten</button><button class="b" data-ct="poke">👆 Poke</button><button class="b" data-ct="pinch">🤏 Pinch</button><button class="b" data-ct="carve">🪛 Carve lines</button><button class="b" data-ct="stick">📌 Stick things in</button>
       </div>
+      <div id="clItemsBox" hidden><h3>Things to stick in</h3><div class="btns" id="clItems">
+        <button class="b" data-it="toothpick" aria-pressed="true">Toothpick</button><button class="b" data-it="pipe">Pipe cleaner</button><button class="b" data-it="craft">Craft stick</button><button class="b" data-it="feather">Feather</button><button class="b" data-it="eye">Googly eye</button><button class="b" data-it="button">Button</button><button class="b" data-it="bead">Bead</button><button class="b" data-it="pom">Pom-pom</button>
+      </div></div>
       <p class="hint" id="clHint"></p>
       <h3>Lump size</h3>
       <div class="range"><input type="range" id="clSize" min="14" max="80" value="40" aria-label="Lump size"></div>
@@ -334,7 +337,7 @@ const SAY={
   paint:'Paint station. Try the paintbrush, spray paint, pencil, and crayon on the same page. Paint is smooth and solid. Spray paint is a soft mist. Pencil is thin and sketchy. Crayon is waxy and you can see the paper through it.',
   blocks:'Blocks. Tap a block to drop it in, then drag it where you want. Build a tower, a wall, or a bridge. When you are ready, roll a ball, start an earthquake, or blow a big wind to knock it down. Then build again.',
   color:'Coloring pages. Pick a picture. Then pick a color and tap a spot. The whole space inside the lines fills with that color. To change it, pick a new color and tap the spot again.',
-  clay:'Clay table. Roll balls and snakes, flatten them, poke holes, pinch out points, and carve lines. Press pieces together and they stick. When you want to start over, squish it all into one big lump.',
+  clay:'Clay table. Roll balls and snakes, flatten them, poke holes, pinch out points, and carve lines. Press pieces together and they stick. When you want to start over, squish it all into one big lump. You can also stick things in, like toothpicks, pipe cleaners, craft sticks and feathers, or press on googly eyes, buttons, beads and pom-poms.',
   collage:'Collage table. Pick paper or fabric, pick a shape, and choose cut neat or tear rough. Move the pieces around, turn them, make them bigger or smaller, then glue them down. Finish with stickers.'
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b&&window.QQVoice)QQVoice.speak(SAY[b.dataset.say])});
@@ -1078,10 +1081,17 @@ const W=1000,H=660;
 const cv=$('clCanvas'),ctx=hiDPI(cv,W,H);
 const COLORS=[['Red','#e0413a'],['Orange','#f5891f'],['Yellow','#f6cd2b'],['Green','#3fa34d'],['Teal','#1fb0bf'],['Blue','#2f74d0'],['Purple','#8a4fc8'],['Pink','#f07aa8'],['Brown','#8b5e3c'],['White','#f2efe9'],['Black','#3a3f47']];
 let color=COLORS[6][1],tool='ball',size=40,pieces=[],nextId=1,nextG=1,selected=null;
-const HINTS={ball:'Tap the table to pinch off a lump and roll it into a ball. Tap a piece to roll it back into a ball.',snake:'Drag across the table to roll a snake.',move:'Drag a piece. Drop it on another piece and they stick together.',flat:'Tap a piece to squash it flat. Tap again to make it even flatter.',poke:'Tap a piece to poke a little hole in it, like eyes or buttons.',pinch:'Press on a piece and pull outward to pinch out a point, like ears, a nose or a beak.',carve:'Drag across a piece to carve a line, like a smile or stripes.'};
+const HINTS={ball:'Tap the table to pinch off a lump and roll it into a ball. Tap a piece to roll it back into a ball.',snake:'Drag across the table to roll a snake.',move:'Drag a piece. Drop it on another piece and they stick together.',flat:'Tap a piece to squash it flat. Tap again to make it even flatter.',poke:'Tap a piece to poke a little hole in it, like eyes or buttons.',pinch:'Press on a piece and pull outward to pinch out a point, like ears, a nose or a beak.',carve:'Drag across a piece to carve a line, like a smile or stripes.',stick:'Pick something, then press on the clay and drag the way you want it to point. Pipe cleaners bend wherever you drag. Eyes, buttons, beads and pom-poms just tap on.'};
 $('clColors').innerHTML=COLORS.map(([n,h])=>`<button class="sw" style="--s:${h}" data-cc="${h}" aria-label="${n} clay" aria-pressed="${h===color}"></button>`).join('');
 $('clColors').onclick=e=>{const b=e.target.closest('[data-cc]');if(!b)return;color=b.dataset.cc;$('clColors').querySelectorAll('[data-cc]').forEach(x=>x.setAttribute('aria-pressed',x===b))};
-$('clTools').onclick=e=>{const b=e.target.closest('[data-ct]');if(!b)return;tool=b.dataset.ct;pressOnly($('clTools'),b,'data-ct');$('clHint').textContent=HINTS[tool]};
+$('clTools').onclick=e=>{const b=e.target.closest('[data-ct]');if(!b)return;tool=b.dataset.ct;pressOnly($('clTools'),b,'data-ct');$('clHint').textContent=HINTS[tool];$('clItemsBox').hidden=tool!=='stick'};
+let item='toothpick';
+$('clItems').onclick=e=>{const b=e.target.closest('[data-it]');if(!b)return;item=b.dataset.it;pressOnly($('clItems'),b,'data-it')};
+const STAB={toothpick:1,pipe:1,craft:1,feather:1},ITEMLEN={toothpick:[40,110],craft:[60,140],feather:[50,130],pipe:[30,260]},ITEMR={eye:14,button:13,bead:9,pom:15};
+/* Elle's art for the clay table (art/art-exploration/clay/); drawn versions are the backup */
+const CLA='art/art-exploration/clay/',CLI={},climg=n=>{let i=CLI[n];if(!i){i=CLI[n]=new Image();i.src=CLA+n}return i.complete&&i.naturalWidth?i:null};
+['table.jpg','clay-texture.png','toothpick.png','craft-stick.png','feather.png','googly-eye.png','button.png','bead.png','pom-pom.png'].forEach(climg);
+const tintC={};function tinted(im,col){const k=im.src+col;if(tintC[k])return tintC[k];const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='multiply';x.fillStyle=col;x.fillRect(0,0,c.width,c.height);x.globalCompositeOperation='destination-in';x.drawImage(im,0,0);return tintC[k]=c}
 $('clHint').textContent=HINTS.ball;
 $('clSize').oninput=e=>size=+e.target.value;
 
@@ -1093,21 +1103,25 @@ $('clUndo').onclick=()=>{const s=hist.pop();if(s!=null){pieces=JSON.parse(s);sel
 /* ---- geometry ---- */
 function segD(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy;let t=l?((px-ax)*dx+(py-ay)*dy)/l:0;t=clamp(t,0,1);return Math.hypot(ax+t*dx-px,ay+t*dy-py)}
 function hit(p,x,y){
+  if(p.kind==='stick'){if(!STAB[p.it])return Math.hypot(x-p.x,y-p.y)<=p.r;const P=stickPts(p);for(let i=1;i<P.length;i++)if(segD(x,y,P[i-1][0],P[i-1][1],P[i][0],P[i][1])<=9)return true;return false}
   if(p.kind==='ball')return Math.hypot(x-p.x,y-p.y)<=p.r;
   if(p.kind==='flat')return Math.hypot(x-p.x,(y-p.y)/.86)<=p.r;
   if(p.kind==='drop'){const tx=p.x+Math.cos(p.a)*p.len,ty=p.y+Math.sin(p.a)*p.len;return segD(x,y,p.x,p.y,tx,ty)<=p.rb}
   if(p.kind==='snake'){const w=p.w*(p.flat?1.45:1)/2;for(let i=1;i<p.pts.length;i++)if(segD(x,y,p.pts[i-1][0],p.pts[i-1][1],p.pts[i][0],p.pts[i][1])<=w)return true;return false}
   return false}
 function pieceAt(x,y){const s=[...pieces].sort((a,b)=>b.z-a.z);return s.find(p=>hit(p,x,y))||null}
-function bounds(p){if(p.kind==='snake'){let a=1e9,b=1e9,c=-1e9,d=-1e9;p.pts.forEach(([x,y])=>{a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y)});const w=p.w;return[a-w,b-w,c+w,d+w]}
+function clayAt(x,y){const s=[...pieces].sort((a,b)=>b.z-a.z);return s.find(p=>p.kind!=='stick'&&hit(p,x,y))||null}
+function stickPts(p){return p.pts||[[p.x,p.y],[p.x+Math.cos(p.a)*p.len,p.y+Math.sin(p.a)*p.len]]}
+function bounds(p){if(p.kind==='stick'){const P=stickPts(p);let a=1e9,b=1e9,c=-1e9,d=-1e9;P.forEach(([x,y])=>{a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y)});const r=p.r||8;return[a-r,b-r,c+r,d+r]}
+  if(p.kind==='snake'){let a=1e9,b=1e9,c=-1e9,d=-1e9;p.pts.forEach(([x,y])=>{a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y)});const w=p.w;return[a-w,b-w,c+w,d+w]}
   const r=p.kind==='drop'?p.len+p.rb:p.r;return[p.x-r,p.y-r,p.x+r,p.y+r]}
 function overlaps(a,b){
   // sample points of a and test them against b
   const pts=a.kind==='snake'?a.pts:[[a.x,a.y]].concat(a.kind==='drop'?[[a.x+Math.cos(a.a)*a.len,a.y+Math.sin(a.a)*a.len]]:[]).concat([[0,1],[1,0],[0,-1],[-1,0]].map(([dx,dy])=>[a.x+dx*(a.r||a.rb)*.8,a.y+dy*(a.r||a.rb)*.8]));
   return pts.some(([x,y])=>hit(b,x,y))}
-function area(p){if(p.kind==='snake'){let L=0;for(let i=1;i<p.pts.length;i++)L+=Math.hypot(p.pts[i][0]-p.pts[i-1][0],p.pts[i][1]-p.pts[i-1][1]);return L*p.w}
+function area(p){if(p.kind==='stick')return 0;if(p.kind==='snake'){let L=0;for(let i=1;i<p.pts.length;i++)L+=Math.hypot(p.pts[i][0]-p.pts[i-1][0],p.pts[i][1]-p.pts[i-1][1]);return L*p.w}
   if(p.kind==='drop')return p.len*p.rb;if(p.kind==='flat')return Math.PI*(p.r/1.3)**2;return Math.PI*p.r*p.r}
-function moveP(p,dx,dy){if(p.kind==='snake')p.pts=p.pts.map(([x,y])=>[x+dx,y+dy]);else{p.x+=dx;p.y+=dy}p.det.forEach(d=>{if(d.t==='poke'){d.x+=dx;d.y+=dy}else d.pts=d.pts.map(([x,y])=>[x+dx,y+dy])})}
+function moveP(p,dx,dy){if(p.pts&&p.kind==='stick'){p.pts=p.pts.map(([x,y])=>[x+dx,y+dy]);p.x+=dx;p.y+=dy;return}if(p.kind==='snake')p.pts=p.pts.map(([x,y])=>[x+dx,y+dy]);else{p.x+=dx;p.y+=dy}p.det.forEach(d=>{if(d.t==='poke'){d.x+=dx;d.y+=dy}else d.pts=d.pts.map(([x,y])=>[x+dx,y+dy])})}
 const topZ=()=>pieces.reduce((m,p)=>Math.max(m,p.z),0)+1;
 function newPiece(o){const p={id:nextId++,group:nextG++,z:topZ(),det:[],colors:[color],seed:Math.random()*1000,bump:performance.now(),...o};pieces.push(p);return p}
 
@@ -1119,7 +1133,32 @@ function shapePath(p,c=ctx){c.beginPath();
 function marble(p,cx,cy,R){if(p.colors.length<2)return;const r=(s=>()=>{s=(s*9301+49297)%233280;return s/233280})(Math.floor(p.seed));
   ctx.lineCap='round';for(let i=0;i<p.colors.length*4;i++){ctx.strokeStyle=p.colors[(i+1)%p.colors.length];ctx.globalAlpha=.85;ctx.lineWidth=R*(.12+r()*.18);ctx.beginPath();
     const a=r()*Math.PI*2;ctx.moveTo(cx+Math.cos(a)*R*1.2,cy+Math.sin(a)*R*1.2);ctx.bezierCurveTo(cx+(r()-.5)*R*2,cy+(r()-.5)*R*2,cx+(r()-.5)*R*2,cy+(r()-.5)*R*2,cx+Math.cos(a+2.5)*R*1.2,cy+Math.sin(a+2.5)*R*1.2);ctx.stroke()}ctx.globalAlpha=1}
+function drawStick(p){
+  const col=p.colors[0];ctx.save();
+  if(STAB[p.it]){ // little dent where it goes in
+    ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(p.x,p.y,p.it==='craft'?9:p.it==='pipe'?6:4,p.it==='craft'?5:4,0,0,7);ctx.fill()}
+  if(p.it==='pipe'){const P=p.pts;const L=(w,st,off)=>{ctx.beginPath();P.forEach(([x,y],i)=>i?ctx.lineTo(x+off,y+off):ctx.moveTo(x+off,y+off));ctx.lineWidth=w;ctx.strokeStyle=st;ctx.stroke()};
+    ctx.lineCap='round';ctx.lineJoin='round';L(9,'rgba(0,0,0,.2)',3);L(9,shade(col,-.25),0);L(7,col,0);
+    ctx.setLineDash([2,3]);L(10,'rgba(255,255,255,.35)',0);ctx.setLineDash([1,4]);L(11,shade(col,-.35),0);ctx.setLineDash([]);L(2.5,'rgba(255,255,255,.4)',-1.5)}
+  else if(STAB[p.it]){const fn={toothpick:'toothpick.png',craft:'craft-stick.png',feather:'feather.png'}[p.it],im=climg(fn);
+    ctx.translate(p.x,p.y);ctx.rotate(p.a-Math.PI/2); // local +y points outward
+    const wid={toothpick:.12,craft:.2,feather:.33}[p.it];
+    if(im){ctx.save();ctx.scale(1,-1);const w=p.len*wid*(p.it==='feather'?1:1),src=p.it==='feather'?tinted(im,col):im;ctx.drawImage(src,-w/2,-p.len-4,w,p.len+4);ctx.restore()}
+    else if(p.it==='toothpick'){ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(1,0,5,p.len);const g=ctx.createLinearGradient(-3,0,3,0);g.addColorStop(0,'#c99a5b');g.addColorStop(.5,'#f2d39b');g.addColorStop(1,'#b5824a');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-2.5,-4);ctx.lineTo(2.5,-4);ctx.lineTo(2.5,p.len-10);ctx.lineTo(0,p.len);ctx.lineTo(-2.5,p.len-10);ctx.closePath();ctx.fill()}
+    else if(p.it==='craft'){ctx.fillStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.roundRect?ctx.roundRect(-8,0,20,p.len+4,10):ctx.rect(-8,0,20,p.len);ctx.fill();const g=ctx.createLinearGradient(-10,0,10,0);g.addColorStop(0,'#d9b27a');g.addColorStop(.5,'#f5dcaa');g.addColorStop(1,'#cfa26a');ctx.fillStyle=g;ctx.beginPath();ctx.roundRect?ctx.roundRect(-10,-4,20,p.len+4,10):ctx.rect(-10,-4,20,p.len);ctx.fill();ctx.strokeStyle='rgba(120,80,30,.35)';ctx.lineWidth=1;ctx.stroke()}
+    else{ctx.strokeStyle='#e8e0d0';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(0,-4);ctx.lineTo(0,p.len);ctx.stroke();ctx.strokeStyle=col;ctx.lineWidth=3;ctx.lineCap='round';
+      for(let y=p.len*.18;y<p.len;y+=4){const w=Math.sin(Math.PI*(y/p.len))*p.len*.2;ctx.beginPath();ctx.moveTo(0,y);ctx.quadraticCurveTo(-w*.6,y+3,-w,y+9);ctx.moveTo(0,y);ctx.quadraticCurveTo(w*.6,y+3,w,y+9);ctx.stroke()}}}
+  else{const fn={eye:'googly-eye.png',button:'button.png',bead:'bead.png',pom:'pom-pom.png'}[p.it],im=climg(fn),r=p.r;
+    ctx.fillStyle='rgba(0,0,0,.22)';ctx.beginPath();ctx.arc(p.x+2,p.y+3,r,0,7);ctx.fill();
+    if(im){ctx.drawImage(p.it==='eye'?im:tinted(im,col),p.x-r,p.y-r,r*2,r*2)}
+    else if(p.it==='eye'){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fill();ctx.strokeStyle='#bbb';ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle='#111';ctx.beginPath();ctx.arc(p.x+r*.25*Math.cos(p.seed),p.y+r*.25*Math.sin(p.seed)+r*.15,r*.5,0,7);ctx.fill();ctx.fillStyle='rgba(255,255,255,.8)';ctx.beginPath();ctx.arc(p.x-r*.35,p.y-r*.4,r*.18,0,7);ctx.fill()}
+    else if(p.it==='button'){ctx.fillStyle=col;ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fill();ctx.strokeStyle=shade(col,-.3);ctx.lineWidth=2;ctx.beginPath();ctx.arc(p.x,p.y,r*.72,0,7);ctx.stroke();ctx.fillStyle=shade(col,-.45);[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>{ctx.beginPath();ctx.arc(p.x+a*r*.25,p.y+b*r*.25,r*.12,0,7);ctx.fill()})}
+    else if(p.it==='bead'){const g=ctx.createRadialGradient(p.x-r*.4,p.y-r*.4,1,p.x,p.y,r);g.addColorStop(0,'#fff');g.addColorStop(.3,col);g.addColorStop(1,shade(col,-.4));ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fill();ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.arc(p.x,p.y,r*.25,0,7);ctx.fill()}
+    else{for(let i=0;i<40;i++){const a=i*2.4,d=r*Math.sqrt(i/40);ctx.fillStyle=i%3?col:shade(col,i%2?.25:-.2);ctx.beginPath();ctx.arc(p.x+Math.cos(a)*d*.85,p.y+Math.sin(a)*d*.85,r*.32,0,7);ctx.fill()}}}
+  if(p===selected&&tool==='move'){ctx.setLineDash([5,5]);ctx.strokeStyle='#2b2140';ctx.lineWidth=2;const[a,b,c,d]=bounds(p);ctx.strokeRect(a,b,c-a,d-b)}
+  ctx.restore()}
 function drawPiece(p,now){
+  if(p.kind==='stick')return drawStick(p);
   const base=p.colors[0];const t=(now-p.bump)/1000,sq=t<.6?Math.sin(t*22)*Math.exp(-t*7)*.09:0;
   ctx.save();
   if(p.kind!=='snake'&&sq){ctx.translate(p.x,p.y);ctx.scale(1+sq,1-sq);ctx.translate(-p.x,-p.y)}
@@ -1138,6 +1177,7 @@ function drawPiece(p,now){
     shapePath(p);ctx.fillStyle=base;ctx.fill();
     ctx.save();shapePath(p);ctx.clip();marble(p,cx,cy,R*1.1);
     const flat=p.kind==='flat';const g=ctx.createRadialGradient(cx-R*.35,cy-R*.4,R*.05,cx,cy,R*(p.kind==='drop'?1.6:1.05));
+    const tx=climg('clay-texture.png');if(tx){ctx.save();ctx.globalCompositeOperation='overlay';ctx.globalAlpha=.55;ctx.fillStyle=ctx.createPattern(tx,'repeat');ctx.fillRect(cx-R*3,cy-R*3,R*6,R*6);ctx.restore()}
     g.addColorStop(0,`rgba(255,255,255,${flat?.35:.6})`);g.addColorStop(flat?.6:.45,'rgba(255,255,255,0)');g.addColorStop(1,`rgba(0,0,0,${flat?.12:.32})`);ctx.fillStyle=g;ctx.fillRect(cx-R*3,cy-R*3,R*6,R*6);
     if(flat){ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(p.x,p.y,p.r*.92,p.r*.79,0,Math.PI*1.05,Math.PI*1.75);ctx.stroke()}
     ctx.restore();
@@ -1152,6 +1192,7 @@ function drawPiece(p,now){
   ctx.restore();
 }
 function drawTable(){
+  const tb=climg('table.jpg');if(tb){ctx.drawImage(tb,0,0,W,H);return}
   ctx.fillStyle='#b7834f';ctx.fillRect(0,0,W,H);
   ctx.fillStyle='#2d8a5f';if(ctx.roundRect){ctx.beginPath();ctx.roundRect(24,20,W-48,H-40,18);ctx.fill()}else ctx.fillRect(24,20,W-48,H-40);
   ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=1;for(let x=24;x<W-24;x+=40){ctx.beginPath();ctx.moveTo(x,20);ctx.lineTo(x,H-20);ctx.stroke()}for(let y=20;y<H-20;y+=40){ctx.beginPath();ctx.moveTo(24,y);ctx.lineTo(W-24,y);ctx.stroke()}
@@ -1165,21 +1206,27 @@ function frame(now){
   if(stroke&&stroke.pts.length>1){ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
     if(tool==='snake'){ctx.strokeStyle=color;ctx.globalAlpha=.55;ctx.lineWidth=size*.55;}else{ctx.strokeStyle='rgba(0,0,0,.4)';ctx.lineWidth=3}
     ctx.beginPath();stroke.pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();ctx.restore()}
+  if(stab&&stab.pts.length>1){ctx.save();ctx.setLineDash([5,5]);ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();stab.pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();ctx.restore()}
   if(pinchLine){ctx.save();ctx.setLineDash([5,5]);ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(pinchLine[0],pinchLine[1]);ctx.lineTo(pinchLine[2],pinchLine[3]);ctx.stroke();ctx.restore()}
   raf=requestAnimationFrame(frame)}
 
 /* ---- squish ---- */
 $('clSquish').onclick=()=>{if(!pieces.length){toast('clToast','Nothing to squish yet!');return}remember();let sx=0,sy=0;pieces.forEach(p=>{const[a,b,c,d]=bounds(p);sx+=(a+c)/2;sy+=(b+d)/2});
   squishAnim={t0:performance.now(),cx:sx/pieces.length,cy:sy/pieces.length}};
-function finishSquish(){const A=pieces.reduce((s,p)=>s+area(p),0);const cols=[];pieces.forEach(p=>p.colors.forEach(c=>{if(!cols.includes(c))cols.push(c)}));
+function finishSquish(){const hadSticks=pieces.some(p=>p.kind==='stick');pieces=pieces.filter(p=>p.kind!=='stick');const A=pieces.reduce((s,p)=>s+area(p),0);const cols=[];pieces.forEach(p=>p.colors.forEach(c=>{if(!cols.includes(c))cols.push(c)}));
   const {cx,cy}=squishAnim;squishAnim=null;pieces=[];newPiece({kind:'ball',x:clamp(cx,140,W-140),y:clamp(cy,140,H-140),r:clamp(Math.sqrt(A/Math.PI),30,150),colors:cols.slice(0,6)});
-  toast('clToast',cols.length>1?'Squished! The colors swirled into marble.':'Squished into one big lump!')}
+  toast('clToast',(cols.length>1?'Squished! The colors swirled into marble.':'Squished into one big lump!')+(hadSticks?' Everything you stuck in popped out.':''))}
 $('clClear').onclick=()=>{if(pieces.length)remember();pieces=[];selected=null};
 $('clApart').onclick=()=>{if(!selected){toast('clToast','Use Move & stick to pick a piece first.');return}remember();selected.group=nextG++;moveP(selected,18,-12);selected.z=topZ();toast('clToast','Pulled it off.')};
 
 /* ---- input ---- */
 let stroke=null,dragG=null,lastP=null,pinchStart=null,pinchLine=null;
-cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);const p=ptr(cv,e,W,H);const on=pieceAt(p.x,p.y);
+let stab=null;
+cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);const p=ptr(cv,e,W,H);let on=pieceAt(p.x,p.y);
+  if(tool==='stick'){const host=clayAt(p.x,p.y);if(!host){toast('clToast','Press on a piece of clay to stick it in.');return}
+    if(!STAB[item]){remember();const q=newPiece({kind:'stick',it:item,x:p.x,y:p.y,r:ITEMR[item]*(item==='eye'?clamp(size/40,.7,1.8):1),group:host.group});q.z=topZ();host.bump=performance.now();return}
+    stab={host,x:p.x,y:p.y,pts:[[p.x,p.y]]};return}
+  if(on&&on.kind==='stick'&&tool!=='move')on=clayAt(p.x,p.y);
   if(tool==='ball'){remember();if(on){const r=clamp(Math.sqrt(area(on)/Math.PI),12,150);Object.assign(on,{kind:'ball',x:on.kind==='snake'?(bounds(on)[0]+bounds(on)[2])/2:on.x,y:on.kind==='snake'?(bounds(on)[1]+bounds(on)[3])/2:on.y,r,det:[],flat:0,bump:performance.now()});delete on.pts;toast('clToast','Rolled it back into a ball.')}
     else newPiece({kind:'ball',x:p.x,y:p.y,r:size*.75});return}
   if(tool==='snake'){stroke={pts:[[p.x,p.y]]};return}
@@ -1191,10 +1238,20 @@ cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.
   if(tool==='pinch'){pinchStart={p,on};pinchLine=[p.x,p.y,p.x,p.y];return}
 });
 cv.addEventListener('pointermove',e=>{const p=ptr(cv,e,W,H);
+  if(stab){const l=stab.pts[stab.pts.length-1];if(Math.hypot(p.x-l[0],p.y-l[1])>6&&(item!=='pipe'||stab.pts.length<60))stab.pts.push([p.x,p.y]);if(item!=='pipe')stab.pts=[stab.pts[0],[p.x,p.y]]}
   if(stroke){const l=stroke.pts[stroke.pts.length-1];if(Math.hypot(p.x-l[0],p.y-l[1])>7)stroke.pts.push([p.x,p.y])}
   if(dragG!=null){const dx=p.x-lastP.x,dy=p.y-lastP.y;pieces.filter(q=>q.group===dragG).forEach(q=>moveP(q,dx,dy));lastP=p}
   if(pinchStart)pinchLine=[pinchStart.p.x,pinchStart.p.y,p.x,p.y]});
 function endPtr(){
+  if(stab){const{host,x,y,pts}=stab;stab=null;const[mn,mx]=ITEMLEN[item];let o;
+    if(item==='pipe'){let P=pts,L=0;for(let i=1;i<P.length;i++)L+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);
+      if(L<15){const a=Math.atan2(y-(bounds(host)[1]+bounds(host)[3])/2,x-(bounds(host)[0]+bounds(host)[2])/2)||-Math.PI/2;P=[[x,y],[x+Math.cos(a)*60,y+Math.sin(a)*60]]}
+      o={pts:P.slice()}}
+    else{const[ex,ey]=pts[pts.length-1];let len=Math.hypot(ex-x,ey-y),a=Math.atan2(ey-y,ex-x);
+      if(len<12){const[b0,b1,b2,b3]=bounds(host);a=Math.atan2(y-(b1+b3)/2,x-(b0+b2)/2);if(!isFinite(a)||(Math.abs(x-(b0+b2)/2)<3&&Math.abs(y-(b1+b3)/2)<3))a=-Math.PI/2;len=(mn+mx)/2}
+      o={a,len:clamp(len,mn,mx)}}
+    remember();const q=newPiece({kind:'stick',it:item,x,y,group:host.group,...o});q.z=topZ();host.bump=performance.now();
+    toast('clToast',{toothpick:'Stuck in a toothpick.',pipe:'Pipe cleaner in. It bends where you dragged.',craft:'Craft stick in.',feather:'Feather in. Fancy.'}[item]);return}
   if(stroke&&tool==='snake'){if(stroke.pts.length>2){remember();newPiece({kind:'snake',pts:stroke.pts,w:size*.55,flat:0})}else toast('clToast','Drag farther to roll a snake.')}
   if(stroke&&tool==='carve'){const on=stroke.on||pieceAt(stroke.pts[0][0],stroke.pts[0][1]);if(on&&stroke.pts.length>1){remember();on.det.push({t:'line',pts:stroke.pts})}else if(!on)toast('clToast','Start your carve line on a piece of clay.')}
   stroke=null;
