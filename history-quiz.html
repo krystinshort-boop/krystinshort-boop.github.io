@@ -113,6 +113,12 @@ header{position:sticky;top:0;z-index:20;background:#0b0d29ee;backdrop-filter:blu
 /* decorations stay behind and inside the screen; nothing ever covers the answers */
 .screen{isolation:isolate;contain:paint;z-index:0}
 .screen svg{max-height:100%}
+.eraw{display:block;position:relative;width:100%;height:100%;overflow:hidden}
+.eraw img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.eraw.wide .bg{position:absolute;inset:0;filter:blur(14px) brightness(.7);transform:scale(1.15)}
+.eraw.wide .fg{position:relative;object-fit:contain}
+.stop:hover .eraw img.fg{transform:scale(1.04);transition:transform .4s}
+@media(prefers-reduced-motion:reduce){.stop:hover .eraw img.fg{transform:none}}
 .q,.worth,#sayBtn,.opts,.fb,.cta,.note2{position:relative;z-index:2}
 .mini{flex-wrap:wrap}
 .end{text-align:center;padding:24px 0}
@@ -166,7 +172,12 @@ e8:`<defs><linearGradient id="s8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" s
 e9:`<rect width="320" height="200" fill="#0b0f2e"/><g fill="#fff">${Array.from({length:40},(_,i)=>`<circle cx="${(i*73)%320}" cy="${(i*41)%130}" r="${i%3?1:1.6}"/>`).join('')}</g><circle cx="262" cy="50" r="26" fill="#f2f0e6"/><circle cx="254" cy="44" r="5" fill="#d8d4c4"/><circle cx="270" cy="58" r="4" fill="#d8d4c4"/><rect y="170" width="320" height="30" fill="#2a2f45"/><rect x="190" y="70" width="10" height="104" fill="#c0392b"/><path d="M190 80h-20M190 110h-20M190 140h-20" stroke="#c0392b" stroke-width="3"/><g class="lift"><path d="M140 50l12-26 12 26Z" fill="#e8e8e8"/><rect x="140" y="50" width="24" height="96" fill="#f4f4f4"/><rect x="140" y="80" width="24" height="10" fill="#1d1d1d"/><rect x="140" y="118" width="24" height="10" fill="#1d1d1d"/><path d="M140 136l-10 18h10ZM164 136l10 18h-10Z" fill="#c0392b"/><path class="flame" d="M144 146h16l-8 26Z" fill="#ffb347"/></g><text x="96" y="66" font-family="Verdana" font-size="11" fill="#9fb3ff">USA</text>`
 };
 const CSSSCN=`<style>.bob{animation:bob 3s ease-in-out infinite;transform-origin:155px 140px}@keyframes bob{50%{transform:translateY(4px) rotate(1.5deg)}}.swing{animation:sw 3.5s ease-in-out infinite;transform-origin:160px 44px}@keyframes sw{25%{transform:rotate(3deg)}75%{transform:rotate(-3deg)}}.roll{animation:roll 4s ease-in-out infinite}@keyframes roll{50%{transform:translateX(10px)}}.wave{animation:wv 2s ease-in-out infinite;transform-origin:252px 78px}@keyframes wv{50%{transform:skewY(-4deg)}}.chug{animation:ch .5s ease-in-out infinite}@keyframes ch{50%{transform:translateY(-1px)}}.puff{animation:pf 2s ease-out infinite;transform-origin:126px 80px}@keyframes pf{0%{opacity:.2;transform:translateY(16px) scale(.6)}40%{opacity:.95}100%{opacity:0;transform:translateY(-10px) scale(1.2)}}.fly{animation:fl 4s ease-in-out infinite}@keyframes fl{50%{transform:translate(8px,-6px)}}.fogd{animation:fg 8s ease-in-out infinite}@keyframes fg{50%{transform:translateX(20px)}}.busg{animation:bg 3s ease-in-out infinite}@keyframes bg{50%{transform:translateX(6px)}}.lift{animation:lf 3s ease-in-out infinite}@keyframes lf{50%{transform:translateY(-6px)}}.flame{animation:fm .25s ease-in-out infinite alternate;transform-origin:152px 146px}@keyframes fm{to{transform:scaleY(1.35)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>`;
-const scene=(id,anim)=>`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${anim?CSSSCN:''}${SCN[id]}</svg>`;
+const scene0=(id,anim)=>`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${anim?CSSSCN:''}${SCN[id]}</svg>`;
+/* Elle's era paintings (art/games/time-trip/e1–e9.jpg). If one can't load, the drawn scene comes back. */
+window.__scn0=scene0;
+const scene=(id,anim)=>{const src=`art/games/time-trip/${id}.jpg`,fb=`onerror="this.parentNode.outerHTML=window.__scn0('${id}',${!!anim})"`;
+  return anim?`<span class="eraw wide"><img class="bg" src="${src}" alt="" aria-hidden="true"><img class="fg" src="${src}" alt="" ${fb}></span>`
+             :`<span class="eraw"><img class="fg" src="${src}" alt="" ${fb}></span>`};
 const TOTAL=ERAS.reduce((n,e)=>n+e.qs.length,0);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 let S={score:0,streak:0,right:0,answered:{},eraBest:{},best:0,run:null,seen:{},fresh:true,cards:{},trips:{}};
