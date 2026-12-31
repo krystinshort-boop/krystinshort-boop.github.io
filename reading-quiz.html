@@ -73,6 +73,11 @@ header.bar{position:sticky;top:0;z-index:20;background:var(--couch2);color:#fff;
 .bk{position:relative;display:grid;grid-template-rows:auto 1fr auto;gap:4px;text-align:left;min-height:150px;padding:12px 12px 10px 18px;border:0;border-radius:6px 12px 12px 6px;background:var(--c);color:#fff;box-shadow:inset 8px 0 0 rgba(0,0,0,.15),0 5px 0 rgba(0,0,0,.18);transition:transform .12s}
 .bk:hover{transform:translateY(-4px) rotate(-1.5deg)}
 .bk .em{font-size:32px;line-height:1}
+.apic img{display:block;width:100%;object-fit:cover;background:rgba(0,0,0,.08)}
+.apic .em{display:none}.apic.noimg img{display:none}.apic.noimg .em{display:block}
+.apic.cov{margin:-4px -4px 2px -8px}.apic.cov img{aspect-ratio:3/2;border-radius:4px 8px 8px 4px;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.apic.hero{display:block;margin:0 0 12px}.apic.hero img{aspect-ratio:3/2;max-height:300px;border-radius:14px;box-shadow:0 3px 0 var(--line)}
+.apic.hero.noimg .em{float:right;font-size:44px;margin:0 0 6px 10px;line-height:1}
 .bk b{font:900 17px/1.2 "Nunito",Verdana,serif;text-shadow:0 1px 1px rgba(0,0,0,.25)}
 .bk small{font-size:13px;opacity:.95}
 .bk .st{font-size:15px;letter-spacing:.08em;color:#fff6c4}
@@ -223,7 +228,7 @@ function renderHome(){
   const gb=GRADES.map((x,i)=>{const st=gradeStars(x);return `<button class="pillow" style="--c:${GCOL[i]}" data-g="${x.id}" aria-pressed="${!!(g&&g.id===x.id)}" aria-label="${esc(x.name)}">${x.id==='HS'?'High School':esc(x.id)}${st?`<span class="dot">${st}★</span>`:''}</button>`}).join('');
   let shelf='';
   if(g){
-    const books=g.passages.map((p,i)=>{const b=S.best[p.id];const read=b!==undefined;const ip=pr?pr.answeredIn(i):0;const inp=ip>0&&ip<5;return `<button class="bk${inp?' inprog':''}" style="--c:${BCOL[i%BCOL.length]}" data-p="${i}" aria-label="${esc(p.title)}${inp?`, in progress, ${ip} of 5 answered`:read?`, ${bookStars(b)} of 3 stars`:', not read yet'}"><span class="em" aria-hidden="true">${p.art}</span><b>${esc(p.title)}</b><span>${inp?`<span class="ipt">In progress: ${ip} of 5 answered</span>`:read?`<span class="st">${starRow(bookStars(b))}</span>`:`<small>${esc(p.genre)}</small>`}</span>${inp?'<span class="new">Reading</span>':read?'':'<span class="new">New</span>'}</button>`}).join('');
+    const books=g.passages.map((p,i)=>{const b=S.best[p.id];const read=b!==undefined;const ip=pr?pr.answeredIn(i):0;const inp=ip>0&&ip<5;return `<button class="bk${inp?' inprog':''}" style="--c:${BCOL[i%BCOL.length]}" data-p="${i}" aria-label="${esc(p.title)}${inp?`, in progress, ${ip} of 5 answered`:read?`, ${bookStars(b)} of 3 stars`:', not read yet'}">${artPic(p,g.id,"cov")}<b>${esc(p.title)}</b><span>${inp?`<span class="ipt">In progress: ${ip} of 5 answered</span>`:read?`<span class="st">${starRow(bookStars(b))}</span>`:`<small>${esc(p.genre)}</small>`}</span>${inp?'<span class="new">Reading</span>':read?'':'<span class="new">New</span>'}</button>`}).join('');
     shelf=`<section class="g"><div class="w"><div class="shelfhead"><h2>${esc(g.name)} bookshelf</h2><p>${g.passages.length} stories. Each round is 4 stories with 5 questions each.</p></div>
     <div class="start">${dn?`<button class="btn" id="seeDone">Your round is finished! See my results</button>`:''}${pr?`<button class="btn" id="go">Keep reading: question ${pr.n+1} of ${pr.items.length}</button><button class="btn ghost" id="fresh">Start a new round</button>`:`<button class="btn" id="go">Start a reading round</button><span class="hint">New stories come first. Missed questions come back later.</span>`}</div>
     <div class="confirmbox" id="bookAsk" hidden></div><div class="books" id="books">${books}</div><p class="hint" style="margin-top:8px">Want a certain story? Tap a book to read just that one.</p></div></section>`;
@@ -265,10 +270,14 @@ function startRound(g,only){
 function closeQuiz(){stopSpeech();$('quiz').hidden=true;document.body.style.overflow='';run=null;renderHome()}
 const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 function dotsHTML(){return run.items.map((it,i)=>`<i class="${i<run.res.length?(run.res[i]?'ok':'bad'):i===run.n?'cur':''}${it.qi===0&&i?' gap':''}"></i>`).join('')}
+/* Elle's story pictures (art/reading/<id>.jpg). Grades without pictures yet, or a picture that won't load, keep the emoji. */
+const ARTG=new Set(['K','1','2','3','4','5','6']);
+function artPic(p,gid,cls){const em=`<span class="em" aria-hidden="true">${p.art}</span>`;if(!ARTG.has(gid))return em;
+  return `<span class="apic ${cls}"><img src="art/reading/${p.id}.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')">${em}</span>`}
 function storyHTML(p){
   const poem=/poem/i.test(p.genre);
   const paras=p.text.map(t=>/^\(.*\)$/.test(t)?`<p class="src">${esc(t)}</p>`:`<p>${esc(t)}</p>`).join('');
-  return `<div class="pg story"><span class="em" aria-hidden="true">${p.art}</span><h3>${esc(p.title)}</h3><span class="gen">${esc(p.genre)}</span>
+  return `<div class="pg story">${artPic(p,(run&&run.g&&run.g.id)||"","hero")}<h3>${esc(p.title)}</h3><span class="gen">${esc(p.genre)}</span>
    <div class="sayrow"><button class="say" id="readStory">${spk}Read the story to me</button><span class="sizer" aria-label="Text size"><button id="fsDn" aria-label="Smaller text">A−</button><button id="fsUp" aria-label="Bigger text">A+</button></span></div>
    <div class="txt${poem?' poem':''}" style="--fs:${S.fs}px">${paras}</div></div>`;
 }
