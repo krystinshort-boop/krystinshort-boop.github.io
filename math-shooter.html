@@ -46,6 +46,13 @@ header.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:c
 .how div{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-size:16px}
 .how b{display:block;color:var(--sun);font-size:17px}
 .grw{display:grid;justify-items:center;align-content:start;gap:8px;width:122px}
+.gr.quizg{display:grid;place-content:center;text-decoration:none;background:radial-gradient(circle at 35% 30%,#fff3 0 18%,transparent 19%),#5a6488;border-style:dashed;line-height:1}
+.gr.quizg.hs{font-size:17px}.gr.quizg small{font-size:9px;margin-top:3px}
+.gr.quizg:hover{transform:translateY(-3px)}
+.startrow.little .train{order:-1}
+.btn.train small{display:block;font-size:12px;opacity:.9}
+.qpic{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;margin-top:4px}.qpic svg{width:28px;height:30px}.qpic .op{font-size:24px;padding:0 4px}
+.qpic .gone{position:relative;opacity:.5}.qpic .gone::after{content:"";position:absolute;left:2px;right:2px;top:50%;height:3px;background:#fff;transform:rotate(-35deg);border-radius:2px}
 .gsk{font:700 14px/1.25 "Atkinson Hyperlegible Next",Verdana,serif;color:var(--soft);text-align:center}
 .skills{display:flex;flex-wrap:wrap;gap:8px}
 .sk{min-height:44px;border-radius:999px;border:3px solid var(--line);background:transparent;color:inherit;font:800 16px "Atkinson Hyperlegible Next",Verdana,serif;padding:2px 16px;cursor:pointer}
@@ -130,7 +137,7 @@ header.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:c
   <section class="title">
     <div>
       <h1>Space Math<span>Blasters</span></h1>
-      <p class="range">🎯 For grades 3–6. In kindergarten–2nd grade, or 7th grade and up? The <a href="math-quiz.html">Math desk</a> has kindergarten through high school.</p>
+      <p class="range">🎯 Kindergarten through 6th grade blast answers out of the sky. 7th grade and up get the quiz version, same desk, just tap your grade.</p>
       <p>The aliens brought answers. Most of them are wrong. Shoot the right one before it lands, and try not to waste lasers on the asteroids.</p>
       <div class="pick"><h2 id="gl">Pick your grade</h2><div class="grades" role="group" aria-labelledby="gl" id="grades"></div></div>
       <div class="pick" id="skillPick" hidden><h2 id="sl">What do you want to practice?</h2><div class="skills" role="group" aria-labelledby="sl" id="skills"></div></div>
@@ -411,7 +418,127 @@ for(const g in GTAG)GEN[g]=GEN[g].map((f,i)=>()=>{const o=f();o.topic=GTAG[g][i]
 for(const g in EXTRA)GEN[g]=GEN[g].concat(EXTRA[g]);
 for(const g of ['9','10','11','12'])delete GEN[g];
 
-const BANK={"3":`[Multiplication meaning|3.OA.A.1] What does 4 × 6 mean?~4 groups of 6~4 plus 6~6 take away 4~46~Multiplication means equal groups: 4 groups with 6 in each.
+const BANK={"K":`[Counting|K.CC.A.1] Count by tens: 10, 20, 30, __. What comes next?~40~31~35~50~Counting by tens adds one more ten each time: 30, then 40.
+[Counting|K.CC.A.1] What number comes right before 10?~9~11~8~1~When we count, 9 comes just before 10.
+[Counting|K.CC.A.2] Start at 14 and count on. What number comes next?~15~13~16~41~After 14 we say 15.
+[Counting|K.CC.A.3] Which number is "twelve"?~12~21~2~20~Twelve is written with a 1 and a 2: 12.
+[Counting|K.CC.A.3] Which number is "zero"?~0~10~1~6~Zero means none at all. We write it 0.
+[Counting|K.CC.B.4] You count 6 bears. Then you count them again in a new order. How many now?~6~7~5~12~Moving things around does not change how many there are.
+[Counting|K.CC.B.5] How many fingers are on one hand?~5~4~10~6~Count them: 1, 2, 3, 4, 5.
+[Counting|K.CC.B.5] How many wheels are on a tricycle?~3~2~4~1~Tri means three. A tricycle has 3 wheels.
+[Comparing|K.CC.C.6] Mia has 4 stickers. Leo has 7. Who has more?~Leo~Mia~They are the same~Nobody~7 is more than 4, so Leo has more.
+[Comparing|K.CC.C.6] Which group has fewer: 3 cars or 8 cars?~3 cars~8 cars~They are equal~Neither~3 is less than 8, so 3 cars is fewer.
+[Comparing|K.CC.C.7] Which number is smaller: 9 or 6?~6~9~They are equal~15~6 comes before 9 when we count, so 6 is smaller.
+[Adding|K.OA.A.1] 2 birds sit on a fence. 3 more fly over. How many birds now?~5~4~6~1~2 and 3 more make 5.
+[Adding|K.OA.A.2] You have 4 crayons and get 2 more. How many crayons?~6~5~7~2~Count on from 4: 5, 6. You have 6.
+[Taking away|K.OA.A.2] There are 5 cookies. You eat 1. How many are left?~4~6~5~3~5 take away 1 leaves 4.
+[Taking away|K.OA.A.2] 8 balloons. 3 float away. How many are left?~5~11~6~4~8 take away 3 is 5.
+[Making numbers|K.OA.A.3] Which shows another way to make 5?~4 and 1~3 and 3~2 and 2~5 and 1~4 + 1 = 5.
+[Making numbers|K.OA.A.3] 6 is the same as 4 and __?~2~3~1~10~4 + 2 = 6.
+[Making 10|K.OA.A.4] 7 and how many more make 10?~3~2~4~17~7 + 3 = 10.
+[Making 10|K.OA.A.4] 9 and how many more make 10?~1~2~0~19~9 + 1 = 10.
+[Facts to 5|K.OA.A.5] 3 + 2 = ?~5~4~6~1~3 and 2 more is 5.
+[Facts to 5|K.OA.A.5] 4 − 4 = ?~0~4~8~1~Take away all of them and none are left.
+[Tens and ones|K.NBT.A.1] 13 is 10 and __ more.~3~1~13~30~13 is one ten and three ones.
+[Tens and ones|K.NBT.A.1] 10 and 8 more makes what number?~18~81~108~10~One ten and eight ones is 18.
+[Measuring|K.MD.A.1] Which word tells how heavy something is?~Weight~Length~Color~Shape~Weight tells how heavy.
+[Measuring|K.MD.A.2] A pencil and a crayon stand side by side. The pencil sticks up higher. Which is longer?~The pencil~The crayon~They are the same~You can't tell~The one that sticks out farther is longer.
+[Measuring|K.MD.A.2] Which is heavier: a bowling ball or a feather?~A bowling ball~A feather~They weigh the same~A cloud~A bowling ball is much heavier.
+[Sorting|K.MD.B.3] You sort buttons by color. Which is a color group?~Red buttons~Big buttons~Round buttons~Old buttons~Sorting by color puts all red buttons together.
+[Shapes|K.G.A.1] The clock is above the board. Where is the board?~Below the clock~Above the clock~Beside the door~Inside the clock~If the clock is above, the board is below.
+[Shapes|K.G.A.2] Which shape has 4 equal sides?~Square~Triangle~Circle~Oval~A square has 4 sides that are all the same length.
+[Shapes|K.G.A.2] A can of soup is shaped like a…~Cylinder~Cube~Cone~Sphere~A can has round ends and straight sides: a cylinder.
+[Shapes|K.G.A.2] A ball is shaped like a…~Sphere~Cube~Cylinder~Cone~A ball is round all over: a sphere.
+[Shapes|K.G.A.2] An ice cream cone is shaped like a…~Cone~Cube~Sphere~Square~It has a point and a round top: a cone.
+[Shapes|K.G.A.3] Which shape is flat?~Circle~Sphere~Cube~Cone~A circle is flat. The others are solid shapes.
+[Shapes|K.G.A.3] Which shape is solid, not flat?~Cube~Square~Triangle~Rectangle~A cube is solid like a block.
+[Shapes|K.G.B.4] How many corners does a square have?~4~3~0~5~A square has 4 corners.
+[Shapes|K.G.B.4] How many corners does a circle have?~0~1~4~2~A circle is round and has no corners.
+[Shapes|K.G.B.6] Two triangles put together can make a…~Square~Circle~Oval~Heart~Two triangles side by side can make a square.
+[Counting|K.CC.A.1] Count by ones: 97, 98, 99, __~100~91~90~101~After 99 comes 100.
+[Comparing|K.CC.C.6] 5 cats and 5 dogs. Which is true?~They are the same~More cats~More dogs~No cats~5 and 5 are equal.
+[Adding|K.OA.A.2] 1 + 1 + 1 = ?~3~2~4~111~Count each one: 1, 2, 3.`,
+"1":`[Word problems|1.OA.A.1] Sam has 9 marbles. He gives away 4. How many are left?~5~13~6~4~9 − 4 = 5.
+[Word problems|1.OA.A.1] 7 kids are on the bus. 6 more get on. How many kids now?~13~12~1~14~7 + 6 = 13.
+[Word problems|1.OA.A.1] Ava has 12 beads. Ben has 8. How many more does Ava have?~4~20~3~5~12 − 8 = 4.
+[Word problems|1.OA.A.2] 3 red, 4 blue and 5 green fish. How many fish?~12~11~7~9~3 + 4 = 7, and 7 + 5 = 12.
+[Properties|1.OA.B.3] If 6 + 8 = 14, then 8 + 6 = ?~14~2~13~48~You can add in any order. The total stays 14.
+[Properties|1.OA.B.3] 2 + 6 + 4 is easiest to add by making a ten from…~6 + 4~2 + 6~2 + 4~6 + 6~6 + 4 = 10, then 10 + 2 = 12.
+[Fact families|1.OA.B.4] Which helps solve 15 − 7?~7 + 8 = 15~15 + 7 = 22~7 − 15~5 + 7 = 12~Think addition: 7 plus what makes 15? 8.
+[Fact families|1.OA.B.4] Which fact belongs with 4 + 9 = 13?~13 − 9 = 4~13 + 4 = 17~9 − 4 = 5~4 + 13 = 17~The same three numbers: 4, 9 and 13.
+[Counting on|1.OA.C.5] Count on 3 from 8. Where do you land?~11~10~5~12~9, 10, 11.
+[Adding within 20|1.OA.C.6] 8 + 7 = ?~15~14~16~1~8 + 2 = 10, plus 5 more is 15.
+[Adding within 20|1.OA.C.6] 9 + 9 = ?~18~19~17~99~A double: 9 + 9 = 18.
+[Subtracting within 20|1.OA.C.6] 16 − 9 = ?~7~6~8~25~9 + 7 = 16, so 16 − 9 = 7.
+[Equal sign|1.OA.D.7] Which is true?~6 + 2 = 4 + 4~6 + 2 = 9~5 = 3 + 3~7 = 7 + 1~6 + 2 is 8 and 4 + 4 is 8. Both sides match.
+[Equal sign|1.OA.D.7] What does the = sign mean?~Both sides are the same amount~Add the numbers~The answer comes next~Bigger than~The equal sign means both sides are worth the same.
+[Missing number|1.OA.D.8] 8 + __ = 11~3~19~2~4~8 + 3 = 11.
+[Missing number|1.OA.D.8] __ − 5 = 7~12~2~11~13~7 + 5 = 12, so 12 − 5 = 7.
+[Counting to 120|1.NBT.A.1] What comes after 109?~110~1010~100~119~After 109 comes 110.
+[Counting to 120|1.NBT.A.1] Count by ones: 117, 118, __~119~120~108~200~117, 118, 119.
+[Place value|1.NBT.B.2] 4 tens and 7 ones is…~47~74~11~407~4 tens is 40, plus 7 ones is 47.
+[Place value|1.NBT.B.2] How many tens are in 90?~9~0~90~10~90 is 9 tens.
+[Place value|1.NBT.B.2] 10 ones make…~1 ten~10 tens~1 hundred~0 tens~Ten ones bundle into one ten.
+[Comparing|1.NBT.B.3] Which is true?~52 > 25~52 < 25~52 = 25~25 > 52~52 has 5 tens; 25 has only 2.
+[Comparing|1.NBT.B.3] Which symbol makes this true? 38 __ 83~<~>~=~+~38 is less than 83.
+[Adding tens|1.NBT.C.4] 30 + 40 = ?~70~7~34~80~3 tens + 4 tens = 7 tens = 70.
+[Adding tens|1.NBT.C.4] 24 + 30 = ?~54~27~57~64~Add the tens: 20 + 30 = 50, plus 4 ones = 54.
+[Ten more, ten less|1.NBT.C.5] What is 10 less than 63?~53~62~73~43~Take away one ten: 63 → 53.
+[Subtracting tens|1.NBT.C.6] 80 − 30 = ?~50~5~110~40~8 tens − 3 tens = 5 tens.
+[Length|1.MD.A.1] A pen is longer than a crayon. A pencil is longer than the pen. Which is longest?~The pencil~The pen~The crayon~They're equal~Pencil is longer than the pen, which is longer than the crayon.
+[Length|1.MD.A.2] A book is 6 paper clips long. Each clip is the same size. How long is the book?~6 paper clips~6 inches~60 clips~1 clip~Lay clips end to end with no gaps and count them.
+[Time|1.MD.B.3] The short hand is on 3 and the long hand is on 12. What time is it?~3:00~12:03~3:30~12:00~Long hand on 12 means o'clock. Short hand shows the hour: 3.
+[Time|1.MD.B.3] The short hand is between 7 and 8. The long hand is on 6. What time is it?~7:30~6:07~8:30~7:06~Long hand on 6 means half past. It's half past 7.
+[Data|1.MD.C.4] A tally chart shows 5 votes for pizza and 3 for tacos. How many more chose pizza?~2~8~3~5~5 − 3 = 2.
+[Data|1.MD.C.4] 4 kids like red, 6 like blue, 2 like green. How many kids voted?~12~10~6~8~4 + 6 + 2 = 12.
+[Shapes|1.G.A.1] What makes a triangle a triangle?~3 straight sides~It is red~It is big~It points up~Size, color and direction don't matter. 3 straight sides and 3 corners do.
+[Shapes|1.G.A.2] Two squares side by side make a…~Rectangle~Circle~Triangle~Cone~Two squares together form a longer rectangle.
+[Halves and fourths|1.G.A.3] A pizza is cut into 4 equal pieces. Each piece is a…~Fourth~Half~Third~Whole~4 equal parts are fourths, or quarters.
+[Halves and fourths|1.G.A.3] A sandwich is cut into 2 equal parts. Each part is…~One half~One fourth~One third~One whole~2 equal parts are halves.
+[Halves and fourths|1.G.A.3] Which is bigger: half of a pie or a fourth of the same pie?~Half~A fourth~They are equal~You can't tell~More pieces means smaller pieces. Halves are bigger than fourths.
+[Shapes|1.G.A.1] How many sides does a hexagon have?~6~5~8~4~Hexagon: 6 sides.
+[Adding within 20|1.OA.C.6] 5 + 5 + 5 = ?~15~10~555~20~5, 10, 15.`,
+"2":`[Word problems|2.OA.A.1] A class has 26 students. 9 are absent. How many are here?~17~35~16~27~26 − 9 = 17.
+[Word problems|2.OA.A.1] Jo read 34 pages Monday and 28 Tuesday. How many pages in all?~62~52~6~72~34 + 28 = 62.
+[Word problems|2.OA.A.1] A shelf holds 50 books. 38 are on it. How many more fit?~12~88~22~13~50 − 38 = 12.
+[Fluency|2.OA.B.2] 7 + 8 = ?~15~14~16~56~7 + 7 = 14, plus 1 = 15.
+[Fluency|2.OA.B.2] 13 − 6 = ?~7~8~6~19~6 + 7 = 13.
+[Odd and even|2.OA.C.3] Which number is odd?~17~12~20~34~Odd numbers end in 1, 3, 5, 7 or 9.
+[Odd and even|2.OA.C.3] 8 is even because it can be written as…~4 + 4~5 + 3~7 + 1~6 + 2~An even number splits into two equal groups.
+[Arrays|2.OA.C.4] An array has 3 rows with 5 in each row. How many in all?~15~8~35~10~5 + 5 + 5 = 15.
+[Arrays|2.OA.C.4] 4 rows of 2 chairs. Which addition shows it?~2 + 2 + 2 + 2~4 + 2~4 + 4 + 4 + 4~2 + 4 + 2~Add one 2 for each of the 4 rows.
+[Place value|2.NBT.A.1] What is the value of the 6 in 642?~600~6~60~642~The 6 is in the hundreds place.
+[Place value|2.NBT.A.1] 100 is the same as…~10 tens~100 tens~1 ten~10 ones~Ten tens make one hundred.
+[Place value|2.NBT.A.1] 3 hundreds, 0 tens, 8 ones is…~308~38~380~803~Hundreds 3, tens 0, ones 8: 308.
+[Skip counting|2.NBT.A.2] Count by 5s: 35, 40, 45, __~50~46~55~60~Add 5 each time.
+[Skip counting|2.NBT.A.2] Count by 100s: 300, 400, __~500~410~401~600~Add 100 each time.
+[Number forms|2.NBT.A.3] Which is five hundred twelve?~512~5,012~521~50,012~Five hundred = 500, twelve = 12, so 512.
+[Number forms|2.NBT.A.3] 400 + 70 + 3 = ?~473~4,703~437~743~That's expanded form for 473.
+[Comparing|2.NBT.A.4] Which is true?~519 > 491~519 < 491~519 = 491~491 > 519~Compare hundreds first: 5 hundreds beats 4 hundreds.
+[Comparing|2.NBT.A.4] Which number is greatest?~807~780~708~87~807 has 8 hundreds, the most of any of these.
+[Adding|2.NBT.B.5] 45 + 37 = ?~82~72~712~81~5 + 7 = 12 ones, carry 1 ten: 4 + 3 + 1 = 8 tens. 82.
+[Subtracting|2.NBT.B.5] 71 − 25 = ?~46~54~56~45~Regroup: 11 − 5 = 6, 6 − 2 = 4. 46.
+[Adding|2.NBT.B.6] 12 + 23 + 31 + 14 = ?~80~70~79~81~12 + 23 = 35, + 31 = 66, + 14 = 80.
+[Adding 3-digit|2.NBT.B.7] 352 + 216 = ?~568~558~136~578~Hundreds 5, tens 6, ones 8: 568.
+[Subtracting 3-digit|2.NBT.B.7] 645 − 213 = ?~432~858~422~442~6 − 2 = 4, 4 − 1 = 3, 5 − 3 = 2.
+[Ten and hundred more|2.NBT.B.8] What is 100 more than 286?~386~296~287~186~Add 1 to the hundreds digit.
+[Ten and hundred more|2.NBT.B.8] What is 10 less than 504?~494~404~503~514~504 − 10 = 494.
+[Measuring|2.MD.A.1] Which tool measures the length of a desk?~Ruler~Clock~Scale~Thermometer~A ruler or yardstick measures length.
+[Measuring|2.MD.A.2] A rope is 3 feet long. About how many inches is that?~36~3~12~30~1 foot = 12 inches. 3 × 12 = 36.
+[Measuring|2.MD.A.3] About how long is a car?~4 meters~4 centimeters~40 meters~4 inches~Most cars are about 4 or 5 meters long.
+[Measuring|2.MD.A.4] A red ribbon is 14 cm. A blue one is 9 cm. How much longer is the red?~5 cm~23 cm~4 cm~14 cm~14 − 9 = 5.
+[Length problems|2.MD.B.5] A frog jumps 18 inches, then 15 inches. How far in all?~33 inches~3 inches~23 inches~32 inches~18 + 15 = 33.
+[Time|2.MD.C.7] The long hand is on 9 and the short hand is near 4. What time is it?~3:45~9:20~4:45~4:09~Long hand on 9 is 45 minutes; short hand just before 4 means 3:45.
+[Time|2.MD.C.7] Which time is in the morning?~7:30 a.m.~7:30 p.m.~9:00 p.m.~11:00 p.m.~a.m. means midnight to noon.
+[Money|2.MD.C.8] How many cents is a quarter?~25¢~10¢~5¢~50¢~A quarter is 25 cents.
+[Money|2.MD.C.8] You have 2 dimes and 3 pennies. How much money?~23¢~5¢~32¢~13¢~20¢ + 3¢ = 23¢.
+[Data|2.MD.D.10] A bar graph shows 8 dogs and 5 cats. How many more dogs?~3~13~5~8~8 − 5 = 3.
+[Shapes|2.G.A.1] How many angles does a pentagon have?~5~4~6~8~Pentagon: 5 sides and 5 angles.
+[Shapes|2.G.A.1] A cube has how many faces?~6~4~8~12~Count the square faces: top, bottom and 4 sides.
+[Partitioning|2.G.A.2] A rectangle has 2 rows of 3 squares. How many squares?~6~5~23~9~3 + 3 = 6.
+[Fractions of shapes|2.G.A.3] A pie is cut into 3 equal pieces. What is one piece called?~One third~One half~One fourth~Three wholes~3 equal parts are thirds.
+[Fractions of shapes|2.G.A.3] How many fourths make one whole?~4~2~1~8~Four fourths = one whole.`,
+"3":`[Multiplication meaning|3.OA.A.1] What does 4 × 6 mean?~4 groups of 6~4 plus 6~6 take away 4~46~Multiplication means equal groups: 4 groups with 6 in each.
 [Division meaning|3.OA.A.2] 24 cookies are shared equally by 6 kids. How many does each get?~4~18~30~6~24 ÷ 6 = 4.
 [Word problems|3.OA.A.3] Each pack has 8 pencils. How many pencils in 7 packs?~56~15~48~64~7 × 8 = 56.
 [Word problems|3.OA.A.3] 36 chairs are put in 4 equal rows. How many in each row?~9~32~40~8~36 ÷ 4 = 9.
@@ -570,11 +697,15 @@ const BANK={"3":`[Multiplication meaning|3.OA.A.1] What does 4 × 6 mean?~4 grou
 [Outliers|6.SP.B.5] Data: 12, 14, 13, 15, 60. Which measure is most affected by 60?~Mean~Median~Mode~Minimum~An outlier pulls the mean toward it.`};
 
 /* ===== end engine ===== */
-const GRADES=['3','4','5','6'];
+const GRADES=['K','1','2','3','4','5','6'];
+const QUIZG=[['7','7'],['8','8'],['HS','High School']]; // these open the quiz version
 const BQ={};GRADES.forEach(g=>BQ[g]=BANK[g].trim().split('\n').map(l=>{let topic;l=l.replace(/^\[(.+?)\]\s*/,(m,t)=>{topic=t.split('|')[0];return ''});const [q,a,w1,w2,w3,ex]=l.split('~');return {q,a,w:[w1,w2,w3],ex,topic}}));
 const FIT=it=>it.w.length===3&&[it.a,...it.w].every(s=>String(s).length<=13)&&it.q.length<=130;
-const GCAP={3:'× and ÷, fractions, area, time',4:'Big × and ÷, fractions, decimals, angles',5:'Decimals, fraction × and ÷, volume',6:'Ratios, percent, equations, integers'};
+const GCAP={K:'Counting, adding, shapes',1:'Adding and subtracting to 20, tens',2:'Bigger adding, money, place value',3:'× and ÷, fractions, area, time',4:'Big × and ÷, fractions, decimals, angles',5:'Decimals, fraction × and ÷, volume',6:'Ratios, percent, equations, integers'};
 const SKILLS={
+ K:[['count','Counting and numbers',['Counting','Comparing','Making numbers','Tens and ones']],['add','Adding and taking away',['Adding','Taking away','Making 10','Facts to 5']],['shape','Shapes, measuring, sorting',['Shapes','Measuring','Sorting']]],
+ 1:[['addsub','Add and subtract',['Adding within 20','Subtracting within 20','Missing number','Fact families','Properties','Counting on','Equal sign']],['word','Word problems',['Word problems']],['place','Place value and tens',['Place value','Comparing','Adding tens','Subtracting tens','Ten more, ten less','Counting to 120']],['meas','Time, length, shapes',['Length','Time','Data','Shapes','Halves and fourths']]],
+ 2:[['addsub','Add and subtract',['Adding','Subtracting','Fluency','Adding 3-digit','Subtracting 3-digit','Word problems']],['place','Place value and counting',['Place value','Number forms','Comparing','Ten and hundred more','Skip counting','Odd and even']],['money','Money, time, measuring',['Money','Time','Measuring','Length problems','Data']],['geo','Shapes and arrays',['Arrays','Shapes','Partitioning','Fractions of shapes']]],
  3:[['muldiv','Multiply and divide',['Multiplication meaning','Division meaning','Fluency','Missing factor','Properties','Division as unknown factor','Multiplying by tens','Patterns']],['word','Word problems',['Word problems','Two-step problems']],['addsub','Add, subtract, round',['Rounding','Adding and subtracting']],['frac','Fractions',['Fractions','Fractions on a number line','Equivalent fractions','Comparing fractions']],['meas','Time, measuring, graphs',['Time','Mass and volume','Graphs','Measuring']],['geo','Area, perimeter, shapes',['Area','Perimeter','Shapes','Partitioning']]],
  4:[['muldiv','Multiply and divide',['Multiplicative comparison','Multiplying','Dividing','Factors and multiples','Patterns','Multi-step problems']],['place','Place value and rounding',['Place value','Comparing','Rounding','Adding and subtracting']],['frac','Fractions',['Equivalent fractions','Comparing fractions','Adding fractions','Mixed numbers','Fraction times whole']],['dec','Decimals',['Decimals']],['meas','Measurement',['Measurement units','Measurement problems','Area and perimeter','Line plots']],['geo','Angles and shapes',['Angles','Lines','Classifying shapes','Symmetry']]],
  5:[['dec','Decimals and place value',['Place value','Powers of ten','Decimals','Comparing decimals','Rounding decimals','Decimal operations']],['muldiv','Multiply and divide',['Multiplying','Dividing']],['frac','Fractions',['Adding fractions','Subtracting fractions','Fraction word problems','Fractions as division','Multiplying fractions','Scaling','Dividing fractions']],['expr','Expressions and patterns',['Expressions','Patterns']],['meas','Volume and units',['Converting units','Line plots','Volume']],['geo','Graphs and shapes',['Coordinate plane','Classifying shapes']]],
@@ -595,7 +726,7 @@ function buildRound(g,n,skill){
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const ROUND=15,SUBJECT='Math Space Shooter';
-const GCOL={3:'#ff5fa2',4:'#3fa9ff',5:'#7d5cff',6:'#ff9a3f'};
+const GCOL={K:'#2fc28a',1:'#ffc43d',2:'#3fd0d0',3:'#ff5fa2',4:'#3fa9ff',5:'#7d5cff',6:'#ff9a3f'};
 let S={grade:null,auto:false,best:{},name:''};
 try{const s=JSON.parse(localStorage.getItem('spaceMath')||'null');if(s)S={...S,...s}}catch(e){}
 const save=()=>{try{localStorage.setItem('spaceMath',JSON.stringify(S))}catch(e){}};
@@ -613,7 +744,10 @@ $('art').innerHTML=`<svg viewBox="0 0 360 300" aria-hidden="true">
 </svg>`;
 
 function renderGrades(){
-  $('grades').innerHTML=GRADES.map(g=>`<div class="grw"><button class="gr" style="--c:${GCOL[g]}" data-g="${g}" aria-pressed="${S.grade===g}" aria-describedby="gsk${g}">${g}<small>GRADE</small></button><span class="gsk" id="gsk${g}">${GCAP[g]}</span></div>`).join('');
+  $('grades').innerHTML=GRADES.map(g=>`<div class="grw"><button class="gr" style="--c:${GCOL[g]}" data-g="${g}" aria-pressed="${S.grade===g}" aria-describedby="gsk${g}">${g}<small>${g==='K'?'KINDER':'GRADE'}</small></button><span class="gsk" id="gsk${g}">${GCAP[g]}</span></div>`).join('')
+    +QUIZG.map(([g,l])=>`<div class="grw"><a class="gr quizg${g==='HS'?' hs':''}" href="math-quiz.html?g=${g}">${g==='HS'?'High<br>School':g}<small>${g==='HS'?'QUIZ':'GRADE · QUIZ'}</small></a><span class="gsk">${g==='HS'?'Algebra to statistics':'Math quiz'}</span></div>`).join('');
+  const little=['K','1','2'].includes(S.grade);document.querySelector('.startrow').classList.toggle('little',little);
+  $('trainBtn').innerHTML=little?'🛰️ Training Flight <small>start here</small>':'🛰️ Training Flight';
   $('startBtn').disabled=!S.grade;$('trainBtn').disabled=!S.grade;$('pickFirst').hidden=!!S.grade;$('autoRead').checked=!!S.auto;
   const sp=$('skillPick');sp.hidden=!S.grade;
   if(S.grade){if(S.skill&&!SKILLS[S.grade].some(x=>x[0]===S.skill))S.skill='';
@@ -669,12 +803,12 @@ function startGame(mode='arcade',retryQs=null){
   $('readTip').hidden=true;if(S.auto)showReadTip();$('hScoreL').textContent=G.train?'first try':'score';$('hShieldL').textContent=G.train?'score':'shields';$('pauseBtn').textContent='Pause';hideCard();hud();
   nextQ();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
 }
-function speed(){const secs=(24-(+G.grade-3)*2)*(1-G.qi*0.012);return Math.max(200,H-130)/secs} // fall speed: about 24s for 3rd grade down to 18s for 6th, speeding up a little each question
+function speed(){const base={K:36,1:32,2:28}[G.grade]??(24-(+G.grade-3)*2);const secs=base*(1-G.qi*(base>24?0.008:0.012));return Math.max(200,H-130)/secs} // fall speed: about 24s for 3rd grade down to 18s for 6th, speeding up a little each question
 function nextQ(){
   G.qi++;G.pods=[];G.ufos=[];G.lock=0;
   if(G.qi>=G.qs.length||G.shields<=0){endGame();return}
   const it=G.qs[G.qi];const opts=shuffle([it.a,...it.w]);
-  $('qText').textContent=it.q;$('hQ').textContent=`${G.retry?'Retry ':''}${G.qi+1}/${G.qs.length}`;
+  $('qText').textContent=it.q;if(it.pic){const d=document.createElement('div');d.className='qpic';d.setAttribute('aria-hidden','true');d.innerHTML=picHTML(it.pic);$('qText').appendChild(d)}$('hQ').textContent=`${G.retry?'Retry ':''}${G.qi+1}/${G.qs.length}`;
   const lanes=[.14,.38,.62,.86];const lo=shuffle(lanes.slice());
   opts.forEach((o,i)=>{const x=lo[i]*W;G.ufos.push({x,num:lanes.indexOf(lo[i])+1,y:-40-i*30,ty:48+(i%2)*26,txt:o,dropAt:G.train?0.3+i*0.25:0.6+i*0.55,dropped:false,col:['#7d5cff','#ff5fa2','#3fa9ff','#ff9a3f'][i],t:Math.random()*6})});
   const nr=G.train?0:Math.random()<.55?(Math.random()<.5?2:1):(Math.random()<.4?1:0);
@@ -684,7 +818,10 @@ function nextQ(){
   if(S.auto)setTimeout(()=>readQ(),250);
 }
 function showReadTip(){if(!G)return;const t=$('readTip');t.textContent=G.train?'🔊 Take your time. In Training Flight the answers wait for you until you pick one.':'🔊 Listening? Press Pause (or the P key) to freeze the pods while you hear the question. Press Resume when you are ready.';t.hidden=false}
-function readQ(){if(!G)return;const it=G.qs[G.qi];if(!it||!window.QQVoice)return;showReadTip();QQVoice.speak(it.q.replace(/…/g,' blank.').replace(/__/g,' blank ')+'. Choices: '+[...G.ufos.map(u=>u.txt)].join(', '))}
+const APPLE='<svg viewBox="0 0 40 44" width="44" height="48" aria-hidden="true"><path d="M20 12c-6-4-17-3-17 10 0 11 8 20 12 20 2 0 3-1 5-1s3 1 5 1c4 0 12-9 12-20 0-13-11-14-17-10z" fill="#e0413a"/><path d="M12 18c-3 2-4 6-4 9" stroke="#ff9a8f" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M20 12c0-4 1-7 4-9" stroke="#6b3d16" stroke-width="3" fill="none"/><path d="M22 6c3-4 8-4 10-1-3 2-7 3-10 1z" fill="#45a85a"/></svg>';
+const apples=(n,gone=0)=>Array.from({length:n},(_,i)=>i>=n-gone?`<span class="gone">${APPLE}</span>`:APPLE).join('');
+function picHTML(pc){if(!pc)return '';if(pc.t==='count')return apples(pc.n);if(pc.t==='add')return apples(pc.a)+'<span class="op">+</span>'+apples(pc.b);if(pc.t==='sub')return apples(pc.a,pc.b);return ''}
+function readQ(){if(!G)return;const it=G.qs[G.qi];if(!it||!window.QQVoice)return;showReadTip();QQVoice.speak((it.pic?(it.pic.t==='count'?'Count the apples. ':'Use the apples to help. '):'')+it.q.replace(/…/g,' blank.').replace(/__/g,' blank ')+'. Choices: '+[...G.ufos.map(u=>u.txt)].join(', '))}
 $('readBtn').onclick=readQ;
 function fire(){if(!G||G.paused||G.over||G.cool>0)return;G.bolts.push({x:G.ship.x,y:H-58,vy:-560});G.cool=0.22}
 function toast(t,c){const d=document.createElement('div');d.className='toast';d.style.color=c;d.textContent=t;$('toastHost').appendChild(d);setTimeout(()=>d.remove(),1000)}
