@@ -56,6 +56,9 @@ header.bar::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:
 .hero p{margin:14px 0 0;color:var(--ink);font-size:18px;max-width:46ch}
 .scene{justify-self:center;width:min(340px,100%)}
 .scene svg{width:100%;height:auto;display:block}
+.heroart{position:relative;display:block;border-radius:20px 20px 0 0;overflow:hidden;border:4px solid var(--card);border-bottom:0;box-shadow:0 -2px 18px rgba(0,0,0,.18)}
+.heroart img{display:block;width:100%;aspect-ratio:340/230;object-fit:cover}
+.heroart svg{position:absolute;inset:0;width:100%;height:100%}
 .desert{height:26px;background:var(--mesa2)}
 .pick{margin:20px 0 24px}
 .pick h2{font-size:18px;margin:0 0 10px}
@@ -292,10 +295,16 @@ const pctX=x=>((x-PVB[0])/PVB[2]*100).toFixed(2)+'%',pctY=y=>((y-PVB[1])/PVB[3]*
 const ptsStr=a=>a.map(p=>p.join(',')).join(' ');
 
 /* ---------- stamps (one illustrated design per city) ---------- */
-function stampSVG(k,date){const c=PCITY[k];const art={
+/* Elle's stamp paintings sit inside the drawn stamp frame; the frame, city, state and date stay in code. */
+const STIMG={lr:'little-rock',stl:'st-louis',chi:'chicago'},STOK={};
+Object.entries(STIMG).forEach(([k,n])=>{const i=new Image();i.onload=()=>{STOK[k]=1};i.src=`art/games/route-66/stamp-${n}.jpg`});
+let stampN=0;
+function stampSVG(k,date){const c=PCITY[k];const art0={
  lr:`<rect x="34" y="70" width="52" height="20" fill="#fff6e6" stroke="#7a1f17" stroke-width="2"/><path d="M42 70v-12h36v12M52 58v-8a8 8 0 0 1 16 0v8" fill="#fff6e6" stroke="#7a1f17" stroke-width="2"/><path d="M60 42v-6" stroke="#7a1f17" stroke-width="2"/><path d="M18 98q12-6 24 0t24 0 24 0 24 0" fill="none" stroke="#2b7fd6" stroke-width="4"/>`,
  stl:`<path d="M30 96 C36 30 84 30 90 96" fill="none" stroke="#0b6f68" stroke-width="7" stroke-linecap="round"/><path d="M38 96 C43 44 77 44 82 96" fill="none" stroke="#bfeee9" stroke-width="2"/><path d="M16 100q14-5 28 0t28 0 28 0" fill="none" stroke="#2b7fd6" stroke-width="4"/>`,
  chi:`<rect x="26" y="58" width="12" height="36" fill="#4a3fc2"/><rect x="42" y="40" width="14" height="54" fill="#3a2fa8"/><rect x="46" y="30" width="2" height="10" fill="#3a2fa8"/><rect x="52" y="30" width="2" height="10" fill="#3a2fa8"/><rect x="60" y="52" width="12" height="42" fill="#4a3fc2"/><rect x="76" y="64" width="16" height="30" fill="#3a2fa8"/><path d="M14 100q14-5 28 0t28 0 28 0" fill="none" stroke="#2b7fd6" stroke-width="4"/>`}[k];
+ const cid='stc'+(++stampN);
+ const art=STOK[k]?`<clipPath id="${cid}"><rect x="18" y="38" width="84" height="68" rx="6"/></clipPath><image href="art/games/route-66/stamp-${STIMG[k]}.jpg" x="18" y="38" width="84" height="68" preserveAspectRatio="xMidYMid slice" clip-path="url(#${cid})"/><rect x="18" y="38" width="84" height="68" rx="6" fill="none" stroke="${c.col}" stroke-width="1.5"/>`:art0;
  return `<svg viewBox="0 0 120 150" class="stampsvg" role="img" aria-label="${c.name}, ${c.st} stamp${date?', '+pdate(date):''}"><g transform="rotate(${k==='stl'?3:k==='chi'?-4:-2} 60 75)"><rect x="6" y="6" width="108" height="138" rx="14" fill="#fffaf0" stroke="${c.col}" stroke-width="5" stroke-dasharray="${k==='lr'?'0':'10 5'}"/><rect x="14" y="14" width="92" height="122" rx="9" fill="none" stroke="${c.col}" stroke-width="2"/>
   <text x="60" y="32" text-anchor="middle" font-size="12" font-weight="800" fill="${c.col}">${c.name.toUpperCase()}</text>${art}
   <text x="60" y="118" text-anchor="middle" font-size="11" font-weight="800" fill="${c.col}">${c.st.toUpperCase()}</text>${date?`<text x="60" y="131" text-anchor="middle" font-size="9" fill="#6b5a3e">${pdate(date)}</text>`:''}</g></svg>`}
@@ -521,7 +530,10 @@ const gradeStars=g=>g.topics.reduce((n,t)=>n+starsFor(S.best[t.id]||0),0);
 
 /* ---------- art ---------- */
 function shield(txt){return `<svg class="sh" viewBox="0 0 60 64" aria-hidden="true"><path d="M6 6c8 3 16 3 24-2 8 5 16 5 24 2 3 10 4 20 0 30-4 12-14 20-24 24C20 56 10 48 6 36 2 26 3 16 6 6z" fill="#fffaf0" stroke="#1d2340" stroke-width="4"/><text x="30" y="24" text-anchor="middle" font-family="Bungee,Verdana" font-size="9" fill="#1d2340">${txt}</text><text x="30" y="47" text-anchor="middle" font-family="Bungee,Verdana" font-size="21" fill="#1d2340">66</text></svg>`}
-function sceneSVG(){return `<svg viewBox="0 0 340 230" aria-hidden="true">
+/* Elle's hero painting with the Route 66 shield kept in code on top. The drawn desert is the backup. */
+const R66SHIELD=`<g transform="translate(22 86)"><path d="M6 6c8 3 16 3 28-2 12 5 20 5 28 2 3 10 4 20 0 30-4 12-14 20-28 24C20 56 10 48 6 36 2 26 3 16 6 6z" fill="#fffaf0" stroke="#1d2340" stroke-width="4"/><text x="34" y="23" text-anchor="middle" font-family="Bungee,Verdana" font-size="8" fill="#1d2340">ROUTE</text><text x="34" y="47" text-anchor="middle" font-family="Bungee,Verdana" font-size="22" fill="#1d2340">66</text></g>`;
+function sceneSVG(){return `<span class="heroart"><img src="art/games/route-66/hero.jpg" alt="" onerror="const w=this.parentNode;w.nextElementSibling.hidden=false;w.remove()"><svg viewBox="0 0 340 230" aria-hidden="true">${R66SHIELD}</svg></span><span hidden>${sceneSVG0()}</span>`}
+function sceneSVG0(){return `<svg viewBox="0 0 340 230" aria-hidden="true">
  <circle cx="230" cy="120" r="62" fill="#ffd23f"/><g fill="var(--sky2)"><rect x="160" y="128" width="140" height="6"/><rect x="160" y="144" width="140" height="8"/><rect x="160" y="162" width="140" height="11"/></g>
  <path d="M0 175l18-40h46l14 40zM250 175l10-26h34l8-18h30l8 44z" fill="var(--mesa)"/><path d="M90 175l12-22h40l10 22z" fill="var(--mesa2)"/>
  <rect x="0" y="174" width="340" height="56" fill="var(--mesa2)"/><path d="M150 230l28-56h8l52 56z" fill="var(--road)"/>
