@@ -271,7 +271,7 @@ function closeQuiz(){stopSpeech();$('quiz').hidden=true;document.body.style.over
 const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 function dotsHTML(){return run.items.map((it,i)=>`<i class="${i<run.res.length?(run.res[i]?'ok':'bad'):i===run.n?'cur':''}${it.qi===0&&i?' gap':''}"></i>`).join('')}
 /* Elle's story pictures (art/reading/<id>.jpg). Grades without pictures yet, or a picture that won't load, keep the emoji. */
-const ARTG=new Set(['K','1','2','3','4','5','6']);
+const ARTG=new Set(['K','1','2','3','4','5','6','7','8','HS']);
 function artPic(p,gid,cls){const em=`<span class="em" aria-hidden="true">${p.art}</span>`;if(!ARTG.has(gid))return em;
   return `<span class="apic ${cls}"><img src="art/reading/${p.id}.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')">${em}</span>`}
 function storyHTML(p){
