@@ -192,7 +192,8 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
       </div>
     </div>
     <div class="grades" id="grades" role="group" aria-label="Choose a grade"></div>
-    <p class="picknote" id="pickNote" hidden>👆 Tap your grade to start. Until you do, you get 6th grade questions.</p>
+    <p class="picknote" id="pickNote" hidden>👆 Tap your grade to start. Until you do, you get 7th grade questions.</p>
+    <p style="margin:10px 0 0;font:700 15px 'Atkinson Hyperlegible Next',Verdana,serif;opacity:.9">Kindergarten through 6th grade? <a href="math-shooter.html" style="color:inherit">Space Math</a> is where your games live now.</p>
   </div>
 </header>
 <div class="ferrule" aria-hidden="true"></div>
@@ -1084,7 +1085,7 @@ const BANK={
 [Normal distribution|S-ID.A.4] Test scores have mean 70 and SD 10. A score of 85 has z = …~1.5~15~0.85~−1.5~(85 − 70)/10.
 [Regression|S-ID.B.6] Extrapolating far beyond the data is risky because…~The pattern may not continue~Lines always go to zero~Residuals become exact~r becomes 1~The trend might change outside the observed range.`};
 const G=['K','1','2','3','4','5','6','7','8','A1','GE','A2','PC','ST'];
-const GR=G.slice(0,9),HSC=G.slice(9);
+const GR=['7','8'],HSC=G.slice(9); // K–6 now play in Space Math
 const COURSE={A1:'Algebra 1',GE:'Geometry',A2:'Algebra 2',PC:'Precalculus',ST:'Statistics'};
 const SHORT={A1:'Alg 1',GE:'Geom',A2:'Alg 2',PC:'Precalc',ST:'Stats'};
 const BQ={};G.forEach(g=>BQ[g]=BANK[g].trim().split('\n').map(l=>{let topic;l=l.replace(/^\[(.+?)\]\s*/,(m,t)=>{topic=t.split('|')[0];return ''});const [q,a,w1,w2,w3,ex]=l.split('~');return {q,a,w:[w1,w2,w3],ex,topic}}));
@@ -1393,7 +1394,9 @@ function start(data){
   S.best=S.best||{};S.streak=S.streak||0;S.bestStreak=S.bestStreak||0;S.player=S.player||'';
   const MIG={9:'A1',10:'GE',11:'A2',12:'PC'};for(const o in MIG){if(S.best[o]!=null){S.best[MIG[o]]=Math.max(S.best[MIG[o]]??0,S.best[o]);delete S.best[o]}if(S.prog[o])delete S.prog[o];if(S.grade===o)S.grade=MIG[o]}
   for(const g in S.prog){const q=S.prog[g]&&S.prog[g].qs;if(!G.includes(g)||(q&&q.length&&q[0].v!==2))delete S.prog[g]}
-  if(!BQ[S.grade])S.grade='6';
+  if(!BQ[S.grade])S.grade='7';
+  if(['K','1','2','3','4','5','6'].includes(S.grade)){S.grade='7';S.picked=false}
+  {const qg=new URLSearchParams(location.search).get('g');if(qg==='HS'){S.grade=S.lastHS||'A1';S.picked=true}else if(qg==='7'||qg==='8'){S.grade=qg;S.picked=true}}
   if(!(data&&data.prog)&&!(saved&&saved.prog))S.picked=false;else if(S.picked===undefined)S.picked=true;
   window.__mathTest.S=()=>S;
   render();connect();
